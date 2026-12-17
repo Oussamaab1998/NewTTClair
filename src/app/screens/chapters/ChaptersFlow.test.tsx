@@ -65,7 +65,13 @@ describe('chapter picker', () => {
     const finite = screen.getByTestId('chapter-now-4s-se.probabilites-ensemble-fini');
     // 1 part done; the total grows as exercises join the chapter (D128).
     expect(finite).toHaveTextContent(/›1\/\d+$/);
-    expect(screen.getByTestId('chapter-row-4s-se.statistiques')).toHaveTextContent(/Bientôt/);
+    // A chapter with no exercise yet, found in the catalog (D128 fills them one by one).
+    const empty = chapterList({ year: '4s', section: 'sciences-experimentales' }, new Set())!
+      .groups.flatMap(g => g.rows)
+      .find(r => r.exercises.length === 0);
+    if (empty) {
+      expect(screen.getByTestId(`chapter-row-${empty.chapter.id}`)).toHaveTextContent(/Bientôt/);
+    }
     expect(
       screen.getByTestId('chapter-row-4s-se.variables-aleatoires'),
     ).not.toHaveTextContent(/Bientôt/);

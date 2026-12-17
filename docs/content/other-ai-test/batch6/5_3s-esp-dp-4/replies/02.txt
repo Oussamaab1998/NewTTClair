@@ -1,0 +1,1968 @@
+B6-5
+
+=== FILE: exercise.head.json ===
+```json
+{
+  "id": "3s-esp-dp-4",
+  "contentVersion": "3s-esp-dp-4-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 2 : dans un cube : plan, droite perpendiculaire, projeté orthogonal, orthocentre",
+    "ar": [
+      {
+        "fr": "Un cube"
+      },
+      {
+        "ar": " و "
+      },
+      {
+        "fr": "les hauteurs"
+      }
+    ]
+  },
+  "number": 2,
+  "subject": "analysis",
+  "warmup": {
+    "start": [
+      "dp4wV",
+      "dp4wP",
+      "dp4wS"
+    ],
+    "questions": [
+      {
+        "id": "dp4wV",
+        "skill": "space-geometry",
+        "topic": "translation",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو المركّبة الأولى متاع "
+            },
+            {
+              "fr": "UV"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On choisit la première composante de →UV.",
+          "math": "U(a;b;c), V(p;q;r)"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "p-a"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "a-p"
+              },
+              "truth": "false",
+              "means": "reverse"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "p+a"
+              },
+              "truth": "false",
+              "means": "sum"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dp4wP",
+        "skill": "space-geometry",
+        "topic": "substitution",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو التعويض الصحيح في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On choisit la substitution dans le plan.",
+          "math": "U(a;b;c), x-y+z=1"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "a+b-c=1"
+              },
+              "truth": "false",
+              "means": "sign"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "a-b+c=1"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "a-b+c=0"
+              },
+              "truth": "false",
+              "means": "offset"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dp4wS",
+        "skill": "space-geometry",
+        "topic": "orthogonalité",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو شرط التعامد."
+            }
+          ],
+          "simple": "On choisit le critère d’orthogonalité.",
+          "math": "u, v"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "u·v=1"
+              },
+              "truth": "false",
+              "means": "unit"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "u=v"
+              },
+              "truth": "false",
+              "means": "equal"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "u·v=0"
+              },
+              "truth": "true"
+            }
+          ]
+        }
+      }
+    ],
+    "done": {
+      "clean": {
+        "ar": [
+          {
+            "ar": "توّا نخدمو في الفضاء."
+          }
+        ],
+        "simple": "Passons à la géométrie dans l’espace."
+      },
+      "gaps": {
+        "ar": [
+          {
+            "ar": "نرجعو للقواعد هاذم وقت نحتاجوهم."
+          }
+        ],
+        "simple": "On reverra ces règles au moment de les utiliser."
+      }
+    },
+    "reviewed": false
+  },
+  "paper": {
+    "source": "3ème année, tome 2 — Droites et plans, Mathématiques, Sciences expérimentales et Sciences techniques",
+    "parts": [
+      {
+        "heading": {
+          "fr": "Repère du cube"
+        },
+        "intro": [
+          {
+            "fr": "ABCDEFGH est un cube d’arête \\val{n2}. ABCD et EFGH sont deux faces carrées opposées et [AE], [BF], [CG], [DH] sont des arêtes. I et J sont les milieux respectifs de [AB] et [BC]. On utilise le repère (A, i, j, k) défini par"
+          },
+          {
+            "math": "AB=\\val{n2}i, AD=\\val{n2}j, AE=\\val{n2}k"
+          }
+        ],
+        "questions": [
+          {
+            "id": "dp4Q1a",
+            "label": "1.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Justifier que le repère (A, i, j, k) est orthonormé."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q1b1",
+            "label": "1.b (1)",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Donner les coordonnées de B, D et E."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q1b2",
+            "label": "1.b (2)",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Donner les coordonnées de C, F et G."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q1b3",
+            "label": "1.b (3)",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Donner les coordonnées des milieux I et J."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Le plan IJF"
+        },
+        "intro": [
+          {
+            "fr": "On utilise les trois points"
+          },
+          {
+            "math": "I(\\val{n1};\\val{n0};\\val{n0}), J(\\val{n2};\\val{n1};\\val{n0}), F(\\val{n2};\\val{n0};\\val{n2})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "dp4Q2a",
+            "label": "2.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que les points I, J et F ne sont pas alignés."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q2b",
+            "label": "2.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que le vecteur n(\\val{n2}, −\\val{n2}, −\\val{n1}) est normal au plan (IJF)."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q2c",
+            "label": "2.c",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "En déduire qu'une équation cartésienne du plan (IJF) est \\val{n2}x − \\val{n2}y − z − \\val{n2} = \\val{n0}."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Directions parallèles"
+        },
+        "intro": [
+          {
+            "fr": "On conserve le plan"
+          },
+          {
+            "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+          }
+        ],
+        "questions": [
+          {
+            "id": "dp4Q3a",
+            "label": "3.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que la droite (AC) est strictement parallèle au plan (IJF)."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q3b",
+            "label": "3.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Donner une équation cartésienne du plan (EFG). Déterminer une représentation paramétrique de la droite Δ intersection des plans (IJF) et (EFG). Vérifier que Δ passe par F et qu'elle est parallèle à la droite (EG)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Projection de B"
+        },
+        "intro": [
+          {
+            "fr": "Soit δ la droite passant par B et perpendiculaire au plan (IJF)."
+          },
+          {
+            "math": "B(\\val{n2};\\val{n0};\\val{n0}), n=(\\val{n2};-\\val{n2};-\\val{n1})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "dp4Q4a",
+            "label": "4.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Donner une représentation paramétrique de δ."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q4b",
+            "label": "4.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "La droite δ coupe le plan (IJF) en un point K (K est le projeté orthogonal de B sur (IJF)). Calculer les coordonnées de K."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q4c",
+            "label": "4.c",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer la distance BK."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Hauteurs du triangle"
+        },
+        "intro": [
+          {
+            "fr": "On reprend le point obtenu sur le plan."
+          },
+          {
+            "math": "K(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "dp4Q5a",
+            "label": "5.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Calculer les produits scalaires vec(IK)·vec(JF) et vec(JK)·vec(IF)."
+              }
+            ]
+          },
+          {
+            "id": "dp4Q5b",
+            "label": "5.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "En déduire que K est l'orthocentre du triangle IJF."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "values": {
+    "n2": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 2
+      }
+    },
+    "n1": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 1
+      }
+    },
+    "n0": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 0
+      }
+    },
+    "n14": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:18-4",
+        "x": 0
+      }
+    },
+    "n9": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:4+4+1",
+        "x": 0
+      }
+    },
+    "n4": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 4
+      }
+    },
+    "n63": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 63
+      }
+    },
+    "n84": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 84
+      }
+    },
+    "n102": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 102
+      }
+    },
+    "n136": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 136
+      }
+    },
+    "n22": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 22
+      }
+    },
+    "n3": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 3
+      }
+    },
+    "n35": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 35
+      }
+    },
+    "n23": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 23
+      }
+    },
+    "n36": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:16+16+4",
+        "x": 0
+      }
+    },
+    "n24": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 24
+      }
+    },
+    "n28": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:2*14",
+        "x": 0
+      }
+    },
+    "n37": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 37
+      }
+    },
+    "n31": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 31
+      }
+    },
+    "n25": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 25
+      }
+    },
+    "n75": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 75
+      }
+    },
+    "n38": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 38
+      }
+    },
+    "n76": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 76
+      }
+    },
+    "n26": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 26
+      }
+    },
+    "n39": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 39
+      }
+    },
+    "n27": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 27
+      }
+    },
+    "n40": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 40
+      }
+    },
+    "n41": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 41
+      }
+    },
+    "n6": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 6
+      }
+    },
+    "n29": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 29
+      }
+    },
+    "n42": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 42
+      }
+    },
+    "n30": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 30
+      }
+    },
+    "n43": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 43
+      }
+    },
+    "n7": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 7
+      }
+    },
+    "n8": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 8
+      }
+    },
+    "n18": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 18
+      }
+    },
+    "n44": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 44
+      }
+    },
+    "n16": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 16
+      }
+    },
+    "n81": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:9^2",
+        "x": 0
+      }
+    },
+    "n96": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 96
+      }
+    },
+    "n128": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 128
+      }
+    },
+    "n135": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 135
+      }
+    },
+    "n180": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 180
+      }
+    },
+    "n5": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 5
+      }
+    },
+    "n33": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 33
+      }
+    },
+    "n46": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 46
+      }
+    },
+    "n34": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 34
+      }
+    },
+    "n47": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 47
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "dp4rQ1a",
+      "statement": {
+        "fr": "On contrôle l’orthogonalité et les longueurs des trois vecteurs de base."
+      }
+    },
+    {
+      "id": "dp4rQ1b1",
+      "statement": {
+        "fr": "On lit les sommets situés sur les axes."
+      }
+    },
+    {
+      "id": "dp4rQ1b2",
+      "statement": {
+        "fr": "On atteint les autres sommets en suivant les arêtes."
+      }
+    },
+    {
+      "id": "dp4rQ1b3",
+      "statement": {
+        "fr": "On calcule les milieux des deux arêtes."
+      }
+    },
+    {
+      "id": "dp4rQ2a",
+      "statement": {
+        "fr": "On compare deux vecteurs issus de I."
+      }
+    },
+    {
+      "id": "dp4rQ2b",
+      "statement": {
+        "fr": "On contrôle deux directions indépendantes du plan."
+      }
+    },
+    {
+      "id": "dp4rQ2c",
+      "statement": {
+        "fr": "On fixe la constante à l’aide de I."
+      }
+    },
+    {
+      "id": "dp4rQ3a",
+      "statement": {
+        "fr": "On compare les directions et on teste A."
+      }
+    },
+    {
+      "id": "dp4rQ3b",
+      "statement": {
+        "fr": "On détermine la droite commune avec le plan de la face supérieure."
+      }
+    },
+    {
+      "id": "dp4rQ4a",
+      "statement": {
+        "fr": "On trace la perpendiculaire au plan passant par B."
+      }
+    },
+    {
+      "id": "dp4rQ4b",
+      "statement": {
+        "fr": "On calcule le pied de la perpendiculaire."
+      }
+    },
+    {
+      "id": "dp4rQ4c",
+      "statement": {
+        "fr": "On calcule la distance de B à son projeté."
+      }
+    },
+    {
+      "id": "dp4rQ5a",
+      "statement": {
+        "fr": "On calcule les deux produits scalaires demandés."
+      }
+    },
+    {
+      "id": "dp4rQ5b",
+      "statement": {
+        "fr": "On identifie le rôle de K dans le triangle IJF."
+      }
+    }
+  ],
+  "deepDives": [],
+  "variants": []
+}
+```
+
+=== FILE: misconceptions.json ===
+```json
+[
+  {
+    "id": "dp4_origin",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier le point de départ",
+    "signature": "Pars du point de passage indiqué.",
+    "title": "Oublier le point de départ",
+    "why": "Pars du point de passage indiqué.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ابدأ من "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " اللي تعدّي منها "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pars du point de passage indiqué."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ابدأ من "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " اللي تعدّي منها "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pars du point de passage indiqué."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_dir",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre point et direction",
+    "signature": "Multiplie les composantes du vecteur directeur.",
+    "title": "Confondre point et direction",
+    "why": "Multiplie les composantes du vecteur directeur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب في مركّبات "
+        },
+        {
+          "fr": "le vecteur directeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie les composantes du vecteur directeur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب في مركّبات "
+        },
+        {
+          "fr": "le vecteur directeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie les composantes du vecteur directeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_one",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Vérifier une seule coordonnée",
+    "signature": "Contrôle aussi les deux autres coordonnées.",
+    "title": "Vérifier une seule coordonnée",
+    "why": "Contrôle aussi les deux autres coordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثبّت في بقيّة الإحداثيات زادة."
+        }
+      ],
+      "simple": "Contrôle aussi les deux autres coordonnées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت في بقيّة الإحداثيات زادة."
+        }
+      ],
+      "simple": "Contrôle aussi les deux autres coordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_sign",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Perdre un signe",
+    "signature": "Place chaque valeur négative entre parenthèses avant le calcul.",
+    "title": "Perdre un signe",
+    "why": "Place chaque valeur négative entre parenthèses avant le calcul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حطّ العدد السالب بين "
+        },
+        {
+          "fr": "parenthèses"
+        },
+        {
+          "ar": " قبل الحساب."
+        }
+      ],
+      "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حطّ العدد السالب بين "
+        },
+        {
+          "fr": "parenthèses"
+        },
+        {
+          "ar": " قبل الحساب."
+        }
+      ],
+      "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_const",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Prendre le terme constant comme composante",
+    "signature": "Garde seulement les coefficients des trois variables.",
+    "title": "Prendre le terme constant comme composante",
+    "why": "Garde seulement les coefficients des trois variables.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+        }
+      ],
+      "simple": "Garde seulement les coefficients des trois variables."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+        }
+      ],
+      "simple": "Garde seulement les coefficients des trois variables."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_parallel",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre direction parallèle et direction normale",
+    "signature": "Une direction parallèle à un plan est orthogonale à sa normale.",
+    "title": "Confondre direction parallèle et direction normale",
+    "why": "Une direction parallèle à un plan est orthogonale à sa normale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اتجاه موازي لـ "
+        },
+        {
+          "fr": "un plan"
+        },
+        {
+          "ar": " يكون عمودي على "
+        },
+        {
+          "fr": "sa normale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اتجاه موازي لـ "
+        },
+        {
+          "fr": "un plan"
+        },
+        {
+          "ar": " يكون عمودي على "
+        },
+        {
+          "fr": "sa normale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_contains",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier la position du point",
+    "signature": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan.",
+    "title": "Oublier la position du point",
+    "why": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_square",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre une longueur et son carré",
+    "signature": "Prends la racine carrée positive ou nulle.",
+    "title": "Confondre une longueur et son carré",
+    "why": "Prends la racine carrée positive ou nulle.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "خُذ "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " الموجبة ولا صفر."
+        }
+      ],
+      "simple": "Prends la racine carrée positive ou nulle."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "خُذ "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " الموجبة ولا صفر."
+        }
+      ],
+      "simple": "Prends la racine carrée positive ou nulle."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_dot",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre orthogonalité et colinéarité",
+    "signature": "Les deux vecteurs sont orthogonaux.",
+    "title": "Confondre orthogonalité et colinéarité",
+    "why": "Les deux vecteurs sont orthogonaux.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزوز "
+        },
+        {
+          "fr": "vecteurs"
+        },
+        {
+          "ar": " متعامدين."
+        }
+      ],
+      "simple": "Les deux vecteurs sont orthogonaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الزوز "
+        },
+        {
+          "fr": "vecteurs"
+        },
+        {
+          "ar": " متعامدين."
+        }
+      ],
+      "simple": "Les deux vecteurs sont orthogonaux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_comp",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier la compensation",
+    "signature": "Retranche chaque carré ajouté pour garder la même équation.",
+    "title": "Oublier la compensation",
+    "why": "Retranche chaque carré ajouté pour garder la même équation.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ مربّع زدتُه، انقصو باش "
+        },
+        {
+          "fr": "l’équation"
+        },
+        {
+          "ar": " تبقى صحيحة."
+        }
+      ],
+      "simple": "Retranche chaque carré ajouté pour garder la même équation."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ مربّع زدتُه، انقصو باش "
+        },
+        {
+          "fr": "l’équation"
+        },
+        {
+          "ar": " تبقى صحيحة."
+        }
+      ],
+      "simple": "Retranche chaque carré ajouté pour garder la même équation."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_reverse",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Inverser le vecteur",
+    "signature": "Calcule arrivée moins départ pour chaque composante.",
+    "title": "Inverser le vecteur",
+    "why": "Calcule arrivée moins départ pour chaque composante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+        }
+      ],
+      "simple": "Calcule arrivée moins départ pour chaque composante."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+        }
+      ],
+      "simple": "Calcule arrivée moins départ pour chaque composante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_zero",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier une composante non nulle",
+    "signature": "Les trois composantes doivent être nulles à la fois.",
+    "title": "Oublier une composante non nulle",
+    "why": "Les trois composantes doivent être nulles à la fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+        }
+      ],
+      "simple": "Les trois composantes doivent être nulles à la fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+        }
+      ],
+      "simple": "Les trois composantes doivent être nulles à la fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_point",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Tester un autre point",
+    "signature": "Repère le point demandé et utilise ses propres coordonnées.",
+    "title": "Tester un autre point",
+    "why": "Repère le point demandé et utilise ses propres coordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+        }
+      ],
+      "simple": "Repère le point demandé et utilise ses propres coordonnées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+        }
+      ],
+      "simple": "Repère le point demandé et utilise ses propres coordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_scale",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier le facteur commun",
+    "signature": "Multiplie toutes les composantes par le même nombre.",
+    "title": "Oublier le facteur commun",
+    "why": "Multiplie toutes les composantes par le même nombre.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب المركّبات الكلّ في نفس العدد."
+        }
+      ],
+      "simple": "Multiplie toutes les composantes par le même nombre."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب المركّبات الكلّ في نفس العدد."
+        }
+      ],
+      "simple": "Multiplie toutes les composantes par le même nombre."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_test",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Inverser le test d’appartenance",
+    "signature": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler.",
+    "title": "Inverser le test d’appartenance",
+    "why": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+        }
+      ],
+      "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+        }
+      ],
+      "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_avg",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Diviser par le mauvais effectif",
+    "signature": "Compte les points de même poids pour choisir le diviseur.",
+    "title": "Diviser par le mauvais effectif",
+    "why": "Compte les points de même poids pour choisir le diviseur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+        }
+      ],
+      "simple": "Compte les points de même poids pour choisir le diviseur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+        }
+      ],
+      "simple": "Compte les points de même poids pour choisir le diviseur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "dp4_altitude",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Choisir le mauvais côté",
+    "signature": "Associe le sommet au côté opposé et contrôle la perpendicularité.",
+    "title": "Choisir le mauvais côté",
+    "why": "Associe le sommet au côté opposé et contrôle la perpendicularité.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اربط الرأس بالضلع المقابل وراقب التعامد."
+        }
+      ],
+      "simple": "Associe le sommet au côté opposé et contrôle la perpendicularité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اربط الرأس بالضلع المقابل وراقب التعامد."
+        }
+      ],
+      "simple": "Associe le sommet au côté opposé et contrôle la perpendicularité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-dp-4-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]
+```
+
+=== FILE: trips.overview.json ===
+```json
+{
+  "says": {
+    "ar": [
+      {
+        "ar": "نحدّدو الإحداثيات في "
+      },
+      {
+        "fr": "le cube"
+      },
+      {
+        "ar": " ونلقاو وين تتلاقى الارتفاعات."
+      }
+    ],
+    "simple": "On repère les points du cube et on cherche la rencontre des hauteurs."
+  },
+  "questions": [
+    {
+      "id": "dp4Q1a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في التعامد وطول كلّ اتجاه."
+          }
+        ],
+        "simple": "On contrôle l’orthogonalité et les longueurs des trois vecteurs de base."
+      }
+    },
+    {
+      "id": "dp4Q1b1",
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو النقاط على المحاور."
+          }
+        ],
+        "simple": "On lit les sommets situés sur les axes."
+      }
+    },
+    {
+      "id": "dp4Q1b2",
+      "says": {
+        "ar": [
+          {
+            "ar": "نمشيو من رأس لرأس على الحروف."
+          }
+        ],
+        "simple": "On atteint les autres sommets en suivant les arêtes."
+      }
+    },
+    {
+      "id": "dp4Q1b3",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الوسط متاع كلّ حرف."
+          }
+        ],
+        "simple": "On calcule les milieux des deux arêtes."
+      }
+    },
+    {
+      "id": "dp4Q2a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن زوز اتجاهات من "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On compare deux vecteurs issus de I."
+      }
+    },
+    {
+      "id": "dp4Q2b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+          }
+        ],
+        "simple": "On contrôle deux directions indépendantes du plan."
+      }
+    },
+    {
+      "id": "dp4Q2c",
+      "says": {
+        "ar": [
+          {
+            "ar": "نستعملو "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": " باش نحدّدو الثابت."
+          }
+        ],
+        "simple": "On fixe la constante à l’aide de I."
+      }
+    },
+    {
+      "id": "dp4Q3a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن الاتجاهات ونجرّبو "
+          },
+          {
+            "fr": "A"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On compare les directions et on teste A."
+      }
+    },
+    {
+      "id": "dp4Q3b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نقصّو "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+          }
+        ],
+        "simple": "On détermine la droite commune avec le plan de la face supérieure."
+      }
+    },
+    {
+      "id": "dp4Q4a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نعدّيو من "
+          },
+          {
+            "fr": "B"
+          },
+          {
+            "ar": " في اتجاه عمودي على "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On trace la perpendiculaire au plan passant par B."
+      }
+    },
+    {
+      "id": "dp4Q4b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو نقطة تقاطع العمودي مع "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le pied de la perpendiculaire."
+      }
+    },
+    {
+      "id": "dp4Q4c",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو طول التنقيلة من "
+          },
+          {
+            "fr": "B"
+          },
+          {
+            "ar": " لـ "
+          },
+          {
+            "fr": "K"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule la distance de B à son projeté."
+      }
+    },
+    {
+      "id": "dp4Q5a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الزوز "
+          },
+          {
+            "fr": "produits scalaires"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule les deux produits scalaires demandés."
+      }
+    },
+    {
+      "id": "dp4Q5b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو دور "
+          },
+          {
+            "fr": "K"
+          },
+          {
+            "ar": " في المثلّث."
+          }
+        ],
+        "simple": "On identifie le rôle de K dans le triangle IJF."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.glossary.json ===
+```json
+[
+  {
+    "id": "dp4_direction",
+    "match": [
+      "vecteur directeur",
+      "directeur"
+    ],
+    "reading": "vecteur directeur",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "Un vecteur directeur"
+          },
+          {
+            "ar": " يبيّن كيفاش نتحرّكو على "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Un vecteur directeur non nul indique une direction de la droite."
+      }
+    ]
+  },
+  {
+    "id": "dp4_param",
+    "match": [
+      "représentation paramétrique",
+      "paramètre"
+    ],
+    "reading": "représentation paramétrique",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نبدّلو نفس "
+          },
+          {
+            "fr": "paramètre"
+          },
+          {
+            "ar": " في الثلاثة أسطر باش نلقاو نقاط "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Un même réel fait varier les trois coordonnées pour parcourir la droite."
+      }
+    ]
+  },
+  {
+    "id": "dp4_normal",
+    "match": [
+      "vecteur normal",
+      "normal"
+    ],
+    "reading": "vecteur normal",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "Un vecteur normal"
+          },
+          {
+            "ar": " يكون عمودي على كلّ اتجاه في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Un vecteur normal non nul est orthogonal à toute direction du plan."
+      }
+    ]
+  },
+  {
+    "id": "dp4_strict",
+    "match": [
+      "strictement parallèle"
+    ],
+    "reading": "strictement parallèle",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "La droite"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " ما عندهم حتى نقطة مع بعضهم."
+          }
+        ],
+        "simple": "La droite et le plan n’ont aucun point commun."
+      }
+    ]
+  },
+  {
+    "id": "dp4_foot",
+    "match": [
+      "projeté orthogonal",
+      "projeté"
+    ],
+    "reading": "projeté orthogonal",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نهبطو من "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " على "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " في اتجاه عمودي عليه. وين نوصلو نلقاو "
+          },
+          {
+            "fr": "le projeté"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le projeté est le point où la perpendiculaire issue du point rencontre le plan."
+      }
+    ]
+  },
+  {
+    "id": "dp4_dot",
+    "match": [
+      "produit scalaire",
+      "·"
+    ],
+    "reading": "produit scalaire",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "في "
+          },
+          {
+            "fr": "un repère orthonormé"
+          },
+          {
+            "ar": "، نضربو المركّبات اللي يتقابلو وبعد نزيدو النتايج لبعضها."
+          }
+        ],
+        "simple": "Dans un repère orthonormé, on additionne les produits des composantes de même rang."
+      }
+    ]
+  },
+  {
+    "id": "dp4_mid",
+    "match": [
+      "milieu"
+    ],
+    "reading": "milieu",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نلمّو الإحداثيات اللي يتقابلو ونقسمو على زوز."
+          }
+        ],
+        "simple": "On additionne les coordonnées de même rang puis on divise par deux."
+      }
+    ]
+  },
+  {
+    "id": "dp4_align",
+    "match": [
+      "alignés",
+      "colinéaires"
+    ],
+    "reading": "alignés",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نفس العدد يضرب المركّبات الكلّ باش نتحصّلو على الاتجاه الثاني."
+          }
+        ],
+        "simple": "Deux vecteurs non nuls sont colinéaires si un seul facteur relie toutes leurs composantes."
+      }
+    ]
+  },
+  {
+    "id": "dp4_altitude",
+    "match": [
+      "orthocentre",
+      "hauteur"
+    ],
+    "reading": "orthocentre",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "الارتفاعات الثلاثة متاع المثلّث يتلاقاو في نفس "
+          },
+          {
+            "fr": "point"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "L’orthocentre est le point de rencontre des hauteurs du triangle."
+      }
+    ]
+  }
+]
+```

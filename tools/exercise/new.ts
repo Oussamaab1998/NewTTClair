@@ -2,7 +2,7 @@
  * Starts a new exercise, then puts it in the app when it is written
  * (docs/NEW_EXERCISE.md):
  *
- *   npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis
+ *   npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis|statistics|arithmetic
  *       [--section <section>] [--number <n>]
  *     creates its files with placeholders (nothing in the app yet: the app
  *     and `npm run check` stay as they were while it is being written):
@@ -34,12 +34,14 @@ import {
 } from './files';
 
 /** The subjects an exercise can be built in today (their engines exist). */
-const SUBJECTS = ['probability', 'analysis'] as const;
+const SUBJECTS = ['probability', 'analysis', 'statistics', 'arithmetic'] as const;
 /** An exercise of the app to copy the shape from, by subject. */
 const MODEL: Record<(typeof SUBJECTS)[number], string> = {
   probability:
     'bac2022p-sc-ex2 (a probability tree) or bac2022c-ex2 (counting, a law, the binomial law)',
   analysis: 'bac2022c-ex4 (a function: parity, limits, derivative, variations)',
+  statistics: '4s-ps-stat-1 (a cloud, G, the least-squares line, an estimate: tpl.stats_two, pack L)',
+  arithmetic: '3s-discret-ari-1 (a division, Euclid\'s ladder, PGCD, divisors, a rest in q: tpl ar_lines, pack K)',
 };
 /**
  * Subjects the app knows (C2: tag, colour, labels) whose engine is not built
@@ -48,7 +50,7 @@ const MODEL: Record<(typeof SUBJECTS)[number], string> = {
 const WAITING: Record<
   Exclude<ExerciseSubject, (typeof SUBJECTS)[number]>,
   number
-> = { arithmetic: 2, complex: 3, geometry: 4, space: 5 };
+> = { complex: 3, geometry: 4, space: 5 };
 
 function fail(message: string): never {
   console.error(`\n${message}\n`);
@@ -109,7 +111,7 @@ function create(id: string, args: string[]): void {
   const subject = argOf(args, '--subject');
   if (!chapterId || !subject) {
     fail(
-      'usage: npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis [--section <section>] [--number <n>]',
+      'usage: npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis|statistics|arithmetic [--section <section>] [--number <n>]',
     );
   }
   if (subject in WAITING) {
@@ -457,7 +459,7 @@ const id = args.find(
 );
 if (!id || !ID_PATTERN.test(id)) {
   fail(
-    'usage:\n  npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis [--section <section>] [--number <n>]\n  npm run new-exercise -- <id> --register [--chapter <chapter-id>] [--force]\nThe id: lowercase words and digits joined by «-» (bac2023p-se-ex1, 3s-se-proba-ex1).',
+    'usage:\n  npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis|statistics|arithmetic [--section <section>] [--number <n>]\n  npm run new-exercise -- <id> --register [--chapter <chapter-id>] [--force]\nThe id: lowercase words and digits joined by «-» (bac2023p-se-ex1, 3s-se-proba-ex1).',
   );
 }
 if (args.includes('--register')) {

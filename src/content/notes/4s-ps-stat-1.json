@@ -1,0 +1,210 @@
+{
+ "questions": {
+  "st1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Table: rank x 1..6 (years 2019..2024), y 12, 15, 17, 21, 24, 27 (thousand dinars). Idea (a pick): each column gives one point (x ; y). Confusions: the point (y ; x) (st1_point_yx), joining the points as a curve (st1_nuage_courbe).",
+    "Place1 (a drawing on StatsDistribution): six taps, one per column, any order; judged as a set, each point within half a square.",
+    "Conclude (a pick): the points are almost aligned."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q2": {
+   "hybridOnly": true,
+   "route": [
+    "Value (a line): x̄ = (1 + … + 6)/6 = 21/6 = 7/2. Value2: ȳ = 116/6 = 58/3.",
+    "Point (a line): G(3,5 ; 58/3) or G(3,5 ; 19,33). Slip: the coordinates swapped (mut.st_point_swap).",
+    "Place1 (a drawing): G tapped at (3,5 ; 19)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): r = cov(x, y)/(σ(x)σ(y)). Value: V(x) = 91/6 − 3,5² = 35/12 (slips: −x̄² forgotten, x̄ not squared). Value2: cov = 459/6 − 3,5 × 58/3 = 53/6 (slip: x̄ȳ forgotten).",
+    "Approx3 (a calculator value): r ≈ 0,997 (slip: the root forgotten, mut.st_r_no_root).",
+    "Conclude (a pick): r close to 1 and positive. Confusion: r close to 0 read as strong (st1_r_proche_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): compare |r| with √3/2 ≈ 0,87 (the class's rule for a strong correlation). Approx: r ≈ 0,997.",
+    "Conclude (a pick): yes, an affine fit is justified. Confusion: a negative r read as weak (st1_r_signe)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Value: a = cov/V(x) = (53/6)/(35/12) = 106/35; approx 3,03 (slip: a = cov/V(y), mut.st_a_swap). Value2: b = ȳ − a x̄ = 131/15; approx2 8,73 (slip: b = ȳ + a x̄).",
+    "Line: D : y = 3,03x + 8,73 (the exact line is a step; the rounded one is final). Slips: a and b swapped, b from the rounded a."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): D passes through G; any second point of D. Confusion: D through the origin (st1_d_par_origine).",
+    "Place1 (a drawing): two taps on D, e.g. (1 ; 12) and (7 ; 30); judged within half a square.",
+    "Conclude (a pick): D passes close to every point."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): 2026 has the rank 8. Confusion: rank 7 or 2026 itself (st1_rang_annee, mut.st_year_rank).",
+    "Value (a line): 3,03 × 8 + 8,73 = 32,97 (the rounded line, as on the copy).",
+    "Conclude (a pick): about 33 thousand dinars, an estimate (st1_estimation_exacte)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "fn_equiv: 3,03x + 8,73 > 40 ⟺ 3,03x > 31,27 ⟺ x > 31,27/3,03 ≈ 10,32.",
+    "Conclude (a pick): the first whole rank is 11: the year 2029. Confusion: 2030, or 10,32 kept (st1_annee_seuil)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): Mayer: the mean points of the two halves, G1(2 ; 44/3) and G2(5 ; 24). Confusion: G1 as the first point (st1_mayer_non_moyen).",
+    "Value: ȳ of G1 = (12 + 15 + 17)/3 = 44/3. Value2: slope (24 − 44/3)/(5 − 2) = 28/9.",
+    "Line: (G1G2) : y = 28/9 x + 76/9 (or y = 28/9 (x − 5) + 24)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): put x̄ in the equation of (G1G2).",
+    "Value: 28/9 × 3,5 + 76/9 = 174/9 = 58/3.",
+    "Conclude (a pick): 58/3 = ȳ, so G is on (G1G2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  },
+  "st1Q6c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): the rank of 2026 is 8 in the Mayer line.",
+    "Value: 28/9 × 8 + 76/9 = 300/9 = 100/3; approx 33,33.",
+    "Conclude (a pick): 32,97 and 33,33 are close: the points are almost aligned."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "statistics"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "StatsDistribution",
+     "when": "read-only scatter picture (mode scatter) of a small table of its own (never 12, 15, 17, 21, 24, 27): `cloud` for the points, `marks` for G, G1, G2, `lines` for a fitted line y = a x + b."
+    }
+   ]
+  }
+ }
+}

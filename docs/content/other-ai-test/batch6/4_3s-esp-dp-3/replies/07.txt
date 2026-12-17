@@ -1,0 +1,4013 @@
+B6-4
+
+Question 5 of 9 — dp3Q3a — 4 left.
+
+=== FILE: part.dp3Q3a.json ===
+```json
+{
+  "id": "dp3Q3a",
+  "goal": {
+    "fr": "Montrer que les droites D et Δ ne sont pas coplanaires.",
+    "math": "u=(\\val{n1};-\\val{n1};-\\val{n2}), v=(\\val{n1};\\val{n1};\\val{n1})"
+  },
+  "expected": "dp3rQ3a",
+  "uses": [
+    "dp3rQ2a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp3Q3a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+              }
+            ],
+            "simple": "On teste le parallélisme puis la possibilité d’un point commun.",
+            "math": "u=(\\val{n1};-\\val{n1};-\\val{n2}), v=(\\val{n1};\\val{n1};\\val{n1})"
+          }
+        },
+        {
+          "id": "mdp3Q3a",
+          "blockId": "dp3Q3a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات."
+                  }
+                ],
+                "simple": "On compare les directions."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine a."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارنو آخر زوز إحداثيات."
+                  }
+                ],
+                "simple": "On compare les deux cotes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الزوز اختبارات."
+                  }
+                ],
+                "simple": "On réunit les deux tests."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+                  }
+                ],
+                "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                  }
+                ],
+                "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات."
+                  }
+                ],
+                "simple": "On compare les directions."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الزوز اختبارات."
+                  }
+                ],
+                "simple": "On réunit les deux tests."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقارن الاتجاهات."
+                      }
+                    ],
+                    "simple": "On compare les directions."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine b."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقارن الاتجاهات."
+                    }
+                  ],
+                  "simple": "On compare les directions.",
+                  "math": "u, v"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+                      }
+                    ],
+                    "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن الاتجاهات."
+                    }
+                  ],
+                  "simple": "On compare les directions."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحذف"
+                    }
+                  ],
+                  "simple": "Élimination"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine b."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "a"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine a."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b.",
+                  "math": "a=\\val{n1}+b, \\val{n2}-a=b"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "a"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine a."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقارنو آخر زوز إحداثيات."
+                      }
+                    ],
+                    "simple": "On compare les deux cotes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a.",
+                  "math": "a=\\val{n1}+\\val{n1}/\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_coords3",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثالث"
+                    }
+                  ],
+                  "simple": "Troisième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقارنو آخر زوز إحداثيات."
+                      }
+                    ],
+                    "simple": "On compare les deux cotes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نربطو الزوز اختبارات."
+                      }
+                    ],
+                    "simple": "On réunit les deux tests."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو آخر زوز إحداثيات."
+                    }
+                  ],
+                  "simple": "On compare les deux cotes.",
+                  "math": "\\val{n2}-\\val{n2}a, \\val{n1}+b"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+                      }
+                    ],
+                    "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+                  }
+                ],
+                "key": "coords3",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو آخر زوز إحداثيات."
+                    }
+                  ],
+                  "simple": "On compare les deux cotes."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نربطو الزوز اختبارات."
+                      }
+                    ],
+                    "simple": "On réunit les deux tests."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الزوز اختبارات."
+                    }
+                  ],
+                  "simple": "On réunit les deux tests.",
+                  "math": "-\\val{n1}\\neq \\val{n3}/\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                      }
+                    ],
+                    "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+                      }
+                    ],
+                    "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الزوز اختبارات."
+                    }
+                  ],
+                  "simple": "On réunit les deux tests."
+                },
+                "needs": [
+                  "c_coords3"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+                  }
+                ],
+                "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات."
+                  }
+                ],
+                "simple": "On compare les directions."
+              }
+            },
+            "sentence": "Montrer que les droites D et Δ ne sont pas coplanaires.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+                  }
+                ],
+                "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+                  }
+                ],
+                "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    2,
+                    0
+                  ]
+                },
+                {
+                  "id": "X",
+                  "at": [
+                    0,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  -1,
+                  -2
+                ],
+                "v": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "b",
+                  "goal": "1/2",
+                  "known": {
+                    "b": "1/2"
+                  }
+                },
+                {
+                  "ref": "a",
+                  "goal": "3/2",
+                  "known": {
+                    "a": "3/2"
+                  }
+                },
+                {
+                  "ref": "2-2*(3/2)-(1+1/2)",
+                  "goal": "-5/2",
+                  "nameless": true,
+                  "label": "r"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "U, V, F, H non coplanaires",
+                  "truth": "true"
+                },
+                {
+                  "text": "U, V, F, H coplanaires",
+                  "truth": "false"
+                },
+                {
+                  "text": "(UV) // (FH)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2",
+            "c_coords3"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقارن الاتجاهات."
+                    }
+                  ],
+                  "simple": "On compare les directions."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                    }
+                  ],
+                  "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات."
+                  }
+                ],
+                "simple": "On compare les directions.",
+                "math": "u, v"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                    }
+                  ],
+                  "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+                    }
+                  ],
+                  "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الخطّين متوازيين."
+                      }
+                    ],
+                    "simple": "Les droites sont parallèles."
+                  },
+                  "truth": "false",
+                  "copy": "Les droites sont parallèles.",
+                  "misconceptionId": "dp3_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الخطّين كيف كيف."
+                      }
+                    ],
+                    "simple": "Les droites sont confondues."
+                  },
+                  "truth": "false",
+                  "copy": "Les droites sont confondues.",
+                  "misconceptionId": "dp3_contains",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاهات موش متناسبة."
+                      }
+                    ],
+                    "simple": "Les directions ne sont pas proportionnelles."
+                  },
+                  "truth": "true",
+                  "copy": "Les directions ne sont pas proportionnelles."
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الزوز اختبارات."
+                    }
+                  ],
+                  "simple": "On réunit les deux tests."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                    }
+                  ],
+                  "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نربطو الزوز اختبارات."
+                  }
+                ],
+                "simple": "On réunit les deux tests.",
+                "math": "-\\val{n1}\\neq \\val{n3}/\\val{n2}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                    }
+                  ],
+                  "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+                    }
+                  ],
+                  "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "متوازيين."
+                      }
+                    ],
+                    "simple": "Elles sont parallèles."
+                  },
+                  "truth": "false",
+                  "copy": "Elles sont parallèles.",
+                  "misconceptionId": "dp3_parallel",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اتجاه موازي لـ "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " يكون عمودي على "
+                      },
+                      {
+                        "fr": "sa normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "ما يجيوش في نفس "
+                      },
+                      {
+                        "fr": "plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Les droites ne sont pas coplanaires."
+                  },
+                  "truth": "true",
+                  "copy": "Les cotes −\\val{n1} et \\val{n3}/\\val{n2} diffèrent. Les droites ne sont ni sécantes ni parallèles, donc elles ne sont pas coplanaires."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "يتقاطعو."
+                      }
+                    ],
+                    "simple": "Elles sont sécantes."
+                  },
+                  "truth": "false",
+                  "copy": "Elles sont sécantes.",
+                  "misconceptionId": "dp3_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On détermine b.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On détermine a.",
+              "math": "\\his{coords2}"
+            },
+            {
+              "id": "k3",
+              "fr": "On compare les deux cotes.",
+              "math": "\\his{coords3}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "On a u(\\val{n1};\\val{n0};\\val{n1}), v(\\val{n1};\\val{n1};\\val{n0}) et w(\\val{n26};\\val{n2};\\val{n24}). Trouver a puis b pour que w = au + bv."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "a",
+                      "goal": "24",
+                      "known": {
+                        "a": "24"
+                      }
+                    },
+                    {
+                      "ref": "b",
+                      "goal": "2",
+                      "known": {
+                        "b": "2"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "On a u(\\val{n1};\\val{n0};\\val{n1}), v(\\val{n1};\\val{n1};\\val{n0}) et w(-\\val{n34};\\val{n3};-\\val{n37}). Trouver a puis b pour que w = au + bv."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "a",
+                      "goal": "-37",
+                      "known": {
+                        "a": "-37"
+                      }
+                    },
+                    {
+                      "ref": "b",
+                      "goal": "3",
+                      "known": {
+                        "b": "3"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن الاتجاهات."
+                    }
+                  ],
+                  "simple": "On compare les directions."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو آخر زوز إحداثيات."
+                    }
+                  ],
+                  "simple": "On compare les deux cotes."
+                }
+              },
+              {
+                "id": "r4",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الزوز اختبارات."
+                    }
+                  ],
+                  "simple": "On réunit les deux tests."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+                    }
+                  ],
+                  "simple": "Vérifie la dernière coordonnée avant de conclure."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو أوّل سطر برك."
+                    }
+                  ],
+                  "simple": "On ne vérifie que la première coordonnée."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتفيو باتجاه "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On se fie uniquement à la direction de la droite."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+                }
+              ],
+              "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات."
+                  }
+                ],
+                "simple": "On compare les directions."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine a."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارنو آخر زوز إحداثيات."
+                  }
+                ],
+                "simple": "On compare les deux cotes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الزوز اختبارات."
+                  }
+                ],
+                "simple": "On réunit les deux tests."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+                  }
+                ],
+                "simple": "Vérifie la dernière coordonnée avant de conclure."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "coords3",
+      "conclude"
+    ],
+    "modelFr": [
+      "Les directions (\\val{n1}, −\\val{n1}, −\\val{n2}) et (\\val{n1}, \\val{n1}, \\val{n1}) ne sont pas proportionnelles. Avec a = α et b = β, un point commun imposerait a = \\val{n1} + b et \\val{n2} − a = b, soit b = \\val{n1}/\\val{n2} et a = \\val{n3}/\\val{n2}.",
+      "Les cotes −\\val{n1} et \\val{n3}/\\val{n2} diffèrent. Les droites ne sont ni sécantes ni parallèles, donc elles ne sont pas coplanaires."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "U",
+            "at": [
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "id": "V",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "F",
+            "at": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "H",
+            "at": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "U",
+              "V"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "F",
+              "H"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "U",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "V",
+              "H"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp3Q3a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "u=(1;-1;-2), v=(1;1;1)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نحلّو الزوز علاقات مع بعضهم ونسمّيو "
+          },
+          {
+            "fr": "α"
+          },
+          {
+            "ar": " بـ "
+          },
+          {
+            "fr": "a"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On résout les deux équations en écrivant a pour α.",
+        "math": "x+y=2, x-y+z=0"
+      },
+      "carried": {
+        "from": "dp3Q2a",
+        "node": "line"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نختبرو التوازي وبعد نلوّجو على نقطة مشتركة."
+        }
+      ],
+      "simple": "On teste le parallélisme puis la possibilité d’un point commun."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن الاتجاهات."
+          }
+        ],
+        "simple": "On compare les directions."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحذف"
+          }
+        ],
+        "simple": "Élimination"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "b"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine b."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "a"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine a."
+      }
+    },
+    {
+      "card": "c_coords3",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثالث"
+          }
+        ],
+        "simple": "Troisième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارنو آخر زوز إحداثيات."
+          }
+        ],
+        "simple": "On compare les deux cotes."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نربطو الزوز اختبارات."
+          }
+        ],
+        "simple": "On réunit les deux tests."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+        }
+      ],
+      "simple": "Vérifie la dernière coordonnée avant de conclure."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp3Q3a.json ===
+```json
+{
+  "mdp3Q3a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+            }
+          ],
+          "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(k;0;0), V(0;s;6)"
+        },
+        {
+          "math": "k=0, s=0"
+        },
+        {
+          "math": "0\\neq 6"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+          }
+        ],
+        "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+          }
+        ],
+        "simple": "Vérifie la dernière coordonnée avant de conclure."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+            }
+          ],
+          "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+        },
+        {
+          "math": "u, v"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(k;0;0), V(0;s;6)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+              }
+            ],
+            "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ماهمش متوازيين وما يتلاقاوش، حتى كي نطوّلوهم."
+                }
+              ],
+              "simple": "Leurs droites ne sont pas parallèles et ne se rencontrent pas, même prolongées."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x_U=x_V, y_U=y_V, z_U=z_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                  }
+                ],
+                "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+              }
+            ],
+            "simple": "Vérifie la dernière coordonnée avant de conclure."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستعمل نفس الحرف؟"
+            }
+          ],
+          "simple": "Faut-il le même paramètre ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ خطّ عندو حرف مستقلّ."
+                }
+              ],
+              "simple": "Chaque droite a son propre paramètre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp3_one"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاحتواء؟"
+            }
+          ],
+          "simple": "Comment vérifier que toute la droite est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+            }
+          ]
+        },
+        "misconception": "dp3_contains"
+      }
+    ]
+  },
+  "mdp3Q3a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "a=1+b, 2-a=b"
+        }
+      ],
+      "fill": {
+        "template": "b={}",
+        "chips": [
+          "1/2"
+        ],
+        "answer": [
+          "1/2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q3a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "a=1+1/2"
+        }
+      ],
+      "fill": {
+        "template": "a={}",
+        "chips": [
+          "3/2"
+        ],
+        "answer": [
+          "3/2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q3a.c_coords3": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+            }
+          ],
+          "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(k;0;0), V(0;s;6)"
+        },
+        {
+          "math": "k=0, s=0"
+        },
+        {
+          "math": "0\\neq 6"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+          }
+        ],
+        "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+          }
+        ],
+        "simple": "Vérifie la dernière coordonnée avant de conclure."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+            }
+          ],
+          "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+        },
+        {
+          "math": "2-2a, 1+b"
+        }
+      ],
+      "fill": {
+        "template": "2-2*(3/2)-(1+1/2)={}",
+        "chips": [
+          "-5/2"
+        ],
+        "answer": [
+          "-5/2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(k;0;0), V(0;s;6)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+              }
+            ],
+            "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ماهمش متوازيين وما يتلاقاوش، حتى كي نطوّلوهم."
+                }
+              ],
+              "simple": "Leurs droites ne sont pas parallèles et ne se rencontrent pas, même prolongées."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x_U=x_V, y_U=y_V, z_U=z_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                  }
+                ],
+                "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+              }
+            ],
+            "simple": "Vérifie la dernière coordonnée avant de conclure."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستعمل نفس الحرف؟"
+            }
+          ],
+          "simple": "Faut-il le même paramètre ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ خطّ عندو حرف مستقلّ."
+                }
+              ],
+              "simple": "Chaque droite a son propre paramètre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ماهمش متوازيين وما يتلاقاوش، حتى كي نطوّلوهم."
+                }
+              ],
+              "simple": "Leurs droites ne sont pas parallèles et ne se rencontrent pas, même prolongées."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie la dernière coordonnée avant de conclure."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q3a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+            }
+          ],
+          "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(k;0;0), V(0;s;6)"
+        },
+        {
+          "math": "k=0, s=0"
+        },
+        {
+          "math": "0\\neq 6"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+          }
+        ],
+        "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+          }
+        ],
+        "simple": "Vérifie la dernière coordonnée avant de conclure."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "قارن الاتجاهات. بعد استعمل حرف لكلّ خطّ وقارن الإحداثيات الثلاثة."
+            }
+          ],
+          "simple": "Compare les directions puis utilise un paramètre par droite pour égaler les trois coordonnées."
+        },
+        {
+          "math": "-1\\neq 3/2"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(k;0;0), V(0;s;6)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+              }
+            ],
+            "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "WT"
+                },
+                {
+                  "ar": " زوز أضلاع متقابلة في "
+                },
+                {
+                  "fr": "un tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV et WT sont deux arêtes opposées d’un tétraèdre."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "ماهمش متوازيين وما يتلاقاوش، حتى كي نطوّلوهم."
+                }
+              ],
+              "simple": "Leurs droites ne sont pas parallèles et ne se rencontrent pas, même prolongées."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    1,
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x_U=x_V, y_U=y_V, z_U=z_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "في الفضاء زوز خطوط ينجموا لا يتوازاو لا يتلاقاو."
+                  }
+                ],
+                "simple": "Dans l’espace, deux droites peuvent être à la fois non parallèles et disjointes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الإحداثية الأخيرة قبل ما تستنتج."
+              }
+            ],
+            "simple": "Vérifie la dernière coordonnée avant de conclure."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستعمل نفس الحرف؟"
+            }
+          ],
+          "simple": "Faut-il le même paramètre ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ خطّ عندو حرف مستقلّ."
+                }
+              ],
+              "simple": "Chaque droite a son propre paramètre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp3_one"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاتجاه الموازي؟"
+            }
+          ],
+          "simple": "Comment reconnaître une direction parallèle au plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه موازي لـ "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": " يكون عمودي على "
+                },
+                {
+                  "fr": "sa normale"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+            }
+          ]
+        },
+        "misconception": "dp3_parallel"
+      }
+    ]
+  }
+}
+```

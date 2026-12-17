@@ -1,0 +1,3272 @@
+B5-5
+
+Question 11 of 11 — pv3Q4d — 0 left.
+
+=== FILE: part.pv3Q4d.json ===
+```json
+{
+  "id": "pv3Q4d",
+  "goal": {
+    "fr": "Montrer que Γ est strictement parallèle au plan (ABC).",
+    "math": "\\val{n3}x+\\val{n2}y-z-\\val{n5}=\\val{n0}"
+  },
+  "expected": "pv3rQ4d",
+  "uses": [
+    "pv3rQ2b",
+    "pv3rQ4c"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "pv3Q4d-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نعوّضو في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " ونشوفو كان فمّا حلّ."
+              }
+            ],
+            "simple": "On cherche une intersection en substituant la droite dans le plan.",
+            "math": "\\val{n3}x+\\val{n2}y-z-\\val{n5}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mpv3Q4d",
+          "blockId": "pv3Q4d-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المعامل متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نبسّطو لكلّ قيمة متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On simplifie pour tout réel t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستنتجو وضعية الخطّ."
+                  }
+                ],
+                "simple": "On conclut sur la position de la droite."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونشوفو كان فمّا حلّ."
+                  }
+                ],
+                "simple": "On cherche une intersection en substituant la droite dans le plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي الاتجاه عمودي على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "، يلزم زادة نجرّبو نقطة."
+                  }
+                ],
+                "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المعامل متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستنتجو وضعية الخطّ."
+                  }
+                ],
+                "simple": "On conclut sur la position de la droite."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو المعامل متاع "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On regroupe les coefficients de t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه عمودي على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "، يلزم زادة نجرّبو نقطة."
+                      }
+                    ],
+                    "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نبسّطو لكلّ قيمة متاع "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On simplifie pour tout réel t."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المعامل متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t.",
+                  "math": "x=\\val{n1}+t, y=\\val{n2}-t, z=-\\val{n2}+t"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه عمودي على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "، يلزم زادة نجرّبو نقطة."
+                      }
+                    ],
+                    "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "بعد الضرب، عوّض "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي تعدّي منها "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المعامل متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    }
+                  ],
+                  "simple": "Test du point"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نبسّطو لكلّ قيمة متاع "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On simplifie pour tout réel t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نستنتجو وضعية الخطّ."
+                      }
+                    ],
+                    "simple": "On conclut sur la position de la droite."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نبسّطو لكلّ قيمة متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On simplifie pour tout réel t.",
+                  "math": "\\val{n3}x+\\val{n2}y-z-\\val{n5}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                      }
+                    ],
+                    "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نبسّطو لكلّ قيمة متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On simplifie pour tout réel t."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نستنتجو وضعية الخطّ."
+                      }
+                    ],
+                    "simple": "On conclut sur la position de la droite."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه عمودي على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "، يلزم زادة نجرّبو نقطة."
+                      }
+                    ],
+                    "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نستنتجو وضعية الخطّ."
+                    }
+                  ],
+                  "simple": "On conclut sur la position de la droite.",
+                  "math": "\\val{n4}\\neq \\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه عمودي على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "، يلزم زادة نجرّبو نقطة."
+                      }
+                    ],
+                    "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "بعد الضرب، عوّض "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي تعدّي منها "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نستنتجو وضعية الخطّ."
+                    }
+                  ],
+                  "simple": "On conclut sur la position de la droite."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونشوفو كان فمّا حلّ."
+                  }
+                ],
+                "simple": "On cherche une intersection en substituant la droite dans le plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحسبو المعامل متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              }
+            },
+            "sentence": "Montrer que Γ est strictement parallèle au plan (ABC).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونشوفو كان فمّا حلّ."
+                  }
+                ],
+                "simple": "On cherche une intersection en substituant la droite dans le plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونشوفو كان فمّا حلّ."
+                  }
+                ],
+                "simple": "On cherche une intersection en substituant la droite dans le plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    2,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    2,
+                    3,
+                    -1
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0.2857142857142857,
+                    1.8571428571428572,
+                    -0.42857142857142855
+                  ]
+                },
+                {
+                  "id": "M0",
+                  "at": [
+                    1,
+                    2,
+                    -2
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    2,
+                    1,
+                    -1
+                  ],
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  -3,
+                  -2,
+                  1
+                ],
+                "w": [
+                  1,
+                  2,
+                  1
+                ],
+                "u": [
+                  1,
+                  -1,
+                  1
+                ]
+              },
+              "cross": true,
+              "values": [
+                {
+                  "ref": "3*(1+t)+2*(2-t)-(-2+t)-5",
+                  "goal": "4",
+                  "nameless": true,
+                  "label": "P(M)",
+                  "free": [
+                    "t"
+                  ]
+                }
+              ],
+              "cards": [
+                {
+                  "text": "(M0J) // (ABC)",
+                  "truth": "true"
+                },
+                {
+                  "text": "M0 ∈ (ABC)",
+                  "truth": "false"
+                },
+                {
+                  "text": "(M0J) ⊥ (ABC)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المعامل متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي الاتجاه عمودي على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "، يلزم زادة نجرّبو نقطة."
+                    }
+                  ],
+                  "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نبسّطو لكلّ قيمة متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On simplifie pour tout réel t."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحسبو المعامل متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t.",
+                "math": "x=\\val{n1}+t, y=\\val{n2}-t, z=-\\val{n2}+t"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي الاتجاه عمودي على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "، يلزم زادة نجرّبو نقطة."
+                    }
+                  ],
+                  "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "بعد الضرب، عوّض "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي تعدّي منها "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "\\val{n3}-\\val{n2}+\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n3}-\\val{n2}+\\val{n1}",
+                  "misconceptionId": "pv3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n3}-\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n3}-\\val{n2}",
+                  "misconceptionId": "pv3_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n3}-\\val{n2}-\\val{n1}"
+                  },
+                  "truth": "true",
+                  "copy": "\\val{n3}-\\val{n2}-\\val{n1}"
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نستنتجو وضعية الخطّ."
+                    }
+                  ],
+                  "simple": "On conclut sur la position de la droite."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي الاتجاه عمودي على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "، يلزم زادة نجرّبو نقطة."
+                    }
+                  ],
+                  "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نستنتجو وضعية الخطّ."
+                  }
+                ],
+                "simple": "On conclut sur la position de la droite.",
+                "math": "\\val{n4}\\neq \\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي الاتجاه عمودي على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "، يلزم زادة نجرّبو نقطة."
+                    }
+                  ],
+                  "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "بعد الضرب، عوّض "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي تعدّي منها "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "موازي وما يقطعش."
+                      }
+                    ],
+                    "simple": "La droite est strictement parallèle au plan."
+                  },
+                  "truth": "true",
+                  "copy": "Cette constante ne s’annule jamais. La droite Γ, parallèle à (AB), ne rencontre donc pas le plan (ABC). Elle lui est strictement parallèle."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الخطّ الكلّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La droite est incluse dans le plan."
+                  },
+                  "truth": "false",
+                  "copy": "La droite est incluse dans le plan.",
+                  "misconceptionId": "pv3_contains",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تقاطع وحدة."
+                      }
+                    ],
+                    "simple": "Il y a un unique point commun."
+                  },
+                  "truth": "false",
+                  "copy": "Il y a un unique point commun.",
+                  "misconceptionId": "pv3_parallel",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اتجاه موازي لـ "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " يكون عمودي على "
+                      },
+                      {
+                        "fr": "sa normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On simplifie pour tout réel t.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour x = \\val{n31} + t et y = \\val{n1}t, simplifier \\val{n1}x − y pour tout t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "1*(31+t)-1*t",
+                      "goal": "31",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour x = \\val{n44} + t et y = \\val{n2}t, simplifier \\val{n2}x − y pour tout t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "2*(44+t)-2*t",
+                      "goal": "88",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المعامل متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نبسّطو لكلّ قيمة متاع "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On simplifie pour tout réel t."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نستنتجو وضعية الخطّ."
+                    }
+                  ],
+                  "simple": "On conclut sur la position de la droite."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت في الاتجاه وفي بلاصة "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " الزوز."
+                    }
+                  ],
+                  "simple": "Vérifie à la fois la direction et la position du point."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نعوّضو في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " ونشوفو كان فمّا حلّ."
+                }
+              ],
+              "simple": "On cherche une intersection en substituant la droite dans le plan."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المعامل متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نبسّطو لكلّ قيمة متاع "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On simplifie pour tout réel t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستنتجو وضعية الخطّ."
+                  }
+                ],
+                "simple": "On conclut sur la position de la droite."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت في الاتجاه وفي بلاصة "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " الزوز."
+                  }
+                ],
+                "simple": "Vérifie à la fois la direction et la position du point."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "Pour un point de Γ, le premier membre du plan est \\val{n3}(\\val{n1} + t) + \\val{n2}(\\val{n2} − t) − (−\\val{n2} + t) − \\val{n5} = \\val{n4}.",
+      "Cette constante ne s’annule jamais. La droite Γ, parallèle à (AB), ne rencontre donc pas le plan (ABC). Elle lui est strictement parallèle."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "M0",
+            "at": [
+              1,
+              2,
+              -2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "M0"
+            ],
+            "style": "thick"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.pv3Q4d.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "3x+2y-z-5=0"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نطوّرو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " ونرتّبو الحدود."
+          }
+        ],
+        "simple": "On développe la condition d’orthogonalité.",
+        "math": "A(1;1;0), n=(-3;-2;1)"
+      },
+      "carried": {
+        "from": "pv3Q2b",
+        "node": "equation"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نطرح العلاقة في "
+          },
+          {
+            "fr": "M₀"
+          },
+          {
+            "ar": " ونحدّدو مجموعة الحلول."
+          }
+        ],
+        "simple": "On soustrait la relation en M₀ et on identifie le lieu.",
+        "math": "AB∧AM_0=w"
+      },
+      "carried": {
+        "from": "pv3Q4c",
+        "node": "line"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نعوّضو في "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " ونشوفو كان فمّا حلّ."
+        }
+      ],
+      "simple": "On cherche une intersection en substituant la droite dans le plan."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو المعامل متاع "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On regroupe les coefficients de t."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "le point"
+          }
+        ],
+        "simple": "Test du point"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نبسّطو لكلّ قيمة متاع "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On simplifie pour tout réel t."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نستنتجو وضعية الخطّ."
+          }
+        ],
+        "simple": "On conclut sur la position de la droite."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت في الاتجاه وفي بلاصة "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " الزوز."
+        }
+      ],
+      "simple": "Vérifie à la fois la direction et la position du point."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.pv3Q4d.json ===
+```json
+{
+  "mpv3Q4d.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي الاتجاه عمودي على "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "، يلزم زادة نجرّبو نقطة."
+            }
+          ],
+          "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقارنوا خطّ يبقى على نفس الارتفاع مع "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": " أفقي."
+            }
+          ],
+          "simple": "Comparons une droite à hauteur constante avec un plan horizontal."
+        }
+      ],
+      "lines": [
+        {
+          "math": "z=7, z_P=12"
+        },
+        {
+          "math": "7-12=-5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي الاتجاه عمودي على "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": "، يلزم زادة نجرّبو نقطة."
+          }
+        ],
+        "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الاتجاه وفي بلاصة "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " الزوز."
+          }
+        ],
+        "simple": "Vérifie à la fois la direction et la position du point."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "بعد الضرب، عوّض "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي تعدّي منها "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+        },
+        {
+          "math": "x=1+t, y=2-t, z=-2+t"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-4=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي الاتجاه عمودي على "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "، يلزم زادة نجرّبو نقطة."
+              }
+            ],
+            "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "n\\cdot u=0, F(A)\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي الاتجاه عمودي على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "، يلزم زادة نجرّبو نقطة."
+                  }
+                ],
+                "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الاتجاه وفي بلاصة "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " الزوز."
+              }
+            ],
+            "simple": "Vérifie à la fois la direction et la position du point."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نجرّب نقطة؟"
+            }
+          ],
+          "simple": "Pourquoi tester un point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الاتجاه وحدو ما يقولش كان "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " الكلّ داخل "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La direction seule ne dit pas si la droite est contenue dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "pv3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "pv3_const"
+      }
+    ]
+  },
+  "mpv3Q4d.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يخلّي الطرف الأيسر يوفى."
+            }
+          ],
+          "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة في معادلة أخرى."
+            }
+          ],
+          "simple": "Testons un autre point dans une équation cartésienne."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(8;4;7)"
+        },
+        {
+          "math": "x+y-z+6=0"
+        },
+        {
+          "math": "8+4-7+6=11"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " اللي في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يخلّي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي خذيت معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " المطلوب."
+          }
+        ],
+        "simple": "Vérifie que tu as utilisé le bon plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+            }
+          ],
+          "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+        },
+        {
+          "math": "3x+2y-z-5"
+        }
+      ],
+      "fill": {
+        "template": "3*(1+t)+2*(2-t)-(-2+t)-5={}",
+        "chips": [
+          "4"
+        ],
+        "answer": [
+          "4"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8+4-7=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " اللي في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يخلّي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F(T)=ax_T+by_T+cz_T+d",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يخلّي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي خذيت معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " المطلوب."
+              }
+            ],
+            "simple": "Vérifie que tu as utilisé le bon plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كي نلقى عدد سالب، "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Un résultat négatif indique-t-il que le point est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، كان الصفر يحقّق "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Seul zéro vérifie cette équation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تثبّت اللي خذيت معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " المطلوب."
+                }
+              ],
+              "simple": "Vérifie que tu as utilisé le bon plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mpv3Q4d.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي الاتجاه عمودي على "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "، يلزم زادة نجرّبو نقطة."
+            }
+          ],
+          "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقارنوا خطّ يبقى على نفس الارتفاع مع "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": " أفقي."
+            }
+          ],
+          "simple": "Comparons une droite à hauteur constante avec un plan horizontal."
+        }
+      ],
+      "lines": [
+        {
+          "math": "z=7, z_P=12"
+        },
+        {
+          "math": "7-12=-5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي الاتجاه عمودي على "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": "، يلزم زادة نجرّبو نقطة."
+          }
+        ],
+        "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الاتجاه وفي بلاصة "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " الزوز."
+          }
+        ],
+        "simple": "Vérifie à la fois la direction et la position du point."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "بعد الضرب، عوّض "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي تعدّي منها "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Après le produit scalaire, teste le point de départ dans l’équation du plan."
+        },
+        {
+          "math": "4\\neq 0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-4=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي الاتجاه عمودي على "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "، يلزم زادة نجرّبو نقطة."
+              }
+            ],
+            "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "n\\cdot u=0, F(A)\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي الاتجاه عمودي على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "، يلزم زادة نجرّبو نقطة."
+                  }
+                ],
+                "simple": "Si la direction est orthogonale à la normale du plan, il reste à tester un point."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الاتجاه وفي بلاصة "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " الزوز."
+              }
+            ],
+            "simple": "Vérifie à la fois la direction et la position du point."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نجرّب نقطة؟"
+            }
+          ],
+          "simple": "Pourquoi tester un point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الاتجاه وحدو ما يقولش كان "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " الكلّ داخل "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La direction seule ne dit pas si la droite est contenue dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاحتواء؟"
+            }
+          ],
+          "simple": "Comment vérifier que toute la droite est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+            }
+          ]
+        },
+        "misconception": "pv3_contains"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاتجاه الموازي؟"
+            }
+          ],
+          "simple": "Comment reconnaître une direction parallèle au plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه موازي لـ "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": " يكون عمودي على "
+                },
+                {
+                  "fr": "sa normale"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+            }
+          ]
+        },
+        "misconception": "pv3_parallel"
+      }
+    ]
+  }
+}
+```

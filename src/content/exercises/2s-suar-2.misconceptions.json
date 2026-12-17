@@ -1,0 +1,583 @@
+[
+  {
+    "id": "sa2_multiply",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Multiplier au lieu d'ajouter l'augmentation",
+    "signature": "sa2_multiply",
+    "title": "Multiplier au lieu d'ajouter l'augmentation",
+    "why": "Une augmentation de r chaque mois s'ajoute : on passe d'un terme au suivant en ajoutant r.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزيادة تتزاد، ما تتضربش."
+        }
+      ],
+      "simple": "Une augmentation s'ajoute, elle ne multiplie pas."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ شهر نزيدو نفس العدد للشهريّة اللي قبلها."
+        }
+      ],
+      "simple": "Chaque mois, on ajoute le même nombre au salaire d'avant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_from_first",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Repartir toujours du premier terme",
+    "signature": "sa2_from_first",
+    "title": "Repartir toujours du premier terme",
+    "why": "Chaque terme se calcule à partir du terme juste avant, pas à partir du premier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كلّ شهر نبداو من الشهريّة اللي قبلها."
+        }
+      ],
+      "simple": "Chaque mois, on part du salaire d'avant."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الشهريّة الجديدة تتبنى على الشهر اللي قبلها، موش على الأوّل."
+        }
+      ],
+      "simple": "Le nouveau salaire se construit sur le mois d'avant, pas sur le premier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_raison_first",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Prendre le premier terme pour la raison",
+    "signature": "sa2_raison_first",
+    "title": "Prendre le premier terme pour la raison",
+    "why": "La raison est le nombre ajouté à chaque pas ; le premier terme est le point de départ.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la raison"
+        },
+        {
+          "ar": " هي الزيادة متاع كلّ شهر."
+        }
+      ],
+      "simple": "La raison est l'augmentation de chaque mois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أوّل شهريّة هي "
+        },
+        {
+          "fr": "le premier terme"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "la raison"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Le premier salaire est le premier terme, pas la raison."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sa2_index_shift",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Oublier le décalage n − 1 dans le terme général",
+    "signature": "sa2_index_shift",
+    "title": "Oublier le décalage n − 1 dans le terme général",
+    "why": "Avec un premier terme de rang 1, il y a n − 1 pas de a₁ à aₙ : aₙ = a₁ + (n − 1)r.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "a₁"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "aₙ"
+        },
+        {
+          "ar": " نعدّيو "
+        },
+        {
+          "fr": "n − 1"
+        },
+        {
+          "ar": " مرّة بالزيادة."
+        }
+      ],
+      "simple": "De a₁ à aₙ, on ajoute l'augmentation n − 1 fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت بـ "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " يساوي واحد: لازم تلقى أوّل شهريّة."
+        }
+      ],
+      "simple": "Vérifie avec n égal à un : tu dois retrouver le premier salaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_rank_count",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Compter n pas au lieu de n − 1",
+    "signature": "sa2_rank_count",
+    "title": "Compter n pas au lieu de n − 1",
+    "why": "Du premier mois au mois n, l'augmentation s'ajoute n − 1 fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "الزيادة تتزاد مرّة أقلّ من رقم الشهر."
+        }
+      ],
+      "simple": "L'augmentation s'ajoute une fois de moins que le numéro du mois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت بالشهر الثاني: الزيادة تتزاد مرّة وحدة."
+        }
+      ],
+      "simple": "Vérifie avec le deuxième mois : l'augmentation s'ajoute une seule fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_term_times_rank",
+    "skillId": "affine-functions",
+    "category": "math",
+    "description": "Multiplier le premier terme par le rang",
+    "signature": "sa2_term_times_rank",
+    "title": "Multiplier le premier terme par le rang",
+    "why": "Dans une suite arithmétique, le rang multiplie la raison, jamais le premier terme.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "رقم الشهر يضرب الزيادة، موش أوّل شهريّة."
+        }
+      ],
+      "simple": "Le numéro du mois multiplie l'augmentation, pas le premier salaire."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ شهر الشهريّة تزيد بالزيادة برك."
+        }
+      ],
+      "simple": "Chaque mois, le salaire augmente seulement de l'augmentation."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_strict",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Remplacer « strictement supérieur » par ≥",
+    "signature": "sa2_strict",
+    "title": "Remplacer « strictement supérieur » par ≥",
+    "why": "« Strictement supérieur » s'écrit avec > : l'égalité ne convient pas.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "strictement"
+        },
+        {
+          "ar": " تنحّي حالة كيف كيف."
+        }
+      ],
+      "simple": "« Strictement » exclut l'égalité."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكتبو "
+        },
+        {
+          "fr": ">"
+        },
+        {
+          "ar": " موش "
+        },
+        {
+          "fr": "≥"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On écrit > et pas ≥."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_direction",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Écrire l'inégalité dans le mauvais sens",
+    "signature": "sa2_direction",
+    "title": "Écrire l'inégalité dans le mauvais sens",
+    "why": "La phrase dit quelle quantité doit être la plus grande : c'est elle qui est à gauche de >.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "السؤال يحبّ "
+        },
+        {
+          "fr": "l'offre A"
+        },
+        {
+          "ar": " تكون الأكبر."
+        }
+      ],
+      "simple": "La question veut que l'offre A soit la plus grande."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اقرا شكون لازمو يكون أكبر و حطّو قبل "
+        },
+        {
+          "fr": ">"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Lis qui doit être le plus grand et place-le avant >."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_equal_month",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Prendre la borne quand l'inégalité est stricte",
+    "signature": "sa2_equal_month",
+    "title": "Prendre la borne quand l'inégalité est stricte",
+    "why": "Avec n > k, le rang k ne convient pas : le premier entier qui convient est k + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "la borne"
+        },
+        {
+          "ar": " الزوز كيف كيف، و السؤال يحبّ أكبر قطعا."
+        }
+      ],
+      "simple": "À la borne les deux sont égaux, et la question demande strictement plus."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ناخذو أوّل عدد صحيح بعد "
+        },
+        {
+          "fr": "la borne"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On prend le premier entier après la borne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_terms_count",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Compter n + 1 termes dans a₁ + … + aₙ",
+    "signature": "sa2_terms_count",
+    "title": "Compter n + 1 termes dans a₁ + … + aₙ",
+    "why": "De a₁ à aₙ il y a exactement n termes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "من "
+        },
+        {
+          "fr": "a₁"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "aₙ"
+        },
+        {
+          "ar": " فمّا "
+        },
+        {
+          "fr": "n termes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "De a₁ à aₙ, il y a n termes."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "أحسب "
+        },
+        {
+          "fr": "les termes"
+        },
+        {
+          "ar": " بالرتبة متاعهم."
+        }
+      ],
+      "simple": "Compte les termes par leur rang."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.sa2_sum_count",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Compter n + 1 termes dans la somme",
+    "signature": "sa2_sum_count",
+    "title": "Compter n + 1 termes dans la somme",
+    "why": "La somme de a₁ à aₙ a n termes, pas n + 1.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " فيها "
+        },
+        {
+          "fr": "n termes"
+        },
+        {
+          "ar": " موش أكثر."
+        }
+      ],
+      "simple": "La somme a n termes, pas plus."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت بـ "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " يساوي واحد: "
+        },
+        {
+          "fr": "la somme"
+        },
+        {
+          "ar": " هي أوّل شهريّة."
+        }
+      ],
+      "simple": "Vérifie avec n égal à un : la somme est le premier salaire."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_last_times_n",
+    "skillId": "distributivity",
+    "category": "math",
+    "description": "Multiplier le dernier terme par le nombre de termes",
+    "signature": "sa2_last_times_n",
+    "title": "Multiplier le dernier terme par le nombre de termes",
+    "why": "Les termes ne sont pas égaux : on multiplie la moyenne du premier et du dernier par le nombre de termes.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "les termes"
+        },
+        {
+          "ar": " موش كيف كيف."
+        }
+      ],
+      "simple": "Les termes ne sont pas égaux."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نستعملو "
+        },
+        {
+          "fr": "la moyenne"
+        },
+        {
+          "ar": " متاع الأوّل و الأخير."
+        }
+      ],
+      "simple": "On utilise la moyenne du premier et du dernier."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_years_months",
+    "skillId": "order-of-operations",
+    "category": "math",
+    "description": "Compter en années au lieu de mois",
+    "signature": "sa2_years_months",
+    "title": "Compter en années au lieu de mois",
+    "why": "Le rang n compte des mois : deux années font vingt-quatre mois.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " يحسب الأشهر."
+        }
+      ],
+      "simple": "n compte des mois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كلّ "
+        },
+        {
+          "fr": "terme"
+        },
+        {
+          "ar": " هو شهريّة متاع شهر."
+        }
+      ],
+      "simple": "Chaque terme est le salaire d'un mois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "sa2_rate_vs_total",
+    "skillId": "inequalities",
+    "category": "math",
+    "description": "Juger le total par l'augmentation seule",
+    "signature": "sa2_rate_vs_total",
+    "title": "Juger le total par l'augmentation seule",
+    "why": "Une plus grande augmentation rattrape tard : sur une durée, on compare les sommes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "نقارنو "
+        },
+        {
+          "fr": "les sommes"
+        },
+        {
+          "ar": "، موش الزيادات."
+        }
+      ],
+      "simple": "On compare les sommes, pas les augmentations."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "الزيادة الكبيرة تلحق بعد برشا أشهر."
+        }
+      ],
+      "simple": "La grande augmentation rattrape après beaucoup de mois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "2s-suar-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

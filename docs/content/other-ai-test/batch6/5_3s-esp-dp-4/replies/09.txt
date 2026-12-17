@@ -1,0 +1,2797 @@
+B6-5
+
+Question 7 of 14 — dp4Q2c — 7 left.
+
+=== FILE: part.dp4Q2c.json ===
+```json
+{
+  "id": "dp4Q2c",
+  "goal": {
+    "fr": "En déduire qu'une équation cartésienne du plan (IJF) est \\val{n2}x − \\val{n2}y − z − \\val{n2} = \\val{n0}.",
+    "math": "n=(\\val{n2};-\\val{n2};-\\val{n1})"
+  },
+  "expected": "dp4rQ2c",
+  "uses": [
+    "dp4rQ2b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q2c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": " باش نحدّدو الثابت."
+              }
+            ],
+            "simple": "On fixe la constante à l’aide de I.",
+            "math": "n=(\\val{n2};-\\val{n2};-\\val{n1})"
+          }
+        },
+        {
+          "id": "mdp4Q2c",
+          "blockId": "dp4Q2c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو اتجاه عمودي على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On identifie un vecteur normal au plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونثبّتو الثابت بنقطة."
+                  }
+                ],
+                "simple": "On utilise une normale et un point pour fixer la constante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": " باش نحدّدو الثابت."
+                  }
+                ],
+                "simple": "On fixe la constante à l’aide de I."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                  }
+                ],
+                "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو اتجاه عمودي على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On identifie un vecteur normal au plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو اتجاه عمودي على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On identifie un vecteur normal au plan."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                      }
+                    ],
+                    "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نستعملو "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": " ونثبّتو الثابت بنقطة."
+                      }
+                    ],
+                    "simple": "On utilise une normale et un point pour fixer la constante."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو اتجاه عمودي على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On identifie un vecteur normal au plan.",
+                  "math": "\\val{n2}x-\\val{n2}y-z+d=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                      }
+                    ],
+                    "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+                      }
+                    ],
+                    "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو اتجاه عمودي على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On identifie un vecteur normal au plan."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_equation",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le plan"
+                    }
+                  ],
+                  "simple": "Équation du plan"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نستعملو "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": " ونثبّتو الثابت بنقطة."
+                      }
+                    ],
+                    "simple": "On utilise une normale et un point pour fixer la constante."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في الثابت وفي العلامات."
+                      }
+                    ],
+                    "simple": "On contrôle la constante et les signes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نستعملو "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونثبّتو الثابت بنقطة."
+                    }
+                  ],
+                  "simple": "On utilise une normale et un point pour fixer la constante.",
+                  "math": "I(\\val{n1};\\val{n0};\\val{n0}), n=(\\val{n2};-\\val{n2};-\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+                      }
+                    ],
+                    "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+                  }
+                ],
+                "key": "equation",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نستعملو "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونثبّتو الثابت بنقطة."
+                    }
+                  ],
+                  "simple": "On utilise une normale et un point pour fixer la constante."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في الثابت وفي العلامات."
+                      }
+                    ],
+                    "simple": "On contrôle la constante et les signes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes.",
+                  "math": "I\\in (IJF)"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+                      }
+                    ],
+                    "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                },
+                "needs": [
+                  "c_equation"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": " باش نحدّدو الثابت."
+                  }
+                ],
+                "simple": "On fixe la constante à l’aide de I."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو اتجاه عمودي على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On identifie un vecteur normal au plan."
+              }
+            },
+            "sentence": "En déduire qu'une équation cartésienne du plan (IJF) est \\val{n2}x − \\val{n2}y − z − \\val{n2} = \\val{n0}.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "déduire",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": " باش نحدّدو الثابت."
+                  }
+                ],
+                "simple": "On fixe la constante à l’aide de I."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "déduire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « déduire »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": " باش نحدّدو الثابت."
+                  }
+                ],
+                "simple": "On fixe la constante à l’aide de I."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_equations",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "equations": [
+                {
+                  "equation": "2*x-2*y-z-2=0",
+                  "form": "plane",
+                  "given": true,
+                  "label": "P"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_equation"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو اتجاه عمودي على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On identifie un vecteur normal au plan."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                    }
+                  ],
+                  "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نستعملو "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونثبّتو الثابت بنقطة."
+                    }
+                  ],
+                  "simple": "On utilise une normale et un point pour fixer la constante."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو اتجاه عمودي على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On identifie un vecteur normal au plan.",
+                "math": "\\val{n2}x-\\val{n2}y-z+d=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                    }
+                  ],
+                  "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+                    }
+                  ],
+                  "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(\\val{n2};-\\val{n2};-\\val{n1})"
+                  },
+                  "truth": "true",
+                  "copy": "(\\val{n2};-\\val{n2};-\\val{n1})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(\\val{n2};\\val{n2};-\\val{n1})"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2};\\val{n2};-\\val{n1})",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(\\val{n2};-\\val{n2};\\val{n2})"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2};-\\val{n2};\\val{n2})",
+                  "misconceptionId": "dp4_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "، التنقيلة عمودية على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes.",
+                "math": "I\\in (IJF)"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "، التنقيلة عمودية على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+                    }
+                  ],
+                  "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n2}x-\\val{n2}y-z=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n2}x-\\val{n2}y-z=\\val{n0}",
+                  "misconceptionId": "dp4_comp",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مربّع زدتُه، انقصو باش "
+                      },
+                      {
+                        "fr": "l’équation"
+                      },
+                      {
+                        "ar": " تبقى صحيحة."
+                      }
+                    ],
+                    "simple": "Retranche chaque carré ajouté pour garder la même équation."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "Le plan (IJF) a pour équation \\val{n2}x − \\val{n2}y − z − \\val{n2} = \\val{n0}. Les points J et F la vérifient aussi."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "\\val{n2}x-\\val{n2}y-z+\\val{n2}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n2}x-\\val{n2}y-z+\\val{n2}=\\val{n0}",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On utilise une normale et un point pour fixer la constante.",
+              "math": "\\his{equation}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Écrire une équation du plan de normale n(\\val{n1};\\val{n2};-\\val{n1}) passant par U(\\val{n27};\\val{n2};-\\val{n1})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "equations": [
+                    {
+                      "equation": "x+2*y-z-32=0",
+                      "form": "plane"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Écrire une équation du plan de normale n(-\\val{n1};\\val{n1};\\val{n3}) passant par U(\\val{n40};\\val{n2};-\\val{n1})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "equations": [
+                    {
+                      "equation": "-x+y+3*z+41=0",
+                      "form": "plane"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو اتجاه عمودي على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On identifie un vecteur normal au plan."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نستعملو "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونثبّتو الثابت بنقطة."
+                    }
+                  ],
+                  "simple": "On utilise une normale et un point pour fixer la constante."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+                    }
+                  ],
+                  "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نستعملو "
+                },
+                {
+                  "fr": "I"
+                },
+                {
+                  "ar": " باش نحدّدو الثابت."
+                }
+              ],
+              "simple": "On fixe la constante à l’aide de I."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو اتجاه عمودي على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On identifie un vecteur normal au plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نستعملو "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونثبّتو الثابت بنقطة."
+                  }
+                ],
+                "simple": "On utilise une normale et un point pour fixer la constante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+                  }
+                ],
+                "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "equation",
+      "conclude"
+    ],
+    "modelFr": [
+      "Une équation a la forme \\val{n2}x − \\val{n2}y − z + d = \\val{n0}. Comme I appartient au plan, \\val{n2} + d = \\val{n0}.",
+      "Le plan (IJF) a pour équation \\val{n2}x − \\val{n2}y − z − \\val{n2} = \\val{n0}. Les points J et F la vérifient aussi."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q2c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "n=(2;-2;-1)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+          }
+        ],
+        "simple": "On contrôle deux directions indépendantes du plan.",
+        "math": "n=(2;-2;-1)"
+      },
+      "carried": {
+        "from": "dp4Q2b",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نستعملو "
+        },
+        {
+          "fr": "I"
+        },
+        {
+          "ar": " باش نحدّدو الثابت."
+        }
+      ],
+      "simple": "On fixe la constante à l’aide de I."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو اتجاه عمودي على "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On identifie un vecteur normal au plan."
+      }
+    },
+    {
+      "card": "c_equation",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le plan"
+          }
+        ],
+        "simple": "Équation du plan"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نستعملو "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": " ونثبّتو الثابت بنقطة."
+          }
+        ],
+        "simple": "On utilise une normale et un point pour fixer la constante."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في الثابت وفي العلامات."
+          }
+        ],
+        "simple": "On contrôle la constante et les signes."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+        }
+      ],
+      "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q2c.json ===
+```json
+{
+  "mdp4Q2c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+            }
+          ],
+          "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال فيه معامل سالب."
+            }
+          ],
+          "simple": "Prenons un plan dont un coefficient est négatif."
+        }
+      ],
+      "lines": [
+        {
+          "math": "7x-4y+5z+11=0"
+        },
+        {
+          "math": "n=(7;-4;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+          }
+        ],
+        "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ معامل قدّام الحرف متاعو."
+          }
+        ],
+        "simple": "Replace chaque coefficient devant sa coordonnée."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+            }
+          ],
+          "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+        },
+        {
+          "math": "2x-2y-z+d=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "v=(7;-4;5)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+              }
+            ],
+            "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ax+by+cz+d=0, n=(a;b;c)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                  }
+                ],
+                "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ معامل قدّام الحرف متاعو."
+              }
+            ],
+            "simple": "Replace chaque coefficient devant sa coordonnée."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وين يمشي الثابت؟"
+            }
+          ],
+          "simple": "À quoi sert la constante ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تبدّل بلاصة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " من غير ما تبدّل اتجاهو."
+                }
+              ],
+              "simple": "Elle déplace le plan sans changer son orientation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "dp4_const"
+      }
+    ]
+  },
+  "mdp4Q2c.c_equation": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "، التنقيلة عمودية على "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة واتجاه عمودي."
+            }
+          ],
+          "simple": "Essayons un point et une normale."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(4;3;7), n=(5;0;-1)"
+        },
+        {
+          "math": "5(x-4)-(z-7)=0"
+        },
+        {
+          "math": "5x-z-13=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "، التنقيلة عمودية على "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+          }
+        ],
+        "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+            }
+          ],
+          "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+        },
+        {
+          "math": "I(1;0;0), n=(2;-2;-1)"
+        }
+      ],
+      "fill": {
+        "template": "2*(x-1)-2*y-z=0 ⇔ 2*x-2*y-z-{}=0",
+        "chips": [
+          "2"
+        ],
+        "answer": [
+          "2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5\\times 4-7=13"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "، التنقيلة عمودية على "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "a(x-u)+b(y-v)+c(z-w)=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "، التنقيلة عمودية على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+              }
+            ],
+            "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نقلب العلامات الكلّ؟"
+            }
+          ],
+          "simple": "Peut-on changer tous les signes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، اضرب الطرفين في ناقص واحد."
+                }
+              ],
+              "simple": "Oui, multiplie les deux membres par moins un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+                }
+              ],
+              "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q2c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "، التنقيلة عمودية على "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة واتجاه عمودي."
+            }
+          ],
+          "simple": "Essayons un point et une normale."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(4;3;7), n=(5;0;-1)"
+        },
+        {
+          "math": "5(x-4)-(z-7)=0"
+        },
+        {
+          "math": "5x-z-13=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "، التنقيلة عمودية على "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+          }
+        ],
+        "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+            }
+          ],
+          "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+        },
+        {
+          "math": "I\\in (IJF)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5\\times 4-7=13"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "، التنقيلة عمودية على "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "a(x-u)+b(y-v)+c(z-w)=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "، التنقيلة عمودية على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+              }
+            ],
+            "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نقلب العلامات الكلّ؟"
+            }
+          ],
+          "simple": "Peut-on changer tous les signes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، اضرب الطرفين في ناقص واحد."
+                }
+              ],
+              "simple": "Oui, multiplie les deux membres par moins un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نعمل بالعدد اللي زدتو؟"
+            }
+          ],
+          "simple": "Comment compenser le terme ajouté ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ مربّع زدتُه، انقصو باش "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " تبقى صحيحة."
+                }
+              ],
+              "simple": "Retranche chaque carré ajouté pour garder la même équation."
+            }
+          ]
+        },
+        "misconception": "dp4_comp"
+      }
+    ]
+  }
+}
+```

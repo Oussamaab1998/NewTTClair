@@ -38,7 +38,6 @@ export interface CatalogEntry {
   readonly paperOnly?: PaperExercise | null;
 }
 
-
 /** Loads, then checks what needs the lesson content (walk-throughs, B4): any error fails the load. */
 export function loadChecked(
   raw: unknown,
@@ -917,6 +916,41 @@ export const CATALOG: readonly CatalogEntry[] = [
     '1s-transl-3',
     () => require('../content/exercises/1s-transl-3.json'),
     () => require('../content/exercises/1s-transl-3.misconceptions.json'),
+  ),
+  entry(
+    '2s-t1-ch07-3',
+    () => require('../content/exercises/2s-t1-ch07-3.json'),
+    () => require('../content/exercises/2s-t1-ch07-3.misconceptions.json'),
+  ),
+  entry(
+    '3s-esp-vec-1',
+    () => require('../content/exercises/3s-esp-vec-1.json'),
+    () => require('../content/exercises/3s-esp-vec-1.misconceptions.json'),
+  ),
+  entry(
+    '4s-ps-stat-1',
+    () => require('../content/exercises/4s-ps-stat-1.json'),
+    () => require('../content/exercises/4s-ps-stat-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-suar-2',
+    () => require('../content/exercises/2s-suar-2.json'),
+    () => require('../content/exercises/2s-suar-2.misconceptions.json'),
+  ),
+  entry(
+    '3s-discret-ari-1',
+    () => require('../content/exercises/3s-discret-ari-1.json'),
+    () => require('../content/exercises/3s-discret-ari-1.misconceptions.json'),
+  ),
+  entry(
+    '1s-trigo-1',
+    () => require('../content/exercises/1s-trigo-1.json'),
+    () => require('../content/exercises/1s-trigo-1.misconceptions.json'),
+  ),
+  entry(
+    '2s-par-1',
+    () => require('../content/exercises/2s-par-1.json'),
+    () => require('../content/exercises/2s-par-1.misconceptions.json'),
   ),
   // new-exercise: entries (npm run new-exercise -- <id> --register writes above)
 ];

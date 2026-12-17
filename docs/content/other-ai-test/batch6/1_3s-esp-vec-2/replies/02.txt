@@ -1,0 +1,1418 @@
+B6-1
+
+=== FILE: exercise.head.json ===
+```json
+{
+  "id": "3s-esp-vec-2",
+  "contentVersion": "3s-esp-vec-2-0.1.0",
+  "reviewed": false,
+  "title": {
+    "fr": "Exercice 1 : coordonnées, base, coplanarité et droite parallèle à un plan",
+    "ar": [
+      {
+        "fr": "Les vecteurs"
+      },
+      {
+        "ar": " و "
+      },
+      {
+        "fr": "la base"
+      }
+    ]
+  },
+  "number": 1,
+  "subject": "analysis",
+  "warmup": {
+    "start": [
+      "ev2wV",
+      "ev2wM",
+      "ev2wR"
+    ],
+    "questions": [
+      {
+        "id": "ev2wV",
+        "skill": "space-geometry",
+        "topic": "translation",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو المركّبة الأولى متاع "
+            },
+            {
+              "fr": "UV"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On choisit la première composante de →UV.",
+          "math": "U(a;b;c), V(p;q;r)"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "p-a"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "a-p"
+              },
+              "truth": "false",
+              "means": "reverse"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "p+a"
+              },
+              "truth": "false",
+              "means": "sum"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ev2wM",
+        "skill": "space-geometry",
+        "topic": "milieu",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو أوّل "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " متاع الوسط."
+            }
+          ],
+          "simple": "On choisit l’abscisse du milieu.",
+          "math": "U(a;b;c), V(p;q;r)"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "a+p"
+              },
+              "truth": "false",
+              "means": "sum"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "(a+p)/2"
+              },
+              "truth": "true"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "(p-a)/2"
+              },
+              "truth": "false",
+              "means": "difference"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ev2wR",
+        "skill": "space-geometry",
+        "topic": "proportion",
+        "prompt": {
+          "ar": [
+            {
+              "ar": "نختارو مركّبات "
+            },
+            {
+              "fr": "le vecteur"
+            },
+            {
+              "ar": " بعد الضرب."
+            }
+          ],
+          "simple": "On multiplie les trois composantes par le même nombre.",
+          "math": "u=(a;b;c), v=ku"
+        },
+        "input": {
+          "kind": "pick",
+          "cards": [
+            {
+              "id": "w0",
+              "text": {
+                "math": "(ka;b;c)"
+              },
+              "truth": "false",
+              "means": "single"
+            },
+            {
+              "id": "w1",
+              "text": {
+                "math": "(k+a;k+b;k+c)"
+              },
+              "truth": "false",
+              "means": "sum"
+            },
+            {
+              "id": "w2",
+              "text": {
+                "math": "(ka;kb;kc)"
+              },
+              "truth": "true"
+            }
+          ]
+        }
+      }
+    ],
+    "done": {
+      "clean": {
+        "ar": [
+          {
+            "ar": "توّا نخدمو في الفضاء."
+          }
+        ],
+        "simple": "Passons à la géométrie dans l’espace."
+      },
+      "gaps": {
+        "ar": [
+          {
+            "ar": "نرجعو للقواعد هاذم وقت نحتاجوهم."
+          }
+        ],
+        "simple": "On reverra ces règles au moment de les utiliser."
+      }
+    },
+    "reviewed": false
+  },
+  "paper": {
+    "source": "3ème année, tome 2 — Vecteurs de l’espace, Mathématiques, Sciences expérimentales et Sciences techniques",
+    "parts": [
+      {
+        "heading": {
+          "fr": "Le triangle ABC"
+        },
+        "intro": [
+          {
+            "fr": "L’espace est muni d’un repère cartésien (O, i, j, k). On considère les points"
+          },
+          {
+            "math": "A(\\val{n1};\\val{n0};\\val{n2}), B(\\val{n2};\\val{n1};\\val{n0}), C(\\val{n0};\\val{n3};\\val{n1})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ev2Q1a",
+            "label": "1.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer les composantes de vec(AB) et de vec(AC)."
+              }
+            ]
+          },
+          {
+            "id": "ev2Q1b",
+            "label": "1.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que les points A, B et C ne sont pas alignés."
+              }
+            ]
+          },
+          {
+            "id": "ev2Q1c",
+            "label": "1.c",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer les coordonnées du milieu I de [BC] et du centre de gravité G du triangle ABC. Vérifier que vec(AG) = (\\val{n2}/\\val{n3})·vec(AI)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Changement de base"
+        },
+        "intro": [
+          {
+            "fr": "On considère le vecteur"
+          },
+          {
+            "math": "w=(\\val{n1};\\val{n0};\\val{n1})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ev2Q2a",
+            "label": "2.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que (vec(AB), vec(AC), w) est une base de W."
+              }
+            ]
+          },
+          {
+            "id": "ev2Q2b",
+            "label": "2.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Déterminer les composantes du vecteur t(\\val{n2}, \\val{n4}, −\\val{n1}) dans la base (vec(AB), vec(AC), w)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Appartenance au plan"
+        },
+        "intro": [
+          {
+            "fr": "On reprend les deux directions du plan."
+          },
+          {
+            "math": "AB=(\\val{n1};\\val{n1};-\\val{n2}), AC=(-\\val{n1};\\val{n3};-\\val{n1})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ev2Q3a",
+            "label": "3.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Soit D(\\val{n4}, −\\val{n1}, −\\val{n1}). Déterminer deux réels α et β tels que vec(AD) = α·vec(AB) + β·vec(AC). En déduire que les points A, B, C et D sont coplanaires."
+              }
+            ]
+          },
+          {
+            "id": "ev2Q3b",
+            "label": "3.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Soit m un réel et E(m, −\\val{n2}, \\val{n1}). Déterminer m pour que le point E appartienne au plan (ABC)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Droite et plan"
+        },
+        "intro": [
+          {
+            "fr": "Soit Δ la droite passant par O et de vecteur directeur"
+          },
+          {
+            "math": "w'=(\\val{n0};\\val{n4};-\\val{n3})"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ev2Q4a",
+            "label": "4.a",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "Montrer que Δ est parallèle au plan (ABC)."
+              }
+            ]
+          },
+          {
+            "id": "ev2Q4b",
+            "label": "4.b",
+            "status": "available",
+            "wording": [
+              {
+                "fr": "La droite Δ est-elle contenue dans le plan (ABC) ? Justifier."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "values": {
+    "n1": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 1
+      }
+    },
+    "n0": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 0
+      }
+    },
+    "n2": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 2
+      }
+    },
+    "n3": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 3
+      }
+    },
+    "n4": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 4
+      }
+    },
+    "n17": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 17
+      }
+    },
+    "n30": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 30
+      }
+    },
+    "n18": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 18
+      }
+    },
+    "n54": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 54
+      }
+    },
+    "n31": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 31
+      }
+    },
+    "n62": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 62
+      }
+    },
+    "n19": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 19
+      }
+    },
+    "n23": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 23
+      }
+    },
+    "n21": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 21
+      }
+    },
+    "n32": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 32
+      }
+    },
+    "n26": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 26
+      }
+    },
+    "n29": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 29
+      }
+    },
+    "n22": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 22
+      }
+    },
+    "n20": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 20
+      }
+    },
+    "n33": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 33
+      }
+    },
+    "n34": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 34
+      }
+    },
+    "n24": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 24
+      }
+    },
+    "n35": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 35
+      }
+    },
+    "n5": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:6-1",
+        "x": 0
+      }
+    },
+    "n25": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 25
+      }
+    },
+    "n36": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 36
+      }
+    },
+    "n37": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 37
+      }
+    },
+    "n27": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 27
+      }
+    },
+    "n38": {
+      "fn": "fnAt",
+      "args": {
+        "fn": "expr:x",
+        "x": 38
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "ev2rQ1a",
+      "statement": {
+        "fr": "On calcule les deux déplacements issus de A."
+      }
+    },
+    {
+      "id": "ev2rQ1b",
+      "statement": {
+        "fr": "On teste un facteur commun aux trois composantes."
+      }
+    },
+    {
+      "id": "ev2rQ1c",
+      "statement": {
+        "fr": "On détermine le milieu et le centre de gravité puis on compare AI et AG."
+      }
+    },
+    {
+      "id": "ev2rQ2a",
+      "statement": {
+        "fr": "On étudie l’indépendance des trois vecteurs."
+      }
+    },
+    {
+      "id": "ev2rQ2b",
+      "statement": {
+        "fr": "On décompose t dans la nouvelle base."
+      }
+    },
+    {
+      "id": "ev2rQ3a",
+      "statement": {
+        "fr": "On décompose AD dans les directions du plan."
+      }
+    },
+    {
+      "id": "ev2rQ3b",
+      "statement": {
+        "fr": "On cherche l’abscisse pour que E appartienne au plan."
+      }
+    },
+    {
+      "id": "ev2rQ4a",
+      "statement": {
+        "fr": "On relie le directeur de Δ aux directions du plan."
+      }
+    },
+    {
+      "id": "ev2rQ4b",
+      "statement": {
+        "fr": "On teste l’appartenance de O au plan."
+      }
+    }
+  ],
+  "deepDives": [],
+  "variants": []
+}
+```
+
+=== FILE: misconceptions.json ===
+```json
+[
+  {
+    "id": "ev2_origin",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier le point de départ",
+    "signature": "Pars du point de passage indiqué.",
+    "title": "Oublier le point de départ",
+    "why": "Pars du point de passage indiqué.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ابدأ من "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " اللي تعدّي منها "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pars du point de passage indiqué."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ابدأ من "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " اللي تعدّي منها "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Pars du point de passage indiqué."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_dir",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre point et direction",
+    "signature": "Multiplie les composantes du vecteur directeur.",
+    "title": "Confondre point et direction",
+    "why": "Multiplie les composantes du vecteur directeur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اضرب في مركّبات "
+        },
+        {
+          "fr": "le vecteur directeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie les composantes du vecteur directeur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اضرب في مركّبات "
+        },
+        {
+          "fr": "le vecteur directeur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Multiplie les composantes du vecteur directeur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_one",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Vérifier une seule coordonnée",
+    "signature": "Contrôle aussi les deux autres coordonnées.",
+    "title": "Vérifier une seule coordonnée",
+    "why": "Contrôle aussi les deux autres coordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "ثبّت في بقيّة الإحداثيات زادة."
+        }
+      ],
+      "simple": "Contrôle aussi les deux autres coordonnées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "ثبّت في بقيّة الإحداثيات زادة."
+        }
+      ],
+      "simple": "Contrôle aussi les deux autres coordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_sign",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Perdre un signe",
+    "signature": "Place chaque valeur négative entre parenthèses avant le calcul.",
+    "title": "Perdre un signe",
+    "why": "Place chaque valeur négative entre parenthèses avant le calcul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حطّ العدد السالب بين "
+        },
+        {
+          "fr": "parenthèses"
+        },
+        {
+          "ar": " قبل الحساب."
+        }
+      ],
+      "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "حطّ العدد السالب بين "
+        },
+        {
+          "fr": "parenthèses"
+        },
+        {
+          "ar": " قبل الحساب."
+        }
+      ],
+      "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_parallel",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre direction parallèle et direction normale",
+    "signature": "Une direction parallèle à un plan est orthogonale à sa normale.",
+    "title": "Confondre direction parallèle et direction normale",
+    "why": "Une direction parallèle à un plan est orthogonale à sa normale.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اتجاه موازي لـ "
+        },
+        {
+          "fr": "un plan"
+        },
+        {
+          "ar": " يكون عمودي على "
+        },
+        {
+          "fr": "sa normale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اتجاه موازي لـ "
+        },
+        {
+          "fr": "un plan"
+        },
+        {
+          "ar": " يكون عمودي على "
+        },
+        {
+          "fr": "sa normale"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_contains",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier la position du point",
+    "signature": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan.",
+    "title": "Oublier la position du point",
+    "why": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_reverse",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Inverser le vecteur",
+    "signature": "Calcule arrivée moins départ pour chaque composante.",
+    "title": "Inverser le vecteur",
+    "why": "Calcule arrivée moins départ pour chaque composante.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+        }
+      ],
+      "simple": "Calcule arrivée moins départ pour chaque composante."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+        }
+      ],
+      "simple": "Calcule arrivée moins départ pour chaque composante."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_zero",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Oublier une composante non nulle",
+    "signature": "Les trois composantes doivent être nulles à la fois.",
+    "title": "Oublier une composante non nulle",
+    "why": "Les trois composantes doivent être nulles à la fois.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+        }
+      ],
+      "simple": "Les trois composantes doivent être nulles à la fois."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+        }
+      ],
+      "simple": "Les trois composantes doivent être nulles à la fois."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_point",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Tester un autre point",
+    "signature": "Repère le point demandé et utilise ses propres coordonnées.",
+    "title": "Tester un autre point",
+    "why": "Repère le point demandé et utilise ses propres coordonnées.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+        }
+      ],
+      "simple": "Repère le point demandé et utilise ses propres coordonnées."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+        }
+      ],
+      "simple": "Repère le point demandé et utilise ses propres coordonnées."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_test",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Inverser le test d’appartenance",
+    "signature": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler.",
+    "title": "Inverser le test d’appartenance",
+    "why": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+        }
+      ],
+      "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+        }
+      ],
+      "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_avg",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Diviser par le mauvais effectif",
+    "signature": "Compte les points de même poids pour choisir le diviseur.",
+    "title": "Diviser par le mauvais effectif",
+    "why": "Compte les points de même poids pour choisir le diviseur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+        }
+      ],
+      "simple": "Compte les points de même poids pour choisir le diviseur."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+        }
+      ],
+      "simple": "Compte les points de même poids pour choisir le diviseur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ev2_dep",
+    "skillId": "space-geometry",
+    "category": "math",
+    "description": "Confondre famille libre et liée",
+    "signature": "Vérifie que seule la combinaison triviale donne le vecteur nul.",
+    "title": "Confondre famille libre et liée",
+    "why": "Vérifie que seule la combinaison triviale donne le vecteur nul.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "اكتب تنقيلة منعدمة وثبّت كان المعاملات يلزمها الكلّ تساوي صفر."
+        }
+      ],
+      "simple": "Vérifie que seule la combinaison triviale donne le vecteur nul."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "اكتب تنقيلة منعدمة وثبّت كان المعاملات يلزمها الكلّ تساوي صفر."
+        }
+      ],
+      "simple": "Vérifie que seule la combinaison triviale donne le vecteur nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-esp-vec-2-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]
+```
+
+=== FILE: trips.overview.json ===
+```json
+{
+  "says": {
+    "ar": [
+      {
+        "ar": "نحدّدو المركّبات ونختبرو الانتماء لـ "
+      },
+      {
+        "fr": "un plan"
+      },
+      {
+        "ar": "."
+      }
+    ],
+    "simple": "On calcule des composantes et on teste l’appartenance à un plan."
+  },
+  "questions": [
+    {
+      "id": "ev2Q1a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو تنقيلتين من "
+          },
+          {
+            "fr": "A"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule les deux déplacements issus de A."
+      }
+    },
+    {
+      "id": "ev2Q1b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+          }
+        ],
+        "simple": "On teste un facteur commun aux trois composantes."
+      }
+    },
+    {
+      "id": "ev2Q1c",
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو الوسط ومركز الثقل ونقارن التنقيلتين."
+          }
+        ],
+        "simple": "On détermine le milieu et le centre de gravité puis on compare AI et AG."
+      }
+    },
+    {
+      "id": "ev2Q2a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+          }
+        ],
+        "simple": "On étudie l’indépendance des trois vecteurs."
+      }
+    },
+    {
+      "id": "ev2Q2b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبو "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "la base"
+          },
+          {
+            "ar": " الجديدة."
+          }
+        ],
+        "simple": "On décompose t dans la nouvelle base."
+      }
+    },
+    {
+      "id": "ev2Q3a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو نكتبوا "
+          },
+          {
+            "fr": "AD"
+          },
+          {
+            "ar": " باتجاهات "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On décompose AD dans les directions du plan."
+      }
+    },
+    {
+      "id": "ev2Q3b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو قيمة "
+          },
+          {
+            "fr": "m"
+          },
+          {
+            "ar": " اللي تحطّ "
+          },
+          {
+            "fr": "E"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On cherche l’abscisse pour que E appartienne au plan."
+      }
+    },
+    {
+      "id": "ev2Q4a",
+      "says": {
+        "ar": [
+          {
+            "ar": "نربطو اتجاه الخطّ باتجاهات "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On relie le directeur de Δ aux directions du plan."
+      }
+    },
+    {
+      "id": "ev2Q4b",
+      "says": {
+        "ar": [
+          {
+            "ar": "نختبرو كان الأصل ينتمي لـ "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On teste l’appartenance de O au plan."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.glossary.json ===
+```json
+[
+  {
+    "id": "ev2_direction",
+    "match": [
+      "vecteur directeur",
+      "directeur"
+    ],
+    "reading": "vecteur directeur",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "Un vecteur directeur"
+          },
+          {
+            "ar": " يبيّن كيفاش نتحرّكو على "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Un vecteur directeur non nul indique une direction de la droite."
+      }
+    ]
+  },
+  {
+    "id": "ev2_strict",
+    "match": [
+      "strictement parallèle"
+    ],
+    "reading": "strictement parallèle",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "fr": "La droite"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " ما عندهم حتى نقطة مع بعضهم."
+          }
+        ],
+        "simple": "La droite et le plan n’ont aucun point commun."
+      }
+    ]
+  },
+  {
+    "id": "ev2_mid",
+    "match": [
+      "milieu"
+    ],
+    "reading": "milieu",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نلمّو الإحداثيات اللي يتقابلو ونقسمو على زوز."
+          }
+        ],
+        "simple": "On additionne les coordonnées de même rang puis on divise par deux."
+      }
+    ]
+  },
+  {
+    "id": "ev2_bary",
+    "match": [
+      "centre de gravité"
+    ],
+    "reading": "centre de gravité",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "لكلّ مركّبة، نلمّو الأعداد الثلاثة ونقسمو على ثلاثة."
+          }
+        ],
+        "simple": "Le centre de gravité a pour coordonnées les moyennes des trois coordonnées de même rang."
+      }
+    ]
+  },
+  {
+    "id": "ev2_align",
+    "match": [
+      "alignés",
+      "colinéaires"
+    ],
+    "reading": "alignés",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "نفس العدد يضرب المركّبات الكلّ باش نتحصّلو على الاتجاه الثاني."
+          }
+        ],
+        "simple": "Deux vecteurs non nuls sont colinéaires si un seul facteur relie toutes leurs composantes."
+      }
+    ]
+  },
+  {
+    "id": "ev2_basis",
+    "match": [
+      "base",
+      "repère"
+    ],
+    "reading": "base",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "في الفضاء نحتاجو ثلاثة اتجاهات مستقلّين باش نكتبو كلّ "
+          },
+          {
+            "fr": "vecteur"
+          },
+          {
+            "ar": " بطريقة وحدة."
+          }
+        ],
+        "simple": "Une base de l’espace est une famille de trois vecteurs indépendants."
+      }
+    ]
+  },
+  {
+    "id": "ev2_linear",
+    "match": [
+      "coplanaires",
+      "plan"
+    ],
+    "reading": "coplanaires",
+    "meaning": [
+      {
+        "ar": [
+          {
+            "ar": "ننجمو نوصلو لأيّ نقطة في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " من نقطة ثابتة باستعمال زوز اتجاهات مستقلّين."
+          }
+        ],
+        "simple": "Depuis un point fixe, deux directions indépendantes permettent d’atteindre tout point du plan."
+      }
+    ]
+  }
+]
+```

@@ -83,6 +83,9 @@ export const palette = {
   olive50: '#eef1dc',
   sea700: '#1d6a96',
   sea50: '#e2eff7',
+  /** Pack L: the statistics subject (white on ochre700 6.8:1, ochre700 on ochre50 5.9:1). */
+  ochre700: '#7d5210',
+  ochre50: '#f6eedd',
 
   series1: '#1f5fbf',
   series2: '#b35900',

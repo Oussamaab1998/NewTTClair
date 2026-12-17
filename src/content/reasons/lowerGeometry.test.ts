@@ -60,6 +60,30 @@ const WITNESS: Record<string, PointDef[]> = {
   'gl.al-kashi': [at('A', 0, 0), at('B', 5, 0), at('C', 1, 3)],
   'gl.mediane': [at('A', 0, 0), at('B', 5, 0), at('C', 1, 3), { id: 'I', mid: ['B', 'C'] }],
   'gl.projete-produit-scalaire': [at('A', 0, 0), at('B', 5, 0), at('C', -2, 3), { id: 'K', foot: { of: 'C', on: ['A', 'B'] } }],
+  // Pack H: the transformation cards, each on one map of its kind (a translation of vector →UV, a quart de tour, k = 2, 50°).
+  'gl.translation-definition': [at('U', 0, 0), at('V', 4, 1), at('M', 1, 3), at('N', 5, 4)],
+  'gl.translation-droite': [at('U', 0, 0), at('V', 4, 1), at('A', 1, 3), at('B', 3, 5), at('C', 5, 4), at('D', 7, 6)],
+  'gl.translation-segment': [at('U', 0, 0), at('V', 4, 1), at('A', 1, 3), at('B', 3, 5), at('C', 5, 4), at('D', 7, 6)],
+  'gl.translation-distances': [at('U', 0, 0), at('V', 4, 1), at('A', 1, 3), at('B', 3, 5), at('C', 5, 4), at('D', 7, 6)],
+  'gl.transformation-milieu': [at('U', 0, 0), at('V', 4, 1), at('A', 1, 3), at('B', 3, 5), at('C', 5, 4), at('D', 7, 6), { id: 'I', mid: ['A', 'B'] }, { id: 'J', mid: ['C', 'D'] }],
+  'gl.symetrie-centrale': [at('O', 0, 0), at('A', 2, 1), at('B', 1, 3), at('C', -2, -1), at('D', -1, -3)],
+  'gl.quart-de-tour-definition': [at('O', 0, 0), at('M', 3, 1), at('N', -1, 3)],
+  'gl.quart-de-tour-droite': [at('O', 0, 0), at('A', 3, 1), at('B', 1, 4), at('C', -1, 3), at('D', -4, 1)],
+  'gl.homothetie-definition': [at('O', 0, 0), at('M', 2, 1), at('N', 4, 2)],
+  'gl.homothetie-droite': [at('O', 0, 0), at('A', 2, 1), at('B', 1, 3), at('C', 4, 2), at('D', 2, 6)],
+  'gl.homothetie-longueurs': [at('O', 0, 0), at('A', 2, 1), at('B', 1, 3), at('C', 4, 2), at('D', 2, 6)],
+  'gl.rotation-definition': [at('O', 0, 0), at('M', 3, 1), { id: 'N', rotate: { of: 'M', about: 'O', deg: 50 } }],
+  'gl.rotation-conservation': [at('O', 0, 0), at('A', 3, 1), at('B', 1, 4), { id: 'C', rotate: { of: 'A', about: 'O', deg: 50 } }, { id: 'D', rotate: { of: 'B', about: 'O', deg: 50 } }],
+  'gl.image-par-deux-points': [at('U', 0, 0), at('V', 4, 1), at('A', 1, 3), at('B', 3, 5), at('C', 5, 4), at('D', 7, 6), { id: 'M', along: ['A', 'B'], k: 2 }, { id: 'N', translate: { of: 'M', by: ['U', 'V'] } }],
+  // Pack F2 (F2.2): trigonometry in a triangle.
+  'gl.trig-cos-rectangle': [at('A', 0, 0), at('B', 4, 0), at('C', 0, 3)],
+  'gl.trig-sin-rectangle': [at('A', 0, 0), at('B', 4, 0), at('C', 0, 3)],
+  'gl.trig-tan-rectangle': [at('A', 0, 0), at('B', 4, 0), at('C', 0, 3)],
+  'gl.angles-complementaires': [at('A', 0, 0), at('B', 4, 0), at('C', 0, 3)],
+  'gl.trig-cos2-sin2': [at('A', 0, 0), at('B', 5, 0), at('C', 1, 3)],
+  'gl.trig-tan-quotient': [at('A', 0, 0), at('B', 4, 0), at('C', 0, 3)],
+  'gl.loi-des-sinus': [at('A', 0, 0), at('B', 5, 0), at('C', 1, 3)],
+  'gl.aire-sinus': [at('A', 0, 0), at('B', 5, 0), at('C', 1, 3)],
 };
 
 const geometry = lowerReasons().filter(c => c.subject === 'geometry');

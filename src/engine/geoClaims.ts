@@ -94,7 +94,8 @@ export function figureOf(
         throw new EngineError(`geoClaims: the circle ${name} uses ${r}, which is not a point`);
       }
     }
-    if (!/^[A-Za-zΓ\u{1D49E}]{1,3}$/u.test(name)) {
+    // Pack H: an image circle keeps the prime of the book (𝒞′).
+    if (!/^[A-Za-zΓ\u{1D49E}]{1,3}\u2032?$/u.test(name)) {
       throw new EngineError(`geoClaims: ${name} is not a circle name`);
     }
   }
@@ -364,8 +365,93 @@ export function readGeoSide(
   if (!r) {
     return null;
   }
-  const p = parseExpression(r.text, { variables: [...r.tokens.keys()] });
-  return p.ok ? { text: raw.trim(), ast: p.ast, tokens: r.tokens } : null;
+  const p = parseExpression(inverseTrig(r.text), { variables: [...r.tokens.keys()] });
+  return p.ok ? { text: raw.trim(), ast: inDegrees(p.ast), tokens: r.tokens } : null;
+}
+
+// ---------------------------------------------------------------------------
+// Degrees (pack F2, docs/content/PACK_E2F2_PLAN.md F2.1).
+
+const PI: Node = { type: 'const', name: 'pi' };
+const n180: Node = { type: 'num', value: 180, text: '180' };
+const hasPi = (n: Node): boolean =>
+  n.type === 'const'
+    ? n.name === 'pi'
+    : n.type === 'unary' || n.type === 'call'
+      ? hasPi(n.arg)
+      : n.type === 'binary'
+        ? hasPi(n.left) || hasPi(n.right)
+        : false;
+
+/**
+ * Angles of a figure are in degrees: cos, sin and tan read their argument in
+ * degrees unless it has π (then radians, «cos(2π/3)»), and tan⁻¹ (and the
+ * cos⁻¹, sin⁻¹ written as tan⁻¹ by `inverseTrig`) gives degrees.
+ */
+export function inDegrees(n: Node): Node {
+  switch (n.type) {
+    case 'unary':
+      return { ...n, arg: inDegrees(n.arg) };
+    case 'binary':
+      return { ...n, left: inDegrees(n.left), right: inDegrees(n.right) };
+    case 'call': {
+      const arg = inDegrees(n.arg);
+      if ((n.fn === 'cos' || n.fn === 'sin' || n.fn === 'tan') && !hasPi(arg)) {
+        return { ...n, arg: { type: 'binary', op: '*', left: arg, right: { type: 'binary', op: '/', left: PI, right: n180 } } };
+      }
+      if (n.fn === 'arctan') {
+        return { type: 'binary', op: '*', left: { ...n, arg }, right: { type: 'binary', op: '/', left: n180, right: PI } };
+      }
+      return { ...n, arg };
+    }
+    default:
+      return n;
+  }
+}
+
+/** The argument of the call opening at `open` (its «(»), and the index after its «)». */
+function callArg(text: string, open: number): { arg: string; end: number } | null {
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === '(') {
+      depth++;
+    } else if (text[i] === ')' && --depth === 0) {
+      return { arg: text.slice(open + 1, i), end: i + 1 };
+    }
+  }
+  return null;
+}
+
+/**
+ * cos⁻¹ and sin⁻¹ as the parser reads them (it has tan⁻¹ only):
+ * cos⁻¹(t) = 2·tan⁻¹(√((1 − t)/(1 + t))), sin⁻¹(t) = tan⁻¹(t/√(1 − t²)).
+ * Written arccos(…), cos⁻¹(…) or cos^(-1)(…); tan⁻¹ is arctan.
+ */
+export function inverseTrig(text: string): string {
+  const head = /(arccos|arcsin|arctan|(cos|sin|tan)\s*(?:\u207B\u00B9|\^\s*\(\s*-\s*1\s*\)|\^\s*-\s*1))\s*\(/;
+  let out = '';
+  let rest = text;
+  for (;;) {
+    const m = head.exec(rest);
+    if (!m) {
+      return out + rest;
+    }
+    const open = m.index + m[0].length - 1;
+    const c = callArg(rest, open);
+    if (!c) {
+      return out + rest;
+    }
+    const fn = m[2] ?? m[1]!.slice(3);
+    const t = `(${inverseTrig(c.arg)})`;
+    const repl =
+      fn === 'cos'
+        ? `(2*arctan(sqrt((1-${t})/(1+${t}))))`
+        : fn === 'sin'
+          ? `arctan(${t}/sqrt(1-${t}^2))`
+          : `arctan${t}`;
+    out += rest.slice(0, m.index) + repl;
+    rest = rest.slice(c.end);
+  }
 }
 
 /** A side's value in each position (NaN where it has none). */

@@ -152,6 +152,13 @@ import ex2sT1Ch032 from './2s-t1-ch03-2.json';
 import ex1sTransl2 from './1s-transl-2.json';
 import ex2sT1Ch031 from './2s-t1-ch03-1.json';
 import ex1sTransl3 from './1s-transl-3.json';
+import ex2sT1Ch073 from './2s-t1-ch07-3.json';
+import ex3sEspVec1 from './3s-esp-vec-1.json';
+import ex4sPsStat1 from './4s-ps-stat-1.json';
+import ex2sSuar2 from './2s-suar-2.json';
+import ex3sDiscretAri1 from './3s-discret-ari-1.json';
+import ex1sTrigo1 from './1s-trigo-1.json';
+import ex2sPar1 from './2s-par-1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import { downloadedLesson } from '../lessons/downloaded';
 import {
@@ -311,6 +318,13 @@ export const HELP_SOURCES: Readonly<Record<string, unknown>> = {
   '1s-transl-2': ex1sTransl2,
   '2s-t1-ch03-1': ex2sT1Ch031,
   '1s-transl-3': ex1sTransl3,
+  '2s-t1-ch07-3': ex2sT1Ch073,
+  '3s-esp-vec-1': ex3sEspVec1,
+  '4s-ps-stat-1': ex4sPsStat1,
+  '2s-suar-2': ex2sSuar2,
+  '3s-discret-ari-1': ex3sDiscretAri1,
+  '1s-trigo-1': ex1sTrigo1,
+  '2s-par-1': ex2sPar1,
   // new-exercise: sources
 };
 

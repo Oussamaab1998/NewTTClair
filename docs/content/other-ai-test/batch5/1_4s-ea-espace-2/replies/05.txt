@@ -1,0 +1,3642 @@
+B5-1
+
+Question 3 of 10 — es2Q2a — 7 left.
+
+=== FILE: part.es2Q2a.json ===
+```json
+{
+  "id": "es2Q2a",
+  "goal": {
+    "fr": "Montrer que Δ coupe le plan P en un point I dont on donnera les coordonnées.",
+    "math": "\\val{n2}x-y+z-\\val{n1}=\\val{n0}, u(\\val{n1};\\val{n1};\\val{n2})"
+  },
+  "expected": "es2rQ2a",
+  "uses": [
+    "es2rQ1a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es2Q2a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+              }
+            ],
+            "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées.",
+            "math": "\\val{n2}x-y+z-\\val{n1}=\\val{n0}, u(\\val{n1};\\val{n1};\\val{n2})"
+          }
+        },
+        {
+          "id": "mes2Q2a",
+          "blockId": "es2Q2a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو "
+                  },
+                  {
+                    "fr": "un vecteur normal"
+                  },
+                  {
+                    "ar": " من "
+                  },
+                  {
+                    "fr": "l’équation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On relève un vecteur normal dans l’équation du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " متاع الاتجاه والعمودي."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire du directeur et de la normale."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                  }
+                ],
+                "simple": "On substitue puis on calcule le point d’intersection."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو عدد نقاط التقاطع."
+                  }
+                ],
+                "simple": "On précise le nombre de points communs."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+                  }
+                ],
+                "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                  }
+                ],
+                "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو "
+                  },
+                  {
+                    "fr": "un vecteur normal"
+                  },
+                  {
+                    "ar": " من "
+                  },
+                  {
+                    "fr": "l’équation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On relève un vecteur normal dans l’équation du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو عدد نقاط التقاطع."
+                  }
+                ],
+                "simple": "On précise le nombre de points communs."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العمودي"
+                    }
+                  ],
+                  "simple": "Normale"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو "
+                      },
+                      {
+                        "fr": "un vecteur normal"
+                      },
+                      {
+                        "ar": " من "
+                      },
+                      {
+                        "fr": "l’équation"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On relève un vecteur normal dans l’équation du plan."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                      }
+                    ],
+                    "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " متاع الاتجاه والعمودي."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire du directeur et de la normale."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقراو "
+                    },
+                    {
+                      "fr": "un vecteur normal"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "l’équation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On relève un vecteur normal dans l’équation du plan.",
+                  "math": "\\val{n2}x-y+z-\\val{n1}=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                      }
+                    ],
+                    "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+                      }
+                    ],
+                    "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو "
+                    },
+                    {
+                      "fr": "un vecteur normal"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "l’équation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On relève un vecteur normal dans l’équation du plan."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الضرب"
+                    }
+                  ],
+                  "simple": "Produit scalaire"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " متاع الاتجاه والعمودي."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire du directeur et de la normale."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+                      }
+                    ],
+                    "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                      }
+                    ],
+                    "simple": "On substitue puis on calcule le point d’intersection."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " متاع الاتجاه والعمودي."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire du directeur et de la normale.",
+                  "math": "n=(\\val{n2};-\\val{n1};\\val{n1}), u=(\\val{n1};\\val{n1};\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+                      }
+                    ],
+                    "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الثلاثة ضربات بعلاماتهم، وخاصّة علامة المركّبة الثانية."
+                      }
+                    ],
+                    "simple": "Écris les trois produits en gardant les signes, en particulier celui de la deuxième composante."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " متاع الاتجاه والعمودي."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire du directeur et de la normale."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "التقاطع"
+                    }
+                  ],
+                  "simple": "Intersection"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                      }
+                    ],
+                    "simple": "On substitue puis on calcule le point d’intersection."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو عدد نقاط التقاطع."
+                      }
+                    ],
+                    "simple": "On précise le nombre de points communs."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                    }
+                  ],
+                  "simple": "On substitue puis on calcule le point d’intersection.",
+                  "math": "x=\\val{n1}+t, y=-\\val{n2}+t, z=\\val{n2}t"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض الأسطر الثلاثة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                      }
+                    ],
+                    "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                    }
+                  ],
+                  "simple": "On substitue puis on calcule le point d’intersection."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو عدد نقاط التقاطع."
+                      }
+                    ],
+                    "simple": "On précise le nombre de points communs."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو عدد نقاط التقاطع."
+                    }
+                  ],
+                  "simple": "On précise le nombre de points communs.",
+                  "math": "n\\cdot u\\neq \\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "شوف معامل الحرف بعد التعويض. كان ما يوفاش، تلقى عدد واحد."
+                      }
+                    ],
+                    "simple": "Examine le coefficient du paramètre après substitution. Un coefficient non nul donne un réel unique."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو عدد نقاط التقاطع."
+                    }
+                  ],
+                  "simple": "On précise le nombre de points communs."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+                  }
+                ],
+                "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو "
+                  },
+                  {
+                    "fr": "un vecteur normal"
+                  },
+                  {
+                    "ar": " من "
+                  },
+                  {
+                    "fr": "l’équation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On relève un vecteur normal dans l’équation du plan."
+              }
+            },
+            "sentence": "Montrer que Δ coupe le plan P en un point I dont on donnera les coordonnées.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+                  }
+                ],
+                "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+                  }
+                ],
+                "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    -2,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "I",
+                  "at": [
+                    0,
+                    -3,
+                    -2
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0,
+                    -3,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    -1,
+                    0,
+                    3
+                  ],
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    -1,
+                    1,
+                    4
+                  ],
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  1,
+                  2
+                ],
+                "n": [
+                  2,
+                  -1,
+                  1
+                ],
+                "n'": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "n.u",
+                  "goal": "3",
+                  "nameless": true,
+                  "label": "n · u"
+                },
+                {
+                  "ref": "I",
+                  "goal": "(0;-3;-2)",
+                  "known": {
+                    "t": "-1"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "text": "I ∈ (AB)",
+                  "truth": "true"
+                },
+                {
+                  "text": "(AB) ⊂ (ICD)",
+                  "truth": "false"
+                },
+                {
+                  "text": "(AB) // (ICD)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "العمودي"
+                  }
+                ],
+                "simple": "Normale"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقراو "
+                    },
+                    {
+                      "fr": "un vecteur normal"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "l’équation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On relève un vecteur normal dans l’équation du plan."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                    }
+                  ],
+                  "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " متاع الاتجاه والعمودي."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire du directeur et de la normale."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقراو "
+                  },
+                  {
+                    "fr": "un vecteur normal"
+                  },
+                  {
+                    "ar": " من "
+                  },
+                  {
+                    "fr": "l’équation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On relève un vecteur normal dans l’équation du plan.",
+                "math": "\\val{n2}x-y+z-\\val{n1}=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                    }
+                  ],
+                  "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+                    }
+                  ],
+                  "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "n=(\\val{n2};-\\val{n1};-\\val{n1})"
+                  },
+                  "truth": "false",
+                  "copy": "n=(\\val{n2};-\\val{n1};-\\val{n1})",
+                  "misconceptionId": "es2_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "n=(\\val{n2};-\\val{n1};\\val{n1})"
+                  },
+                  "truth": "true",
+                  "copy": "n=(\\val{n2};-\\val{n1};\\val{n1})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "n=(\\val{n2};\\val{n1};\\val{n1})"
+                  },
+                  "truth": "false",
+                  "copy": "n=(\\val{n2};\\val{n1};\\val{n1})",
+                  "misconceptionId": "es2_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Normale"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو عدد نقاط التقاطع."
+                    }
+                  ],
+                  "simple": "On précise le nombre de points communs."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحدّدو عدد نقاط التقاطع."
+                  }
+                ],
+                "simple": "On précise le nombre de points communs.",
+                "math": "n\\cdot u\\neq \\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف معامل الحرف بعد التعويض. كان ما يوفاش، تلقى عدد واحد."
+                    }
+                  ],
+                  "simple": "Examine le coefficient du paramètre après substitution. Un coefficient non nul donne un réel unique."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "ما فمّاش نقطة مشتركة."
+                      }
+                    ],
+                    "simple": "Il n’y a aucun point commun."
+                  },
+                  "truth": "false",
+                  "copy": "Il n’y a aucun point commun.",
+                  "misconceptionId": "es2_parallel",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اتجاه موازي لـ "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " يكون عمودي على "
+                      },
+                      {
+                        "fr": "sa normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "I"
+                      },
+                      {
+                        "ar": " هو "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " الوحيد المشترك."
+                      }
+                    ],
+                    "simple": "I est le seul point commun."
+                  },
+                  "truth": "true",
+                  "copy": "La substitution donne \\val{n3} + \\val{n3}t = \\val{n0}, donc t = −\\val{n1}. On obtient I(\\val{n0}, −\\val{n3}, −\\val{n2})."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "La droite"
+                      },
+                      {
+                        "ar": " الكلّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La droite est contenue dans le plan."
+                  },
+                  "truth": "false",
+                  "copy": "La droite est contenue dans le plan.",
+                  "misconceptionId": "es2_contains",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule le produit scalaire du directeur et de la normale.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On substitue puis on calcule le point d’intersection.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour A(\\val{n2}, \\val{n5}, \\val{n1}), u(\\val{n1}, \\val{n2}, \\val{n3}) et le plan x = \\val{n6} de normale n(\\val{n1}, \\val{n0}, \\val{n0}), calculer n·u puis le point de rencontre J de la droite avec le plan."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        2,
+                        5,
+                        1
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        6,
+                        13,
+                        13
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "n": [
+                      1,
+                      0,
+                      0
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "n.u",
+                      "goal": "1",
+                      "nameless": true,
+                      "label": "n · u"
+                    },
+                    {
+                      "ref": "J",
+                      "goal": "(6;13;13)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour A(\\val{n4}, \\val{n5}, \\val{n6}), u(\\val{n2}, \\val{n1}, −\\val{n2}) et le plan z = \\val{n10} de normale n(\\val{n0}, \\val{n0}, \\val{n1}), calculer n·u puis le point de rencontre J."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        4,
+                        5,
+                        6
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        0,
+                        3,
+                        10
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      2,
+                      1,
+                      -2
+                    ],
+                    "n": [
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "n.u",
+                      "goal": "-2",
+                      "nameless": true,
+                      "label": "n · u"
+                    },
+                    {
+                      "ref": "J",
+                      "goal": "(0;3;10)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو "
+                    },
+                    {
+                      "fr": "un vecteur normal"
+                    },
+                    {
+                      "ar": " من "
+                    },
+                    {
+                      "fr": "l’équation"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On relève un vecteur normal dans l’équation du plan."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " متاع الاتجاه والعمودي."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire du directeur et de la normale."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                    }
+                  ],
+                  "simple": "On substitue puis on calcule le point d’intersection."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو عدد نقاط التقاطع."
+                    }
+                  ],
+                  "simple": "On précise le nombre de points communs."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+                }
+              ],
+              "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو "
+                  },
+                  {
+                    "fr": "un vecteur normal"
+                  },
+                  {
+                    "ar": " من "
+                  },
+                  {
+                    "fr": "l’équation"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On relève un vecteur normal dans l’équation du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " متاع الاتجاه والعمودي."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire du directeur et de la normale."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو ونلقاو نقطة التقاطع."
+                  }
+                ],
+                "simple": "On substitue puis on calcule le point d’intersection."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو عدد نقاط التقاطع."
+                  }
+                ],
+                "simple": "On précise le nombre de points communs."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " في معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Une normale de P est n(\\val{n2}, −\\val{n1}, \\val{n1}). Comme n·u = \\val{n2} − \\val{n1} + \\val{n2} = \\val{n3} ≠ \\val{n0}, il existe un seul point commun.",
+      "La substitution donne \\val{n3} + \\val{n3}t = \\val{n0}, donc t = −\\val{n1}. On obtient I(\\val{n0}, −\\val{n3}, −\\val{n2})."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              -2,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              3,
+              0,
+              4
+            ]
+          },
+          {
+            "id": "I",
+            "at": [
+              0,
+              -3,
+              -2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "A"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es2Q2a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "2x-y+z-1=0, u(1;1;2)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبو كلّ نقطة من "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": " باستعمال عدد حقيقي."
+          }
+        ],
+        "simple": "On décrit chaque point de la droite à l’aide d’un réel.",
+        "math": "A(1;-2;0), u(1;1;2)"
+      },
+      "carried": {
+        "from": "es2Q1a",
+        "node": "line"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نثبتو اللي فما نقطة وحدة مشتركة ونحسبو إحداثياتها."
+        }
+      ],
+      "simple": "On établit l’unicité du point commun puis on cherche ses coordonnées."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "العمودي"
+          }
+        ],
+        "simple": "Normale"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو "
+          },
+          {
+            "fr": "un vecteur normal"
+          },
+          {
+            "ar": " من "
+          },
+          {
+            "fr": "l’équation"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On relève un vecteur normal dans l’équation du plan."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الضرب"
+          }
+        ],
+        "simple": "Produit scalaire"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " متاع الاتجاه والعمودي."
+          }
+        ],
+        "simple": "On calcule le produit scalaire du directeur et de la normale."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "التقاطع"
+          }
+        ],
+        "simple": "Intersection"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعوّضو ونلقاو نقطة التقاطع."
+          }
+        ],
+        "simple": "On substitue puis on calcule le point d’intersection."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو عدد نقاط التقاطع."
+          }
+        ],
+        "simple": "On précise le nombre de points communs."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+        }
+      ],
+      "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es2Q2a.json ===
+```json
+{
+  "mes2Q2a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+            }
+          ],
+          "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال فيه معامل سالب."
+            }
+          ],
+          "simple": "Prenons un plan dont un coefficient est négatif."
+        }
+      ],
+      "lines": [
+        {
+          "math": "7x-4y+5z+11=0"
+        },
+        {
+          "math": "n=(7;-4;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+          }
+        ],
+        "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ معامل قدّام الحرف متاعو."
+          }
+        ],
+        "simple": "Replace chaque coefficient devant sa coordonnée."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب المعاملات الثلاثة بالترتيب، وخلّي الثابت على جنب."
+            }
+          ],
+          "simple": "Recopie les coefficients de x, y et z dans cet ordre, sans la constante."
+        },
+        {
+          "math": "2x-y+z-1=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "v=(7;-4;5)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+              }
+            ],
+            "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ax+by+cz+d=0, n=(a;b;c)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "ناخذو معاملات الحروف بالترتيب وبعلاماتهم."
+                  }
+                ],
+                "simple": "On lit les coefficients des trois coordonnées avec leurs signes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ معامل قدّام الحرف متاعو."
+              }
+            ],
+            "simple": "Replace chaque coefficient devant sa coordonnée."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وين يمشي الثابت؟"
+            }
+          ],
+          "simple": "À quoi sert la constante ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تبدّل بلاصة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " من غير ما تبدّل اتجاهو."
+                }
+              ],
+              "simple": "Elle déplace le plan sans changer son orientation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "es2_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "es2_const"
+      }
+    ]
+  },
+  "mes2Q2a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+            }
+          ],
+          "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نخدمو بزوز "
+            },
+            {
+              "fr": "vecteurs"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "un repère orthonormé"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Utilisons deux vecteurs dans un repère orthonormé."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(4;-5;7), w=(3;2;1)"
+        },
+        {
+          "math": "v\\cdot w=12-10+7=9"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+          }
+        ],
+        "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في العلامة متاع كلّ ضربة قبل الحساب."
+          }
+        ],
+        "simple": "Contrôle les signes des produits avant l’addition."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الثلاثة ضربات بعلاماتهم، وخاصّة علامة المركّبة الثانية."
+            }
+          ],
+          "simple": "Écris les trois produits en gardant les signes, en particulier celui de la deuxième composante."
+        },
+        {
+          "math": "n=(2;-1;1), u=(1;1;2)"
+        }
+      ],
+      "fill": {
+        "template": "n.u=2*1+(-1)*1+1*2={}",
+        "chips": [
+          "3"
+        ],
+        "answer": [
+          "3"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 3-5\\times 2+7=9"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+              }
+            ],
+            "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "v\\cdot w=ap+bq+cr",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو كلّ مركّبة في اللي تقابلها وبعد نزيدو النتايج لبعضها."
+                  }
+                ],
+                "simple": "On multiplie les composantes de même rang puis on additionne les produits."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في العلامة متاع كلّ ضربة قبل الحساب."
+              }
+            ],
+            "simple": "Contrôle les signes des produits avant l’addition."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نضرب الأعداد اللي في نفس السطر؟"
+            }
+          ],
+          "simple": "Quelles composantes multiplier ensemble ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الأولى مع الأولى والثانية مع الثانية والثالثة مع الثالثة."
+                }
+              ],
+              "simple": "Associe la première à la première, la deuxième à la deuxième et la troisième à la troisième."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في العلامة متاع كلّ ضربة قبل الحساب."
+                }
+              ],
+              "simple": "Contrôle les signes des produits avant l’addition."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes2Q2a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي يبقى معامل ما يوفاش قدّام "
+            },
+            {
+              "fr": "le paramètre"
+            },
+            {
+              "ar": "، فمّا حلّ واحد."
+            }
+          ],
+          "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "une droite"
+            },
+            {
+              "ar": " بمستوى يفرض آخر "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Coupons une droite par un plan qui fixe la dernière coordonnée."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=8-k, z=2k"
+        },
+        {
+          "math": "2k=10"
+        },
+        {
+          "math": "k=5"
+        },
+        {
+          "math": "J(12;3;10)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي يبقى معامل ما يوفاش قدّام "
+          },
+          {
+            "fr": "le paramètre"
+          },
+          {
+            "ar": "، فمّا حلّ واحد."
+          }
+        ],
+        "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض الأسطر الثلاثة في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+            }
+          ],
+          "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+        },
+        {
+          "math": "x=1+t, y=-2+t, z=2t"
+        },
+        {
+          "math": "2(1+t)-(-2+t)+2t-1=0"
+        }
+      ],
+      "fill": {
+        "template": "I({} ; {} ; {})",
+        "chips": [
+          "0",
+          "-3",
+          "-2"
+        ],
+        "answer": [
+          "0",
+          "-3",
+          "-2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+5=12"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي يبقى معامل ما يوفاش قدّام "
+              },
+              {
+                "fr": "le paramètre"
+              },
+              {
+                "ar": "، فمّا حلّ واحد."
+              }
+            ],
+            "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ak+b=0, a\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتب العدد وحدو؟"
+            }
+          ],
+          "simple": "Le paramètre seul est-il la réponse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم ترجع للأسطر الثلاثة وتكتب "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Reporte le paramètre dans les trois équations et écris le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                }
+              ],
+              "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes2Q2a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي يبقى معامل ما يوفاش قدّام "
+            },
+            {
+              "fr": "le paramètre"
+            },
+            {
+              "ar": "، فمّا حلّ واحد."
+            }
+          ],
+          "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو معادلة فيها حلّ واحد."
+            }
+          ],
+          "simple": "Prenons une équation à solution unique."
+        }
+      ],
+      "lines": [
+        {
+          "math": "7k-35=0"
+        },
+        {
+          "math": "k=5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي يبقى معامل ما يوفاش قدّام "
+          },
+          {
+            "fr": "le paramètre"
+          },
+          {
+            "ar": "، فمّا حلّ واحد."
+          }
+        ],
+        "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "شوف معامل الحرف بعد التعويض. كان ما يوفاش، تلقى عدد واحد."
+            }
+          ],
+          "simple": "Examine le coefficient du paramètre après substitution. Un coefficient non nul donne un réel unique."
+        },
+        {
+          "math": "n\\cdot u\\neq 0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7\\times 5=35"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي يبقى معامل ما يوفاش قدّام "
+              },
+              {
+                "fr": "le paramètre"
+              },
+              {
+                "ar": "، فمّا حلّ واحد."
+              }
+            ],
+            "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ak+b=0, a\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتب العدد وحدو؟"
+            }
+          ],
+          "simple": "Le paramètre seul est-il la réponse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم ترجع للأسطر الثلاثة وتكتب "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Reporte le paramètre dans les trois équations et écris le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاحتواء؟"
+            }
+          ],
+          "simple": "Comment vérifier que toute la droite est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+            }
+          ]
+        },
+        "misconception": "es2_contains"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاتجاه الموازي؟"
+            }
+          ],
+          "simple": "Comment reconnaître une direction parallèle au plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه موازي لـ "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": " يكون عمودي على "
+                },
+                {
+                  "fr": "sa normale"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+            }
+          ]
+        },
+        "misconception": "es2_parallel"
+      }
+    ]
+  }
+}
+```

@@ -1,0 +1,2535 @@
+B6-4
+
+Question 1 of 9 — dp3Q1 — 8 left.
+
+=== FILE: part.dp3Q1.json ===
+```json
+{
+  "id": "dp3Q1",
+  "goal": {
+    "fr": "Montrer que, pour tout réel m, P_m est un plan.",
+    "math": "(\\val{n1}+m)x+(\\val{n1}-m)y+mz-\\val{n2}=\\val{n0}"
+  },
+  "expected": "dp3rQ1",
+  "uses": [],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp3Q1-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+              }
+            ],
+            "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler.",
+            "math": "(\\val{n1}+m)x+(\\val{n1}-m)y+mz-\\val{n2}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mdp3Q1",
+          "blockId": "dp3Q1-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو المعاملات الثلاثة."
+                  }
+                ],
+                "simple": "On relève les trois coefficients."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                  }
+                ],
+                "simple": "On additionne les deux premiers coefficients."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                  }
+                ],
+                "simple": "On interprète la somme non nulle."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+                  }
+                ],
+                "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو المعاملات الثلاثة."
+                  }
+                ],
+                "simple": "On relève les trois coefficients."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                  }
+                ],
+                "simple": "On interprète la somme non nulle."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو المعاملات الثلاثة."
+                      }
+                    ],
+                    "simple": "On relève les trois coefficients."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                      }
+                    ],
+                    "simple": "On additionne les deux premiers coefficients."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقراو المعاملات الثلاثة."
+                    }
+                  ],
+                  "simple": "On relève les trois coefficients.",
+                  "math": "ax+by+cz+d=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                      }
+                    ],
+                    "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو المعاملات الثلاثة."
+                    }
+                  ],
+                  "simple": "On relève les trois coefficients."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العايلة"
+                    }
+                  ],
+                  "simple": "Famille de plans"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                      }
+                    ],
+                    "simple": "On additionne les deux premiers coefficients."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                      }
+                    ],
+                    "simple": "On interprète la somme non nulle."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                    }
+                  ],
+                  "simple": "On additionne les deux premiers coefficients.",
+                  "math": "a+b"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                      }
+                    ],
+                    "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                    }
+                  ],
+                  "simple": "On additionne les deux premiers coefficients."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                      }
+                    ],
+                    "simple": "On interprète la somme non nulle."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                    }
+                  ],
+                  "simple": "On interprète la somme non nulle.",
+                  "math": "a+b=\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                      }
+                    ],
+                    "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                    }
+                  ],
+                  "simple": "On interprète la somme non nulle."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+                  }
+                ],
+                "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المعاملات الثلاثة."
+                  }
+                ],
+                "simple": "On relève les trois coefficients."
+              }
+            },
+            "sentence": "Montrer que, pour tout réel m, P_m est un plan.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+                  }
+                ],
+                "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+                  }
+                ],
+                "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    2,
+                    0
+                  ]
+                },
+                {
+                  "id": "X",
+                  "at": [
+                    0,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  -1,
+                  -2
+                ],
+                "v": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "(1+m)+(1-m)",
+                  "goal": "2",
+                  "nameless": true,
+                  "label": "s",
+                  "free": [
+                    "m"
+                  ]
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقراو المعاملات الثلاثة."
+                    }
+                  ],
+                  "simple": "On relève les trois coefficients."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                    }
+                  ],
+                  "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                    }
+                  ],
+                  "simple": "On additionne les deux premiers coefficients."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقراو المعاملات الثلاثة."
+                  }
+                ],
+                "simple": "On relève les trois coefficients.",
+                "math": "ax+by+cz+d=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                    }
+                  ],
+                  "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                    }
+                  ],
+                  "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(\\val{n1}+m;\\val{n1}-m;m)"
+                  },
+                  "truth": "true",
+                  "copy": "(\\val{n1}+m;\\val{n1}-m;m)"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(\\val{n1}+m;\\val{n1}-m;-\\val{n2})"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n1}+m;\\val{n1}-m;-\\val{n2})",
+                  "misconceptionId": "dp3_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(\\val{n1}+m;\\val{n1}+m;m)"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n1}+m;\\val{n1}+m;m)",
+                  "misconceptionId": "dp3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                    }
+                  ],
+                  "simple": "On interprète la somme non nulle."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                    }
+                  ],
+                  "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                  }
+                ],
+                "simple": "On interprète la somme non nulle.",
+                "math": "a+b=\\val{n2}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                    }
+                  ],
+                  "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                    }
+                  ],
+                  "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "موش "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " كيف "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": " يساوي واحد."
+                      }
+                    ],
+                    "simple": "Ce n’est pas un plan pour m égal à un."
+                  },
+                  "truth": "false",
+                  "copy": "Ce n’est pas un plan pour m égal à un.",
+                  "misconceptionId": "dp3_all",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خلّي الحرف باش الحساب يشمل النقاط الكلّ."
+                      }
+                    ],
+                    "simple": "Conserve la lettre pour vérifier tous les points de la droite."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "ديما "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "C’est un plan pour tout réel m."
+                  },
+                  "truth": "true",
+                  "copy": "Ils ne peuvent donc pas être tous nuls. P_m est un plan pour tout réel m."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "يلزم "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": " موش صفر."
+                      }
+                    ],
+                    "simple": "Il faut exclure m nul."
+                  },
+                  "truth": "false",
+                  "copy": "Il faut exclure m nul.",
+                  "misconceptionId": "dp3_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On additionne les deux premiers coefficients.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour tout t, réduire \\val{n20}(\\val{n1} − t) + \\val{n20}t +\\val{n3} à un nombre."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "20*(1-t)+20*t+3",
+                      "goal": "23",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour tout t, réduire \\val{n33}(\\val{n1} − t) + \\val{n33}t -\\val{n2} à un nombre."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "33*(1-t)+33*t-2",
+                      "goal": "31",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو المعاملات الثلاثة."
+                    }
+                  ],
+                  "simple": "On relève les trois coefficients."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                    }
+                  ],
+                  "simple": "On additionne les deux premiers coefficients."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                    }
+                  ],
+                  "simple": "On interprète la somme non nulle."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "راقب الثابت ومعامل الحرف."
+                    }
+                  ],
+                  "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+                }
+              ],
+              "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو المعاملات الثلاثة."
+                  }
+                ],
+                "simple": "On relève les trois coefficients."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+                  }
+                ],
+                "simple": "On additionne les deux premiers coefficients."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو المجموع اللي ما ينعدمش."
+                  }
+                ],
+                "simple": "On interprète la somme non nulle."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "راقب الثابت ومعامل الحرف."
+                  }
+                ],
+                "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "Les coefficients de x, y et z sont \\val{n1} + m, \\val{n1} − m et m. La somme des deux premiers vaut toujours \\val{n2}.",
+      "Ils ne peuvent donc pas être tous nuls. P_m est un plan pour tout réel m."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "U",
+            "at": [
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "id": "V",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "U",
+              "V"
+            ],
+            "style": "thick"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp3Q1.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "(1+m)x+(1-m)y+mz-2=0"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+        }
+      ],
+      "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو المعاملات الثلاثة."
+          }
+        ],
+        "simple": "On relève les trois coefficients."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "العايلة"
+          }
+        ],
+        "simple": "Famille de plans"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نزيدو أوّل زوز معاملات لبعضهم."
+          }
+        ],
+        "simple": "On additionne les deux premiers coefficients."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفسّرو المجموع اللي ما ينعدمش."
+          }
+        ],
+        "simple": "On interprète la somme non nulle."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "راقب الثابت ومعامل الحرف."
+        }
+      ],
+      "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp3Q1.json ===
+```json
+{
+  "mdp3Q1.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+            }
+          ],
+          "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "F=x-6, G=y-7"
+        },
+        {
+          "math": "U(6;7;4)"
+        },
+        {
+          "math": "F(U)+kG(U)=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+          }
+        ],
+        "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "راقب الثابت ومعامل الحرف."
+          }
+        ],
+        "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+            }
+          ],
+          "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+        },
+        {
+          "math": "ax+by+cz+d=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "F=x-6, G=y-7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+              }
+            ],
+            "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F+kG=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "راقب الثابت ومعامل الحرف."
+              }
+            ],
+            "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نجرّب قيمة وحدة؟"
+            }
+          ],
+          "simple": "Peut-on essayer une seule valeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تجربة وحدة ما تثبتش النتيجة لكلّ العايلة."
+                }
+              ],
+              "simple": "Un essai ne suffit pas pour toute la famille."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "dp3_const"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp3_sign"
+      }
+    ]
+  },
+  "mdp3Q1.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+            }
+          ],
+          "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "F=x-6, G=y-7"
+        },
+        {
+          "math": "U(6;7;4)"
+        },
+        {
+          "math": "F(U)+kG(U)=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+          }
+        ],
+        "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "راقب الثابت ومعامل الحرف."
+          }
+        ],
+        "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+            }
+          ],
+          "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+        },
+        {
+          "math": "a+b"
+        }
+      ],
+      "fill": {
+        "template": "(1+m)+(1-m)={}",
+        "chips": [
+          "2"
+        ],
+        "answer": [
+          "2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "F=x-6, G=y-7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+              }
+            ],
+            "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F+kG=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "راقب الثابت ومعامل الحرف."
+              }
+            ],
+            "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نجرّب قيمة وحدة؟"
+            }
+          ],
+          "simple": "Peut-on essayer une seule valeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تجربة وحدة ما تثبتش النتيجة لكلّ العايلة."
+                }
+              ],
+              "simple": "Un essai ne suffit pas pour toute la famille."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "راقب الثابت ومعامل الحرف."
+                }
+              ],
+              "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q1.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+            }
+          ],
+          "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "F=x-6, G=y-7"
+        },
+        {
+          "math": "U(6;7;4)"
+        },
+        {
+          "math": "F(U)+kG(U)=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+          }
+        ],
+        "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "راقب الثابت ومعامل الحرف."
+          }
+        ],
+        "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+            }
+          ],
+          "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+        },
+        {
+          "math": "a+b=2"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "F=x-6, G=y-7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+              }
+            ],
+            "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F+kG=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "راقب الثابت ومعامل الحرف."
+              }
+            ],
+            "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نجرّب قيمة وحدة؟"
+            }
+          ],
+          "simple": "Peut-on essayer une seule valeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تجربة وحدة ما تثبتش النتيجة لكلّ العايلة."
+                }
+              ],
+              "simple": "Un essai ne suffit pas pour toute la famille."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp3_one"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجرّب الصفر برك؟"
+            }
+          ],
+          "simple": "Puis-je me limiter au paramètre nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خلّي الحرف باش الحساب يشمل النقاط الكلّ."
+                }
+              ],
+              "simple": "Conserve la lettre pour vérifier tous les points de la droite."
+            }
+          ]
+        },
+        "misconception": "dp3_all"
+      }
+    ]
+  }
+}
+```

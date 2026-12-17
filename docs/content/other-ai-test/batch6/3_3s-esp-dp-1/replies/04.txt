@@ -1,0 +1,4215 @@
+B6-3
+
+Question 2 of 6 — dp1Q1b — 4 left.
+
+=== FILE: part.dp1Q1b.json ===
+```json
+{
+  "id": "dp1Q1b",
+  "goal": {
+    "fr": "Les points C(\\val{n5}, \\val{n5}, −\\val{n6}) et D(\\val{n0}, −\\val{n5}, \\val{n3}) appartiennent-ils à la droite (AB) ?",
+    "math": "x=\\val{n2}+t, y=-\\val{n1}+\\val{n2}t, z=-\\val{n2}t"
+  },
+  "expected": "dp1rQ1b",
+  "uses": [
+    "dp1rQ1a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp1Q1b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+              }
+            ],
+            "simple": "On teste chaque point dans les trois lignes.",
+            "math": "x=\\val{n2}+t, y=-\\val{n1}+\\val{n2}t, z=-\\val{n2}t"
+          }
+        },
+        {
+          "id": "mdp1Q1b",
+          "blockId": "dp1Q1b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نخرجو الحرف من السطر الأوّل."
+                  }
+                ],
+                "simple": "On isole le paramètre par l’abscisse."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في آخر إحداثية متاع "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On contrôle la cote prévue pour D."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو نتيجة التعويض."
+                  }
+                ],
+                "simple": "On interprète le test d’appartenance."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+                  }
+                ],
+                "simple": "On teste chaque point dans les trois lignes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "باش "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " تكون على "
+                  },
+                  {
+                    "fr": "la droite"
+                  },
+                  {
+                    "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                  }
+                ],
+                "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نخرجو الحرف من السطر الأوّل."
+                  }
+                ],
+                "simple": "On isole le paramètre par l’abscisse."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو نتيجة التعويض."
+                  }
+                ],
+                "simple": "On interprète le test d’appartenance."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نخرجو الحرف من السطر الأوّل."
+                      }
+                    ],
+                    "simple": "On isole le paramètre par l’abscisse."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "باش "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " تكون على "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نخرجو الحرف من السطر الأوّل."
+                    }
+                  ],
+                  "simple": "On isole le paramètre par l’abscisse.",
+                  "math": "x=\\val{n2}+t"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "باش "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " تكون على "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض في السطر الأوّل وبعد ثبّت في الزوز الباقين بنفس العدد."
+                      }
+                    ],
+                    "simple": "Remplace dans la première équation puis vérifie les deux autres avec le réel obtenu."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نخرجو الحرف من السطر الأوّل."
+                    }
+                  ],
+                  "simple": "On isole le paramètre par l’abscisse."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العدد"
+                    }
+                  ],
+                  "simple": "Paramètre"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                      }
+                    ],
+                    "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t.",
+                  "math": "C(\\val{n5};\\val{n5};-\\val{n6}), \\val{n2}+t=\\val{n5}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                      }
+                    ],
+                    "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حطّ أوّل "
+                      },
+                      {
+                        "fr": "coordonnée"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " في بلاصة الحرف واطرح البداية."
+                      }
+                    ],
+                    "simple": "Remplace la première coordonnée par celle du point et retranche la valeur de départ."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                      }
+                    ],
+                    "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في آخر إحداثية متاع "
+                      },
+                      {
+                        "fr": "D"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On contrôle la cote prévue pour D."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t.",
+                  "math": "D(\\val{n0};-\\val{n5};\\val{n3}), \\val{n2}+t=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                      }
+                    ],
+                    "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حطّ أوّل "
+                      },
+                      {
+                        "fr": "coordonnée"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " في بلاصة الحرف واطرح البداية."
+                      }
+                    ],
+                    "simple": "Remplace la première coordonnée par celle du point et retranche la valeur de départ."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_coords3",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثالث"
+                    }
+                  ],
+                  "simple": "Troisième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في آخر إحداثية متاع "
+                      },
+                      {
+                        "fr": "D"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On contrôle la cote prévue pour D."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "باش "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " تكون على "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو نتيجة التعويض."
+                      }
+                    ],
+                    "simple": "On interprète le test d’appartenance."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في آخر إحداثية متاع "
+                    },
+                    {
+                      "fr": "D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On contrôle la cote prévue pour D.",
+                  "math": "z=-\\val{n2}t, t=-\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "باش "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " تكون على "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض في السطر الأوّل وبعد ثبّت في الزوز الباقين بنفس العدد."
+                      }
+                    ],
+                    "simple": "Remplace dans la première équation puis vérifie les deux autres avec le réel obtenu."
+                  }
+                ],
+                "key": "coords3",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في آخر إحداثية متاع "
+                    },
+                    {
+                      "fr": "D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On contrôle la cote prévue pour D."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو نتيجة التعويض."
+                      }
+                    ],
+                    "simple": "On interprète le test d’appartenance."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقراو نتيجة التعويض."
+                    }
+                  ],
+                  "simple": "On interprète le test d’appartenance.",
+                  "math": "C(\\val{n5};\\val{n5};-\\val{n6}), D(\\val{n0};-\\val{n5};\\val{n3})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                      }
+                    ],
+                    "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو نتيجة التعويض."
+                    }
+                  ],
+                  "simple": "On interprète le test d’appartenance."
+                },
+                "needs": [
+                  "c_coords3"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+                  }
+                ],
+                "simple": "On teste chaque point dans les trois lignes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نخرجو الحرف من السطر الأوّل."
+                  }
+                ],
+                "simple": "On isole le paramètre par l’abscisse."
+              }
+            },
+            "sentence": "Les points C(\\val{n5}, \\val{n5}, −\\val{n6}) et D(\\val{n0}, −\\val{n5}, \\val{n3}) appartiennent-ils à la droite (AB) ?",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "appartiennent-ils",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+                  }
+                ],
+                "simple": "On teste chaque point dans les trois lignes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "appartiennent-ils"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « appartiennent-ils »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+                  }
+                ],
+                "simple": "On teste chaque point dans les trois lignes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    2,
+                    -1,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    3,
+                    1,
+                    -2
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    5,
+                    5,
+                    -6
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    -5,
+                    3
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  2,
+                  -2
+                ],
+                "v": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "t",
+                  "goal": "3",
+                  "known": {
+                    "t": "3"
+                  }
+                },
+                {
+                  "ref": "t",
+                  "goal": "-2",
+                  "known": {
+                    "t": "-2"
+                  }
+                },
+                {
+                  "ref": "-2*(-2)",
+                  "goal": "4",
+                  "nameless": true,
+                  "label": "z"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "A, B, C alignés",
+                  "truth": "true"
+                },
+                {
+                  "text": "A, B, D alignés",
+                  "truth": "false"
+                },
+                {
+                  "text": "B, C, D alignés",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2",
+            "c_coords3"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نخرجو الحرف من السطر الأوّل."
+                    }
+                  ],
+                  "simple": "On isole le paramètre par l’abscisse."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "باش "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " تكون على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                    }
+                  ],
+                  "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نخرجو الحرف من السطر الأوّل."
+                  }
+                ],
+                "simple": "On isole le paramètre par l’abscisse.",
+                "math": "x=\\val{n2}+t"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "باش "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " تكون على "
+                    },
+                    {
+                      "fr": "la droite"
+                    },
+                    {
+                      "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                    }
+                  ],
+                  "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض في السطر الأوّل وبعد ثبّت في الزوز الباقين بنفس العدد."
+                    }
+                  ],
+                  "simple": "Remplace dans la première équation puis vérifie les deux autres avec le réel obtenu."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "t=x+\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "t=x+\\val{n2}",
+                  "misconceptionId": "dp1_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "t=\\val{n2}-x"
+                  },
+                  "truth": "false",
+                  "copy": "t=\\val{n2}-x",
+                  "misconceptionId": "dp1_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "t=x-\\val{n2}"
+                  },
+                  "truth": "true",
+                  "copy": "t=x-\\val{n2}"
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقراو نتيجة التعويض."
+                    }
+                  ],
+                  "simple": "On interprète le test d’appartenance."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يخلّي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقراو نتيجة التعويض."
+                  }
+                ],
+                "simple": "On interprète le test d’appartenance.",
+                "math": "C(\\val{n5};\\val{n5};-\\val{n6}), D(\\val{n0};-\\val{n5};\\val{n3})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يخلّي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                    }
+                  ],
+                  "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الزوز ينتميو."
+                      }
+                    ],
+                    "simple": "Les deux points appartiennent à (AB)."
+                  },
+                  "truth": "false",
+                  "copy": "Les deux points appartiennent à (AB).",
+                  "misconceptionId": "dp1_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "C"
+                      },
+                      {
+                        "ar": " برك ينتمي."
+                      }
+                    ],
+                    "simple": "Seul C appartient à (AB)."
+                  },
+                  "truth": "true",
+                  "copy": "Pour D, t = −\\val{n2} donne y = −\\val{n5} mais z = \\val{n4} au lieu de \\val{n3}. D est hors de (AB)."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "D"
+                      },
+                      {
+                        "ar": " برك ينتمي."
+                      }
+                    ],
+                    "simple": "Seul D appartient à (AB)."
+                  },
+                  "truth": "false",
+                  "copy": "Seul D appartient à (AB).",
+                  "misconceptionId": "dp1_test",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+                      }
+                    ],
+                    "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On détermine t.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On détermine t.",
+              "math": "\\his{coords2}"
+            },
+            {
+              "id": "k3",
+              "fr": "On contrôle la cote prévue pour D.",
+              "math": "\\his{coords3}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n2};\\val{n1}) appartienne au plan x + y − z = \\val{n21}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "20",
+                      "known": {
+                        "t": "20"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n3};\\val{n1}) appartienne au plan x + y − z = -\\val{n31}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "-33",
+                      "known": {
+                        "t": "-33"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نخرجو الحرف من السطر الأوّل."
+                    }
+                  ],
+                  "simple": "On isole le paramètre par l’abscisse."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في آخر إحداثية متاع "
+                    },
+                    {
+                      "fr": "D"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On contrôle la cote prévue pour D."
+                }
+              },
+              {
+                "id": "r4",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو نتيجة التعويض."
+                    }
+                  ],
+                  "simple": "On interprète le test d’appartenance."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "تثبّت اللي خذيت معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " المطلوب."
+                    }
+                  ],
+                  "simple": "Vérifie que tu as utilisé le bon plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نطرح الوصول من البداية."
+                    }
+                  ],
+                  "simple": "On soustrait les coordonnées de l’arrivée de celles du départ."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+                }
+              ],
+              "simple": "On teste chaque point dans les trois lignes."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نخرجو الحرف من السطر الأوّل."
+                  }
+                ],
+                "simple": "On isole le paramètre par l’abscisse."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في آخر إحداثية متاع "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On contrôle la cote prévue pour D."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو نتيجة التعويض."
+                  }
+                ],
+                "simple": "On interprète le test d’appartenance."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "تثبّت اللي خذيت معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " المطلوب."
+                  }
+                ],
+                "simple": "Vérifie que tu as utilisé le bon plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "coords3",
+      "conclude"
+    ],
+    "modelFr": [
+      "Pour C, t = \\val{n3} donne y = \\val{n5} et z = −\\val{n6}. Donc C est sur (AB).",
+      "Pour D, t = −\\val{n2} donne y = −\\val{n5} mais z = \\val{n4} au lieu de \\val{n3}. D est hors de (AB)."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              2,
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              3,
+              1,
+              -2
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              5,
+              5,
+              -6
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              0,
+              -5,
+              3
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "D"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "C",
+              "D"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp1Q1b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "x=2+t, y=-1+2t, z=-2t"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نعدّيو من "
+          },
+          {
+            "fr": "A"
+          },
+          {
+            "ar": " في اتجاه "
+          },
+          {
+            "fr": "AB"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On part de A dans la direction de AB.",
+        "math": "A(2;-1;0), B(3;1;-2)"
+      },
+      "carried": {
+        "from": "dp1Q1a",
+        "node": "line"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+        }
+      ],
+      "simple": "On teste chaque point dans les trois lignes."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نخرجو الحرف من السطر الأوّل."
+          }
+        ],
+        "simple": "On isole le paramètre par l’abscisse."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "العدد"
+          }
+        ],
+        "simple": "Paramètre"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine t."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine t."
+      }
+    },
+    {
+      "card": "c_coords3",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثالث"
+          }
+        ],
+        "simple": "Troisième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في آخر إحداثية متاع "
+          },
+          {
+            "fr": "D"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On contrôle la cote prévue pour D."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو نتيجة التعويض."
+          }
+        ],
+        "simple": "On interprète le test d’appartenance."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "تثبّت اللي خذيت معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " المطلوب."
+        }
+      ],
+      "simple": "Vérifie que tu as utilisé le bon plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp1Q1b.json ===
+```json
+{
+  "mdp1Q1b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "باش "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " تكون على "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+            }
+          ],
+          "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو أربعة في الأسطر الثلاثة."
+            }
+          ],
+          "simple": "Essayons quatre dans les trois équations."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=9-k, z=3k"
+        },
+        {
+          "math": "7+4=11"
+        },
+        {
+          "math": "9-4=5"
+        },
+        {
+          "math": "3\\times 4=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "باش "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " تكون على "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+          }
+        ],
+        "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+          }
+        ],
+        "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض في السطر الأوّل وبعد ثبّت في الزوز الباقين بنفس العدد."
+            }
+          ],
+          "simple": "Remplace dans la première équation puis vérifie les deux autres avec le réel obtenu."
+        },
+        {
+          "math": "x=2+t"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+4=11"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "باش "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " تكون على "
+              },
+              {
+                "fr": "la droite"
+              },
+              {
+                "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+              }
+            ],
+            "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "M=(a+ku;b+kv;c+kw)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "باش "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " تكون على "
+                  },
+                  {
+                    "fr": "la droite"
+                  },
+                  {
+                    "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                  }
+                ],
+                "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+              }
+            ],
+            "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي سطر واحد؟"
+            }
+          ],
+          "simple": "Une seule coordonnée suffit-elle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، سطر واحد ينجم يعطينا العدد، والباقي يثبّت في "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une équation peut fixer le paramètre. Les autres contrôlent le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp1_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "dp1_reverse"
+      }
+    ]
+  },
+  "mdp1Q1b.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+            }
+          ],
+          "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "البداية سبعة ووصلنا لستّاش بخطوة وحدة في كلّ مرّة."
+            }
+          ],
+          "simple": "On part de sept et on arrive à seize par pas d’une unité."
+        }
+      ],
+      "lines": [
+        {
+          "math": "16=7+k"
+        },
+        {
+          "math": "k=16-7=9"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+          }
+        ],
+        "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع العدد في السطر الأوّل وثبّت."
+          }
+        ],
+        "simple": "Réinjecte le paramètre obtenu dans la première équation."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حطّ أوّل "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في بلاصة الحرف واطرح البداية."
+            }
+          ],
+          "simple": "Remplace la première coordonnée par celle du point et retranche la valeur de départ."
+        },
+        {
+          "math": "C(5;5;-6), 2+t=5"
+        }
+      ],
+      "fill": {
+        "template": "t={}",
+        "chips": [
+          "3"
+        ],
+        "answer": [
+          "3"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "14-7=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+              }
+            ],
+            "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "k=x-x_U",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                  }
+                ],
+                "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع العدد في السطر الأوّل وثبّت."
+              }
+            ],
+            "simple": "Réinjecte le paramètre obtenu dans la première équation."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش الطرح وحدو يكفي؟"
+            }
+          ],
+          "simple": "Quand la soustraction suffit-elle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي أوّل "
+                },
+                {
+                  "fr": "composante"
+                },
+                {
+                  "ar": " متاع الاتجاه تساوي واحد."
+                }
+              ],
+              "simple": "Quand la première composante de la direction vaut un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع العدد في السطر الأوّل وثبّت."
+                }
+              ],
+              "simple": "Réinjecte le paramètre obtenu dans la première équation."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp1Q1b.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+            }
+          ],
+          "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "البداية سبعة ووصلنا لستّاش بخطوة وحدة في كلّ مرّة."
+            }
+          ],
+          "simple": "On part de sept et on arrive à seize par pas d’une unité."
+        }
+      ],
+      "lines": [
+        {
+          "math": "16=7+k"
+        },
+        {
+          "math": "k=16-7=9"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+          }
+        ],
+        "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع العدد في السطر الأوّل وثبّت."
+          }
+        ],
+        "simple": "Réinjecte le paramètre obtenu dans la première équation."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حطّ أوّل "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في بلاصة الحرف واطرح البداية."
+            }
+          ],
+          "simple": "Remplace la première coordonnée par celle du point et retranche la valeur de départ."
+        },
+        {
+          "math": "D(0;-5;3), 2+t=0"
+        }
+      ],
+      "fill": {
+        "template": "t={}",
+        "chips": [
+          "-2"
+        ],
+        "answer": [
+          "-2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "14-7=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+              }
+            ],
+            "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "k=x-x_U",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نرجعو من البلاصة اللي وصلنالها للبداية بالطرح."
+                  }
+                ],
+                "simple": "La différence entre la coordonnée finale et la coordonnée initiale donne le déplacement."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع العدد في السطر الأوّل وثبّت."
+              }
+            ],
+            "simple": "Réinjecte le paramètre obtenu dans la première équation."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش الطرح وحدو يكفي؟"
+            }
+          ],
+          "simple": "Quand la soustraction suffit-elle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي أوّل "
+                },
+                {
+                  "fr": "composante"
+                },
+                {
+                  "ar": " متاع الاتجاه تساوي واحد."
+                }
+              ],
+              "simple": "Quand la première composante de la direction vaut un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع العدد في السطر الأوّل وثبّت."
+                }
+              ],
+              "simple": "Réinjecte le paramètre obtenu dans la première équation."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp1Q1b.c_coords3": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "باش "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " تكون على "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+            }
+          ],
+          "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو أربعة في الأسطر الثلاثة."
+            }
+          ],
+          "simple": "Essayons quatre dans les trois équations."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=9-k, z=3k"
+        },
+        {
+          "math": "7+4=11"
+        },
+        {
+          "math": "9-4=5"
+        },
+        {
+          "math": "3\\times 4=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "باش "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " تكون على "
+          },
+          {
+            "fr": "la droite"
+          },
+          {
+            "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+          }
+        ],
+        "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+          }
+        ],
+        "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض في السطر الأوّل وبعد ثبّت في الزوز الباقين بنفس العدد."
+            }
+          ],
+          "simple": "Remplace dans la première équation puis vérifie les deux autres avec le réel obtenu."
+        },
+        {
+          "math": "z=-2t, t=-2"
+        }
+      ],
+      "fill": {
+        "template": "-2*(-2)={}",
+        "chips": [
+          "4"
+        ],
+        "answer": [
+          "4"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+4=11"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "باش "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " تكون على "
+              },
+              {
+                "fr": "la droite"
+              },
+              {
+                "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+              }
+            ],
+            "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "M=(a+ku;b+kv;c+kw)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "باش "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " تكون على "
+                  },
+                  {
+                    "fr": "la droite"
+                  },
+                  {
+                    "ar": " يلزم الأسطر الثلاثة يصحّو مع بعضهم."
+                  }
+                ],
+                "simple": "Pour appartenir à la droite, le point doit vérifier les trois équations simultanément."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+              }
+            ],
+            "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي سطر واحد؟"
+            }
+          ],
+          "simple": "Une seule coordonnée suffit-elle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، سطر واحد ينجم يعطينا العدد، والباقي يثبّت في "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une équation peut fixer le paramètre. Les autres contrôlent le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+                }
+              ],
+              "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp1Q1b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يخلّي الطرف الأيسر يوفى."
+            }
+          ],
+          "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة في معادلة أخرى."
+            }
+          ],
+          "simple": "Testons un autre point dans une équation cartésienne."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(8;4;7)"
+        },
+        {
+          "math": "x+y-z+6=0"
+        },
+        {
+          "math": "8+4-7+6=11"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " اللي في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يخلّي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي خذيت معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " المطلوب."
+          }
+        ],
+        "simple": "Vérifie que tu as utilisé le bon plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+            }
+          ],
+          "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+        },
+        {
+          "math": "C(5;5;-6), D(0;-5;3)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8+4-7=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " اللي في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يخلّي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F(T)=ax_T+by_T+cz_T+d",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يخلّي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي خذيت معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " المطلوب."
+              }
+            ],
+            "simple": "Vérifie que tu as utilisé le bon plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كي نلقى عدد سالب، "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Un résultat négatif indique-t-il que le point est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، كان الصفر يحقّق "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Seul zéro vérifie cette équation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نعرف اللي نقطة في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Comment reconnaître un point du plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض إحداثياتها. الطرف الأيسر يلزم يوفى."
+                }
+              ],
+              "simple": "Après substitution le premier membre de l’équation réduite à zéro doit s’annuler."
+            }
+          ]
+        },
+        "misconception": "dp1_test"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp1_one"
+      }
+    ]
+  }
+}
+```

@@ -17,7 +17,7 @@
  * Nothing here judges a line: the line judges do, on the text put in.
  */
 import type { Node } from '../engine/expression';
-import { toString } from '../engine/expression';
+import { evaluateReal, parseExpression, toString } from '../engine/expression';
 import { EngineError } from '../engine/rational';
 import type { Interval } from '../engine/relation';
 import {
@@ -30,7 +30,12 @@ import {
 import type { ExprSpec, ExprVerdict } from './exprLine';
 import type { LineLetter } from './lineLetters';
 
-export type TermMode = 'free' | 'terms';
+/**
+ * «free»: uₙ is x on an interval (a recurrence); «terms»: each term a
+ * placeholder valued on a grid of n; «real» (pack E2, E2.3): a sequence given
+ * in n, with n read as a real x ≥ the start (claims «0 < Vₙ ≤ 1/2»).
+ */
+export type TermMode = 'free' | 'terms' | 'real';
 
 /** How a step's terms are read: plain data, kept on the step's spec. */
 export interface TermSpec {
@@ -56,6 +61,8 @@ export interface TermSpec {
    * on a number or a fraction of whole numbers, not on (7/4 + 4)/(7/4 + 1).
    */
   simple?: boolean;
+  /** «real»: his bare n is read as x. */
+  nAsX?: boolean;
 }
 
 /** The placeholders of «terms» (no A, C: counting notation; no E, I, O, P, S). */
@@ -100,11 +107,19 @@ function closing(text: string, open: number): number {
  * Each term of a text as it reads (in brackets); null when a term is not one
  * the step can read (u(k), u(n+5), a name of no sequence of the step).
  */
-export function expandTerms(text: string, spec: Pick<TermSpec, 'names' | 'map'>): string | null {
+export function expandTerms(
+  text: string,
+  spec: Pick<TermSpec, 'names' | 'map'> & { nAsX?: boolean },
+): string | null {
   let out = '';
   let i = 0;
   while (i < text.length) {
     const c = text[i]!;
+    if (spec.nAsX === true && c === 'n' && !isLetter(text[i - 1]) && !isLetter(text[i + 1])) {
+      out += 'x';
+      i++;
+      continue;
+    }
     if (spec.names.includes(c) && text[i + 1] === '(' && !isLetter(text[i - 1])) {
       const close = closing(text, i + 1);
       if (close < 0) {
@@ -159,6 +174,37 @@ const nNode = (c: number): Node =>
       };
 
 const X: Node = { type: 'var', name: 'x' };
+
+/** x + c: the index n + c of «real», n read as x. */
+const xNode = (c: number): Node => substitute(nNode(c), { n: X });
+
+/**
+ * The AST of a term uₙ₊꜀ in «real» reading (pack E2): a formula in n with n
+ * as x; a sum through the closed form content gave; null otherwise.
+ */
+function realAst(
+  sys: SequenceSystem,
+  name: string,
+  c: number,
+  closed: Readonly<Record<string, Node>>,
+): Node | null {
+  const d = sys.defs[name];
+  if (!d) {
+    return null;
+  }
+  switch (d.kind) {
+    case 'explicit':
+      return substitute(d.expr, { n: xNode(c) });
+    case 'of': {
+      const b = realAst(sys, d.base, c, closed);
+      return b && substitute(d.g, { x: b, n: xNode(c) });
+    }
+    case 'sum':
+      return closed[name] ? substitute(closed[name], { n: xNode(c) }) : null;
+    default:
+      return null;
+  }
+}
 
 /**
  * The AST of a term uₙ₊꜀ in «free» reading, x standing for the free base's
@@ -264,8 +310,18 @@ export interface TermReadingArgs {
   on?: Interval;
   /** «terms»: the grid of n (default the start, 9 values). */
   grid?: readonly [number, number];
+  /**
+   * «real»: the closed form in n of each sum the step writes (`{ "S":
+   * "3/2-(1/2)(1/3)^n" }`), confirmed by the engine on n = start … 60.
+   */
+  closed?: Readonly<Record<string, string>>;
   tiles?: readonly string[];
   finals?: readonly (readonly string[])[];
+  /**
+   * Pack E2 (E2.2): «terms» lines written in k («UₖUₖ₊₁ = …», the general
+   * term of a sum over k): U(k), U(k+1) read as U(n), U(n+1), and k as n.
+   */
+  index?: 'k';
 }
 
 /** A step's reading of its terms (the `terms` of its spec). */
@@ -277,7 +333,49 @@ export function termReading(a: TermReadingArgs): TermSpec {
     }
   }
   const map: Record<string, string> = fixedTerms(sys, names);
-  const tiles = a.tiles ?? names.flatMap(n => [termKey(n, 'n'), termKey(n, 'n+1')]);
+  const ix = a.index === 'k' ? 'k' : 'n';
+  const tiles = a.tiles ?? names.flatMap(n => [termKey(n, ix), termKey(n, `${ix}+1`)]);
+  if (a.index === 'k' && mode !== 'terms') {
+    throw new EngineError('a line in k is a «terms» line');
+  }
+  if (mode === 'real') {
+    const start = Math.max(...names.map(n => startOf(sys, n)));
+    const closed: Record<string, Node> = {};
+    for (const [name, text] of Object.entries(a.closed ?? {})) {
+      const p = parseExpression(text, { variables: ['n'] });
+      if (!p.ok || sys.defs[name]?.kind !== 'sum') {
+        throw new EngineError(`closed: ${name} = ${text} is not the closed form of a sum`);
+      }
+      for (let n = startOf(sys, name); n <= 60; n++) {
+        const want = termValue(sys, name, n);
+        const got = evaluateReal(p.ast, { n });
+        if (!(Math.abs(got - want) <= 1e-9 * Math.max(1, Math.abs(want)))) {
+          throw new EngineError(`closed: ${name}(${n}) is ${want}, not ${got}`);
+        }
+      }
+      closed[name] = p.ast;
+    }
+    for (const name of names) {
+      for (const c of OFFSETS) {
+        const ast = realAst(sys, name, c, closed);
+        if (ast) {
+          map[termKey(name, offsetIndex(c))] = toString(ast);
+        }
+      }
+      if (map[termKey(name, 'n')] === undefined) {
+        throw new EngineError(`${name} has no reading in n (a recurrence, or a sum with no closed form)`);
+      }
+    }
+    return {
+      mode,
+      names,
+      map,
+      vars: [{ name: 'x', on: { from: start, to: start + 40, fromOpen: false, toOpen: false } }],
+      nAsX: true,
+      tiles: tiles.filter(t => map[t] !== undefined),
+      ...(a.finals && { finals: a.finals }),
+    };
+  }
   if (mode === 'free') {
     const base = freeBase(sys, a.base);
     let withN = false;
@@ -291,9 +389,14 @@ export function termReading(a: TermReadingArgs): TermSpec {
       }
     }
     const on = a.on ?? hullOf(sys, base);
+    // Pack E2 (E2.6): the free letters of the definitions (c), sampled on ℝ.
+    const params = [
+      ...new Set(names.flatMap(n => (sys.defs[n]?.kind === 'of' ? (sys.defs[n] as { params?: readonly string[] }).params ?? [] : []))),
+    ];
     const vars: LineLetter[] = [
       { name: 'x', on },
       ...(withN ? [{ name: 'n', whole: { min: startOf(sys, base), max: startOf(sys, base) + 12 } }] : []),
+      ...params.map(p => ({ name: p })),
     ];
     return { mode, names, map, vars, tiles: tiles.filter(t => map[t] !== undefined), ...(a.finals && { finals: a.finals }) };
   }
@@ -309,13 +412,16 @@ export function termReading(a: TermReadingArgs): TermSpec {
       const key = termKey(name, offsetIndex(c));
       holders.push({ key, letter, name, c });
       map[key] = letter;
+      if (a.index === 'k') {
+        map[termKey(name, offsetIndex(c).replace('n', 'k'))] = letter;
+      }
     }
   }
   const from = a.grid?.[0] ?? Math.max(...names.map(n => startOf(a.sys, n)));
   const to = a.grid?.[1] ?? from + 8;
   const cases: Record<string, number>[] = [];
   for (let n = from; n <= to; n++) {
-    const c: Record<string, number> = { n };
+    const c: Record<string, number> = a.index === 'k' ? { n, k: n } : { n };
     for (const h of holders) {
       const k = n + h.c;
       c[h.letter] = k < startOf(sys, h.name) ? NaN : termValue(sys, h.name, k);

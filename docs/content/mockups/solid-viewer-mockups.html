@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolidViewer: mockups (pack I, space)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 16px; margin: 26px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1200px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 92px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 2px; font-size: 15px; line-height: 1.5; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.6; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 17px; text-align: center; padding: 2px 0 6px; }
+  .tutor .math { font-size: 15px; padding: 4px 0 0; }
+  .strip { margin: 4px 16px 4px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; padding: 6px 0 4px; touch-action: none; user-select: none; }
+  .strip svg { display: block; margin: 0 auto; cursor: grab; }
+  .strip .tag { display: block; text-align: right; padding: 0 10px; font-size: 11px; color: #777; }
+  .strip .views { display: flex; gap: 6px; justify-content: center; padding: 2px 8px 4px; }
+  .vbtn { font-size: 12px; padding: 5px 9px; border-radius: 8px; border: 1px solid #2f5ea8; color: #2f5ea8; background: #fff; cursor: pointer; }
+  .vbtn.on { background: #2f5ea8; color: #fff; }
+  .hint { text-align: center; font-size: 11.5px; color: #777; padding: 0 0 4px; }
+  .legend { margin: 0 16px 4px; font-size: 12px; color: #555; direction: ltr; line-height: 1.6; }
+  .sw { display: inline-block; width: 16px; height: 0; border-top: 3px solid #2e8b47; vertical-align: middle; margin-right: 3px; }
+  .sw.d { border-top: 2px dashed #555; }
+  .sw.b { border-top: 3px solid #2f5ea8; }
+  .sw.o { border-top: 3px solid #b45309; }
+  .step { margin: 6px 16px; padding: 8px 10px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; font-size: 13px; }
+  .step .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; }
+  .step .line { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 17px; padding: 6px 0 0; }
+  .step.ok { border-color: #2e8b47; }
+  .step.now { border: 2px solid #2f5ea8; }
+  .mark { font-style: normal; font-family: -apple-system, system-ui, sans-serif; font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+  .mark.ok { color: #1f6b33; }
+  .fb { margin: 0 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.info { background: #e8eef8; color: #24467e; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .pad { margin: 6px 12px 4px; padding: 8px; background: #e9e7df; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+  .key { min-width: 30px; padding: 7px 6px; text-align: center; background: #fff; border-radius: 7px; font-size: 15px; font-family: "Times New Roman", serif; box-shadow: 0 1px 0 #bbb; }
+  .key.op { background: #f6f4ee; }
+  .key.hot { background: #2f5ea8; color: #fff; font-weight: 700; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .card { margin: 4px 16px; padding: 8px 10px; border: 1.5px solid #d0cbbd; border-radius: 10px; background: #fff; font-size: 13.5px; line-height: 1.45; }
+  .card.pick { border: 2px solid #2e8b47; background: #f3faf4; }
+  .card .k { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; }
+  /* the arrow over a vector's name */
+  .v { position: relative; display: inline-block; padding-top: 7px; line-height: 1; font-style: italic; }
+  .v::before { content: ""; position: absolute; left: 1px; right: 3px; top: 2px; border-top: 1.3px solid currentColor; }
+  .v::after { content: ""; position: absolute; right: -1px; top: -1px; border: 3.5px solid transparent; border-left: 6px solid currentColor; border-right: 0; }
+  .colv { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; padding: 0 7px; margin: 0 2px; border-left: 1.4px solid #1d2433; border-right: 1.4px solid #1d2433; border-radius: 9px; font-size: 14px; line-height: 1.2; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1200px; margin-top: 8px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1200px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+  .qs { max-width: 1200px; background: #fff; border: 1px solid #d8d4c8; border-radius: 12px; padding: 10px 16px; font-size: 14px; line-height: 1.55; margin-top: 14px; }
+</style>
+</head>
+<body>
+<h1>SolidViewer: how a student sees and turns a solid (pack I, space)</h1>
+<p class="lead">Nothing here is built; you choose first (<code>docs/content/PACK_I_PLAN.md</code>, questions 1 and 2). The viewer is the pinned strip you chose for the plane figures (pack G, choice A), drawn with the same SVG tool: no 3-D library. <b>Try it: drag a solid sideways or up and down with the mouse.</b> In version A it turns by steps of 15° (only a whole step redraws) and tilts between three heights; «Comme sur la feuille» puts back the textbook's view (perspective cavalière). The engine judges every line; the viewer only draws. Derja is <code>reviewed: false</code>; maths stays in French, left to right, on its own line.</p>
+
+<h3>Version A «Papier, puis tourner par crans» (recommended), on the three slices' pilots</h3>
+<div class="row">
+
+  <!-- I1: 3s-esp-vec-1 1a -->
+  <div class="opt">
+    <h2>I1 · 3s-esp-vec-1, Q1a: Chasles in the cube</h2>
+    <p class="why">After «Vérifier», his line is drawn on the cube, head to tail: <span class="v">AB</span>, then <span class="v">BC</span>, then <span class="v">CG</span>, which land on G. He sees that the sum is <span class="v">AG</span>. Turn the cube: the path stays glued to the edges.</p>
+    <div class="phone">
+      <div class="top"><span>3ème · Vecteurs de l'espace</span><span>Q1 a</span></div>
+      <div class="q">ABCDEFGH est un cube. Vrai ou faux : <span class="v">AB</span> + <span class="v">AD</span> + <span class="v">AE</span> = <span class="v">AG</span> ?</div>
+      <div class="strip" data-scene="cube1"><span class="tag">figure · tap = lettre</span><svg width="340" height="230"></svg>
+        <div class="views"><span class="vbtn" data-act="paper">Comme sur la feuille</span></div>
+        <div class="hint">glisser le doigt pour tourner</div></div>
+      <div class="legend"><span class="sw"></span>ta ligne, flèche après flèche &nbsp; <span class="sw b"></span><span class="ltr"><span class="v">AG</span></span> &nbsp; <span class="sw d"></span>arête cachée</div>
+      <div class="step ok"><div class="lbl"><span>Ta ligne</span><span class="mark ok">✓ juste</span></div>
+        <div class="line"><span class="v">AG</span> = <span class="v">AB</span> + <span class="v">BC</span> + <span class="v">CG</span> = <span class="v">AB</span> + <span class="v">AD</span> + <span class="v">AE</span></div></div>
+      <div class="tutor">صحيح: كل سهم يبدا وين يوفى اللي قبلو.<small>Juste : chaque flèche part là où la précédente s'arrête. (reviewed: false)</small></div>
+      <div class="card pick"><div class="k">Ta réponse</div>Vrai</div>
+      <div class="pad"><span class="key hot">→</span><span class="key">A</span><span class="key">B</span><span class="key">C</span><span class="key">D</span><span class="key">E</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key op">+</span><span class="key op">−</span><span class="key op">=</span><span class="key op">→0</span></div>
+      <div class="bar"><span class="btn">Aide</span><span class="btn main">Suivant</span></div>
+    </div>
+  </div>
+
+  <!-- I1: 3s-esp-vec-1 Q2: coordinates as a staircase -->
+  <div class="opt">
+    <h2>I1 · 3s-esp-vec-1, Q2: coordinates in (A, →AB, →AD, →AE)</h2>
+    <p class="why">The coordinates of a point he typed are drawn as a staircase along the three edges of the repère: +1 along <span class="v">AB</span>, +1 along <span class="v">AD</span>, +1 along <span class="v">AE</span>. A wrong O(1 ; 1 ; 1) would stop at G, not at the centre, and the note says so. The viewer never shows a coordinate the question asks.</p>
+    <div class="phone">
+      <div class="top"><span>3ème · Vecteurs de l'espace</span><span>Q2</span></div>
+      <div class="q">Dans le repère (A, <span class="v">AB</span>, <span class="v">AD</span>, <span class="v">AE</span>), donner les coordonnées de G et de O, milieu de [AG].</div>
+      <div class="strip" data-scene="cube2"><span class="tag">figure · tap = lettre</span><svg width="340" height="230"></svg>
+        <div class="views"><span class="vbtn" data-act="paper">Comme sur la feuille</span></div>
+        <div class="hint">glisser le doigt pour tourner</div></div>
+      <div class="legend"><span class="sw o"></span>l'escalier de G : +1, +1, +1 &nbsp; <span class="sw"></span>O : +½, +½, +½</div>
+      <div class="step ok"><div class="lbl"><span>Ligne 1</span><span class="mark ok">✓ juste</span></div>
+        <div class="line">G(1 ; 1 ; 1)</div></div>
+      <div class="step now"><div class="lbl"><span>Ligne 2</span><span>…</span></div>
+        <div class="line">O = (A + G)/2 &nbsp;⟶&nbsp; O(<span style="color:#2f5ea8">▏</span></div></div>
+      <div class="tutor">تمشي خطوة في كل اتجاه، وهاذوما <span class="ltr">les coordonnées</span>.<small>Un pas dans chaque direction : ce sont les coordonnées. (reviewed: false)</small></div>
+      <div class="pad"><span class="key">(⋮)</span><span class="key op">;</span><span class="key">0</span><span class="key">1</span><span class="key">2</span><span class="key op">/</span><span class="key op">(</span><span class="key op">)</span><span class="key">A</span><span class="key">G</span><span class="key">O</span><span class="key op">=</span></div>
+      <div class="bar"><span class="btn">Aide</span><span class="btn main">Vérifier</span></div>
+    </div>
+  </div>
+
+  <!-- I3: 4s-ea-espace-2 Q2a -->
+  <div class="opt">
+    <h2>I3 · 4s-ea-espace-2, Q2a: Δ meets the plane P</h2>
+    <p class="why">In a repère the viewer draws the axes, the plane P as a shaded patch with its name, and the line Δ. His equations for I are judged at the true point; once the last line gives I(0 ; −3 ; −2), I is drawn where Δ crosses P. Turn it: Δ goes through the patch, not beside it.</p>
+    <div class="phone">
+      <div class="top"><span>Bac · Droites, plans, sphères</span><span>Q2 a</span></div>
+      <div class="q">Montrer que Δ coupe P : 2x − y + z − 1 = 0 en un point I dont on donnera les coordonnées.</div>
+      <div class="strip" data-scene="rep"><span class="tag">repère (O, i, j, k)</span><svg width="340" height="230"></svg>
+        <div class="views"><span class="vbtn" data-act="paper">Comme sur la feuille</span></div>
+        <div class="hint">glisser le doigt pour tourner</div></div>
+      <div class="legend"><span class="sw b"></span>Δ &nbsp; <span style="display:inline-block;width:14px;height:10px;background:#f5d9a8;border:1px solid #b45309;vertical-align:middle"></span> P &nbsp; <span class="sw"></span>I, après ta dernière ligne</div>
+      <div class="step ok"><div class="lbl"><span style="text-transform:none">On note I(x ; y ; z)</span><span class="mark ok">✓ juste</span></div>
+        <div class="line">2(1 + t) − (−2 + t) + 2t − 1 = 0</div>
+        <div class="line">3 + 3t = 0 &nbsp; t = −1</div>
+        <div class="line">I(0 ; −3 ; −2)</div></div>
+      <div class="tutor">صحيح: النقطة هاذي على المستقيم وفي المستوي زادة.<small>Juste : ce point est sur la droite et aussi dans le plan. (reviewed: false)</small></div>
+      <div class="pad"><span class="key">t</span><span class="key">x</span><span class="key">y</span><span class="key">z</span><span class="key op">;</span><span class="key op">(</span><span class="key op">)</span><span class="key op">+</span><span class="key op">−</span><span class="key op">=</span><span class="key">∧</span><span class="key">·</span></div>
+      <div class="bar"><span class="btn">Aide</span><span class="btn main">Suivant</span></div>
+    </div>
+  </div>
+
+  <!-- I2: 2s-par-1 Q1b -->
+  <div class="opt">
+    <h2>I2 · 2s-par-1, Q1b: two parallel planes, no repère</h2>
+    <p class="why">The claim is typed, the reason is a card, as in pack G. After «Vérifier», the two planes are shaded with their names, and the two pairs of parallel lines get the same arrow marks (shape, not colour only). Turning the cube shows that (IJK) and (BDE) never meet.</p>
+    <div class="phone">
+      <div class="top"><span>2ème · Parallélisme dans l'espace</span><span>Q1 b</span></div>
+      <div class="q">I, J, K sont les milieux de [AB], [AD], [AE]. En déduire que les plans (IJK) et (BDE) sont parallèles.</div>
+      <div class="strip" data-scene="par"><span class="tag">figure · tap = lettre</span><svg width="340" height="230"></svg>
+        <div class="views"><span class="vbtn" data-act="paper">Comme sur la feuille</span></div>
+        <div class="hint">glisser le doigt pour tourner</div></div>
+      <div class="legend"><span style="display:inline-block;width:14px;height:10px;background:#cfe3f7;border:1px solid #2f5ea8;vertical-align:middle"></span> (IJK) &nbsp; <span style="display:inline-block;width:14px;height:10px;background:#d7efd9;border:1px solid #2e8b47;vertical-align:middle"></span> (BDE) &nbsp; ›› et › : droites parallèles</div>
+      <div class="step ok"><div class="lbl"><span>Conclusion</span><span class="mark ok">✓ juste</span></div>
+        <div class="line">(IJK) ∥ (BDE)</div></div>
+      <div class="card pick"><div class="k">Pourquoi ? (ta carte)</div>Si deux droites sécantes d'un plan sont parallèles à deux droites d'un autre plan, les deux plans sont parallèles.</div>
+      <div class="tutor">صحيح: جوج مستقيمات متقاطعين في المستوي الأول موازيين للمستوي الثاني.<small>Juste : deux droites sécantes du premier plan sont parallèles au second. (reviewed: false)</small></div>
+      <div class="bar"><span class="btn">Aide</span><span class="btn main">Suivant</span></div>
+    </div>
+  </div>
+</div>
+
+<h3>Version B «Trois vues fixes» (simpler, no dragging)</h3>
+<div class="row">
+  <div class="opt">
+    <h2>B · the same cube, three buttons</h2>
+    <p class="why">No finger turning: three buttons switch between the textbook's view, the front and the top. Less to build (about 1 point less) and nothing moves; but a student cannot look for himself whether two planes meet, and a top view hides which edge is in front.</p>
+    <div class="phone">
+      <div class="top"><span>2ème · Parallélisme dans l'espace</span><span>Q1 b</span></div>
+      <div class="strip" data-scene="parB" data-fixed="1"><span class="tag">figure</span><svg width="340" height="230"></svg>
+        <div class="views"><span class="vbtn on" data-act="paper">Feuille</span><span class="vbtn" data-act="front">De face</span><span class="vbtn" data-act="top">De dessus</span></div></div>
+      <div class="bar"><span class="btn">Aide</span><span class="btn main">Vérifier</span></div>
+    </div>
+  </div>
+  <div class="opt" style="width:560px">
+    <h2>A or B, side by side</h2>
+    <table class="cmp">
+      <tr><th></th><th>A «Papier, puis tourner par crans»</th><th>B «Trois vues fixes»</th></tr>
+      <tr><td>Opens as</td><td>the textbook's drawing</td><td>the textbook's drawing</td></tr>
+      <tr><td>The student can</td><td>turn by 15° steps, tilt to 3 heights, go back to the paper</td><td>tap one of 3 views</td></tr>
+      <tr><td>Redraws</td><td>only when a whole step is crossed (at most 72 views, computed once)</td><td>on a button</td></tr>
+      <tr><td>Cost on a cheap Android</td><td>about 80 SVG elements per step, like a G1 figure; to measure (target under 16 ms a step)</td><td>nothing to measure</td></tr>
+      <tr><td>Size</td><td>in the plan (I1 viewer: 1 point)</td><td>about 1 point less over the pack</td></tr>
+      <tr><td>Teaches</td><td>«these planes never meet», «this edge is behind»: he looks for himself</td><td>less: the views are given</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="reco"><b>Recommendation: A.</b> It opens exactly like the paper, so a student who never turns it loses nothing; turning by steps keeps every redraw cheap and is logged once, on release. No 3-D library (three.js in a WebView or expo-gl would add several hundred kB, a GL context and a slower start, and WebGL is what stutters first on cheap phones; our solids have straight edges, and a sphere reads well as an outline with its equator).</div>
+<div class="qs"><b>Questions (each has a default; «OK» keeps them):</b>
+<ol style="margin:6px 0 0; padding-left: 20px">
+<li>Version A or B? <i>Default: A.</i></li>
+<li>No 3-D library: the viewer uses the plane figures' SVG tool. <i>Default: yes.</i></li>
+<li>The other questions of <code>PACK_I_PLAN.md</code> (g): slice order, notation, cards for positions and volume formulas, sections picked among drawn polygons, parameters m and t. <i>Default: yes to all.</i></li>
+</ol></div>
+
+<script>
+(function () {
+  // ---- scenes: points (x, y, z), edges, faces (for hidden edges), extras
+  const cube = { A:[0,0,0], B:[1,0,0], C:[1,1,0], D:[0,1,0], E:[0,0,1], F:[1,0,1], G:[1,1,1], H:[0,1,1] };
+  const cubeEdges = ['AB','BC','CD','DA','EF','FG','GH','HE','AE','BF','CG','DH'];
+  // faces as vertex lists with an outward normal
+  const cubeFaces = [
+    { v:'ABCD', n:[0,0,-1] }, { v:'EFGH', n:[0,0,1] }, { v:'ABFE', n:[0,-1,0] },
+    { v:'DCGH', n:[0,1,0] }, { v:'ADHE', n:[-1,0,0] }, { v:'BCGF', n:[1,0,0] } ];
+  const edgeFaces = e => cubeFaces.filter(f => f.v.includes(e[0]) && f.v.includes(e[1]));
+
+  const mid = (p, q) => p.map((c, i) => (c + q[i]) / 2);
+  const scenes = {
+    cube1: { kind: 'solid', pts: cube, labels: 'ABCDEFGH',
+      arrows: [ ['A','B','#2e8b47'], ['B','C','#2e8b47'], ['C','G','#2e8b47'], ['A','G','#2f5ea8'] ] },
+    cube2: { kind: 'solid', pts: Object.assign({ O: [0.5,0.5,0.5] }, cube), labels: 'ABCDEFGHO',
+      stairs: [ { from:[0,0,0], steps:[[1,0,0],[0,1,0],[0,0,1]], color:'#b45309', w:3 },
+                { from:[0,0,0], steps:[[0.5,0,0],[0,0.5,0],[0,0,0.5]], color:'#2e8b47', w:2.5 } ] },
+    par: { kind: 'solid', pts: Object.assign({ I: mid(cube.A, cube.B), J: mid(cube.A, cube.D), K: mid(cube.A, cube.E) }, cube),
+      labels: 'ABCDEFGHIJK',
+      polys: [ { v:['B','D','E'], fill:'#d7efd9', stroke:'#2e8b47' }, { v:['I','J','K'], fill:'#cfe3f7', stroke:'#2f5ea8' } ],
+      ticks: [ ['I','J',2], ['B','D',2], ['I','K',1], ['B','E',1] ] },
+    rep: { kind: 'frame' }
+  };
+  scenes.parB = scenes.par;
+
+  // ---- projections. «paper»: cavalière (receding axis up-right, ratio 0.5, 40°)
+  const cav = { k: 0.5, a: 40 * Math.PI / 180 };
+  function projPaper(p, frame) {
+    if (frame) { // repère: x toward the viewer (down-left), y right, z up
+      const [x, y, z] = p;
+      return [ y - cav.k * Math.cos(cav.a) * x, z - cav.k * Math.sin(cav.a) * x ];
+    }
+    const [x, y, z] = p;
+    return [ x + cav.k * Math.cos(cav.a) * y, z + cav.k * Math.sin(cav.a) * y ];
+  }
+  function dirPaper(frame) { // view direction (into the screen) of the cavalière projection
+    return frame ? [cav.k * Math.cos(cav.a), -1, cav.k * Math.sin(cav.a)].map(c => -c)
+                 : [-cav.k * Math.cos(cav.a), 1, -cav.k * Math.sin(cav.a)];
+  }
+  const TILTS = [8, 25, 55];
+  function rotView(az, el, centre) {
+    const a = az * Math.PI / 180, e = el * Math.PI / 180;
+    const ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+    const proj = p => {
+      const x = p[0] - centre[0], y = p[1] - centre[1], z = p[2] - centre[2];
+      const xr = ca * x - sa * y, yr = sa * x + ca * y;
+      return [ xr, z * ce + yr * se ];
+    };
+    // the direction into the screen, in model coordinates
+    const dir = [ sa * ce, ca * ce, -se ];
+    return { proj, dir };
+  }
+
+  const dot = (u, v) => u[0]*v[0] + u[1]*v[1] + u[2]*v[2];
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(svg, tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    svg.appendChild(n); return n;
+  }
+
+  function draw(strip) {
+    const sc = scenes[strip.dataset.scene];
+    const svg = strip.querySelector('svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const st = strip._state;
+    const frame = sc.kind === 'frame';
+    let P, dir;
+    const centre = frame ? [0, 0, 0] : [0.5, 0.5, 0.5];
+    if (st.mode === 'paper') { P = p => projPaper(p, frame); dir = dirPaper(frame); }
+    else if (st.mode === 'front') { const v = rotView(0, 0, centre); P = v.proj; dir = v.dir; }
+    else if (st.mode === 'top') { const v = rotView(0, 89, centre); P = v.proj; dir = v.dir; }
+    else { const v = rotView(st.az, TILTS[st.tilt], centre); P = v.proj; dir = v.dir; }
+
+    // fit to the box
+    const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+    const all = frame ? repPoints() : Object.values(sc.pts);
+    const pr = all.map(P);
+    const xs = pr.map(p => p[0]), ys = pr.map(p => p[1]);
+    const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+    const s = Math.min((W - 60) / (maxx - minx || 1), (H - 44) / (maxy - miny || 1));
+    const ox = W / 2 - s * (minx + maxx) / 2, oy = H / 2 + s * (miny + maxy) / 2;
+    const S = p => { const q = P(p); return [ox + s * q[0], oy - s * q[1]]; };
+
+    if (frame) { drawFrame(svg, S, dir); return; }
+
+    const pts = sc.pts;
+    // shaded planes first
+    (sc.polys || []).forEach(pl => {
+      el(svg, 'polygon', { points: pl.v.map(id => S(pts[id]).join(',')).join(' '), fill: pl.fill, 'fill-opacity': 0.75, stroke: pl.stroke, 'stroke-width': 1.5 });
+    });
+    // edges: hidden when both faces turn away
+    cubeEdges.forEach(e => {
+      const fs = edgeFaces(e);
+      const hidden = fs.every(f => dot(f.n, dir) > 1e-9);
+      const a = S(pts[e[0]]), b = S(pts[e[1]]);
+      el(svg, 'line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: hidden ? '#777' : '#1d2433', 'stroke-width': hidden ? 1.2 : 1.8, 'stroke-dasharray': hidden ? '5 4' : '' });
+    });
+    (sc.ticks || []).forEach(([a, b, n]) => {
+      const p = S(pts[a]), q = S(pts[b]);
+      const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      const d = [q[0] - p[0], q[1] - p[1]], L = Math.hypot(d[0], d[1]) || 1;
+      const u = [d[0] / L, d[1] / L], w = [-u[1], u[0]];
+      for (let i = 0; i < n; i++) {
+        const c = [m[0] + u[0] * (i * 6 - (n - 1) * 3), m[1] + u[1] * (i * 6 - (n - 1) * 3)];
+        el(svg, 'polyline', { points: [[c[0] - 6*u[0] + 5*w[0], c[1] - 6*u[1] + 5*w[1]], c, [c[0] - 6*u[0] - 5*w[0], c[1] - 6*u[1] - 5*w[1]]].map(x => x.join(',')).join(' '), fill: 'none', stroke: '#9a3412', 'stroke-width': 1.6 });
+      }
+    });
+    (sc.arrows || []).forEach(([a, b, color], i) => arrow(svg, S(pts[a]), S(pts[b]), color, i === 3 ? 2.2 : 3, i === 3 ? '6 4' : ''));
+    (sc.stairs || []).forEach(stp => {
+      let cur = stp.from;
+      stp.steps.forEach(d => {
+        const nx = [cur[0] + d[0], cur[1] + d[1], cur[2] + d[2]];
+        arrow(svg, S(cur), S(nx), stp.color, stp.w, '');
+        cur = nx;
+      });
+    });
+    // labels and vertices
+    const c2 = S(centre);
+    sc.labels.split('').forEach(id => {
+      const q = S(pts[id]);
+      el(svg, 'circle', { cx: q[0], cy: q[1], r: 3, fill: '#1d2433' });
+      const d = [q[0] - c2[0], q[1] - c2[1]], L = Math.hypot(d[0], d[1]) || 1;
+      const off = 'IJKO'.includes(id) ? [-12, 14] : [12 * d[0] / L, 12 * d[1] / L + 4];
+      el(svg, 'text', { x: q[0] + off[0], y: q[1] + off[1], 'font-family': 'Times New Roman, serif', 'font-style': 'italic', 'font-size': 15, 'text-anchor': 'middle', fill: '#1d2433' }, id);
+    });
+  }
+
+  function arrow(svg, a, b, color, w, dash) {
+    const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(d[0], d[1]) || 1;
+    const u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
+    const tip = [b[0] - u[0] * 4, b[1] - u[1] * 4];
+    el(svg, 'line', { x1: a[0], y1: a[1], x2: tip[0] - u[0] * 6, y2: tip[1] - u[1] * 6, stroke: color, 'stroke-width': w, 'stroke-dasharray': dash, 'stroke-linecap': 'round' });
+    el(svg, 'polygon', { points: [tip, [tip[0] - u[0]*11 + n[0]*5, tip[1] - u[1]*11 + n[1]*5], [tip[0] - u[0]*11 - n[0]*5, tip[1] - u[1]*11 - n[1]*5]].map(x => x.join(',')).join(' '), fill: color });
+  }
+
+  // ---- the repère scene of 4s-ea-espace-2: P: 2x − y + z − 1 = 0, Δ: A(1, −2, 0) + t(1, 1, 2), I(0, −3, −2)
+  // the patch: I + a·(0, 1, 1) + b·(1, 2, 0), two vectors of P
+  const patch = [[-2, -1.5], [2, -1.5], [2, 1.5], [-2, 1.5]].map(([a, b]) => [b, -3 + a + 2 * b, -2 + a]);
+  const lineP = t => [1 + t, -2 + t, 2 * t];
+  function repPoints() { return [[0,0,0],[3,0,0],[0,3,0],[0,0,3.5],[0,-8.5,0],[0,0,-5], lineP(-2.6), lineP(1.3)].concat(patch); }
+  function drawFrame(svg, S, dir) {
+    // axes
+    [[[ -0.5,0,0],[3,0,0],'x'], [[0,-8.5,0],[0,3,0],'y'], [[0,0,-5],[0,0,3.5],'z']].forEach(([a, b, name]) => {
+      const p = S(a), q = S(b);
+      arrow(svg, p, q, '#888', 1.2, '');
+      el(svg, 'text', { x: q[0] + 8, y: q[1] + 4, 'font-size': 13, 'font-style': 'italic', fill: '#666', 'font-family': 'Times New Roman, serif' }, name);
+    });
+    el(svg, 'text', { x: S([0,0,0])[0] - 12, y: S([0,0,0])[1] + 14, 'font-size': 13, 'font-style': 'italic', fill: '#666', 'font-family': 'Times New Roman, serif' }, 'O');
+    // Δ behind the plane: from t = −2.6 to I (t = −1), dashed where it is under the patch
+    const I = lineP(-1);
+    // the half of Δ on the far side of P is dashed (n = (2, −1, 1); the eye is on the side where n·(−dir) has its sign)
+    const eyeNeg = (2 * dir[0] - dir[1] + dir[2]) > 0;
+    const negHalf = [S(lineP(-2.6)), S(I)], posHalf = [S(I), S(lineP(1.3))];
+    const back = eyeNeg ? posHalf : negHalf, front = eyeNeg ? negHalf : posHalf;
+    el(svg, 'line', { x1: back[0][0], y1: back[0][1], x2: back[1][0], y2: back[1][1], stroke: '#2f5ea8', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
+    el(svg, 'polygon', { points: patch.map(p => S(p).join(',')).join(' '), fill: '#f5d9a8', 'fill-opacity': 0.7, stroke: '#b45309', 'stroke-width': 1.4 });
+    const lp = S(patch[2]);
+    el(svg, 'text', { x: lp[0] + 6, y: lp[1] + 4, 'font-size': 15, 'font-style': 'italic', fill: '#b45309', 'font-family': 'Times New Roman, serif' }, 'P');
+    el(svg, 'line', { x1: front[0][0], y1: front[0][1], x2: front[1][0], y2: front[1][1], stroke: '#2f5ea8', 'stroke-width': 2.4 });
+    const ld = S(lineP(1.3));
+    el(svg, 'text', { x: ld[0] + 6, y: ld[1], 'font-size': 15, 'font-style': 'italic', fill: '#2f5ea8', 'font-family': 'Times New Roman, serif' }, 'Δ');
+    const A = S(lineP(0));
+    el(svg, 'circle', { cx: A[0], cy: A[1], r: 3, fill: '#1d2433' });
+    el(svg, 'text', { x: A[0] + 8, y: A[1] + 4, 'font-size': 14, 'font-style': 'italic', 'font-family': 'Times New Roman, serif' }, 'A');
+    const Ip = S(I);
+    el(svg, 'circle', { cx: Ip[0], cy: Ip[1], r: 5, fill: '#2e8b47', stroke: '#fff', 'stroke-width': 1.5 });
+    el(svg, 'text', { x: Ip[0] - 10, y: Ip[1] + 16, 'font-size': 14, 'font-style': 'italic', fill: '#1f6b33', 'font-family': 'Times New Roman, serif' }, 'I');
+  }
+
+  // ---- interaction: drag turns by 15° steps (sideways) and tilts between 3 heights (up/down)
+  document.querySelectorAll('.strip').forEach(strip => {
+    strip._state = { mode: 'paper', az: -30, tilt: 1 };
+    const svg = strip.querySelector('svg');
+    const fixed = strip.dataset.fixed === '1';
+    strip.querySelectorAll('.vbtn').forEach(btn => btn.addEventListener('click', () => {
+      strip._state.mode = btn.dataset.act;
+      if (btn.dataset.act === 'paper') { strip._state.az = -30; strip._state.tilt = 1; }
+      strip.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('on', b === btn && fixed));
+      draw(strip);
+    }));
+    if (!fixed) {
+      let start = null;
+      svg.addEventListener('pointerdown', e => { start = { x: e.clientX, y: e.clientY, az: strip._state.az, tilt: strip._state.tilt, moved: false }; svg.setPointerCapture(e.pointerId); });
+      svg.addEventListener('pointermove', e => {
+        if (!start) return;
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        const az = start.az + 15 * Math.round(dx / 18);
+        const tilt = Math.max(0, Math.min(2, start.tilt + Math.round(dy / 40)));
+        const st = strip._state;
+        if (st.mode !== 'turn' && (Math.abs(dx) > 9 || Math.abs(dy) > 20)) st.mode = 'turn';
+        if (st.mode === 'turn' && (az !== st.az || tilt !== st.tilt || !start.moved)) { st.az = az; st.tilt = tilt; start.moved = true; draw(strip); }
+      });
+      svg.addEventListener('pointerup', () => { start = null; });
+    }
+    draw(strip);
+  });
+})();
+</script>
+</body>
+</html>

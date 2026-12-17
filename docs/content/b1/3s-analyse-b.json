@@ -1307,12 +1307,12 @@
   "q": "A2c",
   "type": "sequences.bounded",
   "needs": [
-   "need:tpl.sequence_study",
-   "need:line.sequence",
+   "have:tpl.sequence_study",
+   "have:line.sequence",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "1/2 <= u_n < 3 from the monotony and 5/(n + 2) > 0"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): the double claim 1/2 ≤ u(n) < 3 on an explicit u, n read as a real (E2.3, card2)."
  },
  {
   "exercise": "3sab-sui-1",
@@ -1478,12 +1478,12 @@
   "q": "2",
   "type": "sequences.monotony",
   "needs": [
-   "need:tpl.sequence_study",
-   "need:line.sequence",
+   "have:tpl.sequence_study",
+   "have:line.sequence",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "u_{n+1} - u_n = 2n + 3 > 0"
+  "status": "ok",
+  "note": "plays: uₙ₊₁ − uₙ = 2n + 3 > 0 by seq_monotony (free line with n)"
  },
  {
   "exercise": "3sab-sui-2",
@@ -1505,12 +1505,12 @@
   "needs": [
    "have:proof.induction",
    "have:proof.reasons",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.expr_n"
   ],
-  "status": "missing",
-  "note": "the heredity (n + 1)^2 + 2n + 3 = (n + 2)^2 is an expr_n chain; substituting u_n needs indices"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): seq_induction with an equality claim u(n) = (n+1)² and a recurrence in n (E2.5): init, heredity given."
  },
  {
   "exercise": "3sab-sui-2",
@@ -1530,13 +1530,13 @@
   "q": "4b",
   "type": "sequences.sum",
   "needs": [
-   "need:tpl.sequence_basic",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:line.sequence",
+   "have:engine.sequences",
    "have:line.expr_n"
   ],
-  "status": "missing",
-  "note": "telescoping, then n(3 + 2n + 1)/2 = n(n + 2)"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): seq_telescope (E2.2): {\"sum\": \"u(k)-u(k-1)\", \"from\": 1}, cancel g(k) = −k² (that is −u(k−1)); a sum to n − 1 is \"to\": \"n-1\"."
  },
  {
   "exercise": "3sab-sui-2",
@@ -1606,13 +1606,13 @@
   "q": "3a",
   "type": "trig.identity",
   "needs": [
-   "need:tpl.trig",
+   "have:tpl.trig",
    "have:line.letters",
    "have:generic.cards",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "2 + 2cos θ = 4cos^2(θ/2) and the root on [0, π]: lines in θ"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): trig_identity in θ: 2 + 2cos θ = 4cos²(θ/2) on [0, π] (F2.3)."
  },
  {
   "exercise": "3sab-sui-3",
@@ -1621,12 +1621,12 @@
   "needs": [
    "have:proof.induction",
    "have:proof.reasons",
-   "need:line.sequence",
-   "need:engine.sequences",
-   "need:tpl.trig"
+   "have:line.sequence",
+   "have:engine.sequences",
+   "have:tpl.trig"
   ],
-  "status": "missing",
-  "note": "u_n = 2cos(π/2^{n+1}): cos and π in a line in n (int-letter lines read no reals)"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): seq_induction with the claim u(n) = 2cos(π/2^(n+1)) (E2.5), lines compared on n = 0 … 8."
  },
  {
   "exercise": "3sab-sui-3",
@@ -1645,11 +1645,11 @@
   "q": "4a",
   "type": "sequences.identity",
   "needs": [
-   "need:line.sequence",
-   "need:tpl.trig"
+   "have:line.sequence",
+   "have:tpl.trig"
   ],
-  "status": "missing",
-  "note": "2 - u_n = 4 sin^2(π/2^{n+2})"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): 2 − u(n) = 4sin²(π/2^(n+2)) as a «terms» line (E2.5 closed forms)."
  },
  {
   "exercise": "3sab-sui-3",
@@ -1657,12 +1657,12 @@
   "type": "sequences.bounded",
   "needs": [
    "have:proof.chain",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:generic.inputs",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "sin(π/2^{n+2}) > 0, so u_n < 2"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): u given in content by its proven closed form {\"expr\": \"2cos(pi/2^(n+1))\"}: the claim u(n) < 2 read with n real (E2.3)."
  },
  {
   "exercise": "3sab-lsu-1",
@@ -2586,12 +2586,12 @@
   "type": "sequences.nature",
   "needs": [
    "have:proof.true_false",
-   "need:tpl.sequence_basic",
+   "have:tpl.sequence_basic",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
-  "note": "false: a0, a1, a2 and their differences"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): the letter a (E2.1): a₀, a₁, a₂ as value lines, «faux» a pick."
  },
  {
   "exercise": "3sab-stsi-s-1",
@@ -2599,13 +2599,13 @@
   "type": "sequences.terms",
   "needs": [
    "have:proof.true_false",
-   "need:tpl.sequence_basic",
-   "need:engine.sequences",
+   "have:tpl.sequence_basic",
+   "have:engine.sequences",
    "have:line.real_value",
    "have:key.reals"
   ],
-  "status": "missing",
-  "note": "true: b4 = 3 × (-2)^4 = 48 (a power: not a calc line)"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): the letter b (E2.1): b(4) = 48 as a far term of b = 3(−2)ⁿ."
  },
  {
   "exercise": "3sab-stsi-s-1",
@@ -2809,12 +2809,12 @@
   "q": "4a",
   "type": "sequences.bounded",
   "needs": [
-   "need:tpl.sequence_study",
+   "have:tpl.sequence_study",
    "have:generic.inputs",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "u_n - 2 = -6(1/4)^n/(1 + 2(1/4)^n) < 0 for all n: no relation line in n"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): the claim u(n) − 2 < 0 on an explicit u, n read as a real (E2.3)."
  },
  {
   "exercise": "3sab-stsi-s-2",
@@ -2834,12 +2834,12 @@
   "q": "4b.ii",
   "type": "sequences.monotony",
   "needs": [
-   "need:tpl.sequence_study",
-   "need:line.sequence",
+   "have:tpl.sequence_study",
+   "have:line.sequence",
    "have:generic.cards"
   ],
-  "status": "missing",
-  "note": "(1/4)^{n+1} < (1/4)^n, then u_{n+1} > u_n"
+  "status": "ok",
+  "note": "Pack E2/F2 (2026-12-17): the claims (1/4)^(n+1) < (1/4)^n and u(n+1) > u(n), n read as a real (E2.3)."
  },
  {
   "exercise": "3sab-stsi-s-2",

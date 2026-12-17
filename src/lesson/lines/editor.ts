@@ -257,6 +257,10 @@ export const SYMBOLS = [
   '\u{1D49C}',
   '∥',
   '⊥',
+  // Pack H (`tpl.transformations`): the composition f ∘ g and a circle 𝒞;
+  // shown only on a step about maps (keys.ts TR_ROW).
+  '\u2218',
+  '\u{1D49E}',
   // Pack F (`line.angle`, `line.trig_solve`): ≡ … [2π] on an angle line,
   // «k ∈ ℤ» on an equation line, and the vectors u, v, w of a pair chip
   // «(−u,2v)» (pairTiles.ts); shown only on those steps (keys.ts).
@@ -268,6 +272,12 @@ export const SYMBOLS = [
   // Pack V4 (`tpl.ps_values`): the scalar product «→AB · →AC», on a
   // scalar-product step only (keys.ts PS_ROW).
   '\u00B7',
+  // Pack I (`tpl.space`): the produit vectoriel «→AB ∧ →AC», on a space step
+  // whose exercise uses it (keys.ts SPACE_ROW).
+  '\u2227',
+  // Pack K (`line.congruence`, `tpl.integers_basic`): «7 ∣ n³ − n» (divides),
+  // on a whole-number step only (keys.ts ARITH rows).
+  '\u2223',
   // Pack G1: the claim words (« parallélogramme », « médiatrice de »), one
   // token each with its spaces, shown only on a step whose claims use them.
   ...GEO_WORDS,
@@ -299,6 +309,9 @@ export const FN_KEYS = [
   'arccos',
   // Pack V2: det(→u ; →v), repère steps only.
   'det',
+  // Pack K: PGCD(a ; b) and PPCM(a ; b), whole-number steps only.
+  'pgcd',
+  'ppcm',
 ] as const;
 export type Fn = (typeof FN_KEYS)[number];
 export const isFnKey = (k: unknown): k is Fn =>
@@ -932,7 +945,9 @@ function applyPlain(s: EditorState, key: Exclude<Key, 'div'>): EditorState {
     case 'vec':
     case 'norm':
     case 'arccos':
-    case 'det': {
+    case 'det':
+    case 'pgcd':
+    case 'ppcm': {
       if (!writable(root, path)) {
         return s;
       }

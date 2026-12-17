@@ -1,0 +1,2753 @@
+B6-5
+
+Question 12 of 14 — dp4Q4c — 2 left.
+
+=== FILE: part.dp4Q4c.json ===
+```json
+{
+  "id": "dp4Q4c",
+  "goal": {
+    "fr": "Calculer la distance BK.",
+    "math": "B(\\val{n2};\\val{n0};\\val{n0}), K(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+  },
+  "expected": "dp4rQ4c",
+  "uses": [
+    "dp4rQ4b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q4c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو طول التنقيلة من "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": " لـ "
+              },
+              {
+                "fr": "K"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule la distance de B à son projeté.",
+            "math": "B(\\val{n2};\\val{n0};\\val{n0}), K(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+          }
+        },
+        {
+          "id": "mdp4Q4c",
+          "blockId": "dp4Q4c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "BK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →BK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول التنقيلة من "
+                  },
+                  {
+                    "fr": "B"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la distance de B à son projeté."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "BK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →BK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مركّبات "
+                      },
+                      {
+                        "fr": "BK"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère les composantes de →BK."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "BK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →BK.",
+                  "math": "B, K"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                      }
+                    ],
+                    "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "BK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →BK."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطول"
+                    }
+                  ],
+                  "simple": "Longueur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الطول الموجب."
+                      }
+                    ],
+                    "simple": "On retient la longueur positive."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes.",
+                  "math": "BK^{\\val{n2}}=(\\val{n16}+\\val{n16}+\\val{n4})/\\val{n81}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الطول الموجب."
+                      }
+                    ],
+                    "simple": "On retient la longueur positive."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive.",
+                  "math": "BK^{\\val{n2}}=\\val{n4}/\\val{n9}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول التنقيلة من "
+                  },
+                  {
+                    "fr": "B"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la distance de B à son projeté."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "BK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →BK."
+              }
+            },
+            "sentence": "Calculer la distance BK.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول التنقيلة من "
+                  },
+                  {
+                    "fr": "B"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la distance de B à son projeté."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول التنقيلة من "
+                  },
+                  {
+                    "fr": "B"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la distance de B à son projeté."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": false
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "BK",
+                  "goal": "2/3"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "BK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →BK."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "BK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →BK.",
+                "math": "B, K"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                    }
+                  ],
+                  "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "BK=(\\val{n4}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "false",
+                  "copy": "BK=(\\val{n4}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "BK=(-\\val{n4}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "true",
+                  "copy": "BK=(-\\val{n4}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "BK=(\\val{n4}/\\val{n9};-\\val{n4}/\\val{n9};-\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "false",
+                  "copy": "BK=(\\val{n4}/\\val{n9};-\\val{n4}/\\val{n9};-\\val{n2}/\\val{n9})",
+                  "misconceptionId": "dp4_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive.",
+                "math": "BK^{\\val{n2}}=\\val{n4}/\\val{n9}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "BK=\\val{n4}/\\val{n9}"
+                  },
+                  "truth": "false",
+                  "copy": "BK=\\val{n4}/\\val{n9}",
+                  "misconceptionId": "dp4_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "BK=-\\val{n2}/\\val{n3}"
+                  },
+                  "truth": "false",
+                  "copy": "BK=-\\val{n2}/\\val{n3}",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "BK=\\val{n2}/\\val{n3}"
+                  },
+                  "truth": "true",
+                  "copy": "On en déduit BK = \\val{n2}/\\val{n3}."
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule la longueur à partir des composantes.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour U(\\val{n0};\\val{n1};\\val{n0}) et V(\\val{n96};\\val{n1};\\val{n128}), calculer UV."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        96,
+                        1,
+                        128
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "UV",
+                      "goal": "160"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour U(\\val{n0};\\val{n1};\\val{n0}) et V(\\val{n135};\\val{n1};-\\val{n180}), calculer UV."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        135,
+                        1,
+                        -180
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "UV",
+                      "goal": "225"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "BK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →BK."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+                    }
+                  ],
+                  "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نطرح الوصول من البداية."
+                    }
+                  ],
+                  "simple": "On soustrait les coordonnées de l’arrivée de celles du départ."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو طول التنقيلة من "
+                },
+                {
+                  "fr": "B"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "K"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On calcule la distance de B à son projeté."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "BK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →BK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+                  }
+                ],
+                "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "Le vecteur BK vaut (−\\val{n4}/\\val{n9}, \\val{n4}/\\val{n9}, \\val{n2}/\\val{n9}). Alors BK² = (\\val{n16} + \\val{n16} + \\val{n4})/\\val{n81} = \\val{n4}/\\val{n9}.",
+      "On en déduit BK = \\val{n2}/\\val{n3}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "K",
+            "foot": {
+              "of": "B",
+              "plane": [
+                "I",
+                "J",
+                "F"
+              ]
+            },
+            "hidden": false
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "I",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "F",
+              "K"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q4c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "B(2;0;0), K(14/9;4/9;2/9)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو نقطة تقاطع العمودي مع "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le pied de la perpendiculaire.",
+        "math": "2x-2y-z-2=0"
+      },
+      "carried": {
+        "from": "dp4Q4b",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو طول التنقيلة من "
+        },
+        {
+          "fr": "B"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "K"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule la distance de B à son projeté."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو مركّبات "
+          },
+          {
+            "fr": "BK"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On repère les composantes de →BK."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الطول"
+          }
+        ],
+        "simple": "Longueur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الطول من المركّبات."
+          }
+        ],
+        "simple": "On calcule la longueur à partir des composantes."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الطول الموجب."
+          }
+        ],
+        "simple": "On retient la longueur positive."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+        }
+      ],
+      "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q4c.json ===
+```json
+{
+  "mdp4Q4c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+            }
+          ],
+          "simple": "Inverser les extrémités change le sens du vecteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو التنقيلة من نقطة لأخرى."
+            }
+          ],
+          "simple": "Calculons un déplacement entre deux points."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(5;8;4), V(9;3;11)"
+        },
+        {
+          "math": "v=(9-5;3-8;11-4)"
+        },
+        {
+          "math": "v=(4;-5;7)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+          }
+        ],
+        "simple": "Inverser les extrémités change le sens du vecteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+          }
+        ],
+        "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+            }
+          ],
+          "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+        },
+        {
+          "math": "B, K"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-4=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+              }
+            ],
+            "simple": "Inverser les extrémités change le sens du vecteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{UV}=(x_V-x_U;y_V-y_U;z_V-z_U)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+              }
+            ],
+            "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نزيد بدل ما نطرح؟"
+            }
+          ],
+          "simple": "Que faire si la coordonnée de départ est négative ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تنقص عدد سالب تزيد عكسو."
+                }
+              ],
+              "simple": "Soustraire un nombre négatif revient à ajouter son opposé."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "dp4_reverse"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      }
+    ]
+  },
+  "mdp4Q4c.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+            }
+          ],
+          "simple": "Le carré de la longueur est la somme des carrés des composantes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو طول من ثلاثة أعداد."
+            }
+          ],
+          "simple": "Calculons une longueur à partir de trois composantes."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(8;-4;8)"
+        },
+        {
+          "math": "8^{2}+(-4)^{2}+8^{2}=144"
+        },
+        {
+          "math": "L=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "Le carré de la longueur est la somme des carrés des composantes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+          }
+        ],
+        "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+        },
+        {
+          "math": "BK^{2}=(16+16+4)/81"
+        }
+      ],
+      "fill": {
+        "template": "BK=sqrt(36/81)={}/3",
+        "chips": [
+          "2"
+        ],
+        "answer": [
+          "2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8^{2}=64"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "Le carré de la longueur est la somme des carrés des composantes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "L=\\sqrt{a^{2}+b^{2}+c^{2}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "Le carré de la longueur est la somme des carrés des composantes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+              }
+            ],
+            "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نخلي العدد السالب من غير "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Comment élever une composante négative au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّها بعلامتها بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " وبعد ربّع."
+                }
+              ],
+              "simple": "Place le nombre avec son signe entre parenthèses avant de le mettre au carré."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+                }
+              ],
+              "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q4c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+            }
+          ],
+          "simple": "Le carré de la longueur est la somme des carrés des composantes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو طول من ثلاثة أعداد."
+            }
+          ],
+          "simple": "Calculons une longueur à partir de trois composantes."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(8;-4;8)"
+        },
+        {
+          "math": "8^{2}+(-4)^{2}+8^{2}=144"
+        },
+        {
+          "math": "L=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "Le carré de la longueur est la somme des carrés des composantes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+          }
+        ],
+        "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+        },
+        {
+          "math": "BK^{2}=4/9"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8^{2}=64"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "Le carré de la longueur est la somme des carrés des composantes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "L=\\sqrt{a^{2}+b^{2}+c^{2}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "Le carré de la longueur est la somme des carrés des composantes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+              }
+            ],
+            "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نخلي العدد السالب من غير "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Comment élever une composante négative au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّها بعلامتها بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " وبعد ربّع."
+                }
+              ],
+              "simple": "Place le nombre avec son signe entre parenthèses avant de le mettre au carré."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "dp4_square"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      }
+    ]
+  }
+}
+```

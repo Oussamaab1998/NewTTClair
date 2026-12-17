@@ -630,6 +630,11 @@ export function verifyAsk(ask: AskStudent, c: Context): VerifyResult {
           break;
         }
         try {
+          // A conditional is written with a slash, never \mid: the subset
+          // reads \mid since pack K (7 ∣ n), so a tree formula refuses it here.
+          if (tree && /\\mid\b/.test(b.latex)) {
+            throw new Error('\\mid in a tree formula');
+          }
           parseLatexSubset(b.latex);
         } catch {
           reasons.push(

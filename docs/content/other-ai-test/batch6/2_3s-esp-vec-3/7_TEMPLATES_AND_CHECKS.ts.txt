@@ -1,0 +1,5136 @@
+# 7. The templates this exercise uses and the rules the stage checks apply
+
+Several repo files merged into one upload. Each starts with a line
+«===== FILE: <repo path> =====».
+
+===== FILE: src/method/templatesSpace.ts =====
+/**
+ * Space templates (pack I, `tpl.space`: docs/content/PACK_I_PLAN.md (c)), on
+ * a solid (a preset cube, pavé, tetrahedron, pyramid) and the points built
+ * from it, or on points with coordinates in a repère:
+ *
+ * - `sp_values`: up to three value steps (cards coords, coords2, coords3):
+ *   a vector chain through the solid, coordinates, components, u·v, u ∧ v,
+ *   a length, an area, a volume, letters he solves for; then up to three
+ *   claim steps (aligned, coplanar, a nature, a position).
+ * - `sp_equations`: up to two equation steps (cards equation, equation2): a
+ *   plane or a sphere in M(x ; y ; z), judged as a set of points, finished in
+ *   its form; a parametric line step (card line); value and claim steps may
+ *   come with them.
+ * - `sp_claims`: up to three claim steps, no repère needed (2ème, 1ère).
+ *
+ * Every argument is checked when the graph is built: the solid builds, each
+ * ref reads and has a value, each final form equals the ref and is written
+ * as one, each known wrong line is wrong, each equation is written in its
+ * form, each claim is true in every position and each claim card's truth is
+ * the engine's.
+ */
+import { EngineError } from '../engine/rational';
+import { checkSpaceClaim, type SolidSpec, type SpaceFrame, type SpacePointDef } from '../engine/space';
+import { readSpaceClaim } from '../engine/spaceClaims';
+import {
+  envsOf,
+  readSpLine,
+  readSpSide,
+  sameSpFinalForm,
+  spEquationForm,
+  spLinkHolds,
+  spValue,
+  type SpaceEquationForm,
+} from '../engine/spaceRead';
+import type { ExprSpec } from './exprLine';
+import type { GeoClaimSpec } from './geoLine';
+import type { Graph, GraphNode } from './graph';
+import { spaceEqualsRef, spaceFigOf, spaceScopeOf, type SpaceFigArg, type SpaceLineArg } from './spaceLine';
+import { registerTemplate, type Args, type Template } from './templates';
+import { exprNode, graphOf } from './templatesFunction';
+
+/** Every card a space question may have; a graph keeps the ones it uses, in this order. */
+export const SPACE_CARDS = ['idea', 'coords', 'coords2', 'coords3', 'equation', 'equation2', 'line', 'claim', 'claim2', 'claim3', 'conclude'] as const;
+
+const SUFFIX = ['', '2', '3'] as const;
+const FORMS: readonly SpaceEquationForm[] = ['plane', 'sphere', 'sphere_centre', 'sphere_expanded'];
+
+const text = (v: unknown, what: string): string => {
+  if (typeof v !== 'string' || v.trim() === '') {
+    throw new EngineError(`${what} must be a text`);
+  }
+  return v;
+};
+const texts = (v: unknown, what: string): string[] => {
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => typeof x === 'string')) {
+    throw new EngineError(`${what} must be texts`);
+  }
+  return v as string[];
+};
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+function pairsArg<K extends string>(v: unknown, key: K, what: string): ({ id: string } & Record<K, string>)[] {
+  if (v === undefined) {
+    return [];
+  }
+  if (!Array.isArray(v) || !v.every(x => isRecord(x) && typeof x[key] === 'string' && typeof x.id === 'string')) {
+    throw new EngineError(`${what}: knownWrong must be [{ ${key}, id }]`);
+  }
+  return v as ({ id: string } & Record<K, string>)[];
+}
+
+/** The solid of the block: `solid`, `points`, `frame`, `named`; the pad's letters `show`. */
+function figArg(args: Args): { fig: SpaceFigArg; show: string[] } {
+  const solid = args.solid;
+  const points = args.points;
+  if (solid === undefined && points === undefined) {
+    throw new EngineError('space: a solid or points are needed');
+  }
+  if (solid !== undefined && (!isRecord(solid) || typeof solid.kind !== 'string')) {
+    throw new EngineError('space: solid must be { kind: cube | pave | tetra | pyramid, … }');
+  }
+  if (points !== undefined && (!Array.isArray(points) || !points.every(p => isRecord(p) && typeof p.id === 'string'))) {
+    throw new EngineError('space: points must be the list of the built points');
+  }
+  const frame = args.frame;
+  if (frame !== undefined && (!isRecord(frame) || typeof frame.origin !== 'string' || !Array.isArray(frame.axes) || frame.axes.length !== 3)) {
+    throw new EngineError('space: frame must be { origin, axes: [[A, B], [A, D], [A, E]] }');
+  }
+  const named = args.named;
+  if (named !== undefined && !isRecord(named)) {
+    throw new EngineError('space: named must be { u: ["A", "B"] } or { n: [2, -1, 1] }');
+  }
+  const fig: SpaceFigArg = {
+    ...(args.cross === true && { cross: true }),
+    ...(solid !== undefined && { solid: solid as unknown as SolidSpec }),
+    ...(points !== undefined && { points: points as unknown as SpacePointDef[] }),
+    ...(frame !== undefined && { frame: frame as unknown as SpaceFrame }),
+    ...(named !== undefined && { named: named as unknown as NonNullable<SpaceFigArg['named']> }),
+  };
+  const built = spaceFigOf(fig);
+  for (const [name, v] of Object.entries(fig.named ?? {})) {
+    const ok =
+      /^[a-z]'{0,2}$/.test(name) &&
+      !'xyz'.includes(name) &&
+      Array.isArray(v) &&
+      ((v.length === 2 && v.every(p => typeof p === 'string' && built.names.includes(p))) || (v.length === 3 && v.every(p => typeof p === 'number')));
+    if (!ok) {
+      throw new EngineError(`space: named ${name} must be a small letter (not x, y, z), primes allowed, and two points or three numbers`);
+    }
+  }
+  if (fig.frame) {
+    for (const id of [fig.frame.origin, ...fig.frame.axes.flat()]) {
+      if (!built.names.includes(id)) {
+        throw new EngineError(`space: the frame's point ${id} is not on the solid`);
+      }
+    }
+  }
+  const hidden = new Set(built.defs.filter(d => d.hidden === true).map(d => d.id));
+  const show = args.show === undefined ? built.names.filter(n => !hidden.has(n)) : texts(args.show, 'space: show');
+  for (const n of show) {
+    if (!built.names.includes(n)) {
+      throw new EngineError(`space: show names ${n}, not a point of the solid`);
+    }
+  }
+  return { fig: { ...fig, pad: show }, show };
+}
+
+interface ValueStep {
+  ref?: unknown;
+  goal?: unknown;
+  goals?: unknown;
+  given?: unknown;
+  nameless?: unknown;
+  unknown?: unknown;
+  known?: unknown;
+  free?: unknown;
+  knownWrong?: unknown;
+  label?: unknown;
+}
+
+function nameKeyOf(ref: string): string {
+  const s = ref.replace(/\s+/g, '');
+  if (/^vec\(/.test(s) || /^[A-Z][0-9']*$/.test(s) || /^\(/.test(s) || /^[xyz]_/.test(s)) {
+    return 'geoNode.coords';
+  }
+  if (/^[A-Z][0-9']*[A-Z][0-9']*$/.test(s) || /^norm\(/.test(s)) {
+    return 'geoNode.length';
+  }
+  return 'geoNode.value';
+}
+
+function valueStep(fig: SpaceFigArg, s: ValueStep, k: number): GraphNode {
+  const what = `space value ${k + 1}`;
+  const names = spaceFigOf(fig).names;
+  const unknown = s.unknown === undefined ? undefined : text(s.unknown, `${what}: unknown`);
+  if (unknown !== undefined && !names.includes(unknown)) {
+    throw new EngineError(`${what}: the unknown point ${unknown} is not on the solid`);
+  }
+  if (s.known !== undefined && (!isRecord(s.known) || !Object.values(s.known).every(v => typeof v === 'string'))) {
+    throw new EngineError(`${what}: known must be { a: "x_M" }`);
+  }
+  const arg: SpaceLineArg = {
+    ...fig,
+    mode: 'value',
+    ...(unknown !== undefined && { unknown }),
+    ...(s.known !== undefined && { known: s.known as Record<string, string> }),
+    ...(s.free !== undefined && { free: texts(s.free, `${what}: free`) }),
+    ...(s.nameless === true && { nameless: true }),
+  };
+  const scope = spaceScopeOf(arg);
+  const ref = text(s.ref, `${what}: ref`);
+  const refSide = readSpSide(ref, scope);
+  if (!refSide || spValue(refSide, scope, envsOf(scope)[0]) === null) {
+    throw new EngineError(`${what}: «${ref}» is not a quantity of the solid`);
+  }
+  const goals = [...new Set([...(s.goal !== undefined ? [text(s.goal, `${what}: goal`)] : []), ...texts(s.goals, `${what}: goals`)])];
+  if (goals.length === 0) {
+    throw new EngineError(`${what}: a goal is needed`);
+  }
+  for (const g of goals) {
+    const gs = readSpSide(g, scope);
+    if (!gs) {
+      throw new EngineError(`${what}: the final form ${g} does not read`);
+    }
+    if (spLinkHolds(refSide, gs, scope) !== 'yes') {
+      throw new EngineError(`${what}: the final form ${g} is not ${ref} on the solid`);
+    }
+    if (!sameSpFinalForm(gs, gs)) {
+      throw new EngineError(`${what}: the final form ${g} must be a number or a triple of numbers`);
+    }
+  }
+  const knownWrong = pairsArg(s.knownWrong, 'expr', what);
+  for (const w of knownWrong) {
+    const ws = readSpSide(w.expr, scope);
+    if (!ws) {
+      throw new EngineError(`${what}: the known wrong ${w.expr} does not read`);
+    }
+    if (spLinkHolds(refSide, ws, scope) !== 'no') {
+      throw new EngineError(`${what}: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  const spec: ExprSpec = {
+    variable: 'x',
+    exact: true,
+    ref,
+    goals,
+    goalNames: [],
+    knownWrong,
+    space: arg,
+    ...(s.given === true && { given: true }),
+  };
+  const label = typeof s.label === 'string' ? s.label : ref;
+  return { ...exprNode(`coords${SUFFIX[k]!}`, `coords${SUFFIX[k]!}`, 'result', spec, label), nameKey: nameKeyOf(ref) };
+}
+
+interface EquationStep {
+  equation?: unknown;
+  form?: unknown;
+  free?: unknown;
+  given?: unknown;
+  knownWrong?: unknown;
+  label?: unknown;
+}
+
+function equationStep(fig: SpaceFigArg, s: EquationStep, k: number): GraphNode {
+  const what = `space equation ${k + 1}`;
+  const target = text(s.equation, `${what}: equation`);
+  const form = (s.form ?? 'plane') as SpaceEquationForm;
+  if (!FORMS.includes(form)) {
+    throw new EngineError(`${what}: form must be one of ${FORMS.join(', ')}`);
+  }
+  const free = texts(s.free, `${what}: free`);
+  const arg: SpaceLineArg = { ...fig, mode: 'equation', form, ...(free.length > 0 && { free }) };
+  const scope = spaceScopeOf(arg);
+  const sides = readSpLine(target, scope);
+  if (!sides || sides.length !== 2) {
+    throw new EngineError(`${what}: the equation ${target} does not read as one equation`);
+  }
+  if (!spEquationForm(sides[0]!, sides[1]!, form, free)) {
+    throw new EngineError(`${what}: the equation ${target} is not written in the form «${form}»`);
+  }
+  const knownWrong = pairsArg(s.knownWrong, 'expr', what);
+  const spec: ExprSpec = {
+    variable: 'x',
+    exact: true,
+    ref: target,
+    goals: [target],
+    goalNames: [],
+    knownWrong,
+    space: arg,
+    ...(s.given === true && { given: true }),
+  };
+  for (const w of knownWrong) {
+    const ws = readSpLine(w.expr, scope);
+    if (!ws || ws.length !== 2) {
+      throw new EngineError(`${what}: the known wrong ${w.expr} does not read as an equation`);
+    }
+    if (spaceEqualsRef(spec, w.expr)) {
+      throw new EngineError(`${what}: the known wrong ${w.expr} is not wrong`);
+    }
+  }
+  const label = typeof s.label === 'string' ? s.label : target;
+  return { ...exprNode(`equation${SUFFIX[k]!}`, `equation${SUFFIX[k]!}`, 'result', spec, label), nameKey: 'geoNode.equation' };
+}
+
+interface LineStep {
+  through?: unknown;
+  to?: unknown;
+  dir?: unknown;
+  example?: unknown;
+  label?: unknown;
+}
+
+function lineStep(fig: SpaceFigArg, s: LineStep): GraphNode {
+  const what = 'space line';
+  const through = text(s.through, `${what}: through`);
+  const to = s.to === undefined ? undefined : text(s.to, `${what}: to`);
+  const dir = s.dir === undefined ? undefined : text(s.dir, `${what}: dir`);
+  if ((to === undefined) === (dir === undefined)) {
+    throw new EngineError(`${what}: give the second point (to) or the direction (dir)`);
+  }
+  const arg: SpaceLineArg = { ...fig, mode: 'line', line: { through, ...(to !== undefined && { to }), ...(dir !== undefined && { dir }) } };
+  const example = text(s.example, `${what}: example (a right representation, «x = 1 + t ; y = −2 + t ; z = 2t»)`);
+  const spec: ExprSpec = { variable: 'x', exact: true, ref: example, goals: [example], goalNames: [], knownWrong: [], space: arg };
+  if (!spaceEqualsRef(spec, example)) {
+    throw new EngineError(`${what}: the example ${example} is not the line`);
+  }
+  const label = typeof s.label === 'string' ? s.label : example;
+  return { ...exprNode('line', 'line', 'result', spec, label), nameKey: 'geoNode.equation' };
+}
+
+interface ClaimStep {
+  claim?: unknown;
+  targets?: unknown;
+  knownWrong?: unknown;
+}
+
+function claimStep(fig: SpaceFigArg, show: readonly string[], s: ClaimStep, k: number): GraphNode {
+  const what = `space claim ${k + 1}`;
+  const built = spaceFigOf(fig);
+  const targets = [...(s.claim !== undefined ? [text(s.claim, what)] : []), ...texts(s.targets, `${what}: targets`)];
+  if (targets.length === 0) {
+    throw new EngineError(`${what}: a claim is needed`);
+  }
+  for (const t of targets) {
+    const c = readSpaceClaim(t, built.names);
+    if (!c) {
+      throw new EngineError(`${what}: «${t}» is not a claim the reader knows`);
+    }
+    const v = checkSpaceClaim(built.positions, c);
+    if (v.holds !== 'always') {
+      throw new EngineError(`${what}: «${t}» is ${v.holds === 'never' ? 'false' : `false in position ${v.failsAt}`} on the solid`);
+    }
+  }
+  const knownWrong = pairsArg(s.knownWrong, 'claim', what);
+  for (const w of knownWrong) {
+    const c = readSpaceClaim(w.claim, built.names);
+    if (!c) {
+      throw new EngineError(`${what}: the known wrong «${w.claim}» does not read`);
+    }
+    if (checkSpaceClaim(built.positions, c).holds === 'always') {
+      throw new EngineError(`${what}: the known wrong «${w.claim}» is true`);
+    }
+  }
+  const spec: GeoClaimSpec = { figure: [], points: [...show], targets, knownWrong, space: fig };
+  const suffix = SUFFIX[k]!;
+  return {
+    id: `claim${suffix}`,
+    planCard: `claim${suffix}`,
+    role: 'result',
+    unit: 'ratio',
+    value: [0, 1],
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label: targets[0]!,
+    nameKey: 'geoNode.claim',
+    geoClaim: spec,
+  };
+}
+
+/** Claim cards (`cards: [{ text, truth }]`, a «vrai ou faux» pick): the truth the engine computes must be the one written. */
+function checkCards(fig: SpaceFigArg, v: unknown): void {
+  if (v === undefined) {
+    return;
+  }
+  if (!Array.isArray(v)) {
+    throw new EngineError('cards must be [{ text, truth }]');
+  }
+  const built = spaceFigOf(fig);
+  for (const c of v as { text?: unknown; truth?: unknown }[]) {
+    const t = text(c.text, 'card text');
+    const claim = readSpaceClaim(t, built.names);
+    if (!claim) {
+      throw new EngineError(`card «${t}» is not a claim the reader knows`);
+    }
+    const holds = checkSpaceClaim(built.positions, claim).holds;
+    const truth = holds === 'always' ? 'true' : holds === 'never' ? 'false' : 'sometimes';
+    if (c.truth !== truth && !(c.truth === 'false' && truth === 'sometimes')) {
+      throw new EngineError(`card «${t}»: the engine finds it ${truth}, the content says ${String(c.truth)}`);
+    }
+  }
+}
+
+function buildSpace(id: string, args: Args): Graph {
+  const { fig, show } = figArg(args);
+  const valueSteps: ValueStep[] = Array.isArray(args.values) ? (args.values as ValueStep[]) : args.ref !== undefined ? [args as unknown as ValueStep] : [];
+  const equationSteps: EquationStep[] = Array.isArray(args.equations) ? (args.equations as EquationStep[]) : args.equation !== undefined ? [args as unknown as EquationStep] : [];
+  const line: LineStep | undefined = isRecord(args.line) ? (args.line as LineStep) : undefined;
+  const claimSteps: ClaimStep[] = Array.isArray(args.claims) ? (args.claims as ClaimStep[]) : args.claim !== undefined ? [args as unknown as ClaimStep] : [];
+  if (valueSteps.length > 3 || equationSteps.length > 2 || claimSteps.length > 3) {
+    throw new EngineError(`${id}: at most 3 value steps, 2 equation steps, 1 line and 3 claim steps`);
+  }
+  if (id === 'sp_values' && (valueSteps.length === 0 || equationSteps.length > 0 || line)) {
+    throw new EngineError('sp_values: 1 to 3 value steps (ref, goal), no equation or line step');
+  }
+  if (id === 'sp_equations' && equationSteps.length === 0 && !line) {
+    throw new EngineError('sp_equations: an equation step (equation, form) or a line step (line) is needed');
+  }
+  if (id === 'sp_claims' && (claimSteps.length === 0 || valueSteps.length > 0 || equationSteps.length > 0 || line)) {
+    throw new EngineError('sp_claims: 1 to 3 claim steps only');
+  }
+  const nodes = [
+    ...valueSteps.map((s, k) => valueStep(fig, s, k)),
+    ...equationSteps.map((s, k) => equationStep(fig, s, k)),
+    ...(line ? [lineStep(fig, line)] : []),
+    ...claimSteps.map((s, k) => claimStep(fig, show, s, k)),
+  ];
+  checkCards(fig, args.cards);
+  const used = new Set(nodes.map(n => n.planCard));
+  const cards = SPACE_CARDS.filter(c => c === 'idea' || c === 'conclude' || used.has(c));
+  return { ...graphOf(id, cards, nodes), printed: [] };
+}
+
+const CACHE = new Map<string, Graph>();
+
+const template = (id: string): Template => ({
+  id,
+  cardKeys: SPACE_CARDS,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      g = buildSpace(id, args);
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+export const SPACE_TEMPLATE_IDS = ['sp_values', 'sp_equations', 'sp_claims'] as const;
+for (const id of SPACE_TEMPLATE_IDS) {
+  registerTemplate(template(id));
+}
+
+===== FILE: src/method/spaceLine.ts =====
+/**
+ * A space line (pack I: docs/content/PACK_I_PLAN.md (b)), judged by
+ * src/engine/spaceRead.ts on the solid's model (src/engine/space.ts):
+ *
+ * - a VALUE line (`sp_values`): a vector chain through the solid «→AG = →AB
+ *   + →BC + →CG = →AB + →AD + →AE», coordinates «G(1 ; 1 ; 1)», components,
+ *   u·v, u ∧ v, a length, an area, a volume; letters he solves for (a, b, k,
+ *   t, x, y, z of «On note H(x ; y ; z)») are known by their true values.
+ *   Each « = » must hold; the step is finished by a line that names the asked
+ *   quantity and ends on one of the content's final forms.
+ * - an EQUATION line (`sp_equations`): a plane or a sphere in a free point
+ *   M(x ; y ; z), judged as a set of points, clause by clause («⟺»), finished
+ *   in the asked form (cartesian, centre and radius, expanded).
+ * - a PARAMETRIC line: «x = 1 + t ; y = −2 + t ; z = 2t» (or the triple
+ *   «M(1 + t ; −2 + t ; 2t)»), judged as a set: his direction is colinear to
+ *   the line's and his point is on it, whatever his letter.
+ *
+ * The verdicts are the ones of an exact line (exprLine.ts): the board treats
+ * it as one. Nothing here grades: it says what the line is.
+ */
+import {
+  checkSpaceClaim,
+  coordsIn,
+  cross as crossV,
+  makeSpaceModel,
+  orthonormal,
+  solidOf,
+  spacePositions,
+  type P3,
+  type SolidSpec,
+  type SpaceFrame,
+  type SpacePointDef,
+  type SpacePos,
+} from '../engine/space';
+import {
+  envsOf,
+  isTrip,
+  readSpLine,
+  readSpSide,
+  sameSpEquation,
+  sameSpFinalForm,
+  spEquationForm,
+  spHeadOf,
+  spIdentity,
+  spLinkHolds,
+  spPlain,
+  spSameName,
+  spSlip,
+  spValue,
+  spaceScope,
+  topClauses,
+  type SpAst,
+  type SpaceEquationForm,
+  type SpaceScope,
+  type SpEnv,
+} from '../engine/spaceRead';
+import { readSpaceClaim, sameSpaceClaim } from '../engine/spaceClaims';
+import { EngineError } from '../engine/rational';
+import type { ExprSpec, ExprVerdict } from './exprLine';
+import type { GeoClaimSpec, GeoClaimVerdict } from './geoLine';
+
+/** The solid or the repère a line is written about: the method block's own. */
+export interface SpaceFigArg {
+  solid?: SolidSpec;
+  points?: readonly SpacePointDef[];
+  /** The repère coordinates are read in; absent: the canonical one (the points' own numbers). */
+  frame?: SpaceFrame;
+  /** The vectors the exercise names: u = →AB, or n = (2 ; −1 ; 1). */
+  named?: Readonly<Record<string, readonly [string, string] | readonly [number, number, number]>>;
+  /** The letters his pad offers (the visible points). */
+  pad?: readonly string[];
+  /** The exercise uses the produit vectoriel: the ∧ key (M, ST and the Bac). */
+  cross?: boolean;
+}
+
+/** What a space step adds to its figure. */
+export interface SpaceLineArg extends SpaceFigArg {
+  mode: 'value' | 'equation' | 'line';
+  /** The letters he solves for, by their value read on the figure («x_M», «AM/AO»); x, y, z of `unknown` come by themselves. */
+  known?: Readonly<Record<string, string>>;
+  /** «On note H(x ; y ; z)»: x, y, z are this point's coordinates. */
+  unknown?: string;
+  /** Sampled letters: a family's m (any value), besides x, y, z of an equation. */
+  free?: readonly string[];
+  /** An equation step: its final form. */
+  form?: SpaceEquationForm;
+  /** A parametric line: two points of it (or a point and a named vector). */
+  line?: { through: string; to?: string; dir?: string };
+  /** The step's quantity has no name he can write: any start counts. */
+  nameless?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// The figure, once per argument.
+
+export interface SpaceFig {
+  defs: SpacePointDef[];
+  edges: (readonly [string, string])[];
+  faces: string[][];
+  positions: SpacePos[];
+  names: string[];
+}
+
+const FIGS = new Map<string, SpaceFig>();
+
+export function spaceFigOf(arg: SpaceFigArg): SpaceFig {
+  const key = JSON.stringify([arg.solid ?? null, arg.points ?? []]);
+  let f = FIGS.get(key);
+  if (!f) {
+    const solid = arg.solid ? solidOf(arg.solid) : { points: [], edges: [], faces: [] };
+    const defs = [...solid.points, ...(arg.points ?? [])];
+    const model = makeSpaceModel(defs);
+    f = { defs, edges: solid.edges, faces: solid.faces, positions: spacePositions(model), names: model.ids.slice() };
+    FIGS.set(key, f);
+  }
+  return f;
+}
+
+/** The scope of a step in one position of its figure (the first by default). */
+export function spaceScopeOf(arg: SpaceLineArg, posIndex = 0): SpaceScope {
+  const fig = spaceFigOf(arg);
+  const pos = fig.positions[posIndex]!;
+  const frame = arg.frame ?? null;
+  const coords = new Map<string, readonly [number, number, number]>();
+  for (const id of fig.names) {
+    coords.set(id, coordsIn(pos, frame, pos.get(id)!));
+  }
+  const metric = orthonormal(pos, frame);
+  const equation = arg.mode === 'equation';
+  const xyz = arg.unknown ?? (equation ? 'M' : undefined);
+  if (xyz !== undefined && !coords.has(xyz)) {
+    coords.set(xyz, [0, 0, 0]);
+  }
+  const free = [...(equation ? ['x', 'y', 'z'] : []), ...(arg.free ?? [])];
+  // The letters he solves for: their values read on the figure.
+  const base = spaceScope(coords, { ...(arg.named && { named: arg.named }), metric });
+  const known: Record<string, number> = {};
+  if (arg.unknown !== undefined) {
+    const p = coords.get(arg.unknown)!;
+    known.x = p[0];
+    known.y = p[1];
+    known.z = p[2];
+  }
+  for (const [letter, expr] of Object.entries(arg.known ?? {})) {
+    const a = readSpSide(expr, base);
+    const v = a ? spValue(a, base) : null;
+    if (v === null || isTrip(v)) {
+      throw new EngineError(`space: the letter ${letter} = «${expr}» is not a number of the figure`);
+    }
+    known[letter] = v;
+  }
+  return spaceScope(coords, {
+    ...(arg.named && { named: arg.named }),
+    metric,
+    ...(xyz !== undefined && { xyz }),
+    ...(Object.keys(known).length > 0 && { known }),
+    ...(free.length > 0 && { free }),
+  });
+}
+
+const squash = (s: string): string => s.replace(/\s+/g, '');
+
+/** The sides' kind at the true values: a number or a triple. */
+const kindOf = (a: SpAst, scope: SpaceScope): 'trip' | 'number' | null => {
+  const v = spValue(a, scope, envsOf(scope)[0]);
+  return v === null ? null : isTrip(v) ? 'trip' : 'number';
+};
+
+// ---------------------------------------------------------------------------
+// Value lines (as pack V2's repère lines).
+
+function chainOf(sides: SpAst[], before: SpAst | null, ref: SpAst, scope: SpaceScope): SpAst[] {
+  if (sides.length !== 1) {
+    return sides;
+  }
+  const s = sides[0]!;
+  if (s.t === 'labelled') {
+    return [s.head, s];
+  }
+  const k = kindOf(s, scope);
+  const start = [before, ref].find(x => x !== null && kindOf(x, scope) === k) ?? before ?? ref;
+  return [start, s];
+}
+
+function judgeValues(spec: ExprSpec, arg: SpaceLineArg, scope: SpaceScope, accepted: readonly string[], typed: string): ExprVerdict {
+  const ref = readSpSide(spec.ref, scope);
+  if (!ref) {
+    throw new Error(`content quantity does not read: ${spec.ref}`);
+  }
+  const sides = readSpLine(typed, scope);
+  if (!sides) {
+    return { kind: 'unreadable' };
+  }
+  const last = accepted[accepted.length - 1];
+  const prev = last !== undefined ? readSpLine(last.replace(/^\s*=/, ''), scope) : null;
+  const chain = chainOf(sides, prev?.[prev.length - 1] ?? null, ref, scope);
+  let undetermined = false;
+  for (let k = 1; k < chain.length; k++) {
+    const a = chain[k - 1]!;
+    const b = chain[k]!;
+    const r = spLinkHolds(a, b, scope);
+    if (r === 'unknown') {
+      undetermined = true;
+      continue;
+    }
+    if (r === 'no') {
+      const slip =
+        spec.knownWrong.find(w => {
+          const ws = readSpSide(w.expr, scope);
+          return ws !== null && spLinkHolds(ws, b, scope) === 'yes';
+        })?.id ??
+        spSlip(a, b, scope) ??
+        undefined;
+      if (sides.length === 1 || slip !== undefined) {
+        return { kind: 'wrong', ...(slip !== undefined && { slip }), where: 'whole' };
+      }
+      return { kind: 'mismatch', at: k - 1 };
+    }
+  }
+  if (undetermined) {
+    return { kind: 'undetermined' };
+  }
+  const end = chain[chain.length - 1]!;
+  const isRef = (s: SpAst): boolean => spSameName(s, ref);
+  const finalForm = (s: SpAst) =>
+    spec.goals.some(g => {
+      const gs = readSpSide(g, scope);
+      return gs !== null && sameSpFinalForm(s, gs);
+    });
+  const named = arg.nameless === true || chain.some(isRef) || accepted.some(l => (readSpLine(l.replace(/^\s*=/, ''), scope) ?? []).some(isRef));
+  const valueOk = spLinkHolds(end, ref, scope) === 'yes';
+  if (arg.nameless === true && !valueOk) {
+    const slip = spec.knownWrong.find(w => {
+      const ws = readSpSide(w.expr, scope);
+      return ws !== null && spLinkHolds(ws, end, scope) === 'yes';
+    })?.id;
+    if (slip !== undefined) {
+      return { kind: 'wrong', slip, where: 'whole' };
+    }
+  }
+  const final = finalForm(end) && named && valueOk;
+  if (final && spec.given === true) {
+    const worked = accepted.length > 0 || chain.some(s => !(isRef(s) && s.t !== 'labelled') && !finalForm(s));
+    if (!worked) {
+      return { kind: 'skipped', what: 'start' };
+    }
+  }
+  return { kind: 'accepted', final, jumped: final && accepted.length === 0 && chain.length <= 2 };
+}
+
+// ---------------------------------------------------------------------------
+// Equation lines: a plane or a sphere, as a set of points.
+
+const clausesOf = (typed: string): string[] =>
+  spPlain(typed)
+    .split(/⟺|⇔|<=>/)
+    .filter(c => c !== '' && !c.includes('∈'));
+
+type Clause = { kind: 'identity' } | { kind: 'equation'; a: SpAst; b: SpAst; last: boolean } | { kind: 'bad' };
+
+function clause(text: string, scope: SpaceScope): Clause | null {
+  const sides = readSpLine(text, scope);
+  if (!sides || sides.length < 2) {
+    return null;
+  }
+  let eq: { a: SpAst; b: SpAst; last: boolean } | null = null;
+  for (let k = 1; k < sides.length; k++) {
+    if (spIdentity(sides[k - 1]!, sides[k]!, scope)) {
+      continue;
+    }
+    if (eq) {
+      return { kind: 'bad' };
+    }
+    eq = { a: sides[k - 1]!, b: sides[k]!, last: k === sides.length - 1 };
+  }
+  return eq ? { kind: 'equation', ...eq } : { kind: 'identity' };
+}
+
+/** The plane slip: the right normal vector, the wrong constant (the point not put in). */
+function planeSlip(a: SpAst, b: SpAst, ta: SpAst, tb: SpAst, scope: SpaceScope): string | undefined {
+  const lin = (x: SpAst, y: SpAst) => {
+    const f = (e: SpEnv) => {
+      const u = spValue(x, scope, e);
+      const v = spValue(y, scope, e);
+      return u === null || v === null || isTrip(u) || isTrip(v) ? null : u - v;
+    };
+    const base = envsOf(scope)[0]!;
+    const o = f({ ...base, x: 0, y: 0, z: 0 });
+    const ex = f({ ...base, x: 1, y: 0, z: 0 });
+    const ey = f({ ...base, x: 0, y: 1, z: 0 });
+    const ez = f({ ...base, x: 0, y: 0, z: 1 });
+    return o === null || ex === null || ey === null || ez === null ? null : ([ex - o, ey - o, ez - o] as P3);
+  };
+  const n1 = lin(a, b);
+  const n2 = lin(ta, tb);
+  if (!n1 || !n2) {
+    return undefined;
+  }
+  const c = crossV(n1, n2);
+  const big = Math.max(1, Math.hypot(...n1) * Math.hypot(...n2));
+  return Math.hypot(...c) <= 1e-9 * big && Math.hypot(...n1) > 1e-12 ? 'sp_plane_d' : undefined;
+}
+
+function judgeEquation(spec: ExprSpec, arg: SpaceLineArg, scope: SpaceScope, accepted: readonly string[], typed: string): ExprVerdict {
+  const form = arg.form ?? 'plane';
+  const target = readSpLine(spec.ref, scope);
+  if (!target || target.length !== 2) {
+    throw new Error(`content equation does not read: ${spec.ref}`);
+  }
+  const [ta, tb] = target as [SpAst, SpAst];
+  const texts = clausesOf(typed);
+  if (texts.length === 0) {
+    return { kind: 'unreadable' };
+  }
+  const clauses: Clause[] = [];
+  for (const t of texts) {
+    const c = clause(t, scope);
+    if (!c) {
+      return { kind: 'unreadable' };
+    }
+    clauses.push(c);
+  }
+  for (const c of clauses) {
+    if (c.kind === 'bad') {
+      return { kind: 'wrong', where: 'whole' };
+    }
+    if (c.kind === 'equation' && !sameSpEquation(c.a, c.b, ta, tb, scope)) {
+      const slip =
+        spec.knownWrong.find(w => {
+          const ws = readSpLine(w.expr, scope);
+          return ws !== null && ws.length === 2 && sameSpEquation(c.a, c.b, ws[0]!, ws[1]!, scope);
+        })?.id ?? (form === 'plane' ? planeSlip(c.a, c.b, ta, tb, scope) : undefined);
+      return { kind: 'wrong', ...(slip !== undefined && { slip }), where: 'whole' };
+    }
+  }
+  const lastClause = clauses[clauses.length - 1]!;
+  const final = lastClause.kind === 'equation' && lastClause.last && spEquationForm(lastClause.a, lastClause.b, form, arg.free ?? []);
+  if (final && spec.given === true && accepted.length === 0 && clauses.length === 1) {
+    return { kind: 'skipped', what: 'start' };
+  }
+  return { kind: 'accepted', final, jumped: final && accepted.length === 0 && clauses.length === 1 };
+}
+
+// ---------------------------------------------------------------------------
+// Parametric lines.
+
+/** The line the step asks for: a point and a direction, in the step's repère. */
+function targetLine(arg: SpaceLineArg, scope: SpaceScope): { p: P3; u: P3 } {
+  const l = arg.line;
+  if (!l) {
+    throw new EngineError('space: a line step needs `line: { through, to | dir }`');
+  }
+  const p = scope.coords.get(l.through);
+  if (!p) {
+    throw new EngineError(`space: no point ${l.through}`);
+  }
+  let u: P3 | null = null;
+  if (l.to !== undefined) {
+    const q = scope.coords.get(l.to);
+    if (!q) {
+      throw new EngineError(`space: no point ${l.to}`);
+    }
+    u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
+  } else if (l.dir !== undefined) {
+    const a = readSpSide(l.dir, scope);
+    const v = a ? spValue(a, scope) : null;
+    if (v === null || !isTrip(v)) {
+      throw new EngineError(`space: the direction ${l.dir} is not a vector`);
+    }
+    u = v;
+  }
+  if (!u || Math.hypot(...u) < 1e-12) {
+    throw new EngineError('space: a line needs a non-zero direction');
+  }
+  return { p: [p[0], p[1], p[2]], u };
+}
+
+/** His coordinates as functions of one letter: x = …, y = …, z = …, or one triple for all three. */
+type Comp = { side: SpAst } | { of: SpAst; i: 0 | 1 | 2 };
+interface Param {
+  comps: (Comp | null)[];
+}
+
+const PARAM_LETTERS = ['t', 'k', 's', 'λ', 'α', 'β', 'μ', 'm'];
+
+function lineScope(scope: SpaceScope): SpaceScope {
+  return { ...scope, free: [...new Set([...(scope.free ?? []), ...PARAM_LETTERS.filter(l => !(scope.known && l in scope.known))])] };
+}
+
+function readParam(raw: string, scope: SpaceScope, into: Param): boolean {
+  const s = lineScope(scope);
+  for (const c of topClauses(raw.replace(/\(?\s*[tksλαβμm]\s*∈\s*ℝ\s*\)?/g, ''))) {
+    const sides = readSpLine(c, s);
+    if (!sides || sides.length < 1) {
+      return false;
+    }
+    const head = sides[0]!;
+    const body = sides[sides.length - 1]!;
+    if (sides.length >= 2 && head.t === 'letter' && 'xyz'.includes(head.name)) {
+      into.comps['xyz'.indexOf(head.name)] = { side: body };
+      continue;
+    }
+    // M(1 + t ; −2 + t ; 2t), or (x ; y ; z) = (1 ; −2 ; 0) + t(1 ; 1 ; 2): one triple for the three.
+    into.comps = [0, 1, 2].map(i => ({ of: body, i: i as 0 | 1 | 2 }));
+  }
+  return true;
+}
+
+/** The value of his i-th coordinate at the letter's value τ. */
+function paramAt(pr: Param, i: number, scope: SpaceScope, letter: string, tau: number): number | null {
+  const c = pr.comps[i];
+  if (!c) {
+    return null;
+  }
+  const s = lineScope(scope);
+  const env: SpEnv = { ...(s.known ?? {}), [letter]: tau };
+  if ('of' in c) {
+    const v = spValue(c.of, s, env);
+    return v !== null && isTrip(v) ? v[c.i] : null;
+  }
+  const v = spValue(c.side, s, env);
+  return v === null || isTrip(v) ? null : v;
+}
+
+function letterOfParam(pr: Param, scope: SpaceScope): string | null {
+  const s = lineScope(scope);
+  for (const l of PARAM_LETTERS) {
+    if (scope.known && l in scope.known) {
+      continue;
+    }
+    // The letter his coordinates move with.
+    const moves = [0, 1, 2].some(i => {
+      const a = paramAt(pr, i, s, l, 0);
+      const b = paramAt(pr, i, s, l, 1);
+      return a !== null && b !== null && Math.abs(a - b) > 1e-12;
+    });
+    if (moves) {
+      return l;
+    }
+  }
+  return null;
+}
+
+function judgeParam(arg: SpaceLineArg, scope: SpaceScope, accepted: readonly string[], typed: string): ExprVerdict {
+  const target = targetLine(arg, scope);
+  const pr: Param = { comps: [null, null, null] };
+  const prev: Param = { comps: [null, null, null] };
+  for (const l of accepted) {
+    readParam(l, scope, prev);
+  }
+  if (!readParam(typed, scope, pr)) {
+    return { kind: 'unreadable' };
+  }
+  const all: Param = { comps: [0, 1, 2].map(i => pr.comps[i] ?? prev.comps[i] ?? null) };
+  const letter = letterOfParam(all, scope) ?? letterOfParam(pr, scope);
+  if (!letter) {
+    return pr.comps.some(c => c !== null) ? { kind: 'wrong', where: 'whole' } : { kind: 'unreadable' };
+  }
+  // Each coordinate he wrote: affine in his letter, c(τ) = c0 + c1 τ; together, P0 + τ V with V ∥ u and P0 on the line.
+  const lin = [0, 1, 2].map(i => {
+    const a = paramAt(all, i, scope, letter, 0);
+    const b = paramAt(all, i, scope, letter, 1);
+    const c = paramAt(all, i, scope, letter, 2.7);
+    if (a === null || b === null || c === null) {
+      return null;
+    }
+    if (Math.abs(c - (a + 2.7 * (b - a))) > 1e-9 * Math.max(1, Math.abs(c))) {
+      return 'curve' as const;
+    }
+    return [a, b - a] as const;
+  });
+  if (lin.some(x => x === 'curve')) {
+    return { kind: 'wrong', where: 'whole' };
+  }
+  const { p, u } = target;
+  // λ: V = λ u; μ: P0 = p + μ u (one value across the coordinates he gave).
+  let lambda: number | null = null;
+  let mu: number | null = null;
+  const tol = (x: number) => 1e-9 * Math.max(1, Math.abs(x));
+  for (let i = 0; i < 3; i++) {
+    const l = lin[i];
+    if (l === null || l === undefined || l === 'curve') {
+      continue;
+    }
+    const [c0, c1] = l;
+    if (Math.abs(u[i]!) < 1e-12) {
+      if (Math.abs(c1) > tol(c1) || Math.abs(c0 - p[i]!) > tol(c0)) {
+        return { kind: 'wrong', where: 'whole' };
+      }
+      continue;
+    }
+    const lam = c1 / u[i]!;
+    const m = (c0 - p[i]!) / u[i]!;
+    if (Math.abs(lam) < 1e-12) {
+      return { kind: 'wrong', where: 'whole' };
+    }
+    if ((lambda !== null && Math.abs(lam - lambda) > tol(lam)) || (mu !== null && Math.abs(m - mu) > tol(m))) {
+      return { kind: 'wrong', where: 'whole' };
+    }
+    lambda = lam;
+    mu = m;
+  }
+  const complete = lin.every(l => l !== null);
+  return { kind: 'accepted', final: complete, jumped: complete && accepted.length === 0 };
+}
+
+// ---------------------------------------------------------------------------
+
+/** A space line (`spec.space` set): the verdict of an exact line. */
+export function judgeSpaceLine(spec: ExprSpec, accepted: readonly string[], raw: string): ExprVerdict {
+  const typed = raw.replace(/^\s*=/, '');
+  if (typed.trim() === '') {
+    return { kind: 'unreadable' };
+  }
+  const last = accepted[accepted.length - 1];
+  if (last !== undefined && squash(last) === squash(raw)) {
+    return { kind: 'unchanged' };
+  }
+  const arg = spec.space!;
+  const scope = spaceScopeOf(arg);
+  switch (arg.mode) {
+    case 'equation':
+      return judgeEquation(spec, arg, scope, accepted, typed);
+    case 'line':
+      return judgeParam(arg, scope, accepted, typed);
+    default:
+      return judgeValues(spec, arg, scope, accepted, typed);
+  }
+}
+
+/** Does a written expression equal the step's quantity (content checks)? */
+export function spaceEqualsRef(spec: ExprSpec, expr: string): boolean {
+  const arg = spec.space!;
+  const scope = spaceScopeOf(arg);
+  if (arg.mode === 'equation') {
+    const t = readSpLine(spec.ref, scope);
+    const e = readSpLine(expr, scope);
+    return t !== null && e !== null && t.length === 2 && e.length === 2 && sameSpEquation(e[0]!, e[1]!, t[0]!, t[1]!, scope);
+  }
+  if (arg.mode === 'line') {
+    const v = judgeParam(arg, scope, [], expr);
+    return v.kind === 'accepted' && v.final;
+  }
+  const a = readSpSide(expr, scope);
+  const b = readSpSide(spec.ref, scope);
+  return a !== null && b !== null && spLinkHolds(a, b, scope) === 'yes';
+}
+
+// ---------------------------------------------------------------------------
+// What the viewer draws after «Vérifier» (mockup A): his vectors head to
+// tail, and a point's coordinates as a staircase along the repère's axes.
+
+export interface SpaceArrow {
+  from: string;
+  to: string;
+  tone: 'ok' | 'off';
+  /** A point's coordinates (from the repère's origin): drawn as a staircase, not an arrow. */
+  stairs?: true;
+}
+
+function vectorsIn(a: SpAst, arg: SpaceLineArg, out: { from: string; to: string }[]): void {
+  switch (a.t) {
+    case 'vec':
+      out.push({ from: a.from, to: a.to });
+      return;
+    case 'named': {
+      const n = arg.named?.[a.name];
+      if (n && typeof n[0] === 'string') {
+        out.push({ from: n[0] as string, to: n[1] as string });
+      }
+      return;
+    }
+    case 'labelled':
+      vectorsIn(a.head, arg, out);
+      return;
+    case 'triple':
+      return;
+    case 'det':
+      vectorsIn(a.a, arg, out);
+      vectorsIn(a.b, arg, out);
+      vectorsIn(a.c, arg, out);
+      return;
+    case 'neg':
+    case 'paren':
+    case 'fn':
+      vectorsIn(a.a, arg, out);
+      return;
+    case 'add':
+    case 'sub':
+    case 'mul':
+    case 'div':
+    case 'pow':
+    case 'dot':
+    case 'cross':
+      vectorsIn(a.a, arg, out);
+      vectorsIn(a.b, arg, out);
+      return;
+    default:
+      return;
+  }
+}
+
+/** The vectors of his line to draw (null: nothing to draw); plain when right, dashed when wrong. */
+export function spaceArrowsOf(spec: ExprSpec, accepted: readonly string[], raw: string): SpaceArrow[] | null {
+  const arg = spec.space;
+  if (!arg || arg.mode !== 'value') {
+    return null;
+  }
+  const scope = spaceScopeOf(arg);
+  const sides = readSpLine(raw.replace(/^\s*=/, ''), scope);
+  if (!sides) {
+    return null;
+  }
+  const v = judgeSpaceLine(spec, accepted, raw);
+  if (v.kind === 'unreadable' || v.kind === 'undetermined') {
+    return null;
+  }
+  const tone: SpaceArrow['tone'] = v.kind === 'wrong' || v.kind === 'mismatch' ? 'off' : 'ok';
+  const found: { from: string; to: string }[] = [];
+  for (const s of sides) {
+    vectorsIn(s, arg, found);
+  }
+  const seen = new Set<string>();
+  const out: SpaceArrow[] = [];
+  for (const f of found) {
+    const key = `${f.from}>${f.to}`;
+    if (f.from !== f.to && !seen.has(key)) {
+      seen.add(key);
+      out.push({ ...f, tone });
+    }
+  }
+  // «G(1 ; 1 ; 1)» in a repère: the point's coordinates as a staircase from the origin.
+  const head = spHeadOf(sides[0]!);
+  if (arg.frame && head.t === 'point' && sides.some(x => x.t === 'labelled' || x.t === 'triple') && head.id !== arg.frame.origin) {
+    out.push({ from: arg.frame.origin, to: head.id, tone, stairs: true });
+  }
+  return out.length > 0 ? out.slice(0, 7) : null;
+}
+
+// ---------------------------------------------------------------------------
+// Claim lines about the solid (`sp_claims`, and the claim steps of
+// `sp_values`): G1's claim step (geoLine.ts), read with the space claim
+// reader and checked on every position of the solid.
+
+export function judgeSpaceClaimLine(spec: GeoClaimSpec, accepted: readonly string[], raw: string): GeoClaimVerdict {
+  const last = accepted[accepted.length - 1];
+  if (last !== undefined && squash(last) === squash(raw)) {
+    return { kind: 'unchanged' };
+  }
+  const fig = spaceFigOf(spec.space!);
+  const c = readSpaceClaim(raw, fig.names);
+  if (!c) {
+    return { kind: 'unreadable' };
+  }
+  const v = checkSpaceClaim(fig.positions, c);
+  if (v.holds === 'always') {
+    const right = spec.targets.some(t => {
+      const tc = readSpaceClaim(t, fig.names);
+      return tc !== null && sameSpaceClaim(fig.positions, tc, c);
+    });
+    return right ? { kind: 'right' } : { kind: 'other' };
+  }
+  const slip = spec.knownWrong.find(w => {
+    const wc = readSpaceClaim(w.claim, fig.names);
+    return wc !== null && sameSpaceClaim(fig.positions, wc, c);
+  })?.id;
+  if (slip !== undefined) {
+    return { kind: 'false', slip };
+  }
+  return v.holds === 'sometimes' ? { kind: 'sometimes', failsAt: v.failsAt } : { kind: 'false' };
+}
+
+===== FILE: src/engine/spaceRead.ts =====
+/**
+ * The space line reader (pack I: docs/content/PACK_I_PLAN.md (b)): lines
+ * about points in a 3-D repère, read and computed exactly as the paper writes
+ * them, never eval. Pack V2's reader (repere.ts) with a third coordinate.
+ *
+ * What a side may be:
+ * - a number: 4, −2, 2√5, (1 + 1)/2, √(2² + 3² + 6²);
+ * - a point's coordinate x_A, y_A, z_A;
+ * - a distance AB (an orthonormal repère only);
+ * - a vector →AB (`vec(AB)`), a named vector →u (`vec(u)` or u), →0;
+ * - a triple (1 ; 2 ; 3) or (1, 2, 3), or a column `col(1;2;3)`;
+ * - a point with its coordinates G(1 ; 1 ; 1), a vector with its components
+ *   →AB(1 ; 2 ; 3): the triple, labelled;
+ * - u·v, u ∧ v, ‖u‖, det(u ; v ; w);
+ * - letters: x, y, z of a point «On note H(x ; y ; z)» or of a free point
+ *   M(x ; y ; z) of an equation, and the exercise's own letters (a, b, k, t,
+ *   m, α…): known by their true value (an unknown he solves for) or free
+ *   (a parameter: t of a line, m of a family), sampled.
+ *
+ * A link «a = b» holds when both sides take the same value at the true
+ * values of the unknowns, for every sample of the free letters. An equation
+ * in the free letters (a plane, a sphere) is compared as a set of points: one
+ * equation is k times the other.
+ */
+import { parseExpression, sameForm } from './expression';
+import { EngineError } from './rational';
+
+// ---------------------------------------------------------------------------
+// The scope.
+
+export interface SpaceScope {
+  /** The points and their coordinates in the exercise's repère. */
+  coords: ReadonlyMap<string, readonly [number, number, number]>;
+  /** The point names, longest first (for «AB», «A'B»). */
+  names: readonly string[];
+  /** The vectors the exercise names: u = →AB, or by components. */
+  named?: Readonly<Record<string, readonly [string, string] | readonly [number, number, number]>>;
+  /** The letters he solves for, with their true values (x, y, z of an unknown point included). */
+  known?: Readonly<Record<string, number>>;
+  /** The free letters (sampled): x, y, z of a free point, a line's t, a family's m. */
+  free?: readonly string[];
+  /** The point whose coordinates are x, y, z (an unknown or a free point). */
+  xyz?: string;
+  /** Lengths, ·, ∧ and norms read from coordinates (false in a repère that is not orthonormal). */
+  metric: boolean;
+}
+
+/** Letters a line may use besides the point names (one small letter, or a Greek one). */
+export const SPACE_LETTERS = ['x', 'y', 'z', 'a', 'b', 'c', 'd', 'k', 'm', 't', 's', 'r', 'h', 'p', 'q', 'α', 'β', 'λ', 'μ'] as const;
+
+export function spaceScope(
+  coords: ReadonlyMap<string, readonly [number, number, number]>,
+  more: Omit<SpaceScope, 'coords' | 'names' | 'metric'> & { metric?: boolean } = {},
+): SpaceScope {
+  const names = [...coords.keys()].sort((a, b) => b.length - a.length);
+  return { coords, names, ...more, metric: more.metric ?? true };
+}
+
+// ---------------------------------------------------------------------------
+// The reader.
+
+export type SpAst =
+  | { t: 'num'; v: number; text: string }
+  | { t: 'letter'; name: string }
+  | { t: 'coord'; axis: 0 | 1 | 2; point: string }
+  | { t: 'point'; id: string }
+  | { t: 'dist'; a: string; b: string }
+  | { t: 'vec'; from: string; to: string }
+  | { t: 'named'; name: string }
+  | { t: 'zero' }
+  | { t: 'triple'; c: readonly [SpAst, SpAst, SpAst]; col: boolean }
+  /** G(1 ; 1 ; 1), →AB(1 ; 2 ; 3): a point or a vector with its triple. */
+  | { t: 'labelled'; head: SpAst; triple: SpAst }
+  | { t: 'neg'; a: SpAst }
+  | { t: 'paren'; a: SpAst }
+  | { t: 'fn'; fn: 'sqrt' | 'abs' | 'norm'; a: SpAst }
+  | { t: 'det'; a: SpAst; b: SpAst; c: SpAst }
+  | { t: 'dot' | 'cross' | 'add' | 'sub' | 'div' | 'pow'; a: SpAst; b: SpAst }
+  | { t: 'mul'; a: SpAst; b: SpAst; implicit: boolean };
+
+type Tok =
+  | { k: 'num'; v: number; text: string }
+  | { k: 'vec'; name: string }
+  | { k: 'coord'; axis: 0 | 1 | 2; point: string }
+  | { k: 'letter'; name: string }
+  | { k: 'caps'; run: string }
+  | { k: 'fn'; fn: 'sqrt' | 'abs' | 'norm' | 'det' | 'col' }
+  | { k: 'op'; v: '+' | '-' | '*' | '/' | '^' | '(' | ')' | ';' | ',' | '.' | '^^' };
+
+/** The line in one spelling: the board's, the keyboard's, LaTeX's, the content's. */
+export function spPlain(raw: string): string {
+  let s = raw
+    .normalize('NFC')
+    .replace(/[\u2066-\u2069\u200E\u200F]/g, '')
+    .replace(/−/g, '-')
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/[’′]/g, "'")
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\(?:overrightarrow|vec)\s*\{([^{}]*)\}/g, 'vec($1)')
+    .replace(/\\sqrt\s*\{([^{}]*)\}/g, 'sqrt($1)')
+    .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '(($1)/($2))')
+    .replace(/\\times/g, '*')
+    .replace(/\\cdot|·|⋅/g, '.')
+    .replace(/\\wedge|∧|∧/g, '^^')
+    .replace(/\\det|dét/g, 'det')
+    .replace(/\\alpha/g, 'α')
+    .replace(/\\beta/g, 'β')
+    .replace(/\\lambda/g, 'λ')
+    .replace(/→\s*([A-Za-z0-9']+)/g, 'vec($1)')
+    .replace(/([xyz])_\{([A-Z][0-9']*)\}/g, '$1_$2')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/\s+/g, '');
+  s = s.replace(/‖([^‖]*)‖/g, 'norm($1)');
+  s = s.replace(/√\(/g, 'sqrt(').replace(/√([0-9]+(?:[.,][0-9]+)?|[A-Z]{2}|[a-z])/g, 'sqrt($1)');
+  return s;
+}
+
+const isLetter = (c: string, scope: SpaceScope): boolean =>
+  (SPACE_LETTERS as readonly string[]).includes(c) &&
+  (c === 'x' || c === 'y' || c === 'z' || (scope.known !== undefined && c in scope.known) || (scope.free ?? []).includes(c) || (scope.named !== undefined && c in scope.named));
+
+function tokens(s: string, scope: SpaceScope): Tok[] | null {
+  const out: Tok[] = [];
+  const decimalComma = s.includes(';');
+  let i = 0;
+  while (i < s.length) {
+    const rest = s.slice(i);
+    const c = s[i]!;
+    if (rest.startsWith('vec(')) {
+      const end = s.indexOf(')', i + 4);
+      if (end < 0) {
+        return null;
+      }
+      out.push({ k: 'vec', name: s.slice(i + 4, end) });
+      i = end + 1;
+      continue;
+    }
+    if (rest.startsWith('^^')) {
+      out.push({ k: 'op', v: '^^' });
+      i += 2;
+      continue;
+    }
+    const fn = /^(sqrt|abs|norm|det|col)\(/.exec(rest);
+    if (fn) {
+      out.push({ k: 'fn', fn: fn[1] as 'sqrt' });
+      out.push({ k: 'op', v: '(' });
+      i += fn[0].length;
+      continue;
+    }
+    const coord = /^([xyz])_([A-Z][0-9']*)/.exec(rest);
+    if (coord) {
+      const p = coord[2]!;
+      if (!scope.names.includes(p)) {
+        return null;
+      }
+      out.push({ k: 'coord', axis: 'xyz'.indexOf(coord[1]!) as 0, point: p });
+      i += 2 + p.length;
+      continue;
+    }
+    const num = (decimalComma ? /^[0-9]+(?:[.,][0-9]+)?/ : /^[0-9]+(?:\.[0-9]+)?/).exec(rest);
+    if (num) {
+      const text = num[0].replace(',', '.');
+      out.push({ k: 'num', v: Number(text), text });
+      i += num[0].length;
+      continue;
+    }
+    // A named vector (u, n, n′ of a second plane) reads as the vector.
+    const primed = /^[a-z]'*/.exec(rest);
+    if (primed && scope.named !== undefined && Object.prototype.hasOwnProperty.call(scope.named, primed[0])) {
+      out.push({ k: 'vec', name: primed[0] });
+      i += primed[0].length;
+      continue;
+    }
+    if (isLetter(c, scope)) {
+      // A named vector written without its arrow (u, n) reads as the vector.
+      out.push(scope.named !== undefined && c in scope.named && !'xyz'.includes(c) ? { k: 'vec', name: c } : { k: 'letter', name: c });
+      i++;
+      continue;
+    }
+    const caps = /^[A-Z][0-9']*(?:[A-Z][0-9']*)*/.exec(rest);
+    if (caps) {
+      out.push({ k: 'caps', run: caps[0] });
+      i += caps[0].length;
+      continue;
+    }
+    if ('+-*/^();,.'.includes(c)) {
+      out.push({ k: 'op', v: c as '+' });
+      i++;
+      continue;
+    }
+    return null;
+  }
+  return out;
+}
+
+const splitRun = (run: string, scope: SpaceScope): string[] | null => {
+  const out: string[] = [];
+  let i = 0;
+  while (i < run.length) {
+    const hit = scope.names.find(n => run.startsWith(n, i));
+    if (hit === undefined) {
+      return null;
+    }
+    out.push(hit);
+    i += hit.length;
+  }
+  return out;
+};
+
+class Reader {
+  private i = 0;
+  constructor(
+    private readonly toks: Tok[],
+    private readonly scope: SpaceScope,
+  ) {}
+  done = (): boolean => this.i >= this.toks.length;
+  private peek = (): Tok | undefined => this.toks[this.i];
+  private isOp = (v: string): boolean => {
+    const t = this.peek();
+    return t !== undefined && t.k === 'op' && t.v === v;
+  };
+  private expect(v: string): void {
+    if (!this.isOp(v)) {
+      throw new EngineError(`space: ${v} expected`);
+    }
+    this.i++;
+  }
+  sum(): SpAst {
+    let a = this.signed();
+    for (;;) {
+      if (this.isOp('+')) {
+        this.i++;
+        a = { t: 'add', a, b: this.signed() };
+      } else if (this.isOp('-')) {
+        this.i++;
+        a = { t: 'sub', a, b: this.signed() };
+      } else {
+        return a;
+      }
+    }
+  }
+  private signed(): SpAst {
+    if (this.isOp('-')) {
+      this.i++;
+      return { t: 'neg', a: this.signed() };
+    }
+    if (this.isOp('+')) {
+      this.i++;
+    }
+    return this.product();
+  }
+  /** u · v and u ∧ v bind tighter than + and less than ×: «2u · v» is (2u)·v. */
+  private product(): SpAst {
+    let a = this.factor();
+    for (;;) {
+      if (this.isOp('.')) {
+        this.i++;
+        a = { t: 'dot', a, b: this.factor() };
+      } else if (this.isOp('^^')) {
+        this.i++;
+        a = { t: 'cross', a, b: this.factor() };
+      } else {
+        return a;
+      }
+    }
+  }
+  private factor(): SpAst {
+    let a = this.power();
+    for (;;) {
+      const t = this.peek();
+      if (t === undefined) {
+        return a;
+      }
+      if (t.k === 'op' && t.v === '*') {
+        this.i++;
+        a = { t: 'mul', a, b: this.power(), implicit: false };
+      } else if (t.k === 'op' && t.v === '/') {
+        this.i++;
+        a = { t: 'div', a, b: this.power() };
+      } else if (t.k !== 'op' || t.v === '(') {
+        a = { t: 'mul', a, b: this.power(), implicit: true };
+      } else {
+        return a;
+      }
+    }
+  }
+  private power(): SpAst {
+    const a = this.atom();
+    if (this.isOp('^')) {
+      this.i++;
+      const raw = this.isOp('-') ? (this.i++, { t: 'neg' as const, a: this.atom() }) : this.atom();
+      const b = raw.t === 'paren' ? raw.a : raw;
+      return { t: 'pow', a, b };
+    }
+    return a;
+  }
+  /** «(a ; b ; c)» or «(a)» (the opening parenthesis is read). */
+  private groupOrTriple(col: boolean): SpAst {
+    const a = this.sum();
+    if (this.isOp(';') || this.isOp(',')) {
+      this.i++;
+      const b = this.sum();
+      if (!this.isOp(';') && !this.isOp(',')) {
+        throw new EngineError('space: a triple has three numbers');
+      }
+      this.i++;
+      const c = this.sum();
+      this.expect(')');
+      return { t: 'triple', c: [a, b, c], col };
+    }
+    this.expect(')');
+    if (col) {
+      throw new EngineError('space: a column has three components');
+    }
+    return { t: 'paren', a };
+  }
+  private labelTriple(head: SpAst): SpAst {
+    const t = this.peek();
+    if (t?.k === 'op' && t.v === '(') {
+      const save = this.i;
+      this.i++;
+      try {
+        const p = this.groupOrTriple(false);
+        if (p.t === 'triple') {
+          return { t: 'labelled', head, triple: p };
+        }
+      } catch {
+        // not a triple: a product with a group
+      }
+      this.i = save;
+    }
+    if (t?.k === 'fn' && t.fn === 'col') {
+      this.i += 2;
+      return { t: 'labelled', head, triple: this.groupOrTriple(true) };
+    }
+    return head;
+  }
+  private atom(): SpAst {
+    const t = this.peek();
+    if (t === undefined) {
+      throw new EngineError('space: the line ends too early');
+    }
+    this.i++;
+    switch (t.k) {
+      case 'num':
+        return { t: 'num', v: t.v, text: t.text };
+      case 'letter':
+        return { t: 'letter', name: t.name };
+      case 'coord':
+        return { t: 'coord', axis: t.axis, point: t.point };
+      case 'vec': {
+        let v: SpAst;
+        if (t.name === '0') {
+          v = { t: 'zero' };
+        } else if (this.scope.named && Object.prototype.hasOwnProperty.call(this.scope.named, t.name)) {
+          v = { t: 'named', name: t.name };
+        } else {
+          const pts = splitRun(t.name, this.scope);
+          if (!pts || pts.length !== 2) {
+            throw new EngineError(`space: ${t.name} is not a vector of the figure`);
+          }
+          v = { t: 'vec', from: pts[0]!, to: pts[1]! };
+        }
+        return this.labelTriple(v);
+      }
+      case 'caps': {
+        const pts = splitRun(t.run, this.scope);
+        if (!pts || pts.length === 0 || pts.length > 2) {
+          throw new EngineError(`space: ${t.run} is not a point or a distance of the figure`);
+        }
+        if (pts.length === 2) {
+          return { t: 'dist', a: pts[0]!, b: pts[1]! };
+        }
+        return this.labelTriple({ t: 'point', id: pts[0]! });
+      }
+      case 'fn': {
+        this.expect('(');
+        if (t.fn === 'col') {
+          return this.groupOrTriple(true);
+        }
+        if (t.fn === 'det') {
+          const a = this.sum();
+          const sep = () => {
+            if (!this.isOp(';') && !this.isOp(',')) {
+              throw new EngineError('space: det has three vectors');
+            }
+            this.i++;
+          };
+          sep();
+          const b = this.sum();
+          sep();
+          const c = this.sum();
+          this.expect(')');
+          return { t: 'det', a, b, c };
+        }
+        const a = this.sum();
+        this.expect(')');
+        return { t: 'fn', fn: t.fn, a };
+      }
+      case 'op':
+        if (t.v === '(') {
+          return this.groupOrTriple(false);
+        }
+        throw new EngineError(`space: ${t.v} out of place`);
+    }
+  }
+}
+
+/** One side, read; null when it does not read. */
+export function readSpSide(text: string, scope: SpaceScope): SpAst | null {
+  const s = spPlain(text);
+  if (s === '') {
+    return null;
+  }
+  const toks = tokens(s, scope);
+  if (!toks || toks.length === 0) {
+    return null;
+  }
+  try {
+    const r = new Reader(toks, scope);
+    const a = r.sum();
+    return r.done() ? a : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The sides of «a = b = c», read; null when one does not read. */
+export function readSpLine(raw: string, scope: SpaceScope): SpAst[] | null {
+  const out: SpAst[] = [];
+  for (const p of spPlain(raw).split('=')) {
+    const a = readSpSide(p, scope);
+    if (!a) {
+      return null;
+    }
+    out.push(a);
+  }
+  return out;
+}
+
+/** The clauses of a line at the top level: «x = 1 + t ; y = −2 + t ; z = 2t» (outside parentheses). */
+export function topClauses(raw: string): string[] {
+  const s = spPlain(raw);
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  // «;» separates the clauses; «,» too when the line has no «;» (then «,» is no decimal comma).
+  const seps = s.includes(';') ? ';' : ';,';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]!;
+    if (c === '(') {
+      depth++;
+    } else if (c === ')') {
+      depth--;
+    } else if (seps.includes(c) && depth === 0) {
+      out.push(s.slice(start, i));
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start));
+  return out.filter(x => x !== '');
+}
+
+// ---------------------------------------------------------------------------
+// Values.
+
+export type Trip = readonly [number, number, number];
+/** A side's value: a number or a triple (a vector's components, a point's coordinates). */
+export type SpVal = number | Trip;
+export type SpEnv = Readonly<Record<string, number>>;
+
+export const isTrip = (v: SpVal): v is Trip => typeof v !== 'number';
+
+function coordsOf(id: string, scope: SpaceScope, env: SpEnv): Trip {
+  if (id === scope.xyz) {
+    const x = env.x;
+    const y = env.y;
+    const z = env.z;
+    if (x === undefined || y === undefined || z === undefined) {
+      throw new EngineError('space: x, y, z have no value here');
+    }
+    return [x, y, z];
+  }
+  const p = scope.coords.get(id);
+  if (!p) {
+    throw new EngineError(`space: no point ${id}`);
+  }
+  return p;
+}
+
+const sub3 = (p: Trip, q: Trip): Trip => [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
+
+function vecOf(from: string, to: string, scope: SpaceScope, env: SpEnv): Trip {
+  return sub3(coordsOf(from, scope, env), coordsOf(to, scope, env));
+}
+
+function needMetric(scope: SpaceScope): void {
+  if (!scope.metric) {
+    throw new EngineError('space: lengths and products need an orthonormal repère');
+  }
+}
+
+function evalIn(a: SpAst, scope: SpaceScope, env: SpEnv): SpVal {
+  const num = (x: SpAst): number => {
+    const v = evalIn(x, scope, env);
+    if (isTrip(v)) {
+      throw new EngineError('space: a triple where a number is expected');
+    }
+    return v;
+  };
+  const trip = (x: SpAst): Trip => {
+    const v = evalIn(x, scope, env);
+    if (!isTrip(v)) {
+      throw new EngineError('space: a number where a triple is expected');
+    }
+    return v;
+  };
+  switch (a.t) {
+    case 'num':
+      return a.v;
+    case 'letter': {
+      const v = env[a.name];
+      if (v === undefined) {
+        throw new EngineError(`space: ${a.name} has no value here`);
+      }
+      return v;
+    }
+    case 'coord':
+      return coordsOf(a.point, scope, env)[a.axis];
+    case 'point':
+      return coordsOf(a.id, scope, env);
+    case 'dist': {
+      needMetric(scope);
+      const [dx, dy, dz] = vecOf(a.a, a.b, scope, env);
+      return Math.hypot(dx, dy, dz);
+    }
+    case 'vec':
+      return vecOf(a.from, a.to, scope, env);
+    case 'named': {
+      const n = scope.named?.[a.name];
+      if (!n) {
+        throw new EngineError(`space: no vector ${a.name}`);
+      }
+      return typeof n[0] === 'number' ? (n as Trip) : vecOf(n[0] as string, n[1] as string, scope, env);
+    }
+    case 'zero':
+      return [0, 0, 0];
+    case 'triple':
+      return [num(a.c[0]), num(a.c[1]), num(a.c[2])];
+    case 'labelled':
+      return trip(a.triple);
+    case 'paren':
+      return evalIn(a.a, scope, env);
+    case 'neg': {
+      const v = evalIn(a.a, scope, env);
+      return isTrip(v) ? [-v[0], -v[1], -v[2]] : -v;
+    }
+    case 'fn': {
+      if (a.fn === 'norm') {
+        needMetric(scope);
+        const v = trip(a.a);
+        return Math.hypot(v[0], v[1], v[2]);
+      }
+      const v = num(a.a);
+      if (a.fn === 'abs') {
+        return Math.abs(v);
+      }
+      if (v < -1e-12) {
+        throw new EngineError('space: the root of a negative number');
+      }
+      return Math.sqrt(Math.max(0, v));
+    }
+    case 'det': {
+      const u = trip(a.a);
+      const v = trip(a.b);
+      const w = trip(a.c);
+      return u[0] * (v[1] * w[2] - v[2] * w[1]) - u[1] * (v[0] * w[2] - v[2] * w[0]) + u[2] * (v[0] * w[1] - v[1] * w[0]);
+    }
+    case 'dot': {
+      needMetric(scope);
+      const u = trip(a.a);
+      const v = trip(a.b);
+      return u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+    }
+    case 'cross': {
+      needMetric(scope);
+      const u = trip(a.a);
+      const v = trip(a.b);
+      return [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    }
+    case 'add':
+    case 'sub': {
+      const x = evalIn(a.a, scope, env);
+      const y = evalIn(a.b, scope, env);
+      const s = a.t === 'add' ? 1 : -1;
+      if (isTrip(x) && isTrip(y)) {
+        return [x[0] + s * y[0], x[1] + s * y[1], x[2] + s * y[2]];
+      }
+      if (!isTrip(x) && !isTrip(y)) {
+        return x + s * y;
+      }
+      throw new EngineError('space: a number added to a triple');
+    }
+    case 'mul': {
+      const x = evalIn(a.a, scope, env);
+      const y = evalIn(a.b, scope, env);
+      if (!isTrip(x) && !isTrip(y)) {
+        return x * y;
+      }
+      if (!isTrip(x) && isTrip(y)) {
+        return [x * y[0], x * y[1], x * y[2]];
+      }
+      if (isTrip(x) && !isTrip(y)) {
+        return [x[0] * y, x[1] * y, x[2] * y];
+      }
+      throw new EngineError('space: × between two vectors (· or ∧ is meant)');
+    }
+    case 'div': {
+      const x = evalIn(a.a, scope, env);
+      const y = num(a.b);
+      if (Math.abs(y) < 1e-12) {
+        throw new EngineError('space: divided by 0');
+      }
+      return isTrip(x) ? [x[0] / y, x[1] / y, x[2] / y] : x / y;
+    }
+    case 'pow': {
+      const x = num(a.a);
+      const y = num(a.b);
+      const r = x ** y;
+      if (!Number.isFinite(r)) {
+        throw new EngineError('space: a power with no value');
+      }
+      return r;
+    }
+  }
+}
+
+/** A side's value in an environment; null when it has none (a misuse, a root of a negative). */
+export function spValue(a: SpAst, scope: SpaceScope, env: SpEnv = {}): SpVal | null {
+  try {
+    return evalIn(a, scope, env);
+  } catch {
+    return null;
+  }
+}
+
+const close = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+
+export function sameSpVal(a: SpVal | null, b: SpVal | null): boolean {
+  if (a === null || b === null) {
+    return false;
+  }
+  if (isTrip(a) && isTrip(b)) {
+    return close(a[0], b[0]) && close(a[1], b[1]) && close(a[2], b[2]);
+  }
+  return !isTrip(a) && !isTrip(b) && close(a, b);
+}
+
+/** The letters a side uses (x, y, z through the xyz point too). */
+export function lettersOf(a: SpAst, scope: SpaceScope, out = new Set<string>()): Set<string> {
+  const own = (id: string) => {
+    if (id === scope.xyz) {
+      out.add('x').add('y').add('z');
+    }
+  };
+  switch (a.t) {
+    case 'letter':
+      out.add(a.name);
+      break;
+    case 'coord':
+      own(a.point);
+      break;
+    case 'point':
+      own(a.id);
+      break;
+    case 'dist':
+      own(a.a);
+      own(a.b);
+      break;
+    case 'vec':
+      own(a.from);
+      own(a.to);
+      break;
+    case 'named': {
+      const n = scope.named?.[a.name];
+      if (n && typeof n[0] === 'string') {
+        own(n[0] as string);
+        own(n[1] as string);
+      }
+      break;
+    }
+    case 'num':
+    case 'zero':
+      break;
+    case 'triple':
+      a.c.forEach(x => lettersOf(x, scope, out));
+      break;
+    case 'det':
+      lettersOf(a.a, scope, out);
+      lettersOf(a.b, scope, out);
+      lettersOf(a.c, scope, out);
+      break;
+    case 'labelled':
+      lettersOf(a.triple, scope, out);
+      break;
+    case 'neg':
+    case 'paren':
+    case 'fn':
+      lettersOf(a.a, scope, out);
+      break;
+    default:
+      lettersOf(a.a, scope, out);
+      lettersOf(a.b, scope, out);
+  }
+  return out;
+}
+
+/** Fixed samples for the free letters (the same verdict every time). */
+const SAMPLE_VALUES = [0.37, -1.21, 2.9, 0.43, -1.73, 2.11, 4.17, -3.59, -2.61, -0.77, 1.13, 5.03, -3.31, 3.29, 0.83, -4.47];
+
+/** The environments to test a link in: the known letters at their values, the free ones sampled. */
+export function envsOf(scope: SpaceScope, used: ReadonlySet<string> | null = null): SpEnv[] {
+  const known = scope.known ?? {};
+  const free = (scope.free ?? []).filter(f => used === null || used.has(f));
+  if (free.length === 0) {
+    return [{ ...known }];
+  }
+  const out: SpEnv[] = [];
+  for (let k = 0; k < 9; k++) {
+    const e: Record<string, number> = { ...known };
+    free.forEach((f, j) => {
+      e[f] = SAMPLE_VALUES[(k * 3 + j * 5) % SAMPLE_VALUES.length]! + 0.17 * j;
+    });
+    out.push(e);
+  }
+  return out;
+}
+
+/**
+ * A link «a = b» of a value line: 'yes' when both sides agree at the true
+ * values of the unknowns, for every sample of the free letters; 'no' when
+ * they disagree; 'unknown' when a side has no value.
+ */
+export function spLinkHolds(a: SpAst, b: SpAst, scope: SpaceScope): 'yes' | 'no' | 'unknown' {
+  const used = lettersOf(b, scope, lettersOf(a, scope));
+  const envs = envsOf(scope, used);
+  let unknown = false;
+  for (const env of envs) {
+    const va = spValue(a, scope, env);
+    const vb = spValue(b, scope, env);
+    if (va === null || vb === null) {
+      unknown = true;
+      continue;
+    }
+    if (!sameSpVal(va, vb)) {
+      return 'no';
+    }
+  }
+  return unknown ? 'unknown' : 'yes';
+}
+
+// ---------------------------------------------------------------------------
+// Equations in free letters: planes and spheres, as sets of points.
+
+/** f − g as numbers at the samples (null where a side has no value). */
+function diffAt(a: SpAst, b: SpAst, scope: SpaceScope, envs: readonly SpEnv[]): (number | null)[] {
+  return envs.map(env => {
+    const x = spValue(a, scope, env);
+    const y = spValue(b, scope, env);
+    return x === null || y === null || isTrip(x) || isTrip(y) ? null : x - y;
+  });
+}
+
+/** Samples of the free point (x, y, z), with the other free letters (m) fixed per group. */
+function setEnvs(scope: SpaceScope): SpEnv[][] {
+  const known = scope.known ?? {};
+  const params = (scope.free ?? []).filter(f => !'xyz'.includes(f));
+  const groups: SpEnv[][] = [];
+  const nGroups = params.length === 0 ? 1 : 4;
+  for (let g = 0; g < nGroups; g++) {
+    const base: Record<string, number> = { ...known };
+    params.forEach((p, j) => {
+      base[p] = SAMPLE_VALUES[(g * 7 + j * 3 + 2) % SAMPLE_VALUES.length]! + 0.11 * j;
+    });
+    const envs: SpEnv[] = [];
+    for (let k = 0; k < 10; k++) {
+      envs.push({
+        ...base,
+        x: SAMPLE_VALUES[k % 16]!,
+        y: SAMPLE_VALUES[(k * 5 + 3) % 16]!,
+        z: SAMPLE_VALUES[(k * 7 + 6) % 16]!,
+      });
+    }
+    groups.push(envs);
+  }
+  return groups;
+}
+
+/**
+ * Two equations «a = b» and «c = d» in x, y, z have the same points: a − b =
+ * k(c − d) with one k ≠ 0 at every sample (for each value of a parameter m,
+ * its own k).
+ */
+export function sameSpEquation(a: SpAst, b: SpAst, c: SpAst, d: SpAst, scope: SpaceScope): boolean {
+  for (const envs of setEnvs(scope)) {
+    const f = diffAt(a, b, scope, envs);
+    const g = diffAt(c, d, scope, envs);
+    if (f.some(v => v === null) || g.some(v => v === null)) {
+      return false;
+    }
+    const fs = f as number[];
+    const gs = g as number[];
+    const scale = Math.max(1, ...gs.map(Math.abs), ...fs.map(Math.abs));
+    const j = gs.findIndex(v => Math.abs(v) > 1e-9 * scale);
+    if (j < 0) {
+      return false;
+    }
+    const k = fs[j]! / gs[j]!;
+    if (Math.abs(k) < 1e-12) {
+      return false;
+    }
+    if (!fs.every((v, i) => Math.abs(v - k * gs[i]!) <= 1e-8 * scale * Math.max(1, Math.abs(k)))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** a = b for every sample of x, y, z (and the parameters). */
+export function spIdentity(a: SpAst, b: SpAst, scope: SpaceScope): boolean {
+  return setEnvs(scope).every(envs => envs.every(env => sameSpVal(spValue(a, scope, env), spValue(b, scope, env))));
+}
+
+/** The coefficients (a, b, c, d) of an affine function of x, y, z (null: not affine), at fixed other letters. */
+export function affineCoefs(f: (e: SpEnv) => number | null, base: SpEnv): readonly [number, number, number, number] | null {
+  const at = (x: number, y: number, z: number) => f({ ...base, x, y, z });
+  const o = at(0, 0, 0);
+  const ax = at(1, 0, 0);
+  const ay = at(0, 1, 0);
+  const az = at(0, 0, 1);
+  if (o === null || ax === null || ay === null || az === null) {
+    return null;
+  }
+  const co = [ax - o, ay - o, az - o, o] as const;
+  for (const [x, y, z] of [
+    [2.3, -1.7, 0.9],
+    [-3.1, 0.6, 2.2],
+    [1.4, 2.8, -2.5],
+  ] as const) {
+    const v = at(x, y, z);
+    const w = co[0] * x + co[1] * y + co[2] * z + co[3];
+    if (v === null || Math.abs(v - w) > 1e-8 * Math.max(1, Math.abs(v))) {
+      return null;
+    }
+  }
+  return co;
+}
+
+// ---------------------------------------------------------------------------
+// The written form.
+
+/** A side with no figure in it, in the safe parser's syntax; null when it has a point, a vector or a letter. */
+export function spNumberText(a: SpAst): string | null {
+  switch (a.t) {
+    case 'num':
+      return a.text;
+    case 'paren': {
+      const s = spNumberText(a.a);
+      return s === null ? null : `(${s})`;
+    }
+    case 'neg': {
+      const s = spNumberText(a.a);
+      return s === null ? null : `-${s}`;
+    }
+    case 'fn': {
+      if (a.fn === 'norm') {
+        return null;
+      }
+      const s = spNumberText(a.a);
+      return s === null ? null : `${a.fn}(${s})`;
+    }
+    case 'add':
+    case 'sub':
+    case 'mul':
+    case 'div':
+    case 'pow': {
+      const x = spNumberText(a.a);
+      const y = spNumberText(a.b);
+      const op = a.t === 'add' ? '+' : a.t === 'sub' ? '-' : a.t === 'mul' ? '*' : a.t === 'div' ? '/' : '^';
+      return x === null || y === null ? null : `${x}${op}${y}`;
+    }
+    default:
+      return null;
+  }
+}
+
+/** Two number sides written the same (2√5 and 2*sqrt(5); not 4 and 2 + 2). */
+export function sameSpNumberForm(a: SpAst, b: SpAst): boolean {
+  const x = spNumberText(a);
+  const y = spNumberText(b);
+  if (x === null || y === null) {
+    return false;
+  }
+  const p = parseExpression(x, { variables: [] });
+  const q = parseExpression(y, { variables: [] });
+  return p.ok && q.ok && sameForm(p.ast, q.ast);
+}
+
+/** The triple a side shows (a triple, a column, G(1 ; 1 ; 1), →AB(1 ; 2 ; 3)); null otherwise. */
+export function shownTriple(a: SpAst): readonly [SpAst, SpAst, SpAst] | null {
+  if (a.t === 'triple') {
+    return a.c;
+  }
+  if (a.t === 'labelled' && a.triple.t === 'triple') {
+    return a.triple.c;
+  }
+  return null;
+}
+
+/** Is `end` written as the final form `goal` (a triple component by component, or a number)? */
+export function sameSpFinalForm(end: SpAst, goal: SpAst): boolean {
+  const g = shownTriple(goal);
+  if (g) {
+    const e = shownTriple(end);
+    return e !== null && e.every((x, i) => sameSpNumberForm(x, g[i]!));
+  }
+  const gv = vectorCombo(goal);
+  if (gv) {
+    const ev = vectorCombo(end);
+    return ev !== null && ev.size === gv.size && [...gv].every(([k, c]) => {
+      const d = ev.get(k);
+      return d !== undefined && Math.abs(c - d) <= 1e-12 * Math.max(1, Math.abs(c));
+    });
+  }
+  return sameSpNumberForm(end, goal);
+}
+
+/**
+ * A sum of vectors with number coefficients, by vector («→AB − →AD + →AE»,
+ * «2→AB + ½→AC»): each vector once, in any order; null when it is not one.
+ */
+export function vectorCombo(a: SpAst): Map<string, number> | null {
+  const out = new Map<string, number>();
+  const coef = (x: SpAst): number | null => {
+    const t = spNumberText(x);
+    if (t === null) {
+      return null;
+    }
+    const p = parseExpression(t, { variables: [] });
+    if (!p.ok) {
+      return null;
+    }
+    const v = spValue(x, { coords: new Map(), names: [], metric: true });
+    return v === null || isTrip(v) ? null : v;
+  };
+  const term = (x: SpAst, sign: number): boolean => {
+    if (x.t === 'paren') {
+      return term(x.a, sign);
+    }
+    if (x.t === 'neg') {
+      return term(x.a, -sign);
+    }
+    if (x.t === 'add' || x.t === 'sub') {
+      return term(x.a, sign) && term(x.b, x.t === 'add' ? sign : -sign);
+    }
+    // ½(→AB + →AD + →AE): the number times a sum in parentheses.
+    if (x.t === 'mul' && x.b.t === 'paren') {
+      const c = coef(x.a);
+      return c !== null && term(x.b.a, sign * c);
+    }
+    let k = 1;
+    let v: SpAst = x;
+    if (x.t === 'mul') {
+      const c = coef(x.a);
+      if (c === null) {
+        return false;
+      }
+      k = c;
+      v = x.b;
+    } else if (x.t === 'div') {
+      const c = coef(x.b);
+      if (c === null || c === 0) {
+        return false;
+      }
+      k = 1 / c;
+      v = x.a;
+    }
+    if (v.t !== 'vec' && v.t !== 'named') {
+      return false;
+    }
+    const key = spCanon(v);
+    if (out.has(key)) {
+      return false;
+    }
+    out.set(key, sign * k);
+    return true;
+  };
+  return term(a, 1) && out.size > 0 ? out : null;
+}
+
+export const spHeadOf = (a: SpAst): SpAst => (a.t === 'labelled' ? a.head : a);
+
+export function spCanon(a: SpAst): string {
+  switch (a.t) {
+    case 'num':
+      return String(a.v);
+    case 'letter':
+      return a.name;
+    case 'coord':
+      return `${'xyz'[a.axis]}_${a.point}`;
+    case 'point':
+      return a.id;
+    case 'dist':
+      return [a.a, a.b].sort().join('');
+    case 'vec':
+      return `vec(${a.from}${a.to})`;
+    case 'named':
+      return `vec(${a.name})`;
+    case 'zero':
+      return 'vec(0)';
+    case 'triple':
+      return `(${a.c.map(spCanon).join(';')})`;
+    case 'labelled':
+      return `${spCanon(a.head)}${spCanon(a.triple)}`;
+    case 'paren':
+      return spCanon(a.a);
+    case 'neg':
+      return `-(${spCanon(a.a)})`;
+    case 'fn':
+      return `${a.fn}(${spCanon(a.a)})`;
+    case 'det':
+      return `det(${spCanon(a.a)};${spCanon(a.b)};${spCanon(a.c)})`;
+    default:
+      return `(${spCanon(a.a)}${a.t}${spCanon(a.b)})`;
+  }
+}
+
+/** The same quantity written the same way (G and G, →AB and →AB, AB and BA, u ∧ v and u ∧ v). */
+export const spSameName = (a: SpAst, b: SpAst): boolean => spCanon(spHeadOf(a)) === spCanon(spHeadOf(b));
+
+// The forms of an equation's final line.
+
+type Term = { kind: string; ok: boolean };
+const isCoef = (a: SpAst): boolean => spNumberText(a) !== null;
+const PARAMS_OK = (a: SpAst, letters: readonly string[]): boolean =>
+  isCoef(a) || (a.t === 'letter' && letters.includes(a.name)) || ((a.t === 'add' || a.t === 'sub' || a.t === 'mul' || a.t === 'div') && PARAMS_OK(a.a, letters) && PARAMS_OK(a.b, letters)) || ((a.t === 'neg' || a.t === 'paren') && PARAMS_OK(a.a, letters));
+
+function termOf(a: SpAst, params: readonly string[]): Term {
+  const unit = (x: SpAst): string | null => {
+    if (x.t === 'letter' && 'xyz'.includes(x.name)) {
+      return x.name;
+    }
+    if (x.t === 'pow' && x.a.t === 'letter' && 'xyz'.includes(x.a.name) && x.b.t === 'num' && x.b.v === 2) {
+      return `${x.a.name}2`;
+    }
+    return null;
+  };
+  const coef = (x: SpAst) => PARAMS_OK(x, params);
+  if (coef(a)) {
+    return { kind: 'c', ok: true };
+  }
+  const u = unit(a);
+  if (u) {
+    return { kind: u, ok: true };
+  }
+  if (a.t === 'neg') {
+    return termOf(a.a, params);
+  }
+  if (a.t === 'mul') {
+    const ua = unit(a.b);
+    if (ua && coef(a.a)) {
+      return { kind: ua, ok: true };
+    }
+    const ub = unit(a.a);
+    if (ub && coef(a.b)) {
+      return { kind: ub, ok: true };
+    }
+  }
+  if (a.t === 'div') {
+    const t = termOf(a.a, params);
+    if (t.kind !== 'c' && t.ok && coef(a.b)) {
+      return t;
+    }
+  }
+  return { kind: 'c', ok: false };
+}
+
+function termsOf(a: SpAst): SpAst[] {
+  if (a.t === 'add' || a.t === 'sub') {
+    return [...termsOf(a.a), ...termsOf(a.b)];
+  }
+  return [a];
+}
+
+function expandedIn(a: SpAst, kinds: readonly string[], params: readonly string[]): boolean {
+  const seen = new Set<string>();
+  for (const t of termsOf(a).map(x => termOf(x, params))) {
+    if (!t.ok || !kinds.includes(t.kind) || seen.has(t.kind)) {
+      return false;
+    }
+    seen.add(t.kind);
+  }
+  return [...seen].some(k => k !== 'c');
+}
+
+const isZeroNum = (a: SpAst): boolean => a.t === 'num' && a.v === 0;
+
+/** (x − a)² or x² (and y, z). */
+function centredSquare(a: SpAst, params: readonly string[]): string | null {
+  if (a.t !== 'pow' || a.b.t !== 'num' || a.b.v !== 2) {
+    return null;
+  }
+  const base = a.a.t === 'paren' ? a.a.a : a.a;
+  if (base.t === 'letter' && 'xyz'.includes(base.name)) {
+    return base.name;
+  }
+  if ((base.t === 'add' || base.t === 'sub') && base.a.t === 'letter' && 'xyz'.includes(base.a.name) && PARAMS_OK(base.b, params)) {
+    return base.a.name;
+  }
+  return null;
+}
+
+export type SpaceEquationForm = 'plane' | 'sphere_centre' | 'sphere_expanded' | 'sphere';
+
+/** Is «a = b» written in the final form the step asks for? (params: the family's letters, allowed in coefficients). */
+export function spEquationForm(a: SpAst, b: SpAst, form: SpaceEquationForm, params: readonly string[] = []): boolean {
+  const sides: [SpAst, SpAst][] = [
+    [a, b],
+    [b, a],
+  ];
+  const plane = sides.some(([l, r]) => isZeroNum(r) && expandedIn(l, ['x', 'y', 'z', 'c'], params));
+  const expanded = sides.some(
+    ([l, r]) =>
+      isZeroNum(r) &&
+      expandedIn(l, ['x2', 'y2', 'z2', 'x', 'y', 'z', 'c'], params) &&
+      ['x2', 'y2', 'z2'].every(k => termsOf(l).some(t => termOf(t, params).kind === k)),
+  );
+  const centre = sides.some(([l, r]) => {
+    if (!PARAMS_OK(r, params)) {
+      return false;
+    }
+    const ts = termsOf(l);
+    if (ts.length !== 3 || l.t !== 'add' || (l.a.t !== 'add')) {
+      return false;
+    }
+    const ks = ts.map(t => centredSquare(t, params));
+    return ks.every(k => k !== null) && new Set(ks).size === 3;
+  });
+  switch (form) {
+    case 'plane':
+      return plane;
+    case 'sphere_centre':
+      return centre;
+    case 'sphere_expanded':
+      return expanded;
+    case 'sphere':
+      return centre || expanded;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Named slips (PACK_I_PLAN.md (b)): what a wrong link «a = b» is.
+
+/** The engine's slips (spSlip) and the plane line's (spaceLine.ts: the right normal, the wrong d). */
+export const SPACE_SLIPS = ['sp_order', 'sp_cross_sign', 'sp_cross_order', 'sp_mid_half', 'sp_no_root', 'sp_plane_d'] as const;
+export type SpaceSlip = (typeof SPACE_SLIPS)[number];
+
+const unparen = (a: SpAst): SpAst => (a.t === 'paren' ? unparen(a.a) : a);
+
+/** The slip a false link «a = b» is, when one of the named slips explains it; null otherwise. */
+export function spSlip(a: SpAst, b: SpAst, scope: SpaceScope): SpaceSlip | null {
+  const env = envsOf(scope)[0]!;
+  const va = spValue(a, scope, env);
+  const vb = spValue(b, scope, env);
+  if (va === null || vb === null) {
+    return null;
+  }
+  const head = unparen(spHeadOf(a));
+  if (isTrip(va) && isTrip(vb)) {
+    if (va.every(v => close(v, 0))) {
+      return null;
+    }
+    if (head.t === 'cross') {
+      if (sameSpVal(vb, [-va[0], -va[1], -va[2]])) {
+        return 'sp_cross_order';
+      }
+      if (!close(va[1], 0) && sameSpVal(vb, [va[0], -va[1], va[2]])) {
+        return 'sp_cross_sign';
+      }
+      return null;
+    }
+    if (head.t === 'point') {
+      return sameSpVal(vb, [2 * va[0], 2 * va[1], 2 * va[2]]) ? 'sp_mid_half' : null;
+    }
+    const turned = [0, 1, 2].filter(i => !close(va[i]!, 0) && close(vb[i]!, -va[i]!)).length;
+    const kept = [0, 1, 2].filter(i => close(vb[i]!, va[i]!)).length;
+    if (turned > 0 && turned + kept === 3) {
+      return 'sp_order';
+    }
+    return null;
+  }
+  if (isTrip(va) || isTrip(vb)) {
+    return null;
+  }
+  const isLength = head.t === 'dist' || (head.t === 'fn' && (head.fn === 'sqrt' || head.fn === 'norm'));
+  if (isLength && va > 0 && !close(va, 1) && close(vb, va * va)) {
+    return 'sp_no_root';
+  }
+  if (head.t === 'coord' && !close(va, 0) && close(vb, 2 * va)) {
+    return 'sp_mid_half';
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// LaTeX: his own writing, never recomputed.
+
+const numLatex = (t: string): string => t.replace('.', '{,}');
+
+export function spLatex(a: SpAst): string {
+  switch (a.t) {
+    case 'num':
+      return numLatex(a.text);
+    case 'letter':
+      return a.name;
+    case 'coord':
+      return `${'xyz'[a.axis]}_{${a.point}}`;
+    case 'point':
+      return a.id;
+    case 'dist':
+      return `${a.a}${a.b}`;
+    case 'vec':
+      return `\\overrightarrow{${a.from}${a.to}}`;
+    case 'named':
+      return `\\overrightarrow{${a.name}}`;
+    case 'zero':
+      return '\\overrightarrow{0}';
+    case 'triple':
+      return a.col
+        ? `\\begin{pmatrix}${a.c.map(spLatex).join('\\\\')}\\end{pmatrix}`
+        : `\\left(${a.c.map(spLatex).join('\\,;\\,')}\\right)`;
+    case 'labelled':
+      return `${spLatex(a.head)}${spLatex(a.triple)}`;
+    case 'paren':
+      return `\\left(${spLatex(a.a)}\\right)`;
+    case 'neg':
+      return `-${spLatex(a.a)}`;
+    case 'fn':
+      return a.fn === 'sqrt' ? `\\sqrt{${spLatex(a.a)}}` : a.fn === 'abs' ? `\\left|${spLatex(a.a)}\\right|` : `\\left\\|${spLatex(a.a)}\\right\\|`;
+    case 'det':
+      return `\\det\\left(${spLatex(a.a)}\\,,\\,${spLatex(a.b)}\\,,\\,${spLatex(a.c)}\\right)`;
+    case 'dot':
+      return `${spLatex(a.a)} \\cdot ${spLatex(a.b)}`;
+    case 'cross':
+      return `${spLatex(a.a)} \\wedge ${spLatex(a.b)}`;
+    case 'add':
+      return `${spLatex(a.a)} + ${spLatex(a.b)}`;
+    case 'sub':
+      return `${spLatex(a.a)} - ${spLatex(a.b)}`;
+    case 'mul':
+      return a.implicit ? `${spLatex(a.a)}${spLatex(a.b)}` : `${spLatex(a.a)} \\times ${spLatex(a.b)}`;
+    case 'div':
+      return `\\frac{${spLatex(a.a.t === 'paren' ? a.a.a : a.a)}}{${spLatex(a.b.t === 'paren' ? a.b.a : a.b)}}`;
+    case 'pow':
+      return `${spLatex(a.a)}^{${spLatex(a.b)}}`;
+  }
+}
+
+===== FILE: src/engine/spaceClaims.ts =====
+/**
+ * Claims about a solid (pack I: docs/content/PACK_I_PLAN.md (b)), as the
+ * student or a card writes them, read into engine.space's `SpaceClaim`:
+ *
+ * - «A, C, G et E sont coplanaires», «A, B, C et F ne sont pas coplanaires»,
+ *   «A, O et G sont alignés»;
+ * - «(IJK) ∥ (BDE)», «(JK) ∥ (CFH)», «(IJ) ∥ (BD)», «(AE) ⊥ (ABC)»;
+ * - «I ∈ (ABC)», «I ∉ (ABC)», «O ∈ (AG)», «(JK) ⊂ (ADE)»;
+ * - «(AG) et (DF) sont sécantes», «(AE) et (BC) sont non coplanaires»;
+ * - «O milieu de [DF]», «O = O'», «AEJK parallélogramme», «ABC rectangle en B»,
+ *   «AB = AD».
+ *
+ * Planes are three points in parentheses, lines two. Nothing here decides
+ * what is true: `checkSpaceClaim` does, on the model.
+ */
+import { checkSpaceClaim, type SpaceClaim, type SpaceObj, type SpacePos } from './space';
+
+type Pair = readonly [string, string];
+
+/** The line in one spelling (accents off, the symbols as one character each). */
+export function spaceClaimPlain(raw: string): string {
+  return raw
+    .normalize('NFC')
+    .replace(/[\u2066-\u2069\u200E\u200F]/g, '')
+    .replace(/[’′]/g, "'")
+    .replace(/∥|\\parallel|\/\//g, '∥')
+    .replace(/⊥|⟂|\\perp/g, '⊥')
+    .replace(/\\subset/g, '⊂')
+    .replace(/\\notin/g, '∉')
+    .replace(/\\in\b/g, '∈')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .normalize('NFC')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.;]+$/, '')
+    .replace(/^(?:donc|alors|ainsi|d'ou|on a|on obtient)\s*:?\s+/i, '')
+    .replace(/^(?:les|le|la) (?:points |droites |plans |quadrilatere |triangle )?/i, '')
+    .replace(/^(?:quadrilatere|triangle) /i, '');
+}
+
+/** A run of point names «AEJK», «A'B», split on the solid's names (longest first). */
+export function splitSpacePoints(run: string, names: readonly string[]): string[] | null {
+  const sorted = [...names].sort((a, b) => b.length - a.length);
+  const out: string[] = [];
+  let i = 0;
+  while (i < run.length) {
+    const hit = sorted.find(n => run.startsWith(n, i));
+    if (hit === undefined) {
+      return null;
+    }
+    out.push(hit);
+    i += hit.length;
+  }
+  return out.length > 0 ? out : null;
+}
+
+const P = "([A-Z][A-Z0-9']*)";
+const OBJ = `\\(${P}\\)`;
+const re = (s: string) => new RegExp(`^${s}$`);
+
+const R = {
+  parallel: re(`${OBJ} ?∥ ?${OBJ}`),
+  perpendicular: re(`${OBJ} ?⊥ ?${OBJ}`),
+  isIn: re(`${P} ?(∈|∉) ?${OBJ}`),
+  contained: re(`${OBJ} ?⊂ ?${OBJ}`),
+  pair: re(`${OBJ} et ${OBJ} (?:sont )?(?:des droites )?(secantes|non coplanaires|paralleles|orthogonales|perpendiculaires)`),
+  list: re(`(.+?) (sont|ne sont pas|sont non|non)? ?(coplanaires|alignes)`),
+  midpoint: re(`${P} (?:est )?(?:le )?milieu (?:de |du segment )?\\[${P}\\]`),
+  same: re(`${P} ?= ?${P}`),
+  shape: re(`${P} (?:est )?(?:un |une )?(parallelogramme|losange|rectangle|carre|isocele|equilateral)(?: en ${P})?`),
+};
+
+/** A list «A, C, G et E» or «ACGE» of point names. */
+function pointList(text: string, names: readonly string[]): string[] | null {
+  const parts = text.split(/\s*(?:,|\bet\b)\s*/).filter(x => x !== '');
+  if (parts.length === 1) {
+    return splitSpacePoints(parts[0]!.replace(/\s+/g, ''), names);
+  }
+  const out: string[] = [];
+  for (const p of parts) {
+    if (!names.includes(p)) {
+      return null;
+    }
+    out.push(p);
+  }
+  return out;
+}
+
+function objOf(run: string | undefined, names: readonly string[]): SpaceObj | null {
+  const ps = run === undefined ? null : splitSpacePoints(run, names);
+  if (!ps || new Set(ps).size !== ps.length) {
+    return null;
+  }
+  if (ps.length === 2) {
+    return { line: [ps[0]!, ps[1]!] };
+  }
+  if (ps.length === 3) {
+    return { plane: [ps[0]!, ps[1]!, ps[2]!] };
+  }
+  return null;
+}
+
+const lineOf = (run: string | undefined, names: readonly string[]): Pair | null => {
+  const o = objOf(run, names);
+  return o && 'line' in o ? o.line : null;
+};
+
+/** A claim about the solid, or null when it does not read. */
+export function readSpaceClaim(raw: string, names: readonly string[]): SpaceClaim | null {
+  const t = spaceClaimPlain(raw);
+  let m: RegExpExecArray | null;
+  if ((m = R.parallel.exec(t)) || (m = R.perpendicular.exec(t))) {
+    const a = objOf(m[1], names);
+    const b = objOf(m[2], names);
+    if (!a || !b) {
+      return null;
+    }
+    return { kind: R.parallel.test(t) ? 'parallel' : 'perpendicular', a, b };
+  }
+  if ((m = R.isIn.exec(t))) {
+    const obj = objOf(m[3], names);
+    if (!names.includes(m[1]!) || !obj) {
+      return null;
+    }
+    return { kind: 'in', point: m[1]!, obj, ...(m[2] === '∉' && { not: true }) };
+  }
+  if ((m = R.contained.exec(t))) {
+    const l = lineOf(m[1], names);
+    const p = objOf(m[2], names);
+    return l && p && 'plane' in p ? { kind: 'contained', line: l, plane: p.plane } : null;
+  }
+  if ((m = R.pair.exec(t))) {
+    const a = lineOf(m[1], names);
+    const b = lineOf(m[2], names);
+    if (!a || !b) {
+      return null;
+    }
+    switch (m[3]) {
+      case 'secantes':
+        return { kind: 'secant', a, b };
+      case 'non coplanaires':
+        return { kind: 'skew', a, b };
+      case 'paralleles':
+        return { kind: 'parallel', a: { line: a }, b: { line: b } };
+      default:
+        return { kind: 'perpendicular', a: { line: a }, b: { line: b } };
+    }
+  }
+  if ((m = R.list.exec(t))) {
+    const list = pointList(m[1]!, names);
+    const word = m[3] === 'coplanaires' ? 'coplanar' : 'aligned';
+    if (!list || list.length < (word === 'coplanar' ? 4 : 3) || new Set(list).size !== list.length) {
+      return null;
+    }
+    const not = m[2] !== undefined && m[2] !== 'sont';
+    return { kind: word, points: list, ...(not && { not: true }) };
+  }
+  if ((m = R.midpoint.exec(t))) {
+    const of = lineOf(m[2], names);
+    return names.includes(m[1]!) && of ? { kind: 'midpoint', point: m[1]!, of } : null;
+  }
+  if ((m = R.same.exec(t))) {
+    const a = m[1]!;
+    const b = m[2]!;
+    if (names.includes(a) && names.includes(b) && a !== b) {
+      return { kind: 'same_point', a, b };
+    }
+    const la = lineOf(a, names);
+    const lb = lineOf(b, names);
+    return la && lb ? { kind: 'equal_lengths', a: la, b: lb } : null;
+  }
+  if ((m = R.shape.exec(t))) {
+    const ps = splitSpacePoints(m[1]!, names);
+    const word = m[2]!;
+    const at = m[3];
+    if (!ps || new Set(ps).size !== ps.length || (at !== undefined && !ps.includes(at))) {
+      return null;
+    }
+    if (ps.length === 4 && at === undefined && ['parallelogramme', 'losange', 'rectangle', 'carre'].includes(word)) {
+      const shape = word === 'carre' ? 'carré' : (word as 'parallelogramme' | 'losange' | 'rectangle');
+      return { kind: 'nature', shape, v: [ps[0]!, ps[1]!, ps[2]!, ps[3]!] };
+    }
+    if (ps.length === 3 && ['rectangle', 'isocele', 'equilateral'].includes(word)) {
+      const shape = word === 'isocele' ? 'isocèle' : word === 'equilateral' ? 'équilatéral' : 'rectangle';
+      return { kind: 'triangle', shape, v: [ps[0]!, ps[1]!, ps[2]!], ...(at !== undefined && { at }) };
+    }
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// The same claim (a step's target and his line).
+
+const sameSet = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every(x => b.includes(x));
+
+/** Two objects are the same line or the same plane on the solid (in every position). */
+function sameObj(positions: readonly SpacePos[], a: SpaceObj, b: SpaceObj): boolean {
+  if ('line' in a && 'line' in b) {
+    const pa = a.line;
+    const pb = b.line;
+    return checkSpaceClaim(positions, { kind: 'aligned', points: [pa[0], pa[1], pb[0]] }).holds === 'always' &&
+      checkSpaceClaim(positions, { kind: 'aligned', points: [pa[0], pa[1], pb[1]] }).holds === 'always';
+  }
+  if ('plane' in a && 'plane' in b) {
+    return b.plane.every(p => checkSpaceClaim(positions, { kind: 'in', point: p, obj: a }).holds === 'always');
+  }
+  return false;
+}
+
+/** The order of a quadrilateral's vertices around it, up to where it starts and its direction. */
+const sameCycle = (a: readonly string[], b: readonly string[]): boolean => {
+  if (a.length !== b.length || !sameSet(a, b)) {
+    return false;
+  }
+  const n = a.length;
+  const k = b.indexOf(a[0]!);
+  const fwd = a.every((x, i) => b[(k + i) % n] === x);
+  const back = a.every((x, i) => b[(k - i + n) % n] === x);
+  return fwd || back;
+};
+
+/** Is his claim the step's claim (the same statement, written another way)? */
+export function sameSpaceClaim(positions: readonly SpacePos[], a: SpaceClaim, b: SpaceClaim): boolean {
+  const symmetric = (x: [SpaceObj, SpaceObj], y: [SpaceObj, SpaceObj]) =>
+    (sameObj(positions, x[0], y[0]) && sameObj(positions, x[1], y[1])) || (sameObj(positions, x[0], y[1]) && sameObj(positions, x[1], y[0]));
+  switch (a.kind) {
+    case 'aligned':
+    case 'coplanar':
+      return b.kind === a.kind && (a.not ?? false) === (b.not ?? false) && sameSet(a.points, b.points);
+    case 'parallel':
+    case 'perpendicular':
+      return b.kind === a.kind && symmetric([a.a, a.b], [b.a, b.b]);
+    case 'in':
+      return b.kind === 'in' && a.point === b.point && (a.not ?? false) === (b.not ?? false) && sameObj(positions, a.obj, b.obj);
+    case 'contained':
+      return b.kind === 'contained' && sameObj(positions, { line: a.line }, { line: b.line }) && sameObj(positions, { plane: a.plane }, { plane: b.plane });
+    case 'midpoint':
+      return b.kind === 'midpoint' && a.point === b.point && sameSet(a.of, b.of);
+    case 'same_point':
+      return b.kind === 'same_point' && sameSet([a.a, a.b], [b.a, b.b]);
+    case 'equal_lengths':
+      return b.kind === 'equal_lengths' && ((sameSet(a.a, b.a) && sameSet(a.b, b.b)) || (sameSet(a.a, b.b) && sameSet(a.b, b.a)));
+    case 'secant':
+    case 'skew':
+      return b.kind === a.kind && symmetric([{ line: a.a }, { line: a.b }], [{ line: b.a }, { line: b.b }]);
+    case 'nature':
+      return b.kind === 'nature' && a.shape === b.shape && sameCycle(a.v, b.v);
+    case 'triangle':
+      return b.kind === 'triangle' && a.shape === b.shape && sameSet(a.v, b.v) && a.at === b.at;
+  }
+}
+
+/** The points a claim names (for the pad). */
+export function spaceClaimPoints(c: SpaceClaim): string[] {
+  const obj = (o: SpaceObj): readonly string[] => ('line' in o ? o.line : o.plane);
+  switch (c.kind) {
+    case 'aligned':
+    case 'coplanar':
+      return [...c.points];
+    case 'parallel':
+    case 'perpendicular':
+      return [...obj(c.a), ...obj(c.b)];
+    case 'in':
+      return [c.point, ...obj(c.obj)];
+    case 'contained':
+      return [...c.line, ...c.plane];
+    case 'midpoint':
+      return [c.point, ...c.of];
+    case 'same_point':
+      return [c.a, c.b];
+    case 'equal_lengths':
+    case 'secant':
+    case 'skew':
+      return [...c.a, ...c.b];
+    case 'nature':
+    case 'triangle':
+      return [...c.v];
+  }
+}
+
+===== FILE: src/method/packI.test.ts =====
+/**
+ * Pack I, space geometry (docs/content/PACK_I_PLAN.md (c)): `tpl.space`
+ * (`sp_values`, `sp_equations`, `sp_claims`) through the board's own judge
+ * (`evaluateLine`), and their build checks. The lines are those of the pilots
+ * 3s-esp-vec-1 (a cube in (A, →AB, →AD, →AE)) and 4s-ea-espace-2 (a plane, a
+ * line, a sphere), and 2s-par-1 (claims without a repère).
+ */
+import { EngineError } from '../engine/rational';
+import { MisconceptionLibrarySchema } from '../content/schema';
+import spaceLibrary from '../content/methodMutations.space.misconceptions.json';
+import { boardVectorArrows, withArrows } from '../hybrid/vectorArrows';
+import { evaluateLine } from './frame';
+import { notationOf, type Graph } from './graph';
+import { mutationsFor } from './mutations';
+import { buildGraphFor } from './templates';
+import './library';
+
+const build = (template: string, args: object): Graph => buildGraphFor({ template, args: args as never }, { inputs: {} });
+
+function play(g: Graph, card: string, lines: string[]): string[] {
+  const table = mutationsFor(g);
+  const accepted: string[] = [];
+  const credited = new Set<string>();
+  return lines.map(raw => {
+    const o = evaluateLine({ raw, graph: g, table, card, credited, accepted }).outcome;
+    if (o.kind === 'support' || o.kind === 'credit') {
+      accepted.push(raw);
+    }
+    if (o.kind === 'credit') {
+      credited.add(o.node.id);
+    }
+    const code = o.kind === 'mutation' ? o.id : o.kind === 'mismatch' ? String(o.at) : undefined;
+    return code ? `${o.kind}:${code}` : o.kind;
+  });
+}
+
+const CUBE = {
+  solid: { kind: 'cube' },
+  points: [
+    { id: 'O', mid: ['A', 'G'] },
+    { id: 'K', mid: ['B', 'C'] },
+    { id: 'J', mid: ['F', 'G'] },
+  ],
+  frame: { origin: 'A', axes: [['A', 'B'], ['A', 'D'], ['A', 'E']] },
+};
+
+describe('tpl.sp_values: vectors in the cube (3s-esp-vec-1)', () => {
+  it('credits Chasles through the cube, link by link (1a)', () => {
+    const g = build('sp_values', { ...CUBE, values: [{ ref: 'vec(AG)', goal: 'vec(AB) + vec(AD) + vec(AE)', given: true }] });
+    expect(play(g, 'coords', ['vec(AG) = vec(AB) + vec(BC) + vec(CG)', '= vec(AB) + vec(AD) + vec(AE)'])).toEqual(['support', 'credit']);
+  });
+
+  it('refuses a wrong vector line', () => {
+    const g = build('sp_values', { ...CUBE, values: [{ ref: 'vec(DF)', goal: 'vec(AB) - vec(AD) + vec(AE)' }] });
+    expect(play(g, 'coords', ['vec(DF) = vec(AB) + vec(AD) + vec(AE)'])[0]).toMatch(/^(mutation|wrong|other|refuse)/);
+    expect(play(g, 'coords', ['vec(DF) = vec(DA) + vec(AF) = vec(AB) - vec(AD) + vec(AE)'])).toEqual(['credit']);
+  });
+
+  it('reads coordinates in (A, →AB, →AD, →AE) and names the midpoint slip (2, 3a)', () => {
+    const g = build('sp_values', {
+      ...CUBE,
+      values: [
+        { ref: 'G', goal: '(1;1;1)' },
+        { ref: 'O', goals: ['(1/2;1/2;1/2)'] },
+        { ref: 'K', goal: '(1;1/2;0)' },
+      ],
+    });
+    expect(play(g, 'coords', ['G(1 ; 1 ; 1)'])).toEqual(['credit']);
+    expect(play(g, 'coords2', ['O((0+1)/2 ; (0+1)/2 ; (0+1)/2)', 'O(1/2 ; 1/2 ; 1/2)'])).toEqual(['support', 'credit']);
+    expect(play(g, 'coords3', ['K(2 ; 1 ; 0)'])).toEqual(['mutation:sp_mid_half']);
+  });
+
+  it('solves for a, b and k: M(a ; 1 ; b) on (AO) (4)', () => {
+    const g = build('sp_values', {
+      ...CUBE,
+      points: [...CUBE.points, { id: 'M', at: [1, 1, 1], hidden: true }],
+      values: [{ ref: 'M', goal: '(1;1;1)', known: { a: 'x_M', b: 'z_M', k: '2' } }],
+    });
+    expect(play(g, 'coords', ['vec(AM) = k vec(AO)', '(a ; 1 ; b) = (k/2 ; k/2 ; k/2)', 'k = 2', 'M(1 ; 1 ; 1)'])).toEqual(['support', 'support', 'support', 'credit']);
+    expect(play(g, 'coords', ['k = 1/2'])[0]).not.toBe('support');
+  });
+
+  it('gives the pad x, y, z, the triple and the space keys', () => {
+    const g = build('sp_values', { ...CUBE, values: [{ ref: 'G', goal: '(1;1;1)' }] });
+    const n = notationOf(g.nodes.find(x => x.id === 'coords'));
+    expect(n?.geo?.points).toEqual(expect.arrayContaining(['A', 'G', 'O', 'K', 'J']));
+    expect(n?.geo?.space).toBe(true);
+  });
+
+  it('refuses content whose goal is not the ref', () => {
+    expect(() => build('sp_values', { ...CUBE, values: [{ ref: 'G', goal: '(1;1;0)' }] })).toThrow(EngineError);
+  });
+});
+
+describe('tpl.sp_values: claims on the cube', () => {
+  const g = build('sp_values', {
+    ...CUBE,
+    values: [{ ref: 'vec(KJ)', goal: '(0;0;1)' }],
+    claims: [{ claim: 'AEJK parallélogramme' }, { claim: 'A, C, G et E sont coplanaires' }],
+    cards: [
+      { text: 'A, B, C et F sont coplanaires', truth: 'false' },
+      { text: 'O milieu de [DF]', truth: 'true' },
+    ],
+  });
+  it('credits the claims, in any order of the letters', () => {
+    expect(play(g, 'claim', ['AKJE parallélogramme'])).toEqual(['credit']);
+    expect(play(g, 'claim2', ['A, E, G et C coplanaires'])).toEqual(['credit']);
+  });
+  it('refuses a false claim', () => {
+    expect(play(g, 'claim', ['AEJK carré'])[0]).not.toBe('credit');
+  });
+  it('checks the truth of the claim cards', () => {
+    expect(() =>
+      build('sp_values', { ...CUBE, values: [{ ref: 'G', goal: '(1;1;1)' }], cards: [{ text: 'A, B, C et F sont coplanaires', truth: 'true' }] }),
+    ).toThrow(EngineError);
+  });
+});
+
+const ESPACE2 = {
+  points: [
+    { id: 'A', at: [1, -2, 0] },
+    { id: 'B', at: [2, -1, 2] },
+    { id: 'I', at: [0, -3, -2] },
+  ],
+  named: { n: [2, -1, 1] },
+};
+
+describe('tpl.sp_equations: a plane, a line (4s-ea-espace-2)', () => {
+  it('judges a plane as a set of points and names the wrong d', () => {
+    const g = build('sp_equations', { ...ESPACE2, equations: [{ equation: '2x - y + z - 4 = 0', form: 'plane' }] });
+    expect(play(g, 'equation', ['-4x + 2y - 2z + 8 = 0'])).toEqual(['credit']);
+    expect(play(g, 'equation', ['2x - y + z - 1 = 0'])).toEqual(['mutation:sp_plane_d']);
+  });
+
+  it('judges a parametric line as a set, any letter', () => {
+    const g = build('sp_equations', { ...ESPACE2, line: { through: 'A', to: 'B', example: 'x = 1 + t ; y = -2 + t ; z = 2t' } });
+    expect(play(g, 'line', ['x = 2 + k ; y = -1 + k ; z = 2 + 2k'])).toEqual(['credit']);
+    expect(play(g, 'line', ['x = 1 + t', 'y = -2 + t', 'z = 2t'])).toEqual(['support', 'support', 'credit']);
+    expect(play(g, 'line', ['x = 1 + t ; y = -2 + t ; z = t'])[0]).not.toBe('credit');
+  });
+
+  it('judges a sphere, centre and radius or expanded', () => {
+    const g = build('sp_equations', { ...ESPACE2, equations: [{ equation: '(x-1)^2 + (y+2)^2 + z^2 = 9', form: 'sphere' }] });
+    expect(play(g, 'equation', ['x^2 + y^2 + z^2 - 2x + 4y - 4 = 0'])).toEqual(['credit']);
+  });
+});
+
+describe('tpl.sp_claims: without a repère (2s-par-1)', () => {
+  const g = build('sp_claims', {
+    solid: { kind: 'cube' },
+    points: [
+      { id: 'I', mid: ['A', 'B'] },
+      { id: 'J', mid: ['A', 'D'] },
+      { id: 'K', mid: ['A', 'E'] },
+    ],
+    claims: [{ claim: '(IJK) ∥ (BDE)', knownWrong: [{ claim: '(IJ) ∥ (BC)', id: 'sp_par_wrong_line' }] }, { claim: '(AE) ⊥ (ABC)' }],
+  });
+  it('credits a plane claim written another way', () => {
+    expect(play(g, 'claim', ['(BDE) // (KJI)'])).toEqual(['credit']);
+    expect(play(g, 'claim2', ['(AE) ⟂ (ABD)'])).toEqual(['credit']);
+  });
+});
+
+describe('the space slips library', () => {
+  it('reads with the misconception schema (derja runs, French twins)', () => {
+    expect(MisconceptionLibrarySchema.safeParse(spaceLibrary).success).toBe(true);
+  });
+});
+
+describe('the arrows after «Vérifier» on the pinned solid', () => {
+  const g = build('sp_values', { ...CUBE, values: [{ ref: 'vec(AG)', goal: 'vec(AB) + vec(AD) + vec(AE)' }, { ref: 'G', goal: '(1;1;1)' }] });
+  const solid = { component: 'SolidViewer' as const, props: { solid: { kind: 'cube' }, frame: CUBE.frame, folded: true, pick: true } };
+  const sent = (raw: string, reason = 'credit') => ({ his: [{ kind: 'typed', raw }], reason });
+  it('draws his vectors head to tail', () => {
+    const arrows = boardVectorArrows(g, 'coords', [sent('vec(AG) = vec(AB) + vec(BC) + vec(CG)')]);
+    const out = withArrows(solid as never, arrows);
+    expect((out.props as { vectors?: unknown }).vectors).toEqual([
+      { from: 'A', to: 'G', tone: 'ok' },
+      { from: 'A', to: 'B', tone: 'ok' },
+      { from: 'B', to: 'C', tone: 'ok' },
+      { from: 'C', to: 'G', tone: 'ok' },
+    ]);
+  });
+  it('draws a point\'s coordinates as a staircase', () => {
+    const arrows = boardVectorArrows(g, 'coords2', [sent('G(1 ; 1 ; 1)')]);
+    const out = withArrows(solid as never, arrows);
+    expect((out.props as { stairs?: unknown }).stairs).toEqual({ point: 'G', tone: 'ok' });
+  });
+});
+
+/** The pilot 3s-esp-vec-1: every designed line of its 10 parts, through the board's judge. */
+describe('the pilot 3s-esp-vec-1, part by part', () => {
+  const FIG = {
+    ...CUBE,
+    points: [...CUBE.points, { id: "O'", mid: ['D', 'F'], hidden: true }, { id: 'M', along: ['A', 'O'], k: 2, hidden: true }],
+    show: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'O', 'K', 'J'],
+  };
+  it('1a and 1b: Chasles in the cube', () => {
+    const a = build('sp_values', { ...FIG, values: [{ ref: 'vec(AG)', goal: 'vec(AB) + vec(AD) + vec(AE)', given: true }] });
+    expect(play(a, 'coords', ['vec(AG) = vec(AB) + vec(BC) + vec(CG) = vec(AB) + vec(AD) + vec(AE)'])).toEqual(['credit']);
+    expect(play(a, 'coords', ['vec(AG) = vec(AB) + vec(AD) + vec(AE)'])).toEqual(['skipped']);
+    const b = build('sp_values', { ...FIG, values: [{ ref: 'vec(DF)', goal: 'vec(AB) - vec(AD) + vec(AE)', given: true }] });
+    expect(play(b, 'coords', ['vec(DF) = vec(DA) + vec(AF) = vec(DA) + vec(AB) + vec(AE)', '= vec(AB) - vec(AD) + vec(AE)'])).toEqual(['support', 'credit']);
+    expect(play(b, 'coords', ['vec(DF) = vec(DA) + vec(AB) + vec(AE)', '= -vec(AD) + vec(AB) + vec(AE)'])).toEqual(['support', 'credit']);
+  });
+  it('1c and 1d: coplanar or not', () => {
+    const c = build('sp_values', {
+      ...FIG,
+      values: [{ ref: 'vec(AE)', goal: 'vec(CG)' }],
+      claims: [{ claim: 'ACGE parallélogramme' }, { claim: 'A, C, G, E coplanaires' }],
+    });
+    expect(play(c, 'coords', ['vec(AE) = vec(CG)'])).toEqual(['credit']);
+    expect(play(c, 'claim', ['ACGE parallélogramme'])).toEqual(['credit']);
+    expect(play(c, 'claim2', ['A, C, G, E coplanaires'])).toEqual(['credit']);
+    const d = build('sp_values', {
+      ...FIG,
+      values: [{ ref: 'vec(AF)', goal: 'vec(AB) + vec(AE)' }],
+      claims: [{ claim: 'A, B, C, F non coplanaires', knownWrong: [] }],
+      cards: [
+        { text: 'A, B, C, F coplanaires', truth: 'false' },
+        { text: 'A, B, C, F non coplanaires', truth: 'true' },
+      ],
+    });
+    expect(play(d, 'coords', ['vec(AF) = vec(AB) + vec(BF) = vec(AB) + vec(AE)'])).toEqual(['credit']);
+    expect(play(d, 'claim', ['A, B, C, F non coplanaires'])).toEqual(['credit']);
+    expect(play(d, 'claim', ['A, B, C, F coplanaires'])[0]).not.toBe('credit');
+  });
+  it('1e: O is also the midpoint of [DF]', () => {
+    const e = build('sp_values', {
+      ...FIG,
+      values: [
+        { ref: 'vec(AO)', goals: ['1/2(vec(AB) + vec(AD) + vec(AE))', '1/2vec(AB) + 1/2vec(AD) + 1/2vec(AE)'] },
+        { ref: "vec(AO')", goals: ['1/2(vec(AB) + vec(AD) + vec(AE))', '1/2vec(AB) + 1/2vec(AD) + 1/2vec(AE)'] },
+      ],
+      claims: [{ claim: "O = O'" }],
+    });
+    expect(play(e, 'coords', ['vec(AO) = 1/2 vec(AG) = 1/2(vec(AB) + vec(AD) + vec(AE))'])).toEqual(['credit']);
+    expect(play(e, 'coords2', ["vec(AO') = 1/2(vec(AD) + vec(AF)) = 1/2(vec(AD) + vec(AB) + vec(AE))"])).toEqual(['credit']);
+    expect(play(e, 'claim', ["O = O'"])).toEqual(['credit']);
+  });
+  it('2 and 3a: coordinates, and the midpoint slip', () => {
+    const q2 = build('sp_values', { ...FIG, values: [{ ref: 'C', goal: '(1;1;0)' }, { ref: 'F', goal: '(1;0;1)' }, { ref: 'G', goal: '(1;1;1)' }] });
+    expect(play(q2, 'coords', ['vec(AC) = vec(AB) + vec(AD)', 'C(1 ; 1 ; 0)'])).toEqual(['support', 'credit']);
+    expect(play(q2, 'coords3', ['G(1 ; 1 ; 1)'])).toEqual(['credit']);
+    const q3 = build('sp_values', { ...FIG, values: [{ ref: 'K', goal: '(1;1/2;0)' }, { ref: 'J', goal: '(1;1/2;1)' }] });
+    expect(play(q3, 'coords', ['K((1 + 1)/2 ; (0 + 1)/2 ; (0 + 0)/2) = K(1 ; 1/2 ; 0)'])).toEqual(['credit']);
+    expect(play(q3, 'coords2', ['J(2 ; 1 ; 2)'])).toEqual(['mutation:sp_mid_half']);
+  });
+  it('3b: AEJK is a parallelogram', () => {
+    const g = build('sp_values', { ...FIG, values: [{ ref: 'vec(AE)', goal: '(0;0;1)' }, { ref: 'vec(KJ)', goal: '(0;0;1)' }], claims: [{ claim: 'AEJK parallélogramme' }] });
+    expect(play(g, 'coords2', ['vec(KJ) = (1 - 1 ; 1/2 - 1/2 ; 1 - 0) = (0 ; 0 ; 1)'])).toEqual(['credit']);
+    expect(play(g, 'coords2', ['vec(KJ) = (0 ; 0 ; -1)'])).toEqual(['mutation:sp_order']);
+    expect(play(g, 'claim', ['AEJK parallélogramme'])).toEqual(['credit']);
+  });
+  it('4: M(a ; 1 ; b) on (AO)', () => {
+    const g = build('sp_values', {
+      ...FIG,
+      values: [{ ref: 'M', goal: '(1;1;1)', known: { a: 'x_M', b: 'z_M', k: 'AM/AO' } }],
+      claims: [{ claim: 'M = G' }],
+    });
+    expect(
+      play(g, 'coords', ['vec(AM) = k vec(AO)', '(a ; 1 ; b) = (k/2 ; k/2 ; k/2)', '1 = k/2', 'k = 2', 'a = 1', 'b = 1', 'M(1 ; 1 ; 1)']),
+    ).toEqual(['support', 'support', 'support', 'support', 'support', 'support', 'credit']);
+    expect(play(g, 'claim', ['M = G'])).toEqual(['credit']);
+  });
+});
+
+===== FILE: src/method/packI3.test.ts =====
+/**
+ * Pack I, slice I3 (docs/content/PACK_I_PLAN.md): the pilot 4s-ea-espace-2,
+ * every designed line of its 10 questions through the board's judge, in a
+ * repère with named vectors u, n and n′ (a primed name reads as the vector).
+ */
+import { evaluateLine } from './frame';
+import type { Graph } from './graph';
+import { mutationsFor } from './mutations';
+import { buildGraphFor } from './templates';
+import './library';
+
+const build = (template: string, args: object): Graph =>
+  buildGraphFor({ template, args: args as never }, { inputs: {} });
+function play(g: Graph, card: string, lines: string[]): string[] {
+  const table = mutationsFor(g);
+  const accepted: string[] = [];
+  const credited = new Set<string>();
+  return lines.map(raw => {
+    const o = evaluateLine({
+      raw,
+      graph: g,
+      table,
+      card,
+      credited,
+      accepted,
+    }).outcome;
+    if (o.kind === 'support' || o.kind === 'credit') accepted.push(raw);
+    if (o.kind === 'credit') credited.add(o.node.id);
+    const code =
+      o.kind === 'mutation'
+        ? o.id
+        : o.kind === 'mismatch'
+        ? String(o.at)
+        : undefined;
+    return code ? `${o.kind}:${code}` : o.kind;
+  });
+}
+const R = {
+  points: [
+    { id: 'A', at: [1, -2, 0] },
+    { id: 'B', at: [3, 0, 4] },
+    { id: 'I', at: [0, -3, -2] },
+    { id: 'K', at: [0, -3, 1] },
+  ],
+  named: { u: [1, 1, 2], n: [2, -1, 1], "n'": [1, 1, -1] },
+};
+it('plays every designed line of the 10 questions', () => {
+  expect(
+    play(
+      build('sp_equations', {
+        ...R,
+        line: {
+          through: 'A',
+          dir: 'u',
+          example: 'x = 1 + t ; y = -2 + t ; z = 2t',
+        },
+      }),
+      'line',
+      ['x = 1 + t ; y = -2 + t ; z = 2t'],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          {
+            ref: 'x_B - x_A',
+            goal: '2',
+            nameless: true,
+            given: true,
+            label: 't',
+            known: { t: '2' },
+          },
+        ],
+      }),
+      'coords',
+      ['3 = 1 + t', 't = 2', '-2 + 2 = 0', '2*2 = 4'],
+    ),
+  ).toEqual(['support', 'credit', 'support', 'support']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [{ ref: 'n.u', goal: '3', nameless: true, label: 'n · u' }],
+      }),
+      'coords',
+      ['n.u = 2*1 + (-1)*1 + 1*2 = 3'],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [{ ref: 'I', goal: '(0;-3;-2)', known: { t: '-1' } }],
+      }),
+      'coords',
+      [
+        '2(1 + t) - (-2 + t) + 2t - 1 = 0',
+        '3 + 3t = 0',
+        't = -1',
+        'I(0 ; -3 ; -2)',
+      ],
+    ),
+  ).toEqual(['support', 'support', 'support', 'credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          { ref: "n'.u", goal: '0', nameless: true, label: "n' · u" },
+          {
+            ref: 'x_A + y_A - z_A + 4',
+            goal: '3',
+            nameless: true,
+            given: true,
+            label: "A ∉ P'",
+          },
+        ],
+      }),
+      'coords',
+      ["n'.u = 1 + 1 - 2 = 0"],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          { ref: "n'.u", goal: '0', nameless: true },
+          {
+            ref: 'x_A + y_A - z_A + 4',
+            goal: '3',
+            nameless: true,
+            given: true,
+          },
+        ],
+      }),
+      'coords2',
+      ['1 - 2 - 0 + 4 = 3'],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          {
+            ref: 'abs(x_A + y_A - z_A + 4)/sqrt(3)',
+            goal: 'sqrt(3)',
+            nameless: true,
+            given: true,
+            label: "d(A, P')",
+            knownWrong: [{ expr: '3', id: 'sp_no_root' }],
+          },
+        ],
+      }),
+      'coords',
+      ['abs(1 - 2 - 0 + 4)/sqrt(1 + 1 + 1) = 3/sqrt(3) = sqrt(3)', '3'],
+    ),
+  ).toEqual(['credit', 'mutation:sp_no_root']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [{ ref: "n.n'", goal: '0', nameless: true }],
+      }),
+      'coords',
+      ["n.n' = 2 - 1 - 1 = 0"],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          {
+            ref: '2*(-1) - s + (3 + s) - 1',
+            goal: '0',
+            nameless: true,
+            given: true,
+            free: ['s'],
+          },
+          {
+            ref: '-1 + s - (3 + s) + 4',
+            goal: '0',
+            nameless: true,
+            given: true,
+            free: ['s'],
+          },
+        ],
+      }),
+      'coords',
+      ['2*(-1) - s + 3 + s - 1 = 0'],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_equations', {
+        ...R,
+        equations: [
+          { equation: '(x-1)^2 + (y+2)^2 + z^2 = 9', form: 'sphere_centre' },
+        ],
+      }),
+      'equation',
+      [
+        'x^2 + y^2 + z^2 - 2x + 4y - 4 = 0',
+        '(x - 1)^2 - 1 + (y + 2)^2 - 4 + z^2 - 4 = 0',
+        '(x - 1)^2 + (y + 2)^2 + z^2 = 9',
+      ],
+    ),
+  ).toEqual(['support', 'support', 'credit']);
+  expect(
+    play(
+      build('sp_values', { ...R, values: [{ ref: 'AB^2', goal: '24' }] }),
+      'coords',
+      ['AB^2 = 2^2 + 2^2 + 4^2 = 24'],
+    ),
+  ).toEqual(['credit']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [
+          {
+            ref: 'sqrt(9 - 3)',
+            goal: 'sqrt(6)',
+            nameless: true,
+            given: true,
+            label: 'r',
+            known: { r: 'sqrt(9 - 3)' },
+          },
+        ],
+      }),
+      'coords',
+      ['r = sqrt(9 - 3) = sqrt(6)', 'sqrt(3^2 - sqrt(3)^2) = sqrt(6)'],
+    ),
+  ).toEqual(['credit', 'repeat']);
+  expect(
+    play(
+      build('sp_values', {
+        ...R,
+        values: [{ ref: 'K', goal: '(0;-3;1)', known: { k: '-1' } }],
+      }),
+      'coords',
+      [
+        '(1 + k) + (-2 + k) - (-k) + 4 = 0',
+        '3 + 3k = 0',
+        'k = -1',
+        'K(0 ; -3 ; 1)',
+      ],
+    ),
+  ).toEqual(['support', 'support', 'support', 'credit']);
+});
+
+/** Slice I2: the claims of the pilot 2s-par-1 (a cube, no repère) through the board's claim judge. */
+describe('the claims of 2s-par-1', () => {
+  const PAR = {
+    solid: { kind: 'cube' },
+    points: [
+      { id: 'I', mid: ['A', 'B'] },
+      { id: 'J', mid: ['A', 'D'] },
+      { id: 'K', mid: ['A', 'E'] },
+      { id: 'X', along: ['A', 'B'], k: 2 },
+      { id: 'U', centre: ['A', 'D', 'H', 'E'] },
+      { id: 'V', centre: ['B', 'C', 'G', 'F'] },
+    ],
+  };
+  const claims: [string, string][] = [
+    ['claim', '(IJ) // (BD)'],
+    ['claim', '(IK) ∥ (BE)'],
+    ['claim', '(IJK) // (BDE)'],
+    ['claim', 'BFHD parallélogramme'],
+    ['claim', '(BD) // (FH)'],
+    ['claim', 'BCHE parallélogramme'],
+    ['claim', '(BDE) // (CFH)'],
+    ['claim', '(IJK) // (CFH)'],
+    ['claim', '(JK) // (CFH)'],
+    ['claim', 'B milieu de [AX]'],
+    ['claim', 'X ∈ (CFH)'],
+    ['claim', 'A, B, G, H coplanaires'],
+    ['claim', 'U ∈ (ABG)'],
+    ['claim', 'V ∈ (CDE)'],
+    ['claim', '(UV) // (AB)'],
+  ];
+  it.each(claims)('credits %s %s', (card, c) => {
+    const g = build('sp_claims', { ...PAR, claims: [{ claim: c }] });
+    expect(play(g, card, [c])).toEqual(['credit']);
+  });
+});
+
+===== FILE: src/hybrid/conductor/3s-esp-vec-1.play.test.ts =====
+/**
+ * 3s-esp-vec-1 on the board, every question with no AI (docs/NEW_EXERCISE.md,
+ * stage 4): the trip, the right picks and lines to the recipe, the two
+ * similar questions, a typical wrong line, «ما نعرفش» to the third level,
+ * and every known mistake of the exercise named (`namedSlips`).
+ *
+ * Pack I (`sp_values` on a cube, judged by src/engine/space.ts in the repère
+ * (A, →AB, →AD, →AE)). No value is typed here as a fact: the forms are the
+ * content's goals, which the template checks against the solid when the
+ * graph is built. The similar questions use a cube MNPQRSTU and a pavé
+ * 2 × 1 × 1 named IJKLMNPQ (I, J, K, L the bottom face, M above I).
+ */
+import raw from '../../content/exercises/3s-esp-vec-1.json';
+import { checkBoards, openBoard, type WorkedBoard } from './board.testHelper';
+import { line, pick } from './playKit';
+
+const boards: Record<string, WorkedBoard> = {
+  ev1Q1a: {
+    main: ['vec(AG) = vec(AB) + vec(BC) + vec(CG) = vec(AB) + vec(AD) + vec(AE)'],
+    wrong: 'vec(AG) = vec(AB) + vec(AD)',
+    practice: [['vec(MT) = vec(MN) + vec(NP) + vec(PT) = vec(MN) + vec(MQ) + vec(MR)'], ['vec(IP) = vec(IK) + vec(KP) = vec(IK) + vec(IM)']],
+  },
+  ev1Q1b: {
+    main: [['vec(DF) = vec(DA) + vec(AF) = vec(DA) + vec(AB) + vec(AE)', '= vec(AB) - vec(AD) + vec(AE)']],
+    wrong: 'vec(DF) = vec(AB) + vec(AD) + vec(AE)',
+    practice: [['vec(QS) = vec(QM) + vec(MN) + vec(MR) = vec(MN) - vec(MQ) + vec(MR)'], ['vec(KM) = vec(KI) + vec(IM) = -vec(IJ) - vec(IL) + vec(IM)']],
+  },
+  ev1Q1c: {
+    main: ['vec(AE) = vec(CG)', 'ACGE parallélogramme', 'A, C, G, E coplanaires'],
+    wrong: 'vec(AE) = vec(GC)',
+    practice: [
+      ['vec(MR) = vec(PT)', 'MPTR parallélogramme', 'M, P, T, R coplanaires'],
+      ['vec(JN) = vec(LQ)', 'JLQN parallélogramme', 'J, L, Q, N coplanaires'],
+    ],
+  },
+  ev1Q1d: {
+    main: ['vec(AF) = vec(AB) + vec(BF) = vec(AB) + vec(AE)', 'A, B, C, F non coplanaires'],
+    wrong: 'vec(AF) = vec(AB) + vec(AD)',
+    practice: [
+      ['vec(MS) = vec(MN) + vec(NS) = vec(MN) + vec(MR)', 'M, N, P, S non coplanaires'],
+      ['vec(IQ) = vec(IL) + vec(LQ) = vec(IL) + vec(IM)', 'I, J, L, Q non coplanaires'],
+    ],
+  },
+  ev1Q1e: {
+    main: [
+      'vec(AO) = 1/2 vec(AG) = 1/2(vec(AB) + vec(AD) + vec(AE))',
+      "vec(AO') = 1/2(vec(AD) + vec(AF)) = 1/2(vec(AD) + vec(AB) + vec(AE))",
+      "O = O'",
+    ],
+    wrong: 'vec(AO) = vec(AB) + vec(AD) + vec(AE)',
+    practice: [
+      ['vec(MW) = 1/2(vec(MN) + vec(MQ) + vec(MR))', 'vec(MZ) = 1/2(vec(MQ) + vec(MS)) = 1/2(vec(MQ) + vec(MN) + vec(MR))', 'W = Z'],
+      ['vec(IX) = 1/2(vec(IJ) + vec(IL) + vec(IM))', 'vec(IY) = 1/2(vec(IK) + vec(IM)) = 1/2(vec(IJ) + vec(IL) + vec(IM))', 'X = Y'],
+    ],
+  },
+  ev1Q2a: {
+    main: [['vec(AC) = vec(AB) + vec(AD)', 'C(1 ; 1 ; 0)'], 'F(1 ; 0 ; 1)', 'G(1 ; 1 ; 1)'],
+    wrong: 'C(1 ; 0 ; 1)',
+    practice: [
+      ['P(1 ; 1 ; 0)', 'S(1 ; 0 ; 1)', 'U(0 ; 1 ; 1)'],
+      ['L(1 ; 1 ; 0)', 'M(1 ; 0 ; 1)', 'Q(1 ; 1 ; 1)'],
+    ],
+  },
+  ev1Q2b: {
+    main: ['H(0 ; 1 ; 1)', ['O((0 + 1)/2 ; (0 + 1)/2 ; (0 + 1)/2)', 'O(1/2 ; 1/2 ; 1/2)']],
+    wrong: 'H(1 ; 1 ; 0)',
+    practice: [
+      ['U(0 ; 1 ; 1)', 'W(1/2 ; 1/2 ; 1/2)'],
+      ['M(1 ; 0 ; 1)', 'Y(1/2 ; 1/2 ; 0)'],
+    ],
+  },
+  ev1Q3a: {
+    main: ['K((1 + 1)/2 ; (0 + 1)/2 ; (0 + 0)/2) = K(1 ; 1/2 ; 0)', 'J(1 ; 1/2 ; 1)'],
+    wrong: 'K(2 ; 1 ; 0)',
+    practice: [
+      ['W(1 ; 1/2 ; 0)', 'Z(1 ; 1/2 ; 1)'],
+      ['X(1/2 ; 1 ; 0)', 'Y(1/2 ; 1 ; 1)'],
+    ],
+  },
+  ev1Q3b: {
+    main: ['vec(AE) = (0 ; 0 ; 1)', 'vec(KJ) = (1 - 1 ; 1/2 - 1/2 ; 1 - 0) = (0 ; 0 ; 1)', 'AEJK parallélogramme'],
+    wrong: 'vec(AE) = (0 ; 0 ; -1)',
+    practice: [
+      ['vec(MR) = (0 ; 0 ; 1)', 'vec(WZ) = (0 ; 0 ; 1)', 'MRZW parallélogramme'],
+      ['vec(LQ) = (0 ; 0 ; 1)', 'vec(XY) = (0 ; 0 ; 1)', 'LQYX parallélogramme'],
+    ],
+  },
+  ev1Q4: {
+    main: [['vec(AM) = k vec(AO)', '(a ; 1 ; b) = (k/2 ; k/2 ; k/2)', '1 = k/2', 'k = 2', 'a = 1', 'b = 1', 'M(1 ; 1 ; 1)'], 'M = G'],
+    wrong: 'M(1 ; 1/2 ; 1)',
+    practice: [
+      ['X(1 ; 1 ; 1)', 'X = T'],
+      ['X(1 ; 1 ; 1)', 'X = P'],
+    ],
+  },
+};
+
+checkBoards(raw, boards, ['k_ok', 'k_w1', 'k_w2'], { namedSlips: true });
+
+describe('3s-esp-vec-1: slips named at once', () => {
+  it('3.a: the midpoint without dividing by two is named', () => {
+    const { send, at } = openBoard(raw.id, 'ev1Q3a');
+    send(pick('k_ok'));
+    const r = send(line('K(2 ; 1 ; 0)'));
+    expect(r.reason).toBe('slip_first');
+    expect(at()).toBe('mev1Q3a.c_coords');
+  });
+
+  it('3.b: →KJ as start minus end is named', () => {
+    const { send, at } = openBoard(raw.id, 'ev1Q3b');
+    send(pick('k_ok'));
+    expect(send(line('vec(AE) = (0 ; 0 ; 1)')).reason).toBe('credit');
+    const r = send(line('vec(KJ) = (0 ; 0 ; -1)'));
+    expect(r.reason).toBe('slip_first');
+    expect(at()).toBe('mev1Q3b.c_coords2');
+  });
+
+  it('1.d: claiming the four points coplanar is refused', () => {
+    const { send, at } = openBoard(raw.id, 'ev1Q1d');
+    send(pick('k_ok'));
+    expect(send(line('vec(AF) = vec(AB) + vec(BF) = vec(AB) + vec(AE)')).reason).toBe('credit');
+    expect(send(line('A, B, C, F coplanaires')).reason).not.toBe('credit');
+    expect(at()).toBe('mev1Q1d.c_claim');
+  });
+});
+
+===== FILE: src/content/methodMutations.space.misconceptions.json =====
+[
+ {
+  "id": "mut.sp_order",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "The components of a vector in space computed in the wrong order: x_A − x_B for →AB (start minus end), one or more components turned round.",
+  "signature": "→AB = (−3 ; 2 ; 0) with A(1 ; 1 ; 1), B(4 ; −1 ; 1)",
+  "title": "Les composantes dans le mauvais ordre",
+  "why": "→AB a pour composantes (x_B − x_A ; y_B − y_A ; z_B − z_A) : l'arrivée moins le départ, pour chacune des trois.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "منين بدينا ووين وصلنا؟ شوف "
+    },
+    {
+     "fr": "le vecteur"
+    },
+    {
+     "ar": " في الرسمة."
+    }
+   ],
+   "simple": "D'où part-on et où arrive-t-on ? Regarde le vecteur sur la figure."
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "الوصول ناقص البداية، في الثلاثة."
+    }
+   ],
+   "math": "\\overrightarrow{AB}\\begin{pmatrix}x_B - x_A\\\\ y_B - y_A\\\\ z_B - z_A\\end{pmatrix}",
+   "simple": "L'arrivée moins le départ, pour les trois composantes."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sp_cross_sign",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "The middle component of u ∧ v written without its minus: (y z′ − z y′ ; z x′ − x z′ ; …) taken as (… ; x z′ − z x′ ; …).",
+  "signature": "→AB ∧ →AC = (2 ; −3 ; 6) for (2 ; 3 ; 6)",
+  "title": "Le signe du milieu dans u ∧ v",
+  "why": "La deuxième composante de u ∧ v est z x′ − x z′ : dans le calcul par déterminants, celle du milieu prend un signe moins.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "شوف "
+    },
+    {
+     "fr": "la deuxième composante"
+    },
+    {
+     "ar": " وحدها: شنوّة الإشارة متاعها؟"
+    }
+   ],
+   "simple": "Regarde la deuxième composante seule : quel est son signe ?"
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "اللي في الوسط تاخو "
+    },
+    {
+     "fr": "un signe moins"
+    },
+    {
+     "ar": "."
+    }
+   ],
+   "math": "\\vec u\\wedge\\vec v=\\begin{pmatrix}yz'-zy'\\\\ zx'-xz'\\\\ xy'-yx'\\end{pmatrix}",
+   "simple": "La composante du milieu prend un signe moins."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sp_cross_order",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "u ∧ v computed as v ∧ u: every component of the right vector turned round.",
+  "signature": "→AB ∧ →AC = (−2 ; −3 ; −6) for (2 ; 3 ; 6)",
+  "title": "u ∧ v à l'envers",
+  "why": "v ∧ u = −(u ∧ v) : l'ordre des deux vecteurs compte, il change le sens du résultat.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "أنهو الأوّل وأنهو الثاني في "
+    },
+    {
+     "fr": "le produit vectoriel"
+    },
+    {
+     "ar": "؟"
+    }
+   ],
+   "simple": "Quel vecteur vient en premier dans le produit vectoriel ?"
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "كي نبدّلو الترتيب يتقلب الشعاع."
+    }
+   ],
+   "math": "\\vec v\\wedge\\vec u=-\\,\\vec u\\wedge\\vec v",
+   "simple": "Échanger l'ordre retourne le vecteur."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sp_mid_half",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "The midpoint in space without its /2: x_A + x_B instead of (x_A + x_B)/2.",
+  "signature": "O(1 ; 1 ; 1) for the midpoint of [AG] with A(0 ; 0 ; 0), G(1 ; 1 ; 1)",
+  "title": "Le milieu sans diviser par deux",
+  "why": "Le milieu de [AB] a pour coordonnées la moyenne de celles de A et de B : leur somme divisée par deux.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "النقطة هاذي لازم تكون في النص. وين جات في الرسمة؟"
+    }
+   ],
+   "simple": "Ce point doit être au milieu. Où est-il sur la figure ?"
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "نسيت القسمة على زوز."
+    }
+   ],
+   "math": "x_I=\\frac{x_A+x_B}{2}",
+   "simple": "Il manque la division par deux."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sp_no_root",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "A length or a norm in space without its square root: AB written as x² + y² + z².",
+  "signature": "AB = 13 for √13",
+  "title": "La longueur sans la racine",
+  "why": "AB = √((x_B − x_A)² + (y_B − y_A)² + (z_B − z_A)²) : la somme des carrés donne AB², pas AB.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "هاذا "
+    },
+    {
+     "fr": "AB"
+    },
+    {
+     "ar": " ولا "
+    },
+    {
+     "fr": "AB²"
+    },
+    {
+     "ar": "؟"
+    }
+   ],
+   "simple": "Est-ce AB ou AB² ?"
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "نسيت "
+    },
+    {
+     "fr": "la racine"
+    },
+    {
+     "ar": "."
+    }
+   ],
+   "math": "AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}",
+   "simple": "Il manque la racine carrée."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ },
+ {
+  "id": "mut.sp_plane_d",
+  "skillId": "space-geometry",
+  "category": "math",
+  "description": "A plane with the right normal vector but the wrong constant d: the point was not put in to find d.",
+  "signature": "2x − y + z + 1 = 0 for 2x − y + z − 1 = 0 through A(1 ; 2 ; 1)",
+  "title": "Le plan sans vérifier le point",
+  "why": "Le vecteur normal donne a, b et c ; le nombre d se trouve en écrivant que le point donné est dans le plan.",
+  "feedback": {
+   "ar": [
+    {
+     "ar": "حطّ "
+    },
+    {
+     "fr": "les coordonnées"
+    },
+    {
+     "ar": " متاع النقطة في المعادلة: تتحقق؟"
+    }
+   ],
+   "simple": "Remplace les coordonnées du point dans l'équation : est-elle vérifiée ?"
+  },
+  "feedbackConfirmed": {
+   "ar": [
+    {
+     "ar": "النقطة لازم تتحقق المعادلة باش نلقاو "
+    },
+    {
+     "fr": "d"
+    },
+    {
+     "ar": "."
+    }
+   ],
+   "math": "ax_A+by_A+cz_A+d=0",
+   "simple": "Le point doit vérifier l'équation : c'est ce qui donne d."
+  },
+  "trust": {
+   "reviewed": false,
+   "contentVersion": "mut-space-0.1.0",
+   "source": "authored",
+   "status": "ok"
+  }
+ }
+]
+
+===== FILE: src/method/templatesSystem.ts =====
+/**
+ * System templates (pack B2, `line.system`, docs/content/PACK_B2_PLAN.md
+ * (b) 1): `sys_solve`, a linear system of 2 or 3 equations solved on the
+ * board, one equation per line (src/method/systemLine.ts), finished by its
+ * solution set; or, with `equivalentTo`, «Montrer que (Σ) équivaut à …».
+ *
+ * Pack B2.1 (2026-12-12): `param` (a parameter m: one case `at`, or the
+ * general case `except` the values where D(m) = 0, all of them checked) and
+ * `cramer` (the named lines D, Dx, Dy, each checked against the engine's
+ * determinant).
+ *
+ * Cards: `method` (a pick: substitution, élimination, Cramer), `solve` (the
+ * lines), `conclude` (a pick: the interpretation, «deux droites
+ * parallèles»). Cards with no node are picks.
+ *
+ * Every argument is checked by the engine when the graph is built, so a
+ * content mistake throws (EngineError) and cannot reach a student: each
+ * equation is linear in the unknowns with rational coefficients, the printed
+ * equivalent system has the same solutions, and the content's own claim
+ * (`expect`: the couple, «none», «infinite») is the engine's.
+ */
+import { det, rankOf, solve, type Row } from '../engine/linearSystem';
+import { polynomialOf, rootsAreAll } from '../engine/systemParam';
+import { EngineError, equals, type Fraction } from '../engine/rational';
+import { exactValue } from '../engine/exactValue';
+import { parseExpression } from '../engine/expression';
+import type { Graph, GraphNode } from './graph';
+import { lineLatex } from './lineChain';
+import { STEP_LETTERS } from './lineLetters';
+import {
+  lettersOfSpec,
+  systemContent,
+  systemSolution,
+  type SystemSpec,
+} from './systemLine';
+import { registerTemplate, type Args, type Template } from './templates';
+
+const SPEC = { reds: 0, blacks: 0, k: 0, j: 0 };
+const NO_VALUE: Fraction = [0, 1];
+
+export const SYSTEM_CARDS = ['method', 'solve', 'conclude'] as const;
+
+function strings(args: Args, key: string, required: boolean): string[] {
+  const v = args[key];
+  if (v === undefined && !required) {
+    return [];
+  }
+  if (!Array.isArray(v) || v.length === 0 || !v.every(x => typeof x === 'string' && x.trim() !== '')) {
+    throw new EngineError(`sys_solve: ${key} must be a list of equations`);
+  }
+  return v as string[];
+}
+
+function unknownsArg(args: Args): string[] {
+  const v = args.unknowns ?? ['x', 'y'];
+  if (!Array.isArray(v) || v.length < 2 || v.length > 3 || !v.every(x => typeof x === 'string')) {
+    throw new EngineError('sys_solve: unknowns must be 2 or 3 letters');
+  }
+  const u = v as string[];
+  for (const l of u) {
+    // Pack B2: a system in declared capitals (X, Y) too.
+    if (l !== 'x' && !STEP_LETTERS.includes(l)) {
+      throw new EngineError(`sys_solve: the unknown ${l} is not a line letter`);
+    }
+  }
+  if (new Set(u).size !== u.length) {
+    throw new EngineError('sys_solve: the unknowns repeat');
+  }
+  return u;
+}
+
+function rowsOfEquations(
+  eqs: readonly string[],
+  unknowns: readonly string[],
+  letters: readonly string[] = unknowns,
+  fixed: Readonly<Record<string, Fraction>> = {},
+): Row[] {
+  return eqs.map(e => {
+    const sides = e.split('=');
+    if (sides.length !== 2) {
+      throw new EngineError(`sys_solve: ${e} is not one equation`);
+    }
+    const row = systemContent.equationRow(sides[0]!, sides[1]!, unknowns, letters, fixed);
+    if (!row) {
+      throw new EngineError(`sys_solve: ${e} is not linear in ${unknowns.join(', ')}`);
+    }
+    return row;
+  });
+}
+
+/** A number the content writes (`"-4/3"`, `2`): its exact value. */
+function fractionArg(v: unknown, what: string): Fraction {
+  const p =
+    typeof v === 'number'
+      ? parseExpression(String(v), { variables: [] })
+      : typeof v === 'string'
+      ? parseExpression(v, { variables: [] })
+      : null;
+  const q = p?.ok ? exactValue(p.ast) : null;
+  if (!q) {
+    throw new EngineError(`sys_solve: ${what} must be a rational number`);
+  }
+  return q;
+}
+
+/**
+ * The parameter (pack B2.1): `param: { name: "m", at: "1" }` (one case: the
+ * system at that value) or `param: { name: "m", except: ["1", "-1"] }` (the
+ * general case: m is none of the values where D(m) = 0, and those are all
+ * of them, checked on D(m) as a polynomial).
+ */
+function paramArg(
+  args: Args,
+  unknowns: readonly string[],
+  equations: readonly string[],
+): Pick<SystemSpec, 'known' | 'param'> {
+  const v = args.param;
+  if (v === undefined) {
+    return {};
+  }
+  const o = (v ?? {}) as Record<string, unknown>;
+  const name = o.name;
+  if (typeof name !== 'string' || !STEP_LETTERS.includes(name) || unknowns.includes(name)) {
+    throw new EngineError('sys_solve: param.name must be a line letter that is not an unknown');
+  }
+  if ((o.at === undefined) === (o.except === undefined)) {
+    throw new EngineError('sys_solve: param takes one of at, except');
+  }
+  if (o.at !== undefined) {
+    const q = fractionArg(o.at, 'param.at');
+    return { known: { [name]: `${q[0]}/${q[1]}` } };
+  }
+  if (!Array.isArray(o.except)) {
+    throw new EngineError('sys_solve: param.except must be a list of values');
+  }
+  const except = (o.except as unknown[]).map((x, i) => fractionArg(x, `param.except[${i}]`));
+  if (equations.length !== unknowns.length) {
+    throw new EngineError('sys_solve: a discussed parameter needs a square system');
+  }
+  const letters = [...unknowns, name];
+  const D = polynomialOf(q => {
+    try {
+      return det(rowsOfEquations(equations, unknowns, letters, { [name]: q }).map(r => r.slice(0, -1)));
+    } catch {
+      return null;
+    }
+  });
+  if (!D || D.length === 0) {
+    throw new EngineError('sys_solve: D(m) is not a polynomial the engine reads, or it is 0');
+  }
+  const all = rootsAreAll(D, except);
+  if (all !== true) {
+    throw new EngineError(
+      all === null
+        ? 'sys_solve: the engine cannot confirm the values where D(m) = 0'
+        : 'sys_solve: param.except is not exactly the values where D(m) = 0',
+    );
+  }
+  return {
+    param: { name, except: except.map(q => `${q[0]}/${q[1]}`) },
+  };
+}
+
+/** The general case of a discussed parameter: `expect` holds entries in m, checked at each sample. */
+function checkParamExpect(args: Args, spec: SystemSpec): void {
+  const e = args.expect;
+  if (e === undefined || !spec.param) {
+    return;
+  }
+  const name = spec.param.name;
+  if (!Array.isArray(e) || e.length !== spec.unknowns.length) {
+    throw new EngineError('sys_solve: expect is a tuple of expressions in the parameter');
+  }
+  const nodes = (e as unknown[]).map(x => {
+    const p = typeof x === 'string' ? parseExpression(x, { variables: [name] }) : null;
+    if (!p?.ok) {
+      throw new EngineError(`sys_solve: expect ${String(x)} does not read`);
+    }
+    return p.ast;
+  });
+  for (const inst of systemContent.rowsOf(spec).instances) {
+    const sol = solve(inst.system);
+    const ok =
+      sol.kind === 'unique' &&
+      nodes.every((n, i) => {
+        const q = exactValue(n, inst.fixed);
+        return q !== null && equals(q, sol.values[i]!);
+      });
+    if (!ok) {
+      throw new EngineError(`sys_solve: expect ${JSON.stringify(e)} is not the solution for every m`);
+    }
+  }
+}
+
+/** The content's claim about the solutions, checked against the engine's. */
+function checkExpect(args: Args, spec: SystemSpec): void {
+  const e = args.expect;
+  if (e === undefined) {
+    return;
+  }
+  if (spec.param) {
+    checkParamExpect(args, spec);
+    return;
+  }
+  const sol = systemSolution(spec);
+  if (e === 'none' || e === 'infinite') {
+    const kind = e === 'none' ? 'none' : 'infinite';
+    if (sol.kind !== kind) {
+      throw new EngineError(`sys_solve: expect ${e}, the engine finds ${sol.kind}`);
+    }
+    return;
+  }
+  if (!Array.isArray(e) || e.length !== spec.unknowns.length) {
+    throw new EngineError('sys_solve: expect is a tuple of values, "none" or "infinite"');
+  }
+  if (sol.kind !== 'unique') {
+    throw new EngineError(`sys_solve: expect a couple, the engine finds ${sol.kind}`);
+  }
+  (e as unknown[]).forEach((v, i) => {
+    const p = typeof v === 'string' ? parseExpression(v, { variables: [] }) : null;
+    const q = p?.ok ? exactValue(p.ast) : null;
+    if (!q || !equals(q, sol.values[i]!)) {
+      throw new EngineError(`sys_solve: expect ${JSON.stringify(e)} is not the solution`);
+    }
+  });
+}
+
+/** Every instance of the spec reads (an Error of the judge becomes the content's EngineError). */
+function instancesOrThrow(spec: SystemSpec) {
+  try {
+    return systemContent.rowsOf(spec).instances;
+  } catch (e) {
+    const m = /content equation does not read: (.*)$/.exec((e as Error).message);
+    throw new EngineError(
+      m
+        ? `sys_solve: ${m[1]} is not linear in ${spec.unknowns.join(', ')}`
+        : `sys_solve: ${(e as Error).message}`,
+    );
+  }
+}
+
+function buildSolve(args: Args): Graph {
+  const unknowns = unknownsArg(args);
+  const equations = strings(args, 'equations', true);
+  if (equations.length > 3) {
+    throw new EngineError('sys_solve: at most 3 equations');
+  }
+  const p = paramArg(args, unknowns, equations);
+  const cramerLines = args.cramer === true;
+  if (cramerLines && equations.length !== unknowns.length) {
+    throw new EngineError('sys_solve: Cramer needs as many equations as unknowns');
+  }
+  if (cramerLines && unknowns.some(u => !/^[a-z]$/.test(u))) {
+    throw new EngineError('sys_solve: Cramer names Dx, Dy: the unknowns are small letters');
+  }
+  const equivalentTo = strings(args, 'equivalentTo', false);
+  const spec: SystemSpec = {
+    unknowns,
+    equations,
+    ...(equivalentTo.length > 0 && { equivalentTo }),
+    ...p,
+    ...(cramerLines && { cramer: true }),
+  };
+  const letters = lettersOfSpec(spec);
+  for (const inst of instancesOrThrow(spec)) {
+    const rows = rowsOfEquations(equations, unknowns, letters, inst.fixed);
+    if (equivalentTo.length > 0) {
+      const goals = rowsOfEquations(equivalentTo, unknowns, letters, inst.fixed);
+      const r = rankOf(rows);
+      if (rankOf(goals) !== r || rankOf([...rows, ...goals]) !== r) {
+        throw new EngineError('sys_solve: equivalentTo does not have the solutions of the system');
+      }
+    }
+  }
+  checkExpect(args, spec);
+  const node: GraphNode = {
+    id: 'system',
+    planCard: 'solve',
+    role: 'result',
+    unit: 'ratio',
+    value: NO_VALUE,
+    forms: [],
+    bareOk: false,
+    inputs: [],
+    shape: { kind: 'product', of: [] },
+    main: true,
+    label: equations.map(lineLatex).join(' \\\\ '),
+    nameKey: 'systemNode.system',
+    system: spec,
+  };
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes: [node],
+    template: 'sys_solve',
+    cards: SYSTEM_CARDS,
+    domain: 'analysis',
+    mutate: () => [],
+  };
+}
+
+/** Built once per arguments: the graph is read on every act, and never changed. */
+const CACHE = new Map<string, Graph>();
+
+const template = (
+  id: string,
+  cardKeys: readonly string[],
+  build: (args: Args) => Graph,
+): Template => ({
+  id,
+  cardKeys,
+  build(args) {
+    const key = `${id}|${JSON.stringify(args)}`;
+    let g = CACHE.get(key);
+    if (!g) {
+      g = build(args);
+      CACHE.set(key, g);
+    }
+    return g;
+  },
+});
+
+export const SYSTEM_TEMPLATE_IDS = ['sys_solve'] as const;
+
+registerTemplate(template('sys_solve', SYSTEM_CARDS, buildSolve));
+
+===== FILE: src/method/words.ts =====
+/**
+ * Scans for the strings a student reads in a method block (D41, addendum A1
+ * and E (21)). Pure; used by the loader on authored content, by the i18n test
+ * on the method keys and by the tests on planted bad strings.
+ *
+ *  - `banned_word`: "part" / "combine" (and their French and Arabic
+ *    equivalents) hand out the decomposition of "count favourable".
+ *  - header strings (now / why / next, the opening card) also forbid
+ *    `digit` and `math` (so never a value) and `how_word` (the how inside
+ *    "count": orderings, factorial, choose).
+ */
+import type { Rich } from '../content/schema';
+
+export type WordIssue = 'banned_word' | 'how_word' | 'digit' | 'math';
+
+/** Alef forms and hamza unified, diacritics and tatweel dropped. */
+export function normaliseArabic(s: string): string {
+  return s
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627');
+}
+
+const norm = (s: string): string => normaliseArabic(s).toLowerCase();
+
+/** Whole words, compared after normalisation (a prefix «ال» is also tried). */
+const BANNED_FR = [
+  'partie',
+  'parties',
+  'combiner',
+  'combine',
+  'combinent',
+  'combinez',
+];
+const BANNED_AR = ['جزء', 'اجزاء', 'جزءين', 'نجمعو', 'نجمع', 'تجميع'];
+const HOW_FR = [
+  'factorielle',
+  'combinaison',
+  'combinaisons',
+  'parmi',
+  'arrangements',
+];
+const HOW_AR = ['الترتيبات', 'ترتيبات', 'تاليف', 'التاليف', 'مضروب', 'عاملي'];
+
+const words = (s: string): string[] =>
+  norm(s)
+    .split(/[^a-zà-ÿ؀-ۿ]+/)
+    .filter(Boolean);
+const stripAl = (w: string): string => (w.startsWith('ال') ? w.slice(2) : w);
+const hits = (text: string, list: readonly string[]): boolean => {
+  const set = new Set(list.map(norm));
+  return words(text).some(w => set.has(w) || set.has(stripAl(w)));
+};
+
+/** All the text of a Rich, runs joined, math apart. */
+export function richPlain(r: Rich): { text: string; math: string | undefined } {
+  const ar = (r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)).join(' ');
+  return { text: [ar, r.fr ?? ''].join(' ').trim(), math: r.math };
+}
+
+export function studentFacingIssues(
+  r: Rich,
+  opts: { header?: boolean } = {},
+): WordIssue[] {
+  const { text, math } = richPlain(r);
+  const out = new Set<WordIssue>();
+  if (hits(text, BANNED_FR) || hits(text, BANNED_AR)) {
+    out.add('banned_word');
+  }
+  if (opts.header) {
+    if (/[0-9٠-٩]/.test(text)) {
+      out.add('digit');
+    }
+    if (math !== undefined || /[=+×÷!]|C_|\\/.test(text)) {
+      out.add('math');
+    }
+    if (hits(text, HOW_FR) || hits(text, HOW_AR)) {
+      out.add('how_word');
+    }
+  }
+  return [...out];
+}
+
+===== FILE: src/content/clarity.ts =====
+/**
+ * Words a student did not understand in the explanations (owner, 2026-11-25,
+ * after the retest of «Logarithme, asymptote et tangente»,
+ * docs/ux-test-2026-11-25-ln/REPORT.md, C4): images (« they fight », « it
+ * wins »), standard Arabic, made-up names, and French nouns that stand for a
+ * symbol he could simply see. Each comes with what to write instead.
+ *
+ * Content only (exercises, misconceptions, maps, help): the AI's own list of
+ * non-Tunisian forms is `src/ai/prompt/lexicon.ts`, kept apart so the AI
+ * prompts do not move. reviewed: false (the owner and a Tunisian teacher
+ * extend it).
+ */
+import type { ExerciseSubject } from './schema';
+
+export interface UnclearWord {
+  /** What the check names. */
+  word: string;
+  /** What to write instead. */
+  use: string;
+  /** Found in a derja run (`ar`) or in a French run inside a derja sentence (`fr`). */
+  in: 'ar' | 'fr';
+  re: RegExp;
+  /**
+   * Only in these subjects: in probability « يربح » is the player who wins
+   * a game, « القطع » can be coins, « la variable » the random variable.
+   */
+  only?: ExerciseSubject;
+}
+
+/** و ف ب ل ك ال glued in front of a derja word. */
+const PREFIX = '(?:ال|بال|وال|فال|لل|و|ف|ب|ل|ك)?';
+const LETTER = 'ء-ي';
+const arWord = (stem: string) =>
+  new RegExp(`(^|[^${LETTER}])${PREFIX}${stem}(?![${LETTER}])`);
+
+/** Only the noun with its article («المعادلة», «في المعادلة»), not «معادلة» alone. */
+const definite = (stem: string) =>
+  new RegExp(
+    `(^|[^${LETTER}])(?:ال|بال|وال|فال|كال|لل|ولل|وبال)${stem}(?![${LETTER}])`,
+  );
+
+/**
+ * Math nouns said in French (owner, D122): Arabic stem, its name, the French
+ * run. «الخط», «العلامة», «الحدث», «الفرع», «العقدة» are left out: they have
+ * other meanings (a fraction bar, a tick, a branch of something).
+ */
+const FRENCH_NOUNS: readonly (readonly [string, string, string])[] = [
+  ['معادل[ةه]', 'المعادلة', "l'équation"],
+  ['متراجح[ةه]', 'المتراجحة', "l'inéquation"],
+  ['قيم[ةه]?', 'القيمة / القيم', 'la valeur / les valeurs'],
+  ['جدول', 'الجدول', 'le tableau'],
+  ['جداء', 'الجداء', 'le produit'],
+  ['مجال', 'المجال', "l'intervalle"],
+  ['ميل', 'الميل', 'le coefficient directeur'],
+  ['مربع(?:ات)?', 'المربّع', 'le carré'],
+  ['منحنى', 'المنحنى', 'la courbe'],
+  ['نقط[ةه]', 'النقطة', 'le point'],
+  ['جذر', 'الجذر', 'la racine'],
+  ['قوس', 'القوس', 'la parenthèse'],
+  ['احتمال', 'الاحتمال', 'la probabilité'],
+  ['شجر[ةه]', 'الشجرة', "l'arbre"],
+  ['تيراج(?:ات)?', 'التيراج', 'le tirage / les tirages'],
+];
+
+export const UNCLEAR_WORDS: readonly UnclearWord[] = [
+  {
+    word: 'القطع / قطعة',
+    use: '« le terme » / « les termes » (fr run), or the terms as math on their own line',
+    in: 'ar',
+    re: arWord('قطع[ةه]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'يتعاركو',
+    use: 'what it means: « forme indéterminée » (fr run), we cannot conclude yet',
+    in: 'ar',
+    re: arWord('[يتن]?تعارك[وا]?'),
+  },
+  {
+    word: 'يربح',
+    use: '« croît plus vite » (fr run), or شكون يكبر أسرع',
+    in: 'ar',
+    re: arWord('[يتن]?ربح[وا]?'),
+    only: 'analysis',
+  },
+  {
+    word: 'عامل مشترك',
+    use: '« on factorise par x » / « facteur commun » (fr run)',
+    in: 'ar',
+    re: /عامل\s+مشترك/,
+  },
+  {
+    word: 'ما لا نهاية / لا نهاية',
+    use: '« l’infini » (fr run), or +∞ / −∞ as math',
+    in: 'ar',
+    re: /لا\s*نهاي[ةه]/,
+  },
+  {
+    word: 'بلا حدّ',
+    use: 'the limit as math on its own line (→ −∞, → +∞)',
+    in: 'ar',
+    re: /بلا\s+حد/,
+  },
+  {
+    word: 'غامض',
+    use: '« indéterminée » (fr run)',
+    in: 'ar',
+    re: arWord('غامض[ةه]?'),
+  },
+  {
+    word: 'كتيبة',
+    use: '« l’écriture » / « la forme » (fr run), or the expression as math',
+    in: 'ar',
+    re: arWord('كتيب[ةه]'),
+  },
+  // Not Tunisian derja (owner, 2026-11-22, D107). `__tests__/derjaWords.test.js`
+  // keeps them out of the whole app at `npm run check`; listed here too so
+  // `check:exercise` names them while a new exercise is written.
+  {
+    word: 'الدالة',
+    use: '« la fonction » (fr run)',
+    in: 'ar',
+    re: arWord('دال[ةه]'),
+  },
+  {
+    word: 'الأُس / الأُسّي',
+    use: '« l’exposant » / « les exposants », « exponentielle » (fr run)',
+    in: 'ar',
+    re: arWord('[أا]س(?:س|ات|ي|ين|يين|ية)?'),
+  },
+  {
+    word: 'المتغيّر',
+    use: '« la variable » (fr run); in analysis, x itself as math',
+    in: 'ar',
+    re: arWord('متغير(?:ة|ات|ين)?'),
+  },
+  // The owner's word review (D122, 2026-11-30, docs/DERJA_PASS.md).
+  {
+    word: 'الفوق والتحت (a fraction)',
+    use: '« البسط والمقام » (« الفوق / التحت » only for above / below)',
+    in: 'ar',
+    re: /(?<!يقلب\s)الفوق\s+والتحت|التحت\s+والفوق/,
+  },
+  {
+    word: 'اللوطة (a fraction)',
+    use: '« المقام »',
+    in: 'ar',
+    re: definite('لوط[ةه]'),
+  },
+  {
+    word: 'الوصفة',
+    use: '« الطريقة » / « طريقتك »',
+    in: 'ar',
+    re: arWord('وصف(?:ة|ه|تك|تنا|تو|تها)'),
+  },
+  {
+    word: 'حمراء / بيضاء (one ball)',
+    use: '« حمرة » / « بيضة »',
+    in: 'ar',
+    re: arWord('(?:حمراء|بيضاء)'),
+  },
+  {
+    word: 'كي درسنا',
+    use: '« كي قرينا »',
+    in: 'ar',
+    re: arWord('درسنا'),
+  },
+  ...FRENCH_NOUNS.map(([stem, word, fr]) => ({
+    word,
+    use: `« ${fr} » (fr run; the Arabic around it agrees with the French gender)`,
+    in: 'ar' as const,
+    re: definite(stem),
+  })),
+  {
+    word: '« la variable » (for x)',
+    use: 'x itself, as math on its own line (« la variable aléatoire » is fine)',
+    in: 'fr',
+    re: /^\s*la variable\s*$/i,
+    only: 'analysis',
+  },
+  {
+    word: '« le logarithme » (for ln x)',
+    use: 'ln x itself, as math on its own line',
+    in: 'fr',
+    re: /^\s*le logarithme\s*$/i,
+    only: 'analysis',
+  },
+];
+
+/** Diacritics (shadda, fatha…) do not change a word. */
+const bare = (s: string) => s.replace(/[ً-ْٰ]/g, '');
+
+/**
+ * The derja runs and the French runs inside derja sentences of any content
+ * JSON: `{"ar": [{"ar": "…"}, {"fr": "…"}]}`. A Rich's own `fr` (the exam's
+ * French) is not a run of a derja sentence and is left out.
+ */
+export function derjaRuns(v: unknown): { ar: string[]; fr: string[] } {
+  const out = { ar: [] as string[], fr: [] as string[] };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    for (const [k, val] of Object.entries(x)) {
+      if (k === 'ar' && Array.isArray(val)) {
+        for (const run of val) {
+          if (run && typeof run === 'object') {
+            const r = run as { ar?: unknown; fr?: unknown };
+            if (typeof r.ar === 'string') {
+              out.ar.push(r.ar);
+            }
+            if (typeof r.fr === 'string') {
+              out.fr.push(r.fr);
+            }
+          }
+        }
+      } else if (k === 'ar' && typeof val === 'string') {
+        out.ar.push(val);
+      } else {
+        walk(val);
+      }
+    }
+  };
+  walk(v);
+  return out;
+}
+
+/** Each unclear word found in these texts, how many times, and what to write instead. */
+export function unclearIn(
+  runs: { ar: readonly string[]; fr: readonly string[] },
+  subject?: string,
+): { word: string; use: string; count: number }[] {
+  return UNCLEAR_WORDS.filter(
+    w => w.only === undefined || w.only === subject,
+  ).flatMap(w => {
+    const texts = w.in === 'ar' ? runs.ar.map(bare) : runs.fr;
+    const count = texts.filter(t => w.re.test(t)).length;
+    return count > 0 ? [{ word: w.word, use: w.use, count }] : [];
+  });
+}
+
+/**
+ * The tutor's derja sentences and how many have their simple-French twin
+ * (D114): every `{"ar": [runs]}` sentence of a content file (one with the
+ * exam's French beside it too), the exercise's own title left out (a
+ * finding's or a map step's title counts).
+ */
+export function frenchTwins(v: unknown): { derja: number; twins: number } {
+  let derja = 0;
+  let twins = 0;
+  const walk = (x: unknown, root = false): void => {
+    if (Array.isArray(x)) {
+      x.forEach(y => walk(y));
+      return;
+    }
+    if (!x || typeof x !== 'object') {
+      return;
+    }
+    const o = x as Record<string, unknown>;
+    if (Array.isArray(o.ar)) {
+      derja += 1;
+      if (typeof o.simple === 'string') {
+        twins += 1;
+      }
+    }
+    for (const [k, val] of Object.entries(o)) {
+      // The exercise's own title is a name (D96), not a sentence of the tutor.
+      if (k !== 'ar' && !(root && k === 'title')) {
+        walk(val);
+      }
+    }
+  };
+  walk(v, true);
+  return { derja, twins };
+}
+
+===== FILE: src/ai/prompt/lexicon.ts =====
+/**
+ * Words and phrases that are not Tunisian (Moroccan, Algerian or standard
+ * Arabic forms the models drift to), each with the Tunisian form to use.
+ * One list for the tutor's instructions, the message check (verify) and the
+ * content lint test. «ماشي» alone is Tunisian (going); only «ماشي مشكل» is not.
+ * A `word` entry matches only as a whole word, with or without an attached
+ * و ف ب ل ال (so «مسودّة» and «يتساوواش» are not caught, «السود» is).
+ * «واش» and «سود» banned by the owner, 2026-10-30. reviewed: false (owner and
+ * a Tunisian teacher to extend it).
+ */
+export interface BannedPhrase {
+  phrase: string;
+  use: string;
+  word?: true;
+  /** Only as the number two before a noun («زوج كور»), not a pair («كل زوج»). */
+  count?: true;
+}
+
+export const BANNED_DARIJA: readonly BannedPhrase[] = [
+  { phrase: 'ماشي مشكل', use: 'موش مشكل' },
+  { phrase: 'لماذا', use: 'علاش' },
+  { phrase: 'اثنين', use: 'زوز' },
+  { phrase: 'شحال', use: 'قدّاش' },
+  { phrase: 'سحبة', use: 'تيراج' },
+  { phrase: 'نسحب', use: 'نجبدو' },
+  {
+    phrase: 'واش',
+    use: 'شنوّة for what, كان ... ولا لا for whether',
+    word: true,
+  },
+  { phrase: 'سود', use: 'كحل', word: true },
+  { phrase: 'سودة', use: 'كحلة', word: true },
+  { phrase: 'سوداء', use: 'كحلة', word: true },
+  // Moroccan "two" (found in our own pick feedback by the conductor dry run).
+  { phrase: 'جوج', use: 'زوز', word: true },
+  // "Two" before a noun, as the AI wrote it («نجبدو زوج كور»); «كل زوج» (each pair) is fine.
+  { phrase: 'زوج', use: 'زوز', count: true },
+];
+
+const ARABIC_LETTER = '\u0600-\u06FF';
+const wordPattern = (phrase: string): RegExp =>
+  new RegExp(
+    `(^|[^${ARABIC_LETTER}])(?:و|ف|ب|ل|ال|وال|بال|فال|لل)?${phrase}(?![${ARABIC_LETTER}])`,
+  );
+const PATTERNS = BANNED_DARIJA.map(b =>
+  b.word ? wordPattern(b.phrase) : null,
+);
+
+/** «زوج» as a number before a noun, not after «كل» (each pair). */
+function countBefore(phrase: string, text: string): boolean {
+  const re = new RegExp(
+    `(^|[^${ARABIC_LETTER}])${phrase}(?=\\s+[${ARABIC_LETTER}])`,
+    'g',
+  );
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(0, m.index + m[1]!.length).trimEnd();
+    if (!/(^|\s)كل$/.test(before)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The banned phrases found in a text, with their Tunisian replacements. */
+export function bannedIn(text: string): BannedPhrase[] {
+  return BANNED_DARIJA.filter((b, i) => {
+    if (b.count) {
+      return countBefore(b.phrase, text);
+    }
+    const re = PATTERNS[i];
+    return re ? re.test(text) : text.includes(b.phrase);
+  });
+}
+
+/** The list as one prompt sentence. */
+export function bannedSentence(): string {
+  return `Never these non-Tunisian forms: ${BANNED_DARIJA.map(
+    b => `«${b.phrase}» (say «${b.use}»)`,
+  ).join(', ')}.`;
+}
+
+===== FILE: src/content/help/checks.ts =====
+/**
+ * The rules a help file must follow (schema.ts), as functions that return
+ * what is wrong (an empty list: fine). One place for them: the tests
+ * (help.test.ts) and the per-exercise check (`npm run check:exercise`) run
+ * the same rules, so a rule never passes in one and fails in the other.
+ * Each issue names the question and the step (`t1/mt1.c_path`) so it can be
+ * fixed where it is, without redoing the rest (docs/NEW_EXERCISE.md).
+ */
+import type { StudentAct } from '../../ai/checks/autoCheck';
+import { bannedIn } from '../../ai/prompt/lexicon';
+import { credit } from '../../ai/session/state';
+import { resolveSpec } from '../../components/registry';
+import {
+  act,
+  questionCtx,
+  startQuestion,
+  type QuestionCtx,
+} from '../../hybrid/conductor/conductor';
+import { isTouring } from '../../hybrid/tour/tour';
+import { parseLatexSubset } from '../../lesson/math/latexSubset';
+import { evalChain } from '../../method/lineChain';
+import { latexToPlain } from '../../tutor/verify';
+import { parseRat, sameRat } from '../../engine/rationalFormat';
+import { evaluateReal } from '../../engine/expression/evaluate';
+import { parseExpression } from '../../engine/expression/parse';
+import type { Fraction } from '../../engine/rational';
+import { stepKey, type LoadedExercise, type ResolvedAnswer } from '../loader';
+import { findRunIssues } from '../../lesson/rich/runs';
+import type { Rich } from '../schema';
+import {
+  QUESTIONS_PER_STEP,
+  type HelpFile,
+  type HelpQuestion,
+  type Kinds,
+  type Ladder,
+} from './schema';
+
+/** What the checks read: the exercise as loaded, its JSON, its help file. */
+export interface HelpInput {
+  loaded: LoadedExercise;
+  raw: unknown;
+  help: HelpFile;
+}
+
+/** The kinds of step that need the three levels. */
+const HELPED = new Set(['lines', 'cards', 'proof']);
+
+export function questionsOf(raw: unknown): string[] {
+  const parts = (raw as { parts?: { id: string }[] } | undefined)?.parts;
+  return (parts ?? []).map(p => p.id);
+}
+
+const ctxOf = (input: HelpInput, questionId: string): QuestionCtx =>
+  questionCtx(input.loaded, input.raw as never, questionId);
+
+/** The steps of a question that need a ladder, in his route's order. */
+export function helpedFrames(ctx: QuestionCtx): string[] {
+  return startQuestion(ctx).route.filter(id =>
+    HELPED.has(ctx.frames.get(id)?.frame.type ?? ''),
+  );
+}
+
+const richTexts = (r: Rich): string[] => [
+  ...(r.ar ?? []).map(run => ('ar' in run ? run.ar : run.fr)),
+  ...(r.fr !== undefined ? [r.fr] : []),
+];
+
+/** The texts of the four kind pieces (D125), when the step has them. */
+function kindRich(k: Kinds | undefined): Rich[] {
+  if (!k) {
+    return [];
+  }
+  const { idea, example } = k;
+  return [
+    ...idea.picture.say,
+    ...(idea.picture.legend ?? []).map(x => x.text),
+    ...idea.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(idea.example.after ? [idea.example.after] : []),
+    ...example.picture.say,
+    ...(example.picture.legend ?? []).map(x => x.text),
+    ...example.rule.lines.flatMap(x => (x.say ? [x.say] : [])),
+    ...(example.rule.note ? [example.rule.note] : []),
+  ];
+}
+
+/** The number and rule lines of the kind pieces. */
+const kindLines = (k: Kinds | undefined) =>
+  k ? [...k.idea.example.lines, ...k.example.rule.lines] : [];
+
+function ladderTexts(l: Ladder): string[] {
+  const rich: Rich[] = [
+    ...kindRich(l.kinds),
+    ...l.idea.text,
+    ...(l.idea.legend ?? []).map(x => x.text),
+    ...l.example.story,
+    ...(l.example.legend ?? []).map(x => x.text),
+    ...l.example.lines.flatMap(x => (x.say ? [x.say] : [])),
+    l.example.rule,
+    l.example.bridge,
+    ...l.method.text,
+  ];
+  return rich.flatMap(richTexts);
+}
+
+/**
+ * The numeric sides of a LaTeX line, side by side (a side with letters,
+ * p(A \cap F), is skipped; its numbers are still checked on the others).
+ * A line with \neq says two things differ: it is not an equality.
+ */
+export function numericSides(latex: string): Fraction[] | null {
+  if (/\\neq|≠/.test(latex)) {
+    return null;
+  }
+  return latex.split('=').flatMap(side => {
+    const plain = latexToPlain(side);
+    if (plain === null) {
+      return [];
+    }
+    const r = evalChain(plain.replace(/×/g, '*').replace(/÷/g, '/'));
+    return r.kind === 'bare' || r.kind === 'unfinished' ? [r.value] : [];
+  });
+}
+
+/**
+ * Words the owner refused that the shared lexicon does not list yet (its
+ * lint also reads older content that uses some of them): refused here as
+ * whole words, in the help only.
+ */
+export const MORE_BANNED = [
+  'بس',
+  'لكن',
+  'هل',
+  'مزيان',
+  'دوك',
+  'هاذا',
+  'الاتنين',
+  'علمًا',
+  'علما',
+];
+/** Arabic letters and their marks (a shadda: «بسّط» is not «بس»). */
+const AR_LETTER = 'ء-ي\\u064B-\\u0652';
+export const moreBannedIn = (text: string): string[] =>
+  MORE_BANNED.filter(w =>
+    new RegExp(`(^|[^${AR_LETTER}])(?:و|ف)?${w}(?![${AR_LETTER}])`).test(text),
+  );
+
+const fillLine = (template: string, answer: readonly string[]): string => {
+  let i = 0;
+  return template.replace(/\{\}/g, () => answer[i++] ?? '');
+};
+
+/** The question with the trip passed and every step before `frameId` his. */
+function stateAt(ctx: QuestionCtx, frameId: string) {
+  let s = startQuestion(ctx);
+  if (isTouring(ctx, s)) {
+    s = act(ctx, s, { kind: 'continue' }).state;
+  }
+  const at = s.route.indexOf(frameId);
+  for (const id of s.route.slice(0, at)) {
+    const f = ctx.frames.get(id)?.frame;
+    if (f?.type !== 'lines') {
+      continue;
+    }
+    const answer = ctx.loaded.answers.get(stepKey.main(ctx.questionId, id)) as
+      | ResolvedAnswer
+      | undefined;
+    if (answer?.kind !== 'method' || answer.frame !== 'lines') {
+      continue;
+    }
+    for (const n of answer.graph.nodes) {
+      if (n.planCard === f.key) {
+        credit(s.session, 'main', n.id);
+      }
+    }
+  }
+  s.at = at;
+  return s;
+}
+
+const ladders = (input: HelpInput) =>
+  Object.entries(input.help.ladders).flatMap(([q, byFrame]) =>
+    Object.entries(byFrame).map(([id, l]) => ({ q, id, l })),
+  );
+
+/** Every line, card and proof step has its ladder; a line step's has a line to fill, the others none. */
+export function missingLadders(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const q of questionsOf(input.raw)) {
+    const ctx = ctxOf(input, q);
+    for (const id of helpedFrames(ctx)) {
+      const l = input.help.ladders[q]?.[id];
+      if (!l) {
+        out.push(`${q}/${id}: no ladder yet`);
+        continue;
+      }
+      const lines = ctx.frames.get(id)?.frame.type === 'lines';
+      if (lines !== (l.method.fill !== undefined)) {
+        out.push(
+          lines
+            ? `${q}/${id}: a line step needs method.fill`
+            : `${q}/${id}: a card step has no method.fill`,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+/** No ladder for a step the exercise does not have (a renamed step, a typo). */
+export function extraLadders(input: HelpInput): string[] {
+  const questions = questionsOf(input.raw);
+  return ladders(input)
+    .filter(({ q, id }) =>
+      questions.includes(q)
+        ? !helpedFrames(ctxOf(input, q)).includes(id)
+        : true,
+    )
+    .map(({ q, id }) => `${q}/${id}: no such step`);
+}
+
+/** The help gives, never asks («؟» "?"), in allowed words. */
+export function textIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const texts = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderTexts(l).map(t => ({ where: `${q}/${id}`, t })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(richTexts)
+        .map(t => ({ where: `glossary ${e.id}`, t })),
+    ),
+  ];
+  for (const { where, t } of texts) {
+    if (/[?؟]/.test(t)) {
+      out.push(`${where}: asks a question: ${t}`);
+    }
+    for (const b of bannedIn(t)) {
+      out.push(`${where}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+    }
+    for (const w of moreBannedIn(t)) {
+      out.push(`${where}: banned «${w}»: ${t}`);
+    }
+  }
+  return out;
+}
+
+const APPROX = /\\approx|≈/;
+
+/**
+ * The real value of a LaTeX expression with numbers only (ln, exp, sqrt
+ * and e allowed): \ln 0{,}001 -> -6.907... ; null when it has a letter
+ * the engine cannot compute.
+ */
+export function latexToReal(latex: string): number | null {
+  let s = latex
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\{,\}/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\exp/g, 'exp')
+    .replace(/\\sqrt/g, 'sqrt')
+    .replace(/\\mathrm\{e\}/g, 'e');
+  for (let i = 0; i < 8 && /\\[dt]?frac/.test(s); i += 1) {
+    s = s.replace(
+      /\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_m, a: string, b: string) => `((${a})/(${b}))`,
+    );
+  }
+  s = s
+    .replace(/[{}]/g, m => (m === '{' ? '(' : ')'))
+    .replace(/,/g, '.')
+    .replace(/(ln|exp|sqrt)\s*(\d+(?:\.\d+)?)/g, '$1($2)')
+    .trim();
+  if (s === '' || /\\/.test(s)) {
+    return null;
+  }
+  const r = parseExpression(s, { variables: [] });
+  if (!r.ok) {
+    return null;
+  }
+  const v = evaluateReal(r.ast);
+  return Number.isFinite(v) ? v : null;
+}
+
+/**
+ * A «≈» line is right to the decimals it shows: its first side, computed by
+ * the engine, rounds to its last side (\\ln 0{,}1 \\approx -2{,}30;
+ * \\frac{1}{1{,}02} \\approx 1 - 0{,}02 = 0{,}98). null when right. A line
+ * it cannot check (an approximation with letters, k(x) ≈ 3 + x, or a
+ * value the engine cannot name, g(7{,}01)) passes, unless `strict`: the
+ * number lines of the kind pieces (D125) must be ones the engine checks.
+ */
+export function approxIssue(latex: string, strict = false): string | null {
+  const parts = latex.split(APPROX);
+  const first = (parts[0] ?? '').split('=').pop() ?? '';
+  const last = ((parts[parts.length - 1] ?? '').split('=').pop() ?? '')
+    .replace(/\{,\}/g, '.')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/\s/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(last)) {
+    return strict
+      ? `the value after ≈ is not a decimal number: ${latex}`
+      : null;
+  }
+  const value = latexToReal(first);
+  if (value === null) {
+    return strict
+      ? `the engine cannot compute the side before ≈: ${latex}`
+      : null;
+  }
+  const decimals = last.split('.')[1]?.length ?? 0;
+  const tolerance = 0.5 * 10 ** -decimals + 1e-9;
+  return Math.abs(value - Number(last)) <= tolerance
+    ? null
+    : `false line (${value.toFixed(decimals + 2)}): ${latex}`;
+}
+
+/** Every numeric line of a small example and of the kind pieces is true. */
+export function exampleSumIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  for (const { q, id, l } of ladders(input)) {
+    const strict = new Set(kindLines(l.kinds));
+    for (const line of [...l.example.lines, ...strict]) {
+      if (APPROX.test(line.math)) {
+        const issue = approxIssue(line.math, strict.has(line));
+        if (issue) {
+          out.push(`${q}/${id}: ${issue}`);
+        }
+        continue;
+      }
+      const sides = numericSides(line.math);
+      if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+        out.push(`${q}/${id}: false line: ${line.math}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Levels 1 and 2 come in three kinds (D125): every step of every exercise
+ * has the four kind pieces (the 20 built before D125 were migrated in
+ * stages 4 and 5, docs/HELP_KINDS_PLAN.md).
+ */
+export function kindIssues(input: HelpInput): string[] {
+  return ladders(input)
+    .filter(({ l }) => l.kinds === undefined)
+    .map(
+      ({ q, id }) =>
+        `${q}/${id}: no kinds (Dessin and Exemple for level 1, Dessin and Règle for level 2)`,
+    );
+}
+
+/** No small example gives a value of the similar questions after the steps. */
+export function similarLeaks(input: HelpInput): string[] {
+  const out: string[] = [];
+  // Small numbers and a half come up everywhere: they give nothing away.
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const questions = questionsOf(input.raw);
+  for (const q of Object.keys(input.help.ladders)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    const similar = startQuestion(ctx).route.flatMap(id => {
+      const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+        | ResolvedAnswer
+        | undefined;
+      return answer?.kind === 'method' && answer.frame === 'similar'
+        ? answer.graph.nodes.map(n => n.value)
+        : [];
+    });
+    for (const [id, l] of Object.entries(input.help.ladders[q] ?? {})) {
+      for (const line of l.example.lines) {
+        for (const v of numericSides(line.math) ?? []) {
+          if (!trivial(v) && similar.some(x => sameRat(x, v))) {
+            out.push(
+              `${q}/${id}: gives a similar question's value: ${line.math}`,
+            );
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Each line to fill, filled with its answer, earns credit on its step. */
+export function fillIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    const fill = l.method.fill;
+    if (!fill || !questions.includes(q)) {
+      continue;
+    }
+    const ctx = ctxOf(input, q);
+    if (!ctx.frames.has(id)) {
+      continue;
+    }
+    const slots = fill.template.match(/\{\}/g)?.length ?? 0;
+    if (slots !== fill.answer.length) {
+      out.push(`${q}/${id}: ${slots} slots, ${fill.answer.length} answers`);
+      continue;
+    }
+    // Every value but the result is on a chip (the result may be typed).
+    const offChip = fill.answer
+      .slice(0, -1)
+      .filter(v => !fill.chips.includes(v));
+    if (offChip.length > 0) {
+      out.push(`${q}/${id}: not on a chip: ${offChip.join(', ')}`);
+    }
+    const s = stateAt(ctx, id);
+    const before = (s.session.credited.main ?? []).length;
+    const a: StudentAct = {
+      kind: 'line',
+      raw: fillLine(fill.template, fill.answer),
+    };
+    const r = act(ctx, s, a);
+    const after = (r.state.session.credited.main ?? []).length;
+    // A step written in several lines (a letter, x or n): a right step on the way counts.
+    const verdict = r.state.session.lines.at(-1)?.match?.verdict;
+    // A line the board cannot read is refused, whatever the recorder says.
+    if (
+      r.out.reason === 'unreadable' ||
+      (!r.out.advanced &&
+        after <= before &&
+        verdict !== 'support' &&
+        verdict !== 'credit')
+    ) {
+      out.push(
+        `${q}/${id}: the filled line ${a.raw} is not accepted (${r.out.reason})`,
+      );
+    }
+  }
+  return out;
+}
+
+const mathOf = (r: Rich | undefined): string[] =>
+  r?.math !== undefined ? [r.math] : [];
+
+/** Every formula of a ladder (its three levels). */
+function ladderMath(l: Ladder): string[] {
+  return [
+    ...l.idea.text.flatMap(mathOf),
+    ...(l.idea.legend ?? []).map(x => x.math),
+    ...l.example.story.flatMap(mathOf),
+    ...(l.example.legend ?? []).map(x => x.math),
+    ...mathOf(l.example.rule),
+    ...mathOf(l.example.bridge),
+    ...l.example.lines.flatMap(x => [x.math, ...mathOf(x.say)]),
+    ...l.method.text.flatMap(mathOf),
+    ...kindRich(l.kinds).flatMap(mathOf),
+    ...(l.kinds
+      ? [l.kinds.idea.picture, l.kinds.example.picture].flatMap(p =>
+          (p.legend ?? []).map(x => x.math),
+        )
+      : []),
+    ...kindLines(l.kinds).map(x => x.math),
+    ...(l.method.formula !== undefined ? [l.method.formula] : []),
+    ...(l.method.fill?.lead !== undefined ? [l.method.fill.lead] : []),
+  ];
+}
+
+/** Every formula of the help is one the math renderer draws. */
+export function renderIssues(input: HelpInput): string[] {
+  const all = [
+    ...ladders(input).flatMap(({ q, id, l }) =>
+      ladderMath(l).map(m => ({ where: `${q}/${id}`, m })),
+    ),
+    ...input.help.glossary.flatMap(e =>
+      [...e.meaning, ...(e.use ?? [])]
+        .flatMap(mathOf)
+        .map(m => ({ where: `glossary ${e.id}`, m })),
+    ),
+  ];
+  return all.flatMap(({ where, m }) => {
+    try {
+      parseLatexSubset(m);
+      return [];
+    } catch {
+      return [`${where}: the renderer cannot draw ${m}`];
+    }
+  });
+}
+
+/**
+ * A card step's levels never copy its right card's words (the card's
+ * formula may show: it names what he reasons on, the words are the claim).
+ */
+export function giveawayIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const squash = (s: string) => s.replace(/[\s.,:،]/g, '');
+  const questions = questionsOf(input.raw);
+  for (const { q, id, l } of ladders(input)) {
+    if (!questions.includes(q)) {
+      continue;
+    }
+    const f = ctxOf(input, q).frames.get(id)?.frame;
+    if (f?.type !== 'cards') {
+      continue;
+    }
+    const right = f.cards.find(c => c.truth === 'true');
+    const card = right ? squash(richTexts(right.text).join('')) : '';
+    if (card !== '' && ladderTexts(l).some(t => squash(t).includes(card))) {
+      out.push(`${q}/${id}: a level copies the right card`);
+    }
+    // A prepared question or answer never names the right card either (D111).
+    if (
+      card !== '' &&
+      (l.questions ?? [])
+        .flatMap(questionTexts)
+        .some(t => squash(t).includes(card))
+    ) {
+      out.push(`${q}/${id}: a prepared question copies the right card`);
+    }
+  }
+  return out;
+}
+
+/** Every example figure is a picture the component registry draws. */
+export function figureIssues(input: HelpInput): string[] {
+  return ladders(input).flatMap(({ q, id, l }) => {
+    const figures = [
+      { where: 'example', fig: l.example.figure },
+      { where: 'level 1 Dessin', fig: l.kinds?.idea.picture.figure },
+      { where: 'level 2 Dessin', fig: l.kinds?.example.picture.figure },
+    ];
+    return figures.flatMap(({ where, fig }) => {
+      const r = fig ? resolveSpec(fig) : null;
+      return r && !r.ok
+        ? [`${q}/${id}: ${where} figure refused: ${r.detail.slice(0, 160)}`]
+        : [];
+    });
+  });
+}
+
+/** A glossary of at least three entries, ids unique. */
+export function glossaryIssues(input: HelpInput): string[] {
+  const ids = input.help.glossary.map(e => e.id);
+  const out: string[] = [];
+  if (ids.length < 3) {
+    out.push(`glossary: ${ids.length} entries, at least 3 needed`);
+  }
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dup.length > 0) {
+    out.push(`glossary: repeated ids ${[...new Set(dup)].join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * Exercises allowed to miss some of their three prepared questions (D111).
+ * Empty since 2026-11-23: all nine exercises have them. Every exercise, the
+ * new ones included, needs them on every step; list one here only while its
+ * questions are being written.
+ */
+export const QUESTIONS_PENDING: ReadonlySet<string> = new Set<string>();
+
+/** Every text of a prepared question and its answer. */
+function questionTexts(x: HelpQuestion): string[] {
+  return [
+    ...richTexts(x.ask),
+    ...x.answer.text.flatMap(richTexts),
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? richTexts(l.say) : [])),
+    ...(x.answer.after ? richTexts(x.answer.after) : []),
+  ];
+}
+
+/** The Arabic runs of a prepared question and its answer (the RTL rules). */
+function questionRuns(x: HelpQuestion) {
+  return [
+    x.ask,
+    ...x.answer.text,
+    ...(x.answer.lines ?? []).flatMap(l => (l.say ? [l.say] : [])),
+    ...(x.answer.after ? [x.answer.after] : []),
+  ].flatMap(r => (r.ar ? [r.ar] : []));
+}
+
+/** Every formula of a prepared answer. */
+function answerMath(x: HelpQuestion): string[] {
+  return [
+    ...mathOf(x.ask),
+    ...x.answer.text.flatMap(mathOf),
+    ...(x.answer.lines ?? []).flatMap(l => [l.math, ...mathOf(l.say)]),
+    ...mathOf(x.answer.after),
+  ];
+}
+
+/** The values a prepared answer must never give: the question's own and its similar questions', not the printed ones. */
+function hiddenValues(input: HelpInput, q: string): Fraction[] {
+  const ctx = ctxOf(input, q);
+  const given = ctx.pack.given.flatMap(g => {
+    const v = parseRat(g);
+    return v ? [v] : [];
+  });
+  const values = startQuestion(ctx).route.flatMap(id => {
+    const answer = ctx.loaded.answers.get(stepKey.main(q, id)) as
+      | ResolvedAnswer
+      | undefined;
+    return answer?.kind === 'method' && 'graph' in answer
+      ? answer.graph.nodes.map(n => n.value)
+      : [];
+  });
+  return values.filter(v => !given.some(g => sameRat(g, v)));
+}
+
+/**
+ * «Des questions ?» (D111): three prepared questions on every step (unless
+ * the exercise is still pending); unique ids; a question is one sentence
+ * ending with «؟»; an answer gives and never asks; Tunisian words; no
+ * letter, digit or symbol inside Arabic; every formula drawn; every
+ * numeric "=" true; no value of the question nor of its similar questions
+ * (small numbers and a half give nothing away); a named mistake exists.
+ */
+export function questionIssues(input: HelpInput): string[] {
+  const out: string[] = [];
+  const pending = QUESTIONS_PENDING.has(input.help.exerciseId);
+  const questions = questionsOf(input.raw);
+  const trivial = (v: Fraction) =>
+    (v[1] === 1 && Math.abs(v[0]) <= 10) || sameRat(v, [1, 2]);
+  const hidden = new Map<string, Fraction[]>();
+  for (const { q, id, l } of ladders(input)) {
+    const where = `${q}/${id}`;
+    const qs = l.questions;
+    if (!qs) {
+      if (!pending) {
+        out.push(
+          `${where}: no prepared questions (${QUESTIONS_PER_STEP} needed, D111)`,
+        );
+      }
+      continue;
+    }
+    const ids = qs.map(x => x.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${where}: question ids repeat`);
+    }
+    if (!hidden.has(q) && questions.includes(q)) {
+      hidden.set(q, hiddenValues(input, q));
+    }
+    for (const x of qs) {
+      const at = `${where} ${x.id}`;
+      const ask = richTexts(x.ask).join(' ').trim();
+      if (!/[؟?]$/.test(ask)) {
+        out.push(`${at}: the question does not end with «؟»: ${ask}`);
+      }
+      const answerTexts = [
+        ...x.answer.text.flatMap(richTexts),
+        ...(x.answer.lines ?? []).flatMap(l2 =>
+          l2.say ? richTexts(l2.say) : [],
+        ),
+        ...(x.answer.after ? richTexts(x.answer.after) : []),
+      ];
+      for (const t of answerTexts) {
+        if (/[?؟]/.test(t)) {
+          out.push(`${at}: the answer asks a question: ${t}`);
+        }
+      }
+      for (const t of questionTexts(x)) {
+        for (const b of bannedIn(t)) {
+          out.push(`${at}: banned «${b.phrase}» (say «${b.use}»): ${t}`);
+        }
+        for (const w of moreBannedIn(t)) {
+          out.push(`${at}: banned «${w}»: ${t}`);
+        }
+      }
+      for (const runs of questionRuns(x)) {
+        for (const issue of findRunIssues(runs)) {
+          out.push(
+            `${at}: ${issue.problem} in «${JSON.stringify(runs[issue.index])}»`,
+          );
+        }
+      }
+      for (const m of answerMath(x)) {
+        try {
+          parseLatexSubset(m);
+        } catch {
+          out.push(`${at}: the renderer cannot draw ${m}`);
+        }
+        const sides = numericSides(m);
+        if (sides && sides.some(v => !sameRat(v, sides[0]!))) {
+          out.push(`${at}: false line: ${m}`);
+        }
+        for (const v of sides ?? []) {
+          if (!trivial(v) && (hidden.get(q) ?? []).some(h => sameRat(h, v))) {
+            out.push(`${at}: gives a value of the question: ${m}`);
+          }
+        }
+      }
+      if (
+        x.misconception !== undefined &&
+        !input.loaded.misconceptions.has(x.misconception)
+      ) {
+        out.push(`${at}: unknown misconception ${x.misconception}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Every rule, in the order an author meets them (coverage first). */
+export const HELP_CHECKS: readonly {
+  id: string;
+  title: string;
+  run: (input: HelpInput) => string[];
+}[] = [
+  {
+    id: 'ladders',
+    title: 'every line and card step has its 3 levels',
+    run: missingLadders,
+  },
+  {
+    id: 'kinds',
+    title: 'levels 1 and 2 come in three kinds: Dessin, Exemple, Règle (D125)',
+    run: kindIssues,
+  },
+  {
+    id: 'extra',
+    title: 'no ladder for a step that does not exist',
+    run: extraLadders,
+  },
+  {
+    id: 'texts',
+    title: 'the help gives, never asks, in allowed words',
+    run: textIssues,
+  },
+  {
+    id: 'render',
+    title: 'every formula is drawn by the math renderer',
+    run: renderIssues,
+  },
+  {
+    id: 'giveaway',
+    title: "no level copies a card step's right card",
+    run: giveawayIssues,
+  },
+  {
+    id: 'sums',
+    title: "the small examples' numeric lines are true",
+    run: exampleSumIssues,
+  },
+  {
+    id: 'similar',
+    title: "no example gives a similar question's value",
+    run: similarLeaks,
+  },
+  {
+    id: 'fills',
+    title: 'each line to fill earns credit on its step',
+    run: fillIssues,
+  },
+  {
+    id: 'figures',
+    title: 'every example figure is drawable',
+    run: figureIssues,
+  },
+  {
+    id: 'glossary',
+    title: 'a glossary of 3+ entries, unique ids',
+    run: glossaryIssues,
+  },
+  {
+    id: 'questions',
+    title: 'every step has its 3 prepared questions (D111), well written',
+    run: questionIssues,
+  },
+];
+

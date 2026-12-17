@@ -1,0 +1,133 @@
+{
+ "about": [
+  "2ème Sciences, suites arithmétiques (docs/exercises/2S-SUAR-2.md), «Deux offres d'emploi»: aₙ = 788 + 12n, bₙ = 944 + 6n from n = 1 (a₁ = 800, b₁ = 950); Aₙ, Bₙ their sums. Pilot of the paper's letters (pack E2.1). Hybrid lesson only; the engine computes and judges every value. Own examples: tₙ = 4 + 3n (t₁ = 7, raison 3), never 800, 950, 12, 6, 26, 27, 24 or the sums."
+ ],
+ "questions": {
+  "sa2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (card c_rule, a pick): «augmentation de 12 chaque mois» means aₙ₊₁ = aₙ + 12. Confusions: multiply by 12 (sa2_multiply), always add to a₁ (sa2_from_first).",
+    "Lines: a₂ = a₁ + 12 = 812, a₃ = a₂ + 12 = 824, b₂ = b₁ + 6 = 956, b₃ = b₂ + 6 = 962.",
+    "Another example if asked: t₁ = 7 and + 3 each week give 10, 13, 16."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "affine-functions"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "Read-only staircase of its own: fn \"expr:4+3*x\", name t, domain [0, 6], point markers at 1 to 5. The same step between two points is the raison; a product would make the steps grow."
+    }
+   ]
+  },
+  "sa2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Nature (picks c_nat_a, c_nat_b): + the same number each month, so arithmetic, raison 12 and a₁ = 800 (raison 6, b₁ = 950). Confusions: geometric (sa2_multiply), the first salary taken as the raison (sa2_raison_first).",
+    "General term (lines): aₙ = a₁ + 12(n − 1) = 788 + 12n, bₙ = 950 + 6(n − 1) = 944 + 6n. Slip: aₙ = 800 + 12n, n steps instead of n − 1 (mut.sa2_index_shift); check with n = 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "Staircase tₙ = 4 + 3n (fn \"expr:4+3*x\", name t, domain [0, 6], points 1 to 5): from t₁ to t₅ there are four steps, one less than the rank."
+    }
+   ]
+  },
+  "sa2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Way (pick c_way): put n = 26 in the general term, a₂₆ = 788 + 12 × 26. Confusions: 800 + 12 × 26, one raise too many (sa2_rank_count); 26 × 800 (sa2_term_times_rank).",
+    "Lines: a₂₆ = 788 + 312 = 1100, b₂₆ = 944 + 156 = 1100.",
+    "Comparison (pick c_same): equal salaries in the 26th month."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "affine-functions"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "A far point read on its own line: fn \"expr:4+3*x\", name t, domain [0, 12], points at 1 and 10 (t₁₀ = 34, nine steps). For the equality, the difference d(x) = 2x − 8 with colorBySign crosses the axis at 4."
+    }
+   ]
+  },
+  "sa2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Inequation (pick c_ineq): aₙ > bₙ, 788 + 12n > 944 + 6n. Confusions: ≥ for «strictement» (sa2_strict), the wrong direction (sa2_direction).",
+    "Line (chain of ⇔, n whole from 1): 788 + 12n > 944 + 6n ⇔ 6n > 156 ⇔ n > 26. The board names n ≥ 26 and a flipped sign.",
+    "Month (pick c_month): the first whole n is 27; 26 is the equality month (sa2_equal_month). Check: a₂₇ = 1112 > b₂₇ = 1106."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "Sign of a difference of its own: fn \"expr:2*x-18\", name h, domain [0, 16], colorBySign, points at 9 and 10 (5 + 4n > 23 + 2n ⇔ n > 9, first n = 10)."
+    }
+   ]
+  },
+  "sa2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (pick c_formula): Aₙ = n(a₁ + aₙ)/2. Confusions: n + 1 terms (sa2_terms_count), n × aₙ (sa2_last_times_n).",
+    "Lines (the printed goal is given: copying it alone is not his work): Aₙ = n(800 + 788 + 12n)/2 = n(1588 + 12n)/2 = 6n² + 794n; Bₙ = n(1894 + 6n)/2 = 3n² + 947n. Slip: (n + 1)(a₁ + aₙ)/2 (mut.sa2_sum_count)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "Average of the first and last term: fn \"expr:4+3*x\", name t, domain [0, 6], points at 1 and 4 and an hline at 11.5; 7 + 10 + 13 + 16 = 4 × 11.5 = 46."
+    }
+   ]
+  },
+  "sa2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Rank (pick c_months): two years are n = 24 months; n = 2 counts years (sa2_years_months).",
+    "Lines: A₂₄ = 6 × 576 + 794 × 24 = 22512, B₂₄ = 3 × 576 + 947 × 24 = 24456.",
+    "Conclusion (pick c_best): offre B gives 1944 dinars more over two years; the bigger raise of A alone does not decide (sa2_rate_vs_total)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "Totals of its own: fn \"expr:x*(11+3*x)/2\", name T (the sum grows faster and faster); to compare two offers, the difference d(x) = 21x − x² with colorBySign, positive before 21."
+    }
+   ]
+  }
+ }
+}

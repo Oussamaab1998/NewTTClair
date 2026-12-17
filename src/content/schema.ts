@@ -1359,6 +1359,8 @@ export const EXERCISE_SUBJECTS = [
   'complex',
   'geometry',
   'space',
+  // Pack L (docs/content/PACK_L_PLAN.md (g) 9): statistics.
+  'statistics',
 ] as const;
 export type ExerciseSubject = (typeof EXERCISE_SUBJECTS)[number];
 

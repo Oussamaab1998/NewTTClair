@@ -1,0 +1,1854 @@
+{
+  "exerciseId": "3s-esp-vec-2",
+  "contentVersion": "3s-esp-vec-2-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحدّدو المركّبات ونختبرو الانتماء لـ "
+        },
+        {
+          "fr": "un plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule des composantes et on teste l’appartenance à un plan."
+    },
+    "questions": [
+      {
+        "id": "ev2Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو تنقيلتين من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule les deux déplacements issus de A."
+        }
+      },
+      {
+        "id": "ev2Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+            }
+          ],
+          "simple": "On teste un facteur commun aux trois composantes."
+        }
+      },
+      {
+        "id": "ev2Q1c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الوسط ومركز الثقل ونقارن التنقيلتين."
+            }
+          ],
+          "simple": "On détermine le milieu et le centre de gravité puis on compare AI et AG."
+        }
+      },
+      {
+        "id": "ev2Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+            }
+          ],
+          "simple": "On étudie l’indépendance des trois vecteurs."
+        }
+      },
+      {
+        "id": "ev2Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو "
+            },
+            {
+              "fr": "t"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "la base"
+            },
+            {
+              "ar": " الجديدة."
+            }
+          ],
+          "simple": "On décompose t dans la nouvelle base."
+        }
+      },
+      {
+        "id": "ev2Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو نكتبوا "
+            },
+            {
+              "fr": "AD"
+            },
+            {
+              "ar": " باتجاهات "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On décompose AD dans les directions du plan."
+        }
+      },
+      {
+        "id": "ev2Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحدّدو قيمة "
+            },
+            {
+              "fr": "m"
+            },
+            {
+              "ar": " اللي تحطّ "
+            },
+            {
+              "fr": "E"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On cherche l’abscisse pour que E appartienne au plan."
+        }
+      },
+      {
+        "id": "ev2Q4a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نربطو اتجاه الخطّ باتجاهات "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On relie le directeur de Δ aux directions du plan."
+        }
+      },
+      {
+        "id": "ev2Q4b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو كان الأصل ينتمي لـ "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste l’appartenance de O au plan."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "ev2Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "A(1;0;2), B(2;1;0), C(0;3;1)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو تنقيلتين من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule les deux déplacements issus de A."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو ترتيب الطرح."
+              }
+            ],
+            "simple": "On choisit le sens de la soustraction."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Les composantes"
+              }
+            ],
+            "simple": "Composantes"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "AB"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les composantes de →AB."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "AC"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les composantes de →AC."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو بجمع التنقيلتين."
+              }
+            ],
+            "simple": "On contrôle la somme des déplacements."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "قارن البداية والنهاية مع المطلوب."
+            }
+          ],
+          "simple": "Contrôle les extrémités du trajet obtenu."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو تنقيلتين من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les deux déplacements issus de A.",
+            "math": "A(1;0;2), B(2;1;0), C(0;3;1)"
+          },
+          "carried": {
+            "from": "ev2Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+            }
+          ],
+          "simple": "On teste un facteur commun aux trois composantes."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن أوّل مركّبة."
+              }
+            ],
+            "simple": "On compare les abscisses."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "التناسب"
+              }
+            ],
+            "simple": "Proportionnalité"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "k"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine k."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الفرق في المركّبة الثانية."
+              }
+            ],
+            "simple": "On teste la deuxième composante par différence."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو وضعية النقاط."
+              }
+            ],
+            "simple": "On conclut sur l’alignement."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت في الثلاثة أسطر بنفس العامل."
+            }
+          ],
+          "simple": "Contrôle les trois lignes avec le même facteur."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q1c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "I\\in [BC], G\\in [AI]"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو تنقيلتين من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les deux déplacements issus de A.",
+            "math": "A(1;0;2), B(2;1;0), C(0;3;1)"
+          },
+          "carried": {
+            "from": "ev2Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو الوسط ومركز الثقل ونقارن التنقيلتين."
+            }
+          ],
+          "simple": "On détermine le milieu et le centre de gravité puis on compare AI et AG."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو المعدّل المناسب لكلّ نقطة."
+              }
+            ],
+            "simple": "On choisit les deux moyennes adaptées."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الوسط"
+              }
+            ],
+            "simple": "Milieu"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point I."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "G"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point G."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن المركّبات مع التنقيلة في المتوسّط."
+              }
+            ],
+            "simple": "On compare les composantes sur la médiane."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو النسبة من الرأس."
+              }
+            ],
+            "simple": "On lit la fraction depuis le sommet."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "اضرب في ثلاثة وقارن بالمجموع."
+            }
+          ],
+          "simple": "Multiplie par trois pour retrouver la somme."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+              }
+            ],
+            "simple": "On teste un facteur commun aux trois composantes.",
+            "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+          },
+          "carried": {
+            "from": "ev2Q1b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+            }
+          ],
+          "simple": "On étudie l’indépendance des trois vecteurs."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+              }
+            ],
+            "simple": "On traduit la première composante de la combinaison nulle."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحذف"
+              }
+            ],
+            "simple": "Élimination"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "a"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine a."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine b."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "c"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine c."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو الحلّ الوحيد."
+              }
+            ],
+            "simple": "On interprète l’unique solution."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+            }
+          ],
+          "simple": "Vérifie qu’aucun coefficient ne reste libre."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "t=(2;4;-1), w=(1;0;1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+              }
+            ],
+            "simple": "On étudie l’indépendance des trois vecteurs.",
+            "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+          },
+          "carried": {
+            "from": "ev2Q2a",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكتبو "
+            },
+            {
+              "fr": "t"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "la base"
+            },
+            {
+              "ar": " الجديدة."
+            }
+          ],
+          "simple": "On décompose t dans la nouvelle base."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نطرحو السطر الثالث من الأوّل."
+              }
+            ],
+            "simple": "On retranche la troisième ligne de la première."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحذف"
+              }
+            ],
+            "simple": "Élimination"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "a"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine a."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine b."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "c"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine c."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرتّبو المعاملات حسب "
+              },
+              {
+                "fr": "la base"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On range les coefficients dans l’ordre de la base."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+            }
+          ],
+          "simple": "Vérifie qu’aucun coefficient ne reste libre."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "D(4;-1;-1), AD=(3;-1;-3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+              }
+            ],
+            "simple": "On teste un facteur commun aux trois composantes.",
+            "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+          },
+          "carried": {
+            "from": "ev2Q1b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو نكتبوا "
+            },
+            {
+              "fr": "AD"
+            },
+            {
+              "ar": " باتجاهات "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On décompose AD dans les directions du plan."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن أوّل زوز مركّبات."
+              }
+            ],
+            "simple": "On compare les deux premières composantes."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحذف"
+              }
+            ],
+            "simple": "Élimination"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine b."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "a"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine a."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في المركّبة الأخيرة."
+              }
+            ],
+            "simple": "On vérifie la troisième composante."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو وين يجي "
+              },
+              {
+                "fr": "D"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On situe D."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود ركّب المركّبات الثلاثة."
+            }
+          ],
+          "simple": "Recompose les trois composantes."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AE=(m-1;-2;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نكتبوا "
+              },
+              {
+                "fr": "AD"
+              },
+              {
+                "ar": " باتجاهات "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On décompose AD dans les directions du plan.",
+            "math": "D(4;-1;-1), AD=(3;-1;-3)"
+          },
+          "carried": {
+            "from": "ev2Q3a",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحدّدو قيمة "
+            },
+            {
+              "fr": "m"
+            },
+            {
+              "ar": " اللي تحطّ "
+            },
+            {
+              "fr": "E"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On cherche l’abscisse pour que E appartienne au plan."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نبدأو بالزوز أسطر اللي ما فيهمش "
+              },
+              {
+                "fr": "m"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On commence par les deux lignes indépendantes de m."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحذف"
+              }
+            ],
+            "simple": "Élimination"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine b."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "a"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine a."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "m"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine m."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو بالتركيبة."
+              }
+            ],
+            "simple": "On contrôle la décomposition."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود ركّب المركّبات الثلاثة."
+            }
+          ],
+          "simple": "Recompose les trois composantes."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q4a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "w'=(0;4;-3)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو تنقيلتين من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les deux déplacements issus de A.",
+            "math": "A(1;0;2), B(2;1;0), C(0;3;1)"
+          },
+          "carried": {
+            "from": "ev2Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نربطو اتجاه الخطّ باتجاهات "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On relie le directeur de Δ aux directions du plan."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو تركيبة عندها أوّل مركّبة صفر."
+              }
+            ],
+            "simple": "On cherche une combinaison dont la première composante est nulle."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الانتماء"
+              }
+            ],
+            "simple": "Appartenance au plan"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبوا التنقيلة باستعمال اتجاهين."
+              }
+            ],
+            "simple": "On décompose le déplacement sur deux directions."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو التوازي."
+              }
+            ],
+            "simple": "On en déduit le parallélisme."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود ركّب المركّبات الثلاثة."
+            }
+          ],
+          "simple": "Recompose les trois composantes."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "ev2Q4b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AO=(-1;0;-2)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو اتجاه الخطّ باتجاهات "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On relie le directeur de Δ aux directions du plan.",
+            "math": "w'=(0;4;-3)"
+          },
+          "carried": {
+            "from": "ev2Q4a",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو كان الأصل ينتمي لـ "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste l’appartenance de O au plan."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن أوّل زوز مركّبات."
+              }
+            ],
+            "simple": "On compare les deux premières composantes."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحذف"
+              }
+            ],
+            "simple": "Élimination"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine b."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "a"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine a."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن المركّبة الثالثة مع المطلوب."
+              }
+            ],
+            "simple": "On calcule la troisième composante obtenue."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+              }
+            ],
+            "simple": "On distingue inclusion et parallélisme strict."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+            }
+          ],
+          "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    }
+  }
+}

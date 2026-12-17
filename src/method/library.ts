@@ -19,6 +19,10 @@ import numbersLibrary from '../content/methodMutations.numbers.misconceptions.js
 import vectorsLibrary from '../content/methodMutations.vectors.misconceptions.json';
 import scalarLibrary from '../content/methodMutations.scalar.misconceptions.json';
 import repereLibrary from '../content/methodMutations.repere.misconceptions.json';
+import transformationsLibrary from '../content/methodMutations.transformations.misconceptions.json';
+import spaceLibrary from '../content/methodMutations.space.misconceptions.json';
+import statsLibrary from '../content/methodMutations.stats.misconceptions.json';
+import arithLibrary from '../content/methodMutations.arith.misconceptions.json';
 // Registers the domain templates (Question 2, 3) the moment the library is loaded.
 import './templatesUrn';
 import './templatesBinomial';
@@ -72,6 +76,16 @@ import './templatesVector';
 import './templatesPs';
 // Pack V2: dans un repère, coordinates and equations (docs/content/PACK_V_PLAN.md).
 import './templatesRepere';
+// Pack H: transformations (docs/content/PACK_H_PLAN.md).
+import './templatesTransform';
+// Pack H4: the conic template (conic_values) on V2's repère lines.
+import './templatesConic';
+// Pack I: space geometry (docs/content/PACK_I_PLAN.md).
+import './templatesSpace';
+// Pack L: statistics (docs/content/PACK_L_PLAN.md).
+import './templatesStats';
+// Pack K: arithmetic (docs/content/PACK_K_PLAN.md).
+import './templatesArith';
 
 export const MUTATION_LIBRARIES: readonly unknown[][] = [
   baseLibrary,
@@ -90,6 +104,10 @@ export const MUTATION_LIBRARIES: readonly unknown[][] = [
   vectorsLibrary,
   scalarLibrary,
   repereLibrary,
+  transformationsLibrary,
+  spaceLibrary,
+  statsLibrary,
+  arithLibrary,
 ];
 
 export const mutationLibrary = (): unknown[] => MUTATION_LIBRARIES.flat();

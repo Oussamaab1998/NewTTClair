@@ -4,6 +4,7 @@ import {
   evalChain,
   lineLatex,
   mismatchLine,
+  withoutOwnLabel,
   type ChainResult,
 } from './lineChain';
 
@@ -225,5 +226,32 @@ describe('the counting keys: C(n,k), A(n,k) and n! are read (fix list B5)', () =
     expect(fav).toMatch(/\\frac/);
     expect(fav).not.toMatch(/120|60|15/);
     expect(lineLatex('5!/(3!*2!)=10')).toMatch(/5!.*3!.*2!/);
+  });
+});
+
+describe("a value line may start with the step's own name (2026-12-17)", () => {
+  it("drops f(a) = or f'(a) = when it is the step's label, the point written any way", () => {
+    expect(withoutOwnLabel('f(-1)=1', ['f(-1)'])).toBe('1');
+    expect(withoutOwnLabel("f'(0) = -3", ["f'(0)"])).toBe(' -3');
+    expect(withoutOwnLabel('f\u2032(0)=-3', ["f'(0)"])).toBe('-3');
+    expect(withoutOwnLabel('f(0.5)=3', ['f(0,5)'])).toBe('3');
+    expect(withoutOwnLabel('f(1/2)=3', ['f(0,5)'])).toBe('3');
+    expect(withoutOwnLabel('g(pi/6)=1', ['g(\u03C0/6)'])).toBe('1');
+    expect(
+      value(
+        evalChain(withoutOwnLabel('f(-1)=(-1)^3+3*(-1)^2-1=1', ['f(-1)']), {
+          reals: true,
+        }),
+      ),
+    ).toBe('1');
+  });
+
+  it('keeps any other name, so the line reads as before', () => {
+    expect(withoutOwnLabel("f'(1)=-3", ["f'(-1)"])).toBe("f'(1)=-3");
+    expect(withoutOwnLabel("g'(-1)=-3", ["f'(-1)"])).toBe("g'(-1)=-3");
+    expect(withoutOwnLabel('f(-1)=1', ["f'(-1)"])).toBe('f(-1)=1');
+    expect(withoutOwnLabel('f(-1)=1', [undefined, 'P(A)'])).toBe('f(-1)=1');
+    expect(withoutOwnLabel('sqrt(4)=2', ['sqrt(4)'])).toBe('2');
+    expect(withoutOwnLabel('2+3=5', ['f(1)'])).toBe('2+3=5');
   });
 });

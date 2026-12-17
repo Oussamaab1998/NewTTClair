@@ -1,0 +1,4537 @@
+B5-1
+
+Question 10 of 10 — es2Q4c — 0 left.
+
+=== FILE: part.es2Q4c.json ===
+```json
+{
+  "id": "es2Q4c",
+  "goal": {
+    "fr": "Montrer que S coupe P′ suivant un cercle dont on précisera le rayon et le centre K.",
+    "math": "R=\\val{n3}, d(A,P')=\\sqrt{\\val{n3}}"
+  },
+  "expected": "es2rQ4c",
+  "uses": [
+    "es2rQ4a",
+    "es2rQ2c"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es2Q4c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نثبتو اللي التقاطع "
+              },
+              {
+                "fr": "un cercle"
+              },
+              {
+                "ar": " ونلقاو وسطو و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": " متاعو."
+              }
+            ],
+            "simple": "On justifie la section circulaire puis on cherche son rayon et son centre.",
+            "math": "R=\\val{n3}, d(A,P')=\\sqrt{\\val{n3}}"
+          }
+        },
+        {
+          "id": "mes2Q4c",
+          "blockId": "es2Q4c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارنو البعد بـ "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " باش نعرفو نوع التقاطع."
+                  }
+                ],
+                "simple": "On compare la distance au rayon pour reconnaître la section."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le rayon du cercle"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "Pythagore"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le rayon du cercle avec Pythagore."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو "
+                  },
+                  {
+                    "fr": "le projeté orthogonal"
+                  },
+                  {
+                    "ar": " متاع الوسط."
+                  }
+                ],
+                "simple": "On détermine le projeté orthogonal du centre."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو الوسط و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On associe le centre du cercle à son rayon."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي التقاطع "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": " ونلقاو وسطو و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاعو."
+                  }
+                ],
+                "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي البعد على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " أصغر من "
+                  },
+                  {
+                    "fr": "le rayon de la sphère"
+                  },
+                  {
+                    "ar": "، القصّة تعطينا "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارنو البعد بـ "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " باش نعرفو نوع التقاطع."
+                  }
+                ],
+                "simple": "On compare la distance au rayon pour reconnaître la section."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو الوسط و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On associe le centre du cercle à son rayon."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "نوع التقاطع"
+                    }
+                  ],
+                  "simple": "Nature de la section"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقارنو البعد بـ "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": " باش نعرفو نوع التقاطع."
+                      }
+                    ],
+                    "simple": "On compare la distance au rayon pour reconnaître la section."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " أصغر من "
+                      },
+                      {
+                        "fr": "le rayon de la sphère"
+                      },
+                      {
+                        "ar": "، القصّة تعطينا "
+                      },
+                      {
+                        "fr": "un cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le rayon du cercle"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "Pythagore"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le rayon du cercle avec Pythagore."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو البعد بـ "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " باش نعرفو نوع التقاطع."
+                    }
+                  ],
+                  "simple": "On compare la distance au rayon pour reconnaître la section.",
+                  "math": "R=\\val{n3}, d(A,P')=\\sqrt{\\val{n3}}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " أصغر من "
+                      },
+                      {
+                        "fr": "le rayon de la sphère"
+                      },
+                      {
+                        "ar": "، القصّة تعطينا "
+                      },
+                      {
+                        "fr": "un cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "قارن مربّع البعد بمربّع "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": ". فرّق بين أصغر وكيف كيف وأكبر."
+                      }
+                    ],
+                    "simple": "Compare les carrés des longueurs et distingue les trois cas possibles."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو البعد بـ "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " باش نعرفو نوع التقاطع."
+                    }
+                  ],
+                  "simple": "On compare la distance au rayon pour reconnaître la section."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الشعاع"
+                    }
+                  ],
+                  "simple": "Rayon"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le rayon du cercle"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "Pythagore"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le rayon du cercle avec Pythagore."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " أصغر من "
+                      },
+                      {
+                        "fr": "le rayon de la sphère"
+                      },
+                      {
+                        "ar": "، القصّة تعطينا "
+                      },
+                      {
+                        "fr": "un cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو "
+                      },
+                      {
+                        "fr": "le projeté orthogonal"
+                      },
+                      {
+                        "ar": " متاع الوسط."
+                      }
+                    ],
+                    "simple": "On détermine le projeté orthogonal du centre."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le rayon du cercle"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le rayon du cercle avec Pythagore.",
+                  "math": "R=\\val{n3}, d=\\sqrt{\\val{n3}}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " أصغر من "
+                      },
+                      {
+                        "fr": "le rayon de la sphère"
+                      },
+                      {
+                        "ar": "، القصّة تعطينا "
+                      },
+                      {
+                        "fr": "un cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اطرح مربّع البعد من مربّع "
+                      },
+                      {
+                        "fr": "le rayon de la sphère"
+                      },
+                      {
+                        "ar": " وبعد خذ "
+                      },
+                      {
+                        "fr": "la racine positive"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Retranche le carré de la distance au carré du rayon de la sphère puis prends la racine positive."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le rayon du cercle"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le rayon du cercle avec Pythagore."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الوسط"
+                    }
+                  ],
+                  "simple": "Centre"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو "
+                      },
+                      {
+                        "fr": "le projeté orthogonal"
+                      },
+                      {
+                        "ar": " متاع الوسط."
+                      }
+                    ],
+                    "simple": "On détermine le projeté orthogonal du centre."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الوسط و "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On associe le centre du cercle à son rayon."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو "
+                    },
+                    {
+                      "fr": "le projeté orthogonal"
+                    },
+                    {
+                      "ar": " متاع الوسط."
+                    }
+                  ],
+                  "simple": "On détermine le projeté orthogonal du centre.",
+                  "math": "K(\\val{n1}+k;-\\val{n2}+k;-k)"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " باستعمال الوسط و "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "، عوّض في "
+                      },
+                      {
+                        "fr": "l’équation"
+                      },
+                      {
+                        "ar": " وبعد ارجع لـ "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Pars du centre dans la direction normale, impose l’équation du plan puis calcule les coordonnées."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو "
+                    },
+                    {
+                      "fr": "le projeté orthogonal"
+                    },
+                    {
+                      "ar": " متاع الوسط."
+                    }
+                  ],
+                  "simple": "On détermine le projeté orthogonal du centre."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الوسط و "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On associe le centre du cercle à son rayon."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الوسط و "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On associe le centre du cercle à son rayon.",
+                  "math": "K\\in P', (AK)\\perp P'"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في إحداثيات الوسط، وبعد راجع مربّع "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "Pythagore"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Vérifie les coordonnées du centre dans le plan puis contrôle le carré du rayon avec Pythagore."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الوسط و "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On associe le centre du cercle à son rayon."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي التقاطع "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": " ونلقاو وسطو و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاعو."
+                  }
+                ],
+                "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقارنو البعد بـ "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " باش نعرفو نوع التقاطع."
+                  }
+                ],
+                "simple": "On compare la distance au rayon pour reconnaître la section."
+              }
+            },
+            "sentence": "Montrer que S coupe P′ suivant un cercle dont on précisera le rayon et le centre K.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي التقاطع "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": " ونلقاو وسطو و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاعو."
+                  }
+                ],
+                "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو اللي التقاطع "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": " ونلقاو وسطو و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاعو."
+                  }
+                ],
+                "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    -2,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "I",
+                  "at": [
+                    0,
+                    -3,
+                    -2
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0,
+                    -3,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  1,
+                  2
+                ],
+                "n": [
+                  2,
+                  -1,
+                  1
+                ],
+                "n'": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "sqrt(9-3)",
+                  "goal": "sqrt(6)",
+                  "nameless": true,
+                  "label": "r",
+                  "given": true,
+                  "known": {
+                    "r": "sqrt(9-3)"
+                  }
+                },
+                {
+                  "ref": "K",
+                  "goal": "(0;-3;1)",
+                  "known": {
+                    "k": "-1"
+                  }
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "نوع التقاطع"
+                  }
+                ],
+                "simple": "Nature de la section"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو البعد بـ "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " باش نعرفو نوع التقاطع."
+                    }
+                  ],
+                  "simple": "On compare la distance au rayon pour reconnaître la section."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي البعد على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " أصغر من "
+                    },
+                    {
+                      "fr": "le rayon de la sphère"
+                    },
+                    {
+                      "ar": "، القصّة تعطينا "
+                    },
+                    {
+                      "fr": "un cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le rayon du cercle"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le rayon du cercle avec Pythagore."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقارنو البعد بـ "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " باش نعرفو نوع التقاطع."
+                  }
+                ],
+                "simple": "On compare la distance au rayon pour reconnaître la section.",
+                "math": "R=\\val{n3}, d(A,P')=\\sqrt{\\val{n3}}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي البعد على "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " أصغر من "
+                    },
+                    {
+                      "fr": "le rayon de la sphère"
+                    },
+                    {
+                      "ar": "، القصّة تعطينا "
+                    },
+                    {
+                      "fr": "un cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "قارن مربّع البعد بمربّع "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": ". فرّق بين أصغر وكيف كيف وأكبر."
+                    }
+                  ],
+                  "simple": "Compare les carrés des longueurs et distingue les trois cas possibles."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "Un cercle"
+                      },
+                      {
+                        "ar": " خاطر البعد أصغر من "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Un cercle car la distance est inférieure au rayon."
+                  },
+                  "truth": "true",
+                  "copy": "Un cercle car la distance est inférieure au rayon."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "نقطة وحدة خاطر الزوز كيف كيف."
+                      }
+                    ],
+                    "simple": "Un seul point car les deux longueurs sont égales."
+                  },
+                  "truth": "false",
+                  "copy": "Un seul point car les deux longueurs sont égales.",
+                  "misconceptionId": "es2_tangent",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يساوي "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": "، فمّا نقطة وحدة مشتركة."
+                      }
+                    ],
+                    "simple": "Il y a un seul point commun lorsque la distance au plan égale le rayon."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "ما فماش تقاطع خاطر البعد أكبر."
+                      }
+                    ],
+                    "simple": "Aucun point car la distance dépasse le rayon."
+                  },
+                  "truth": "false",
+                  "copy": "Aucun point car la distance dépasse le rayon.",
+                  "misconceptionId": "es2_empty",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "إذا البعد أكبر من "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": " ما يتلاقاوش."
+                      }
+                    ],
+                    "simple": "La section est vide lorsque la distance au plan dépasse le rayon."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Nature de la section"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الوسط و "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On associe le centre du cercle à son rayon."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "وسط "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وعلى العمودي اللي يخرج من وسط "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نكتبو الوسط و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On associe le centre du cercle à son rayon.",
+                "math": "K\\in P', (AK)\\perp P'"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "وسط "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وعلى العمودي اللي يخرج من وسط "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ثبّت في إحداثيات الوسط، وبعد راجع مربّع "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Vérifie les coordonnées du centre dans le plan puis contrôle le carré du rayon avec Pythagore."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "K(\\val{n0};-\\val{n3};\\val{n1}), r=\\sqrt{\\val{n6}}"
+                  },
+                  "truth": "true",
+                  "copy": "Le projeté K de A sur P′ a pour coordonnées (\\val{n1} + k, −\\val{n2} + k, −k). La condition K ∈ P′ donne \\val{n3} + \\val{n3}k = \\val{n0}, soit k = −\\val{n1}. Le cercle a pour centre K(\\val{n0}, −\\val{n3}, \\val{n1}) et pour rayon √\\val{n6}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "A(\\val{n1};-\\val{n2};\\val{n0}), r=\\sqrt{\\val{n6}}"
+                  },
+                  "truth": "false",
+                  "copy": "A(\\val{n1};-\\val{n2};\\val{n0}), r=√\\val{n6}",
+                  "misconceptionId": "es2_foot",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " هو "
+                      },
+                      {
+                        "fr": "le projeté orthogonal"
+                      },
+                      {
+                        "ar": " على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle est le projeté orthogonal du centre de la sphère sur le plan."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "K(\\val{n0};-\\val{n3};\\val{n1}), r=\\val{n6}"
+                  },
+                  "truth": "false",
+                  "copy": "K(\\val{n0};-\\val{n3};\\val{n1}), r=\\val{n6}",
+                  "misconceptionId": "es2_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule le rayon du cercle avec Pythagore.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On détermine le projeté orthogonal du centre.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Une sphère de centre H(\\val{n5}, \\val{n7}, \\val{n8}) et de rayon \\val{n10} est coupée par le plan z = \\val{n2}. Déterminer le rayon de la section et le centre J."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "H",
+                      "at": [
+                        5,
+                        7,
+                        8
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        5,
+                        7,
+                        2
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      1,
+                      2
+                    ],
+                    "n": [
+                      2,
+                      -1,
+                      1
+                    ],
+                    "n'": [
+                      1,
+                      1,
+                      -1
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "sqrt(100-36)",
+                      "goal": "8",
+                      "nameless": true,
+                      "label": "r"
+                    },
+                    {
+                      "ref": "J",
+                      "goal": "(5;7;2)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Une sphère de centre H(−\\val{n1}, \\val{n4}, \\val{n7}) et de rayon \\val{n6} est coupée par le plan x = \\val{n3}. Déterminer le rayon de la section et le centre J."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "H",
+                      "at": [
+                        -1,
+                        4,
+                        7
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        3,
+                        4,
+                        7
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      1,
+                      2
+                    ],
+                    "n": [
+                      2,
+                      -1,
+                      1
+                    ],
+                    "n'": [
+                      1,
+                      1,
+                      -1
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "sqrt(36-16)",
+                      "goal": "2*sqrt(5)",
+                      "nameless": true,
+                      "label": "r"
+                    },
+                    {
+                      "ref": "J",
+                      "goal": "(3;4;7)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارنو البعد بـ "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " باش نعرفو نوع التقاطع."
+                    }
+                  ],
+                  "simple": "On compare la distance au rayon pour reconnaître la section."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le rayon du cercle"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "Pythagore"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le rayon du cercle avec Pythagore."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو "
+                    },
+                    {
+                      "fr": "le projeté orthogonal"
+                    },
+                    {
+                      "ar": " متاع الوسط."
+                    }
+                  ],
+                  "simple": "On détermine le projeté orthogonal du centre."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الوسط و "
+                    },
+                    {
+                      "fr": "le rayon"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On associe le centre du cercle à son rayon."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض الوسط الجديد في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وثبّت في الاتجاه العمودي."
+                    }
+                  ],
+                  "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو التماس من غير مقارنة."
+                    }
+                  ],
+                  "simple": "On conclut à la tangence sans comparer les longueurs."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو التقاطع كي البعد صغير."
+                    }
+                  ],
+                  "simple": "On écarte une intersection lorsque la distance est petite."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نثبتو اللي التقاطع "
+                },
+                {
+                  "fr": "un cercle"
+                },
+                {
+                  "ar": " ونلقاو وسطو و "
+                },
+                {
+                  "fr": "le rayon"
+                },
+                {
+                  "ar": " متاعو."
+                }
+              ],
+              "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقارنو البعد بـ "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " باش نعرفو نوع التقاطع."
+                  }
+                ],
+                "simple": "On compare la distance au rayon pour reconnaître la section."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le rayon du cercle"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "Pythagore"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le rayon du cercle avec Pythagore."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو "
+                  },
+                  {
+                    "fr": "le projeté orthogonal"
+                  },
+                  {
+                    "ar": " متاع الوسط."
+                  }
+                ],
+                "simple": "On détermine le projeté orthogonal du centre."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو الوسط و "
+                  },
+                  {
+                    "fr": "le rayon"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On associe le centre du cercle à son rayon."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض الوسط الجديد في معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وثبّت في الاتجاه العمودي."
+                  }
+                ],
+                "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Puisque √\\val{n3} < \\val{n3}, la section est un cercle. Par Pythagore, r = √(\\val{n9} − \\val{n3}) = √\\val{n6}.",
+      "Le projeté K de A sur P′ a pour coordonnées (\\val{n1} + k, −\\val{n2} + k, −k). La condition K ∈ P′ donne \\val{n3} + \\val{n3}k = \\val{n0}, soit k = −\\val{n1}. Le cercle a pour centre K(\\val{n0}, −\\val{n3}, \\val{n1}) et pour rayon √\\val{n6}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              -2,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              3,
+              0,
+              4
+            ]
+          },
+          {
+            "id": "I",
+            "at": [
+              0,
+              -3,
+              -2
+            ]
+          },
+          {
+            "id": "K",
+            "at": [
+              0,
+              -3,
+              1
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "A"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "K"
+            ],
+            "style": "thick"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es2Q4c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "R=3, d(A,P')=\\sqrt{3}"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو وسط "
+          },
+          {
+            "fr": "la sphère"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "le rayon"
+          },
+          {
+            "ar": " متاعها."
+          }
+        ],
+        "simple": "On identifie le centre et le rayon de la sphère.",
+        "math": "x^{2}+y^{2}+z^{2}-2x+4y-4=0"
+      },
+      "carried": {
+        "from": "es2Q4a",
+        "node": "equation"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو أقصر بعد من "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " لـ "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On cherche la plus courte distance du point au plan.",
+        "math": "A(1;-2;0), P':x+y-z+4=0"
+      },
+      "carried": {
+        "from": "es2Q2c",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نثبتو اللي التقاطع "
+        },
+        {
+          "fr": "un cercle"
+        },
+        {
+          "ar": " ونلقاو وسطو و "
+        },
+        {
+          "fr": "le rayon"
+        },
+        {
+          "ar": " متاعو."
+        }
+      ],
+      "simple": "On justifie la section circulaire puis on cherche son rayon et son centre."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "نوع التقاطع"
+          }
+        ],
+        "simple": "Nature de la section"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارنو البعد بـ "
+          },
+          {
+            "fr": "le rayon"
+          },
+          {
+            "ar": " باش نعرفو نوع التقاطع."
+          }
+        ],
+        "simple": "On compare la distance au rayon pour reconnaître la section."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الشعاع"
+          }
+        ],
+        "simple": "Rayon"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le rayon du cercle"
+          },
+          {
+            "ar": " بـ "
+          },
+          {
+            "fr": "Pythagore"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le rayon du cercle avec Pythagore."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الوسط"
+          }
+        ],
+        "simple": "Centre"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو "
+          },
+          {
+            "fr": "le projeté orthogonal"
+          },
+          {
+            "ar": " متاع الوسط."
+          }
+        ],
+        "simple": "On détermine le projeté orthogonal du centre."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبو الوسط و "
+          },
+          {
+            "fr": "le rayon"
+          },
+          {
+            "ar": " متاع "
+          },
+          {
+            "fr": "le cercle"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On associe le centre du cercle à son rayon."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض الوسط الجديد في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " وثبّت في الاتجاه العمودي."
+        }
+      ],
+      "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es2Q4c.json ===
+```json
+{
+  "mes2Q4c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي البعد على "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " أصغر من "
+            },
+            {
+              "fr": "le rayon de la sphère"
+            },
+            {
+              "ar": "، القصّة تعطينا "
+            },
+            {
+              "fr": "un cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو بعد أصغر من "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Prenons un plan à moins d’un rayon du centre."
+        }
+      ],
+      "lines": [
+        {
+          "math": "d=7, R=11"
+        },
+        {
+          "math": "49<121"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي البعد على "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " أصغر من "
+          },
+          {
+            "fr": "le rayon de la sphère"
+          },
+          {
+            "ar": "، القصّة تعطينا "
+          },
+          {
+            "fr": "un cercle"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "fr": "Le rayon du cercle"
+          },
+          {
+            "ar": " ما يفوتش "
+          },
+          {
+            "fr": "le rayon de la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le rayon du cercle ne dépasse pas celui de la sphère."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "قارن مربّع البعد بمربّع "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": ". فرّق بين أصغر وكيف كيف وأكبر."
+            }
+          ],
+          "simple": "Compare les carrés des longueurs et distingue les trois cas possibles."
+        },
+        {
+          "math": "R=3, d(A,P')=\\sqrt{3}"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7<11"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي البعد على "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " أصغر من "
+              },
+              {
+                "fr": "le rayon de la sphère"
+              },
+              {
+                "ar": "، القصّة تعطينا "
+              },
+              {
+                "fr": "un cercle"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "r^{2}=R^{2}-d^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي البعد على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " أصغر من "
+                  },
+                  {
+                    "fr": "le rayon de la sphère"
+                  },
+                  {
+                    "ar": "، القصّة تعطينا "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "fr": "Le rayon du cercle"
+              },
+              {
+                "ar": " ما يفوتش "
+              },
+              {
+                "fr": "le rayon de la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le rayon du cercle ne dépasse pas celui de la sphère."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نطرح؟"
+            }
+          ],
+          "simple": "Pourquoi soustraire les carrés ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le rayon de la sphère"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": "، ومربّعو هو مجموع الزوز مربّعات الآخرين."
+                }
+              ],
+              "simple": "Le rayon de la sphère est l’hypoténuse. Son carré est la somme des deux autres carrés."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نلقاو نقطة وحدة؟"
+            }
+          ],
+          "simple": "Quand obtient-on un seul point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي البعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " يساوي "
+                },
+                {
+                  "fr": "le rayon"
+                },
+                {
+                  "ar": "، فمّا نقطة وحدة مشتركة."
+                }
+              ],
+              "simple": "Il y a un seul point commun lorsque la distance au plan égale le rayon."
+            }
+          ]
+        },
+        "misconception": "es2_tangent"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش ما يتلاقاوش؟"
+            }
+          ],
+          "simple": "Quand la section est-elle vide ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إذا البعد أكبر من "
+                },
+                {
+                  "fr": "le rayon"
+                },
+                {
+                  "ar": " ما يتلاقاوش."
+                }
+              ],
+              "simple": "La section est vide lorsque la distance au plan dépasse le rayon."
+            }
+          ]
+        },
+        "misconception": "es2_empty"
+      }
+    ]
+  },
+  "mes2Q4c.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي البعد على "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " أصغر من "
+            },
+            {
+              "fr": "le rayon de la sphère"
+            },
+            {
+              "ar": "، القصّة تعطينا "
+            },
+            {
+              "fr": "un cercle"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو "
+            },
+            {
+              "fr": "une sphère"
+            },
+            {
+              "ar": " وين "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": " متاعها تلطاش والبعد على "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " خمسة."
+            }
+          ],
+          "simple": "Prenons un rayon de treize et une distance au plan de cinq."
+        }
+      ],
+      "lines": [
+        {
+          "math": "5<13"
+        },
+        {
+          "math": "13^{2}-5^{2}=144"
+        },
+        {
+          "math": "r=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي البعد على "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " أصغر من "
+          },
+          {
+            "fr": "le rayon de la sphère"
+          },
+          {
+            "ar": "، القصّة تعطينا "
+          },
+          {
+            "fr": "un cercle"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "fr": "Le rayon du cercle"
+          },
+          {
+            "ar": " ما يفوتش "
+          },
+          {
+            "fr": "le rayon de la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le rayon du cercle ne dépasse pas celui de la sphère."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اطرح مربّع البعد من مربّع "
+            },
+            {
+              "fr": "le rayon de la sphère"
+            },
+            {
+              "ar": " وبعد خذ "
+            },
+            {
+              "fr": "la racine positive"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Retranche le carré de la distance au carré du rayon de la sphère puis prends la racine positive."
+        },
+        {
+          "math": "R=3, d=\\sqrt{3}"
+        },
+        {
+          "math": "r^{2}=3^{2}-(\\sqrt{3})^{2}"
+        }
+      ],
+      "fill": {
+        "template": "r=sqrt(9-3)=sqrt({})",
+        "chips": [
+          "6"
+        ],
+        "answer": [
+          "6"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "13^{2}=5^{2}+12^{2}"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي البعد على "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " أصغر من "
+              },
+              {
+                "fr": "le rayon de la sphère"
+              },
+              {
+                "ar": "، القصّة تعطينا "
+              },
+              {
+                "fr": "un cercle"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "r^{2}=R^{2}-d^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي البعد على "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " أصغر من "
+                  },
+                  {
+                    "fr": "le rayon de la sphère"
+                  },
+                  {
+                    "ar": "، القصّة تعطينا "
+                  },
+                  {
+                    "fr": "un cercle"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Si la distance du centre au plan est inférieure au rayon de la sphère, la section est un cercle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "fr": "Le rayon du cercle"
+              },
+              {
+                "ar": " ما يفوتش "
+              },
+              {
+                "fr": "le rayon de la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le rayon du cercle ne dépasse pas celui de la sphère."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نطرح؟"
+            }
+          ],
+          "simple": "Pourquoi soustraire les carrés ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le rayon de la sphère"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": "، ومربّعو هو مجموع الزوز مربّعات الآخرين."
+                }
+              ],
+              "simple": "Le rayon de la sphère est l’hypoténuse. Son carré est la somme des deux autres carrés."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le rayon du cercle"
+                },
+                {
+                  "ar": " ما يفوتش "
+                },
+                {
+                  "fr": "le rayon de la sphère"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le rayon du cercle ne dépasse pas celui de la sphère."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes2Q4c.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وعلى العمودي اللي يخرج من وسط "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نهبطو من نقطة على "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": " أفقي."
+            }
+          ],
+          "simple": "Projetons un point sur un plan horizontal."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(7;4;11), z=5"
+        },
+        {
+          "math": "11+k=5"
+        },
+        {
+          "math": "k=-6"
+        },
+        {
+          "math": "H(7;4;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "وسط "
+          },
+          {
+            "fr": "le cercle"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وعلى العمودي اللي يخرج من وسط "
+          },
+          {
+            "fr": "la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الوسط الجديد في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وثبّت في الاتجاه العمودي."
+          }
+        ],
+        "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " باستعمال الوسط و "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "، عوّض في "
+            },
+            {
+              "fr": "l’équation"
+            },
+            {
+              "ar": " وبعد ارجع لـ "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Pars du centre dans la direction normale, impose l’équation du plan puis calcule les coordonnées."
+        },
+        {
+          "math": "K(1+k;-2+k;-k)"
+        },
+        {
+          "math": "(1+k)+(-2+k)-(-k)+4=0"
+        }
+      ],
+      "fill": {
+        "template": "K({};{};{})",
+        "chips": [
+          "0",
+          "-3",
+          "1"
+        ],
+        "answer": [
+          "0",
+          "-3",
+          "1"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-6=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "وسط "
+              },
+              {
+                "fr": "le cercle"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وعلى العمودي اللي يخرج من وسط "
+              },
+              {
+                "fr": "la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{TH}=kn",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "وسط "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وعلى العمودي اللي يخرج من وسط "
+                  },
+                  {
+                    "fr": "la sphère"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الوسط الجديد في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وثبّت في الاتجاه العمودي."
+              }
+            ],
+            "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نبقى في نفس الاتجاه متاع "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " الأولى؟"
+            }
+          ],
+          "simple": "Faut-il suivre la direction de la droite initiale ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ الاتجاه العمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يقصّ "
+                },
+                {
+                  "fr": "la sphère"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Suis la normale au plan de section."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض الوسط الجديد في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " وثبّت في الاتجاه العمودي."
+                }
+              ],
+              "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes2Q4c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وعلى العمودي اللي يخرج من وسط "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " يحقّق شرط الارتفاع، والأطوال يحقّقو "
+            },
+            {
+              "fr": "Pythagore"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le centre du cercle a la hauteur imposée et les longueurs vérifient Pythagore."
+        }
+      ],
+      "lines": [
+        {
+          "math": "H(4;5;7), z=7"
+        },
+        {
+          "math": "15^{2}+8^{2}=17^{2}"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "وسط "
+          },
+          {
+            "fr": "le cercle"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وعلى العمودي اللي يخرج من وسط "
+          },
+          {
+            "fr": "la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الوسط الجديد في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وثبّت في الاتجاه العمودي."
+          }
+        ],
+        "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ثبّت في إحداثيات الوسط، وبعد راجع مربّع "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": " بـ "
+            },
+            {
+              "fr": "Pythagore"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Vérifie les coordonnées du centre dans le plan puis contrôle le carré du rayon avec Pythagore."
+        },
+        {
+          "math": "K\\in P', (AK)\\perp P'"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "15^{2}+8^{2}=289"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "وسط "
+              },
+              {
+                "fr": "le cercle"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وعلى العمودي اللي يخرج من وسط "
+              },
+              {
+                "fr": "la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{TH}=kn",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "وسط "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وعلى العمودي اللي يخرج من وسط "
+                  },
+                  {
+                    "fr": "la sphère"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الوسط الجديد في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وثبّت في الاتجاه العمودي."
+              }
+            ],
+            "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نبقى في نفس الاتجاه متاع "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " الأولى؟"
+            }
+          ],
+          "simple": "Faut-il suivre la direction de la droite initiale ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ الاتجاه العمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يقصّ "
+                },
+                {
+                  "fr": "la sphère"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Suis la normale au plan de section."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " يلزم يكون وين؟"
+            }
+          ],
+          "simple": "Où doit se situer le centre du cercle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "وسط "
+                },
+                {
+                  "fr": "le cercle"
+                },
+                {
+                  "ar": " هو "
+                },
+                {
+                  "fr": "le projeté orthogonal"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le centre du cercle est le projeté orthogonal du centre de la sphère sur le plan."
+            }
+          ]
+        },
+        "misconception": "es2_foot"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "es2_square"
+      }
+    ]
+  }
+}
+```

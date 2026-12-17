@@ -106,6 +106,7 @@ export const NOTES_FILES: Readonly<Record<string, () => unknown>> = {
   'bac2026c-si-ex4': () => require('./bac2026c-si-ex4.json'),
   '3s-stsi-fonctions-ex3': () => require('./3s-stsi-fonctions-ex3.json'),
   '2s-t1-ch02-1': () => require('./2s-t1-ch02-1.json'),
+  '1s-trigo-1': () => require('./1s-trigo-1.json'),
   '1s-thales-2': () => require('./1s-thales-2.json'),
   '1s-aff-1': () => require('./1s-aff-1.json'),
   '1s-ang-3': () => require('./1s-ang-3.json'),
@@ -159,5 +160,11 @@ export const NOTES_FILES: Readonly<Record<string, () => unknown>> = {
   '1s-transl-2': () => require('./1s-transl-2.json'),
   '2s-t1-ch03-1': () => require('./2s-t1-ch03-1.json'),
   '1s-transl-3': () => require('./1s-transl-3.json'),
+  '2s-t1-ch07-3': () => require('./2s-t1-ch07-3.json'),
+  '3s-esp-vec-1': () => require('./3s-esp-vec-1.json'),
+  '4s-ps-stat-1': () => require('./4s-ps-stat-1.json'),
+  '2s-suar-2': () => require('./2s-suar-2.json'),
+  '3s-discret-ari-1': () => require('./3s-discret-ari-1.json'),
+  '2s-par-1': () => require('./2s-par-1.json'),
   // new-exercise: notes (npm run new-exercise -- <id> --register writes above)
 };

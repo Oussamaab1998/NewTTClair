@@ -164,7 +164,9 @@ export interface PadOptions {
      * ∠, ° and 𝒜 on a value line (`angles`), or ∥, ⊥, ∈, [ and ] on a claim
      * line (`claims`), under the calculator.
      */
-    geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean };
+    geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean; compose?: boolean; circles?: readonly string[]; space?: boolean; cross?: boolean; spaceLetters?: readonly string[] };
+    /** Pack K: a whole-number line (arithRows). */
+    arith?: { letters?: readonly string[]; congruence?: boolean; gcd?: boolean | 'infix'; divides?: boolean; sets?: boolean; integers?: boolean; or?: boolean };
   } | null;
 }
 
@@ -173,12 +175,46 @@ export const GEO_VALUE_ROW: readonly PadKey[] = ['\u2220', '\u00B0', '\u{1D49C}'
 /** Pack G1: a claim line: parallel, perpendicular, «appartient à», segment brackets. */
 export const GEO_CLAIM_ROW: readonly PadKey[] = ['\u2225', '\u22A5', '\u2208', '[', ']'];
 
+/**
+ * Pack K: a whole-number line. The calculator with the power, then the
+ * step's letters, then only the keys its judge reads: ≡ and [ ] (a
+ * congruence), PGCD( ; ), PPCM( ; ) and «;» (a value), ∣ (divides), { } and
+ * «;» (a set), ∈ and ℤ («k ∈ ℤ»), ∨ drawn «ou» (residues).
+ */
+export function arithRows(a: {
+  letters?: readonly string[];
+  congruence?: boolean;
+  gcd?: boolean | 'infix';
+  divides?: boolean;
+  sets?: boolean;
+  integers?: boolean;
+  or?: boolean;
+}): PadKey[][] {
+  const first: PadKey[] = ['pow', ...((a.letters ?? []) as PadKey[])];
+  const second: PadKey[] = [
+    ...(a.congruence ? (['\u2261', '[', ']'] as PadKey[]) : []),
+    ...(a.or ? (['\u2228'] as PadKey[]) : []),
+    ...(a.divides ? (['\u2223'] as PadKey[]) : []),
+  ];
+  const third: PadKey[] = [
+    // 3ème writes a ∧ b (D-default, PACK_K_PLAN (g)); ∨ is drawn «ou» on the pad, so PPCM( ; ) stands for it.
+    ...(a.gcd === 'infix' ? (['\u2227', 'ppcm', ';'] as PadKey[]) : a.gcd ? (['pgcd', 'ppcm', ';'] as PadKey[]) : []),
+    ...(a.sets ? (['{', '}', ...(a.gcd ? [] : [';'])] as PadKey[]) : []),
+    ...(a.integers ? (['\u2208', '\u2124'] as PadKey[]) : []),
+  ];
+  return [first, ...[second, third].filter(r => r.length > 0)];
+}
+
 /** Pack V1 (mockup A «Flèche sur le pad»): the → key (a group with its arrow) and →0. */
 export const VECTOR_ROW: readonly PadKey[] = ['vec', 'vec0'];
 /** Pack V4: a scalar-product line: ·, the norm ‖□‖, cos and cos⁻¹, √, the power and π. */
 export const PS_ROW: readonly PadKey[] = ['\u00B7', 'norm', 'cos', 'arccos', 'sqrt', 'pow', '\u03C0'];
+/** Pack H: a line about maps: the composition ∘ and «;» between a map's elements (r(O ; π/2)). */
+export const TR_ROW: readonly PadKey[] = ['∘', ';'];
 /** Pack V2 (mockup A): a repère line: the column of components, «;» (a point A(−2 ; 1)), det, √ and the power. */
 export const REPERE_ROW: readonly PadKey[] = ['col', ';', 'det', 'sqrt', 'pow'];
+/** Pack I: a space line: «;» (a point A(1 ; 2 ; 3)), ·, ∧ (M, ST and the Bac only), the norm, det, √ and the power. */
+export const SPACE_ROW: readonly PadKey[] = [';', '\u00B7', '\u2227', 'norm', 'det', 'sqrt', 'pow'];
 
 /** Pack G1: the figure's point names, six keys a row. */
 function pointRows(points: readonly string[]): PadKey[][] {
@@ -209,6 +245,9 @@ export function padLayers({
   notation,
 }: PadOptions): PadLayer[] {
   const geo = notation?.geo;
+  if (notation?.arith && !letters) {
+    return [{ id: 'calc', rows: [...CALC_ROWS, ...arithRows(notation.arith)] }];
+  }
   if (geo && !letters) {
     return [
       {
@@ -219,10 +258,16 @@ export function padLayers({
           ...(geo.vectors ? [[...VECTOR_ROW, ...((geo.named ?? []) as PadKey[]), ...((geo.greek ?? []) as PadKey[])]] : []),
           ...pointRows(geo.points),
           // Pack V2: the repère row, with x and y when the step has an unknown point or an equation.
-          ...(geo.repere ? [geo.xy ? [...REPERE_ROW, 'x', 'y'] as PadKey[] : REPERE_ROW] : []),
+          ...(geo.repere && !geo.space ? [geo.xy ? [...REPERE_ROW, 'x', 'y'] as PadKey[] : REPERE_ROW] : []),
+          // Pack I: the space row (∧ only where the exercise uses it), then x, y, z and the step's letters.
+          ...(geo.space ? [SPACE_ROW.filter(k => geo.cross === true || k !== '\u2227'), ['x', 'y', 'z', ...((geo.spaceLetters ?? []) as PadKey[])] as PadKey[]] : []),
           // Pack V4: the scalar-product row replaces the angle row (radians, no °).
           ...(geo.scalar ? [PS_ROW] : geo.angles ? [GEO_VALUE_ROW] : []),
           ...(geo.claims ? [GEO_CLAIM_ROW] : []),
+          // Pack H: ∘ and «;», then the figure's circles (𝒞) as keys.
+          ...(geo.compose ? [[...TR_ROW, ...((geo.circles ?? []) as PadKey[])]] : []),
+          // Pack H2: an oriented angle of the figure, «(→AB, →BC) ≡ π/2 [2π]»: π and ≡.
+          ...(geo.compose && notation?.congruence ? [['\u03C0', '\u2261'] as PadKey[]] : []),
           // The claim words of the step (geoWords.ts), three keys a row.
           ...wordRows(geo.words ?? []),
         ],
@@ -390,15 +435,21 @@ export type A11yName =
   | 'area'
   | 'parallel'
   | 'perpendicular'
+  | 'compose'
+  | 'circle'
   | 'congruent'
   | 'integers'
   | 'vec'
   | 'vec0'
   | 'dot'
+  | 'cross'
   | 'norm'
   | 'arccos'
   | 'column'
-  | 'det';
+  | 'det'
+  | 'divides'
+  | 'pgcd'
+  | 'ppcm';
 
 /** Spoken names of the keys that are not digits (i18n worksheet.key.*). */
 export const A11Y: Partial<Record<PadKey, A11yName>> = {
@@ -457,16 +508,22 @@ export const A11Y: Partial<Record<PadKey, A11yName>> = {
   '\u00B0': 'degree',
   '\u{1D49C}': 'area',
   '\u2225': 'parallel',
+  '∘': 'compose',
+  '𝒞': 'circle',
   '\u22A5': 'perpendicular',
   '\u2261': 'congruent',
   '\u2124': 'integers',
   vec: 'vec',
   vec0: 'vec0',
   '\u00B7': 'dot',
+  '\u2227': 'cross',
   norm: 'norm',
   arccos: 'arccos',
   col: 'column',
   det: 'det',
+  '\u2223': 'divides',
+  pgcd: 'pgcd',
+  ppcm: 'ppcm',
 };
 
 export const a11yName = (k: PadKey): A11yName | null => A11Y[k] ?? null;

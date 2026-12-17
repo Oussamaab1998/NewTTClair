@@ -20,7 +20,7 @@
  * Nothing here is eval: a recursive-descent reader over a fixed token set.
  */
 import type { Figure } from './geoClaims';
-import { splitPoints } from './geoClaims';
+import { angleMarks, splitPoints } from './geoClaims';
 import type { P2, Position } from './geo2d';
 import { EngineError } from './rational';
 import type { NamedVectors, VecName } from './vectors';
@@ -71,8 +71,10 @@ function norms(s: string): string {
 }
 
 export function psPlain(raw: string): string {
-  const s = raw
-    .normalize('NFC')
+  // Pack F2 (F2.4): the figure's angles (BAC^, ∠BAC, \widehat{BAC}) as ang(BAC), its areas as aire(ABC).
+  const s = angleMarks(raw.normalize('NFC'))
+    .replace(/\\mathcal\s*\{\s*A\s*\}\s*(?:_\s*\{?\s*([A-Z]{3,})\s*\}?|\(\s*([A-Z]{3,})\s*\))/g, (_m, a?: string, b?: string) => `aire(${a ?? b ?? ''})`)
+    .replace(/\u{1D49C}\s*(?:\(\s*([A-Z]{3,})\s*\)|([A-Z]{3,}))/gu, (_m, a?: string, b?: string) => `aire(${a ?? b ?? ''})`)
     .replace(/[−–]/g, '-')
     .replace(/[×·⋅∙]/g, '*')
     .replace(/÷/g, '/')
@@ -144,6 +146,17 @@ function tokens(s: string, scope: PsScope): Tok[] | null {
       const text = num[0];
       out.push({ k: 'num', v: Number(text.replace(',', '.')), text });
       i += text.length;
+      continue;
+    }
+    // Pack F2 (F2.4): a figure angle (in radians, as the vectors' angles) or a triangle's area.
+    const fig = /^(ang|aire)\(([A-Z][A-Z0-9']*)\)/.exec(rest);
+    if (fig) {
+      const ps = splitPoints(fig[2]!, scope);
+      if (!ps || ps.length !== 3) {
+        return null;
+      }
+      out.push({ k: 'angle', name: `${fig[1]}:${ps.join(',')}` });
+      i += fig[0].length;
       continue;
     }
     const run = /^[A-Z][A-Z0-9']*/.exec(rest);
@@ -560,6 +573,13 @@ function valueIn(n: PsNode, pos: Position, scope: PsScope, mode: DotMode): Val {
       return Math.hypot(q.x - p.x, q.y - p.y);
     }
     case 'angle': {
+      const figure = /^(ang|aire):(.+)$/.exec(n.name);
+      if (figure) {
+        const [a, v, b] = figure[2]!.split(',').map(id => point(pos, id)) as [P2, P2, P2];
+        const u: P2 = { x: a.x - v.x, y: a.y - v.y };
+        const w: P2 = { x: b.x - v.x, y: b.y - v.y };
+        return figure[1] === 'ang' ? angleOf(u, w) : Math.abs(u.x * w.y - u.y * w.x) / 2;
+      }
       const pair = scope.angles?.[n.name];
       if (!pair) {
         throw new EngineError(`scalarProduct: no angle ${n.name}`);
@@ -955,8 +975,11 @@ export function psLatex(n: PsNode): string {
       return '\\pi';
     case 'len':
       return `${n.a}${n.b}`;
-    case 'angle':
-      return n.name;
+    case 'angle': {
+      const figure = /^(ang|aire):(.+)$/.exec(n.name);
+      const pts = figure?.[2]!.split(',').join('') ?? '';
+      return !figure ? n.name : figure[1] === 'ang' ? `\\widehat{${pts}}` : `\\mathcal{A}(${pts})`;
+    }
     case 'vec':
       return n.v.kind === 'pair' ? `\\overrightarrow{${n.v.from}${n.v.to}}` : `\\overrightarrow{${n.v.kind === 'named' ? n.v.name : '0'}}`;
     case 'fn':

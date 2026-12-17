@@ -1,0 +1,224 @@
+{
+ "questions": {
+  "ev1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Cube ABCDEFGH (ABCD bottom, E above A), base (→AB, →AD, →AE). Idea (a pick): Chasles, a path along the edges from A to G. Confusion: a chain whose links do not meet (ev1_chasles_chain).",
+    "Coords (a line, given goal): →AG = →AB + →BC + →CG = →AB + →AD + →AE (→BC = →AD and →CG = →AE: parallel edges of the same length).",
+    "Conclude (a pick): Vrai."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): go from D to F through A. Confusion: →DA taken as →AD (ev1_vecteur_oppose).",
+    "Coords (lines): →DF = →DA + →AF = →DA + →AB + →AE, then = →AB − →AD + →AE.",
+    "Conclude (a pick): Vrai."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): two equal vectors make a parallelogram, and a parallelogram is flat. Confusion: A, C, G, E is not a face so it cannot be flat (ev1_face_diagonale).",
+    "Coords (a line): →AE = →CG. Claims (lines): ACGE parallélogramme; A, C, G, E coplanaires.",
+    "Conclude (a pick): Vrai."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q1d": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): A, B, C are in the bottom face; F is above it. Confusion: four points are always coplanar (ev1_coplanaire_toujours).",
+    "Coords (a line): →AF = →AB + →BF = →AB + →AE, and →AE is not a combination of →AB and →AD (its third coordinate). Claim (a line): A, B, C, F non coplanaires.",
+    "Conclude (a pick): Faux."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q1e": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): the midpoint by a vector from A: →AO = ½→AG. O′ is the paper's name for the midpoint of [DF].",
+    "Coords, coords2 (lines): →AO = ½→AG = ½(→AB + →AD + →AE); →AO′ = ½(→AD + →AF) = ½(→AD + →AB + →AE). Claim (a line): O = O′.",
+    "Conclude (a pick): Vrai: the diagonals [AG] and [DF] have the same midpoint."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Repère (A, →AB, →AD, →AE). Idea (a pick): the coordinates of M are the numbers of →AM on the base. B(1 ; 0 ; 0), D(0 ; 1 ; 0), E(0 ; 0 ; 1) at once. Confusion: the order of the base (ev1_coord_ordre).",
+    "Coords (lines): →AC = →AB + →AD, C(1 ; 1 ; 0); F(1 ; 0 ; 1); G(1 ; 1 ; 1).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): H by its path from A; O as the midpoint of [AG] (the mean of the coordinates).",
+    "Coords (lines): H(0 ; 1 ; 1); O((0 + 1)/2 ; (0 + 1)/2 ; (0 + 1)/2) = O(1/2 ; 1/2 ; 1/2).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): a midpoint is the mean of the coordinates. Confusion: the sum without /2 (mut.sp_mid_half).",
+    "Coords (lines): K(1 ; 1/2 ; 0), J(1 ; 1/2 ; 1).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): →AE = →KJ makes AEJK a parallelogram (A, E, K not aligned). Confusions: →KJ = K − J (mut.sp_order), AEKJ (ev1_parallelogramme_ordre).",
+    "Coords (lines): →AE = (0 ; 0 ; 1), →KJ = (1 − 1 ; 1/2 − 1/2 ; 1 − 0) = (0 ; 0 ; 1). Claim (a line): AEJK parallélogramme.",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  },
+  "ev1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): A, O, M aligned means →AM = k→AO for one k. Confusions: aligned without the common point (ev1_alignes_colineaires), k fixed at 1 or 1/2 (ev1_k_fixe).",
+    "Coords (lines): →AM = k→AO, (a ; 1 ; b) = (k/2 ; k/2 ; k/2), 1 = k/2, k = 2, a = 1, b = 1, M(1 ; 1 ; 1). Claim (a line): M = G.",
+    "Conclude (a pick): M is the vertex G."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles",
+    "space-geometry"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "SolidViewer",
+     "when": "read-only model on a cube or a pavé of its own letters (never ABCDEFGH): `vectors` head to tail for a chain, `stairs` for a point's coordinates with a `frame`, `polygons` for a flat face or a parallelogram."
+    }
+   ]
+  }
+ }
+}

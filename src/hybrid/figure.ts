@@ -68,6 +68,8 @@ const edgesOf = (branches: readonly Edge[]): Edge[] =>
   branches.flatMap(b => [b, ...(b.children ? edgesOf(b.children) : [])]);
 
 const GEO = 'GeometryCanvas';
+/** Pack I: the solid is pinned the same way (SolidViewer, mockup A). */
+const PINNED: readonly string[] = [GEO, 'SolidViewer'];
 
 /**
  * A plane figure (pack G1, mockup A «Figure épinglée»): the question's (or
@@ -80,7 +82,7 @@ export function pinnedFigure(
   questionId: string,
 ): ComponentSpec | null {
   const q = questionFigure(loaded, questionId);
-  if (!q || q.figure.spec.component !== GEO) {
+  if (!q || !PINNED.includes(q.figure.spec.component)) {
     return null;
   }
   return {
@@ -295,7 +297,7 @@ export function stepFigure(
   }
   const q = questionFigure(ctx.loaded, ctx.questionId);
   // A plane figure is pinned above the board instead (pinnedFigure).
-  if (!q || q.figure.spec.component === GEO) {
+  if (!q || PINNED.includes(q.figure.spec.component)) {
     return null;
   }
   const cardKey = cardKeyOf(ctx, step);

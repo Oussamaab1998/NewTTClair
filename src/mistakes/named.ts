@@ -12,8 +12,12 @@ import { SYSTEM_SLIPS } from '../method/systemLine';
 import { TRIG_SLIPS } from '../method/trigLine';
 import { COMPLEX_SLIPS } from '../method/complexLine';
 import { VECTOR_SLIPS } from '../method/vectorLine';
+import { TR_SLIPS } from '../method/transformLine';
 import { PS_SLIPS } from '../engine/scalarProduct';
 import { REPERE_SLIPS } from '../engine/repere';
+import { SPACE_SLIPS } from '../engine/spaceRead';
+import { STATS_LINE_SLIPS } from '../method/statsLine';
+import { ARITH_LINE_SLIPS } from '../method/arithLine';
 import { POLY_SLIPS } from '../method/polyLine';
 import { REGION_SLIPS } from '../method/regionLine';
 
@@ -91,10 +95,19 @@ export function namedErrors(loaded: LoadedExercise, raw: unknown): string[] {
         ...(n.complex ? [...COMPLEX_SLIPS, ...(n.complex.knownWrong ?? []).map(w => w.id)] : []),
         ...(n.poly ? POLY_SLIPS : []),
         ...(n.vector ? [...VECTOR_SLIPS, ...n.vector.knownWrong.map(w => w.id)] : []),
+        // Pack H: a line about the step's maps names the judge's own slips (transformLine.ts).
+        ...(n.geoClaim?.tr ? TR_SLIPS : []),
         // Pack V4: a scalar-product line names the engine's slips (scalarProduct.ts).
         ...(n.expr?.geo?.ps ? PS_SLIPS : []),
         // Pack V2: a repère line names the engine's slips (repere.ts) and the step's own.
         ...(n.expr?.geo?.rep ? [...REPERE_SLIPS, ...n.expr.knownWrong.map(w => w.id)] : []),
+        // Pack I: a space line names the engine's slips (spaceRead.ts) and the step's own.
+        ...(n.expr?.space ? [...SPACE_SLIPS, ...n.expr.knownWrong.map(w => w.id)] : []),
+        // Pack L: a statistics line names its judge's slips (statsLine.ts) and the step's own.
+        ...(n.expr?.stats ? [...STATS_LINE_SLIPS, ...n.expr.knownWrong.map(w => w.id)] : []),
+        ...(n.expr?.statsSlips ? n.expr.knownWrong.map(w => w.id) : []),
+        // Pack K: a whole-number line names its judge's slips (arithLine.ts) and the step's own.
+        ...(n.expr?.arith ? [...ARITH_LINE_SLIPS, ...n.expr.knownWrong.map(w => w.id)] : []),
       ]) {
         ids.add(`mut.${id}`);
       }

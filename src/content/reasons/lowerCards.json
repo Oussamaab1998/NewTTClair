@@ -1,7 +1,7 @@
 {
  "version": 1,
  "reviewed": false,
- "note": "proof.reasons_lower: part 1 (pack G0, D128) order and algebra reasons; part 2 (pack G1) geometry reasons of 1ère to 3ème, each with its figure (roles, conditions, gives) that the loader checks on the exercise's figure. French + derja (say.ar) + simple French (say.simple); for a Tunisian teacher to read.",
+ "note": "proof.reasons_lower: part 1 (pack G0, D128) order and algebra reasons; part 2 (pack G1) geometry reasons of 1ère to 3ème, each with its figure (roles, conditions, gives) that the loader checks on the exercise's figure. French + derja (say.ar) + simple French (say.simple); for a Tunisian teacher to read. Part 3 (pack I2): space cards es.* (1ère to 3ème), each with a figure checked on the solid (src/engine/spaceClaims.ts checkSpaceReason).",
  "cards": [
   {
    "id": "al.carre-positif",
@@ -3308,6 +3308,4802 @@
     "gives": [
      "AK = AC*abs(cos(ang(BAC)*pi/180))"
     ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.translation-definition",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Définition d'une translation",
+   "card": "t est la translation de vecteur →u : t(M) = M′ équivaut à →MM′ = →u.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " اللي نوصلولو كي نمشيو بنفس "
+     },
+     {
+      "fr": "le vecteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "t(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}",
+    "simple": "L'image, c'est le point où l'on arrive en suivant le vecteur."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "M",
+     "N"
+    ],
+    "conditions": [],
+    "gives": [
+     "UVNM parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.translation-droite",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Image d'une droite par une translation",
+   "card": "L'image d'une droite par une translation est une droite qui lui est parallèle ; c'est la droite qui passe par les images de deux de ses points.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "une droite parallèle"
+     },
+     {
+      "ar": "، تتعدّى على "
+     },
+     {
+      "fr": "les images"
+     },
+     {
+      "ar": " متاع زوز "
+     },
+     {
+      "fr": "points"
+     },
+     {
+      "ar": " منها."
+     }
+    ],
+    "math": "t((AB)) = (A'B') \\quad (A'B') \\parallel (AB)",
+    "simple": "L'image d'une droite est une droite parallèle, qui passe par les images de deux de ses points."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "UVCA parallélogramme",
+     "UVDB parallélogramme"
+    ],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.translation-segment",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Image d'un segment",
+   "card": "L'image du segment [AB] par une transformation du programme (translation, symétrie, quart de tour, homothétie, rotation) est le segment [A′B′] qui joint les images.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un segment"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "le segment"
+     },
+     {
+      "ar": " اللي يربط "
+     },
+     {
+      "fr": "les images"
+     },
+     {
+      "ar": " متاع الطرفين."
+     }
+    ],
+    "math": "f([AB]) = [A'B']",
+    "simple": "L'image d'un segment est le segment qui joint les images de ses deux bouts."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "UVCA parallélogramme",
+     "UVDB parallélogramme"
+    ],
+    "gives": [
+     "AB = CD",
+     "ABDC parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.translation-distances",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Une translation conserve les distances",
+   "card": "Une translation conserve les distances : A′B′ = AB. L'image d'un cercle de centre O et de rayon R est le cercle de centre t(O) et de même rayon R.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une translation"
+     },
+     {
+      "ar": " ما تبدّلش "
+     },
+     {
+      "fr": "les distances"
+     },
+     {
+      "ar": ". "
+     },
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un cercle"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "un cercle"
+     },
+     {
+      "ar": " بنفس "
+     },
+     {
+      "fr": "le rayon"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "le centre"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "l'image du centre"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "A'B' = AB \\quad t(\\mathcal{C}(O, R)) = \\mathcal{C}(t(O), R)",
+    "simple": "Une translation garde les longueurs : l'image d'un cercle a le même rayon, et son centre est l'image du centre."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "UVCA parallélogramme",
+     "UVDB parallélogramme"
+    ],
+    "gives": [
+     "AB = CD"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.transformation-milieu",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Image d'un milieu",
+   "card": "Une translation, une symétrie, un quart de tour, une homothétie ou une rotation conserve le milieu : si I est le milieu de [AB], alors f(I) est le milieu de [f(A)f(B)].",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image du milieu"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "le milieu"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "les images"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "I = A*B \\Rightarrow f(I) = f(A)*f(B)",
+    "simple": "L'image du milieu est le milieu des images."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "A",
+     "B",
+     "C",
+     "D",
+     "I",
+     "J"
+    ],
+    "conditions": [
+     "UVCA parallélogramme",
+     "UVDB parallélogramme",
+     "I = A*B",
+     "J = C*D"
+    ],
+    "gives": [
+     "UVJI parallélogramme"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.symetrie-centrale",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Symétrie centrale",
+   "card": "S_O(M) = M′ équivaut à « O est le milieu de [MM′] ». Une symétrie centrale conserve les distances et transforme une droite en une droite parallèle.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le centre"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "le milieu"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "son image"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "S_O(M) = M' \\iff O = M*M'",
+    "simple": "Le centre de la symétrie est le milieu du point et de son image."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "O = A*C",
+     "O = B*D"
+    ],
+    "gives": [
+     "AB = CD",
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.quart-de-tour-definition",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s"
+   ],
+   "short": "Quart de tour",
+   "card": "R est le quart de tour direct de centre O : R(M) = M′ équivaut à OM′ = OM et l'angle MOM′ droit, en tournant dans le sens direct (contraire des aiguilles d'une montre).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le quart de tour"
+     },
+     {
+      "ar": " يدوّر "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " حول "
+     },
+     {
+      "fr": "le centre"
+     },
+     {
+      "ar": " بـ "
+     },
+     {
+      "fr": "un angle droit"
+     },
+     {
+      "ar": "، و يخلّي نفس "
+     },
+     {
+      "fr": "la distance"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "R(M) = M' \\iff OM' = OM \\text{ et } \\widehat{MOM'} = 90^\\circ",
+    "simple": "Le quart de tour fait tourner le point d'un angle droit autour du centre, à la même distance."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "M",
+     "N"
+    ],
+    "conditions": [],
+    "gives": [
+     "OM = ON",
+     "(OM) ⊥ (ON)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.quart-de-tour-droite",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s"
+   ],
+   "short": "Image d'une droite par un quart de tour",
+   "card": "Un quart de tour conserve les distances ; l'image d'une droite par un quart de tour est une droite qui lui est perpendiculaire.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": " بـ "
+     },
+     {
+      "fr": "un quart de tour"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "une droite perpendiculaire"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "R((AB)) = (A'B') \\quad (A'B') \\perp (AB)",
+    "simple": "Avec un quart de tour, l'image d'une droite lui est perpendiculaire."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "OA = OC",
+     "(OA) ⊥ (OC)",
+     "OB = OD",
+     "(OB) ⊥ (OD)"
+    ],
+    "gives": [
+     "AB = CD",
+     "(AB) ⊥ (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.homothetie-definition",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Définition d'une homothétie",
+   "card": "h est l'homothétie de centre Ω et de rapport k (k ≠ 0) : h(M) = M′ équivaut à →ΩM′ = k →ΩM. Si k < 0, M et M′ sont de part et d'autre de Ω.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " تكون على "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " اللي تتعدّى على "
+     },
+     {
+      "fr": "le centre"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "le vecteur"
+     },
+     {
+      "ar": " يتضرب في "
+     },
+     {
+      "fr": "le rapport"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "h(M) = M' \\iff \\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}",
+    "simple": "L'image est sur la droite qui passe par le centre ; le vecteur est multiplié par le rapport."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "M",
+     "N"
+    ],
+    "conditions": [],
+    "gives": [
+     "O, M, N alignés"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.homothetie-droite",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Image d'une droite par une homothétie",
+   "card": "Une homothétie transforme une droite en une droite qui lui est parallèle, et →A′B′ = k →AB.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": " بـ "
+     },
+     {
+      "fr": "une homothétie"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "une droite parallèle"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\overrightarrow{A'B'} = k\\,\\overrightarrow{AB}",
+    "simple": "Avec une homothétie, l'image d'une droite lui est parallèle."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "O, A, C alignés",
+     "O, B, D alignés",
+     "O, A, C et O, B, D dans le même ordre",
+     "OA/OC = OB/OD"
+    ],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.homothetie-longueurs",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Longueurs et aires par une homothétie",
+   "card": "Une homothétie de rapport k multiplie les longueurs par |k| et les aires par k². L'image d'un cercle de centre O et de rayon R est le cercle de centre h(O) et de rayon |k|R.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Les longueurs"
+     },
+     {
+      "ar": " يتضربو في "
+     },
+     {
+      "fr": "la valeur absolue du rapport"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "les aires"
+     },
+     {
+      "ar": " يتضربو في "
+     },
+     {
+      "fr": "le carré du rapport"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "A'B' = |k|\\,AB \\quad \\mathcal{A}' = k^2 \\mathcal{A}",
+    "simple": "Les longueurs sont multipliées par |k|, les aires par k²."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "O, A, C alignés",
+     "O, B, D alignés",
+     "O, A, C et O, B, D dans le même ordre",
+     "OA/OC = OB/OD"
+    ],
+    "gives": [
+     "CD/AB = OC/OA"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.rotation-definition",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Définition d'une rotation",
+   "card": "r est la rotation de centre Ω et d'angle θ : r(M) = M′ équivaut à ΩM′ = ΩM et (→ΩM, →ΩM′) ≡ θ [2π] (M ≠ Ω).",
+   "say": {
+    "ar": [
+     {
+      "fr": "La rotation"
+     },
+     {
+      "ar": " تدوّر "
+     },
+     {
+      "fr": "le point"
+     },
+     {
+      "ar": " حول "
+     },
+     {
+      "fr": "le centre"
+     },
+     {
+      "ar": " بـ "
+     },
+     {
+      "fr": "l'angle"
+     },
+     {
+      "ar": "، و تخلّي نفس "
+     },
+     {
+      "fr": "la distance"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "r(M) = M' \\iff \\Omega M' = \\Omega M \\text{ et } (\\overrightarrow{\\Omega M}, \\overrightarrow{\\Omega M'}) \\equiv \\theta\\ [2\\pi]",
+    "simple": "La rotation fait tourner le point autour du centre, de l'angle donné, à la même distance."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "M",
+     "N"
+    ],
+    "conditions": [],
+    "gives": [
+     "OM = ON"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.rotation-conservation",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Ce que conserve une rotation",
+   "card": "Une rotation conserve les distances, les angles, l'alignement, le milieu et le parallélisme. L'image d'un cercle est un cercle de même rayon, de centre l'image du centre.",
+   "say": {
+    "ar": [
+     {
+      "fr": "La rotation"
+     },
+     {
+      "ar": " ما تبدّلش "
+     },
+     {
+      "fr": "les distances"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "les angles"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "le milieu"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "r(A)r(B) = AB",
+    "simple": "Une rotation garde les longueurs, les angles et le milieu."
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "OA = OC",
+     "OB = OD",
+     "ang(AOC) = ang(BOD)"
+    ],
+    "gives": [
+     "AB = CD"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.image-par-deux-points",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Image d'une droite par deux points",
+   "card": "Pour trouver l'image d'une droite (AB), il suffit des images A′ et B′ de deux de ses points : l'image est la droite (A′B′).",
+   "say": {
+    "ar": [
+     {
+      "ar": "باش نلقاو "
+     },
+     {
+      "fr": "l'image"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": "، يكفي "
+     },
+     {
+      "fr": "les images"
+     },
+     {
+      "ar": " متاع زوز "
+     },
+     {
+      "fr": "points"
+     },
+     {
+      "ar": " منها."
+     }
+    ],
+    "math": "f((AB)) = (f(A)f(B))",
+    "simple": "Pour l'image d'une droite, deux points et leurs images suffisent."
+   },
+   "figure": {
+    "roles": [
+     "U",
+     "V",
+     "A",
+     "B",
+     "C",
+     "D",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "UVCA parallélogramme",
+     "UVDB parallélogramme",
+     "M ∈ (AB)",
+     "UVNM parallélogramme"
+    ],
+    "gives": [
+     "N ∈ (CD)"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "es.droite-dans-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Deux points dans un plan",
+   "card": "Si deux points distincts A et B appartiennent à un plan (P), alors la droite (AB) est incluse dans (P).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux points"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " اللي تعدّي عليهم الكلّ في نفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Si deux points sont dans un plan, toute la droite qui les joint est dans ce plan.",
+    "math": "A \\in (P),\\ B \\in (P) \\Rightarrow (AB) \\subset (P)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "P",
+     "Q",
+     "R"
+    ],
+    "conditions": [
+     "A ∈ (PQR)",
+     "B ∈ (PQR)",
+     "A ≠ B"
+    ],
+    "gives": [
+     "(AB) ⊂ (PQR)"
+    ]
+   },
+   "used": [
+    "2s-par-1 4b",
+    "2s-dpe-1 1a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.point-droite-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Un point d'une droite du plan",
+   "card": "Si M appartient à une droite (AB) incluse dans un plan (P), alors M appartient à (P).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un point"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "une droite"
+     },
+     {
+      "ar": " موجودة في "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": " هو زادة في "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un point d'une droite incluse dans un plan est dans ce plan.",
+    "math": "M \\in (AB),\\ (AB) \\subset (P) \\Rightarrow M \\in (P)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "A",
+     "B",
+     "P",
+     "Q",
+     "R"
+    ],
+    "conditions": [
+     "M ∈ (AB)",
+     "(AB) ⊂ (PQR)"
+    ],
+    "gives": [
+     "M ∈ (PQR)"
+    ]
+   },
+   "used": [
+    "2s-par-1 4b",
+    "2s-par-3 3a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.deux-points-communs",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Deux points communs",
+   "card": "Si deux plans distincts ont deux points communs distincts M et N, alors ils sont sécants suivant la droite (MN).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux plans"
+     },
+     {
+      "ar": " مختلفين و فيهم "
+     },
+     {
+      "fr": "deux points communs"
+     },
+     {
+      "ar": "، يتقاطعو في "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " اللي تعدّي على النقطتين."
+     }
+    ],
+    "simple": "Deux plans distincts qui ont deux points communs se coupent suivant la droite qui passe par ces deux points.",
+    "math": "M, N \\in (P) \\cap (Q),\\ M \\ne N \\Rightarrow (P) \\cap (Q) = (MN)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "M ∈ (ABC)",
+     "M ∈ (DEF)",
+     "N ∈ (ABC)",
+     "N ∈ (DEF)",
+     "(ABC) et (DEF) distincts",
+     "M ≠ N"
+    ],
+    "gives": [
+     "(ABC) ∩ (DEF) = (MN)"
+    ]
+   },
+   "used": [
+    "2s-par-1 4c",
+    "2s-dpe-1 4a",
+    "2s-dpe-2 2b",
+    "2s-dpe-3 2d",
+    "2s-orth-1 4b"
+   ],
+   "count": 5,
+   "reviewed": false
+  },
+  {
+   "id": "es.paralleles-coplanaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Deux parallèles sont coplanaires",
+   "card": "Deux droites parallèles (AB) et (CD) sont dans un même plan : les points A, B, C et D sont coplanaires.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": " ديما في نفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux droites parallèles sont toujours dans un même plan.",
+    "math": "(AB) \\parallel (CD) \\Rightarrow A, B, C, D \\text{ coplanaires}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) // (CD)"
+    ],
+    "gives": [
+     "A, B, C, D coplanaires"
+    ]
+   },
+   "used": [
+    "2s-par-1 2a",
+    "2s-par-1 4a",
+    "2s-dpe-1 1b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.secantes-coplanaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Deux sécantes sont coplanaires",
+   "card": "Deux droites sécantes (AB) et (CD) sont dans un même plan : les points A, B, C et D sont coplanaires.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites sécantes"
+     },
+     {
+      "ar": " ديما في نفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux droites qui se coupent sont toujours dans un même plan.",
+    "math": "(AB) \\cap (CD) \\ne \\varnothing \\Rightarrow A, B, C, D \\text{ coplanaires}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(AB) et (CD) sécantes"
+    ],
+    "gives": [
+     "A, B, C, D coplanaires"
+    ]
+   },
+   "used": [
+    "2s-dpe-1 3"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.non-coplanaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Quatre points non coplanaires",
+   "card": "Si les points A, B, C et D ne sont pas coplanaires, alors les droites (AB) et (CD) ne sont pas coplanaires (elles ne sont ni parallèles ni sécantes).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "les quatre points"
+     },
+     {
+      "ar": " موش في نفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les deux droites"
+     },
+     {
+      "ar": " موش "
+     },
+     {
+      "fr": "coplanaires"
+     },
+     {
+      "ar": ": لا يتقاطعو و لا هوما "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Si quatre points ne sont pas dans un même plan, les deux droites qu'ils forment ne sont ni parallèles ni sécantes.",
+    "math": "A, B, C, D \\text{ non coplanaires} \\Rightarrow (AB), (CD) \\text{ non coplanaires}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "A, B, C, D non coplanaires"
+    ],
+    "gives": [
+     "(AB) et (CD) non coplanaires"
+    ]
+   },
+   "used": [
+    "2s-dpe-1 1c",
+    "2s-dpe-2 2a",
+    "2s-dpe-3 1b",
+    "2s-dpe-3 3",
+    "2s-orth-1 2c"
+   ],
+   "count": 5,
+   "reviewed": false
+  },
+  {
+   "id": "es.coplanaires-secantes",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Dans un plan, non parallèles donc sécantes",
+   "card": "Deux droites d'un même plan qui ne sont pas parallèles sont sécantes.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites"
+     },
+     {
+      "ar": " في نفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " و موش "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "، لازم يتقاطعو."
+     }
+    ],
+    "simple": "Dans un même plan, deux droites non parallèles se coupent.",
+    "math": "(AB), (CD) \\subset (P),\\ (AB) \\not\\parallel (CD) \\Rightarrow (AB) \\cap (CD) = \\{K\\}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "A, B, C, D coplanaires",
+     "(AB) et (CD) non parallèles"
+    ],
+    "gives": [
+     "(AB) et (CD) sécantes"
+    ]
+   },
+   "used": [
+    "2s-dpe-1 2a",
+    "2s-dpe-3 2a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.droite-perce-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Une droite qui coupe une droite du plan",
+   "card": "Si une droite (MN) coupe une droite (AB) du plan (ABC) en K et n'est pas incluse dans ce plan, alors elle coupe le plan (ABC) en K seulement.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une droite"
+     },
+     {
+      "ar": " تقصّ "
+     },
+     {
+      "fr": "une droite du plan"
+     },
+     {
+      "ar": " و هي موش في "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "، تقصّ "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " في نفس النقطة برك."
+     }
+    ],
+    "simple": "Une droite qui coupe une droite d'un plan, sans être dans ce plan, perce le plan en ce point.",
+    "math": "K \\in (MN) \\cap (AB),\\ M \\notin (ABC) \\Rightarrow (MN) \\cap (ABC) = \\{K\\}"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C",
+     "K"
+    ],
+    "conditions": [
+     "K ∈ (MN)",
+     "K ∈ (AB)",
+     "M ∉ (ABC)"
+    ],
+    "gives": [
+     "(MN) ∩ (ABC) = {K}"
+    ]
+   },
+   "used": [
+    "2s-par-1 3c",
+    "2s-dpe-1 5c",
+    "2s-dpe-2 3b.i",
+    "2s-dpe-2 4c"
+   ],
+   "count": 4,
+   "reviewed": false
+  },
+  {
+   "id": "es.paralleles-transitivite",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Parallèles à une même droite",
+   "card": "Deux droites parallèles à une même troisième droite sont parallèles entre elles.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites"
+     },
+     {
+      "ar": " كلّ وحدة "
+     },
+     {
+      "fr": "parallèle"
+     },
+     {
+      "ar": " لنفس "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": "، هوما زادة "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux droites parallèles à une même droite sont parallèles entre elles.",
+    "math": "(AB) \\parallel (CD),\\ (CD) \\parallel (EF) \\Rightarrow (AB) \\parallel (EF)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "(CD) // (EF)"
+    ],
+    "gives": [
+     "(AB) // (EF)"
+    ]
+   },
+   "used": [
+    "2s-par-1 2a",
+    "2s-par-1 4a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.droite-parallele-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Parallèle à une droite du plan",
+   "card": "Une droite parallèle à une droite d'un plan est parallèle à ce plan.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une droite parallèle"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "une droite du plan"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "parallèle au plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Si une droite est parallèle à une droite d'un plan, elle est parallèle à ce plan.",
+    "math": "(MN) \\parallel (AB),\\ (AB) \\subset (P) \\Rightarrow (MN) \\parallel (P)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "(MN) // (AB)",
+     "A, B, C non alignés"
+    ],
+    "gives": [
+     "(MN) // (ABC)"
+    ]
+   },
+   "used": [
+    "2s-par-3 2a",
+    "2s-par-3 2b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.plans-paralleles-secantes",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Deux sécantes parallèles à deux sécantes",
+   "card": "Si deux droites sécantes d'un plan sont parallèles à deux droites sécantes d'un autre plan, alors ces deux plans sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites sécantes"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un plan parallèles"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "deux droites sécantes"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un autre plan"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les deux plans parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux droites sécantes d'un plan, parallèles à deux droites sécantes d'un autre plan : les deux plans sont parallèles.",
+    "math": "(AB) \\parallel (DE),\\ (AC) \\parallel (DF) \\Rightarrow (ABC) \\parallel (DEF)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "A, B, C non alignés",
+     "D, E, F non alignés",
+     "(AB) // (DE)",
+     "(AC) // (DF)"
+    ],
+    "gives": [
+     "(ABC) // (DEF)"
+    ]
+   },
+   "used": [
+    "2s-par-1 1b",
+    "2s-par-1 2c"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.plans-paralleles-droite",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Plans parallèles : toute droite de l'un",
+   "card": "Si deux plans sont parallèles, toute droite de l'un est parallèle à l'autre.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "deux plans parallèles"
+     },
+     {
+      "ar": "، أيّ "
+     },
+     {
+      "fr": "droite"
+     },
+     {
+      "ar": " في واحد منهم "
+     },
+     {
+      "fr": "parallèle"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "l'autre"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Si deux plans sont parallèles, chaque droite de l'un est parallèle à l'autre plan.",
+    "math": "(P) \\parallel (Q),\\ (MN) \\subset (P) \\Rightarrow (MN) \\parallel (Q)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "(ABC) // (DEF)",
+     "(MN) ⊂ (ABC)"
+    ],
+    "gives": [
+     "(MN) // (DEF)"
+    ]
+   },
+   "used": [
+    "2s-par-1 3a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.toit",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Théorème du toit",
+   "card": "Si deux droites parallèles (AB) et (CD) sont contenues dans deux plans sécants, alors la droite d'intersection de ces plans est parallèle à (AB) et à (CD).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": " كلّ وحدة في "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "les deux plans"
+     },
+     {
+      "ar": " يتقاطعو: "
+     },
+     {
+      "fr": "la droite d'intersection parallèle"
+     },
+     {
+      "ar": " ليهم."
+     }
+    ],
+    "simple": "Deux droites parallèles, chacune dans un plan : si les plans se coupent, leur intersection est parallèle aux deux droites.",
+    "math": "(AB) \\parallel (CD),\\ (ABE) \\cap (CDF) = (MN) \\Rightarrow (MN) \\parallel (AB)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "(ABE) ∩ (CDF) = (MN)"
+    ],
+    "gives": [
+     "(MN) // (AB)",
+     "(MN) // (CD)"
+    ]
+   },
+   "used": [
+    "2s-par-1 4c",
+    "2s-par-2 1b",
+    "2s-par-3 3b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.plan-coupe-paralleles",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Un plan coupe deux plans parallèles",
+   "card": "Si deux plans sont parallèles, tout plan qui coupe l'un coupe l'autre, et les deux droites d'intersection sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "deux plans parallèles"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "les deux droites"
+     },
+     {
+      "ar": " اللي يقصّهم "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un plan qui coupe deux plans parallèles les coupe suivant deux droites parallèles.",
+    "math": "(P) \\parallel (Q),\\ (R) \\cap (P) = (MN),\\ (R) \\cap (Q) = (KL) \\Rightarrow (MN) \\parallel (KL)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "P",
+     "Q",
+     "R",
+     "M",
+     "N",
+     "K",
+     "L"
+    ],
+    "conditions": [
+     "(ABC) // (DEF)",
+     "(PQR) ∩ (ABC) = (MN)",
+     "(PQR) ∩ (DEF) = (KL)"
+    ],
+    "gives": [
+     "(MN) // (KL)"
+    ]
+   },
+   "used": [
+    "2s-par-1 3b",
+    "2s-par-2 2c"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.plans-paralleles-transitivite",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Parallèles à un même plan",
+   "card": "Deux plans parallèles à un même troisième plan sont parallèles entre eux.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux plans"
+     },
+     {
+      "ar": " كلّ واحد "
+     },
+     {
+      "fr": "parallèle"
+     },
+     {
+      "ar": " لنفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "، هوما زادة "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux plans parallèles à un même plan sont parallèles entre eux.",
+    "math": "(P) \\parallel (Q),\\ (Q) \\parallel (R) \\Rightarrow (P) \\parallel (R)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I"
+    ],
+    "conditions": [
+     "(ABC) // (DEF)",
+     "(DEF) // (GHI)"
+    ],
+    "gives": [
+     "(ABC) // (GHI)"
+    ]
+   },
+   "used": [
+    "2s-par-1 2c"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.plan-contenant-parallele",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Plan contenant une parallèle",
+   "card": "Si une droite (AB) est parallèle à un plan (P), tout plan qui contient (AB) et qui coupe (P) le coupe suivant une droite parallèle à (AB).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une droite parallèle à un plan"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": " فيه "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "la droite d'intersection parallèle"
+     },
+     {
+      "ar": " ليها."
+     }
+    ],
+    "simple": "Un plan qui contient une droite parallèle à un autre plan le coupe suivant une parallèle à cette droite.",
+    "math": "(AB) \\parallel (P),\\ (ABF) \\cap (P) = (MN) \\Rightarrow (MN) \\parallel (AB)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "M",
+     "N"
+    ],
+    "conditions": [
+     "(AB) // (CDE)",
+     "(ABF) ∩ (CDE) = (MN)"
+    ],
+    "gives": [
+     "(MN) // (AB)"
+    ]
+   },
+   "used": [
+    "2s-par-2 2a",
+    "2s-par-2 2b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.orthogonale-deux-secantes",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Orthogonale à deux sécantes du plan",
+   "card": "Si une droite est orthogonale à deux droites sécantes d'un plan, alors elle est perpendiculaire à ce plan.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une droite orthogonale"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "deux droites sécantes"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "perpendiculaire au plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Une droite orthogonale à deux droites sécantes d'un plan est perpendiculaire à ce plan.",
+    "math": "(MN) \\perp (AB),\\ (MN) \\perp (AC) \\Rightarrow (MN) \\perp (ABC)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "(MN) ⊥ (AB)",
+     "(MN) ⊥ (AC)",
+     "A, B, C non alignés"
+    ],
+    "gives": [
+     "(MN) ⊥ (ABC)"
+    ]
+   },
+   "used": [
+    "2s-orth-1 1a",
+    "2s-orth-1 2a",
+    "2s-orth-3 1a",
+    "3s-esp-ps-2 1b",
+    "3s-esp-ps-3 4b"
+   ],
+   "count": 5,
+   "reviewed": false
+  },
+  {
+   "id": "es.orthogonale-toute-droite",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Perpendiculaire au plan : orthogonale à toute droite",
+   "card": "Si une droite est perpendiculaire à un plan, alors elle est orthogonale à toute droite de ce plan.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une droite perpendiculaire à un plan"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "orthogonale"
+     },
+     {
+      "ar": " لأيّ "
+     },
+     {
+      "fr": "droite"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Une droite perpendiculaire à un plan est orthogonale à chaque droite de ce plan.",
+    "math": "(MN) \\perp (P),\\ (PQ) \\subset (P) \\Rightarrow (MN) \\perp (PQ)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C",
+     "P",
+     "Q"
+    ],
+    "conditions": [
+     "(MN) ⊥ (ABC)",
+     "(PQ) ⊂ (ABC)"
+    ],
+    "gives": [
+     "(MN) ⊥ (PQ)"
+    ]
+   },
+   "used": [
+    "1s-sect-1 1b",
+    "2s-orth-1 1b.i",
+    "2s-orth-1 2b",
+    "2s-orth-2 1a",
+    "2s-orth-2 1b",
+    "2s-orth-3 1c"
+   ],
+   "count": 6,
+   "reviewed": false
+  },
+  {
+   "id": "es.deux-perpendiculaires-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Deux perpendiculaires à un même plan",
+   "card": "Deux droites perpendiculaires à un même plan sont parallèles.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites perpendiculaires"
+     },
+     {
+      "ar": " لنفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " هوما "
+     },
+     {
+      "fr": "parallèles"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux droites perpendiculaires à un même plan sont parallèles.",
+    "math": "(AB) \\perp (P),\\ (CD) \\perp (P) \\Rightarrow (AB) \\parallel (CD)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "P",
+     "Q",
+     "R"
+    ],
+    "conditions": [
+     "(AB) ⊥ (PQR)",
+     "(CD) ⊥ (PQR)"
+    ],
+    "gives": [
+     "(AB) // (CD)"
+    ]
+   },
+   "used": [
+    "1s-sect-1 3a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.parallele-perpendiculaire-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Parallèle à une perpendiculaire au plan",
+   "card": "Si deux droites sont parallèles et que l'une est perpendiculaire à un plan, alors l'autre est perpendiculaire à ce plan.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux droites parallèles"
+     },
+     {
+      "ar": "، كان وحدة "
+     },
+     {
+      "fr": "perpendiculaire à un plan"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "l'autre"
+     },
+     {
+      "ar": " زادة."
+     }
+    ],
+    "simple": "Si deux droites sont parallèles et que l'une est perpendiculaire à un plan, l'autre l'est aussi.",
+    "math": "(AB) \\parallel (CD),\\ (AB) \\perp (P) \\Rightarrow (CD) \\perp (P)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "P",
+     "Q",
+     "R"
+    ],
+    "conditions": [
+     "(AB) // (CD)",
+     "(AB) ⊥ (PQR)"
+    ],
+    "gives": [
+     "(CD) ⊥ (PQR)"
+    ]
+   },
+   "used": [
+    "1s-sect-1 4a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.plans-perpendiculaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Plan contenant une perpendiculaire",
+   "card": "Si un plan contient une droite perpendiculaire à un autre plan, alors les deux plans sont perpendiculaires.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan"
+     },
+     {
+      "ar": " فيه "
+     },
+     {
+      "fr": "une droite perpendiculaire"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "un autre plan"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les deux plans perpendiculaires"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un plan qui contient une perpendiculaire à un autre plan est perpendiculaire à cet autre plan.",
+    "math": "(MN) \\perp (P),\\ (MN) \\subset (Q) \\Rightarrow (Q) \\perp (P)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "(MN) ⊥ (ABC)",
+     "(MN) ⊂ (DEF)"
+    ],
+    "gives": [
+     "(DEF) ⊥ (ABC)"
+    ]
+   },
+   "used": [
+    "2s-orth-1 4a",
+    "2s-orth-2 2a",
+    "2s-orth-3 4"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.plan-mediateur",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Plan médiateur : trois points équidistants",
+   "card": "Si trois points non alignés M, N et P sont chacun à égale distance de A et de B, alors (MNP) est le plan médiateur de [AB] : il est perpendiculaire à (AB) en son milieu.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Trois points"
+     },
+     {
+      "ar": " موش على خطّ واحد، كلّ واحد بعدو كيف كيف على "
+     },
+     {
+      "fr": "A"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "B"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " متاعهم هو "
+     },
+     {
+      "fr": "le plan médiateur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Trois points non alignés équidistants de A et de B forment le plan médiateur de [AB].",
+    "math": "MA = MB,\\ NA = NB,\\ PA = PB \\Rightarrow (MNP) \\text{ plan médiateur de } [AB]"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "N",
+     "P"
+    ],
+    "conditions": [
+     "MA = MB",
+     "NA = NB",
+     "PA = PB",
+     "M, N, P non alignés"
+    ],
+    "gives": [
+     "(MNP) plan médiateur de [AB]",
+     "(AB) ⊥ (MNP)"
+    ]
+   },
+   "used": [
+    "2s-orth-1 3b",
+    "2s-orth-2 2c",
+    "2s-orth-3 1b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.plan-mediateur-equidistant",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Un point du plan médiateur",
+   "card": "Tout point du plan médiateur de [AB] est à égale distance de A et de B.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un point du plan médiateur"
+     },
+     {
+      "ar": " بعدو على "
+     },
+     {
+      "fr": "A"
+     },
+     {
+      "ar": " كيف بعدو على "
+     },
+     {
+      "fr": "B"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Chaque point du plan médiateur de [AB] est à la même distance de A et de B.",
+    "math": "(P) \\text{ plan médiateur de } [AB],\\ Q \\in (P) \\Rightarrow QA = QB"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "M",
+     "N",
+     "P",
+     "Q"
+    ],
+    "conditions": [
+     "(MNP) plan médiateur de [AB]",
+     "Q ∈ (MNP)"
+    ],
+    "gives": [
+     "QA = QB"
+    ]
+   },
+   "used": [
+    "2s-orth-1 3a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.axe-cercle",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Axe d'un cercle",
+   "card": "Si un point A hors du plan (BCD) est à égale distance de B, C et D, et si G est le centre du cercle circonscrit à BCD, alors (AG) est perpendiculaire au plan (BCD) : c'est l'axe de ce cercle.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un point"
+     },
+     {
+      "ar": " برّا "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " بعدو كيف كيف على "
+     },
+     {
+      "fr": "les trois sommets"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "la droite"
+     },
+     {
+      "ar": " اللي تجمعو بـ"
+     },
+     {
+      "fr": "le centre du cercle"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "l'axe"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "perpendiculaire au plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un point équidistant des trois sommets d'un triangle, relié au centre du cercle circonscrit, donne une droite perpendiculaire au plan du triangle.",
+    "math": "AB = AC = AD,\\ GB = GC = GD \\Rightarrow (AG) \\perp (BCD)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "G"
+    ],
+    "conditions": [
+     "A ∉ (BCD)",
+     "G ∈ (BCD)",
+     "GB = GC",
+     "GB = GD",
+     "AB = AC",
+     "AB = AD"
+    ],
+    "gives": [
+     "(AG) ⊥ (BCD)"
+    ]
+   },
+   "used": [
+    "2s-orth-3 3b",
+    "3s-esp-ps-3 5b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.perpendiculaire-unique",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Une seule perpendiculaire par un point",
+   "card": "Par un point A hors d'un plan passe une seule droite perpendiculaire à ce plan : si H et K sont dans le plan avec (AH) et (AK) perpendiculaires au plan, alors H = K.",
+   "say": {
+    "ar": [
+     {
+      "ar": "من "
+     },
+     {
+      "fr": "un point"
+     },
+     {
+      "ar": " تتعدّى "
+     },
+     {
+      "fr": "une seule droite perpendiculaire"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Par un point passe une seule perpendiculaire à un plan donné.",
+    "math": "(AH) \\perp (P),\\ (AK) \\perp (P),\\ H, K \\in (P) \\Rightarrow H = K"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "H",
+     "K"
+    ],
+    "conditions": [
+     "A ∉ (BCD)",
+     "H ∈ (BCD)",
+     "K ∈ (BCD)",
+     "(AH) ⊥ (BCD)",
+     "(AK) ⊥ (BCD)"
+    ],
+    "gives": [
+     "H = K"
+    ]
+   },
+   "used": [
+    "3s-esp-ps-3 3b",
+    "3s-esp-ps-3 5b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.section-pave-face",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Section parallèle à une face",
+   "card": "La section d'un pavé droit par un plan parallèle à une face est un rectangle de mêmes dimensions que cette face.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan parallèle à une face"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "le pavé"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un rectangle"
+     },
+     {
+      "ar": " كيف "
+     },
+     {
+      "fr": "la face"
+     },
+     {
+      "ar": " بالضبط."
+     }
+    ],
+    "simple": "Un plan parallèle à une face coupe le pavé suivant un rectangle identique à cette face.",
+    "math": "(IJK) \\parallel (ADH) \\Rightarrow IJKL \\text{ rectangle},\\ IJ = AD,\\ IL = AE"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "conditions": [
+     "ABCDEFGH pavé droit",
+     "I ∈ [AB]",
+     "J ∈ [DC]",
+     "K ∈ [HG]",
+     "L ∈ [EF]",
+     "(IJK) // (ADH)",
+     "L ∈ (IJK)"
+    ],
+    "gives": [
+     "IJKL rectangle",
+     "IJ = AD",
+     "IL = AE"
+    ]
+   },
+   "used": [
+    "1s-sect-1 2a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.section-pave-arete",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Section parallèle à une arête",
+   "card": "La section d'un pavé droit par un plan parallèle à une arête latérale (et qui coupe la base suivant [MN]) est un rectangle dont un côté est [MN] et l'autre a la longueur de l'arête.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan parallèle à une arête"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "le pavé"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un rectangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "un côté"
+     },
+     {
+      "ar": " طولو طول "
+     },
+     {
+      "fr": "l'arête"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un plan parallèle à une arête latérale coupe le pavé suivant un rectangle, dont un côté a la longueur de l'arête.",
+    "math": "(MQ) \\parallel (BF),\\ (NP) \\parallel (BF) \\Rightarrow MNPQ \\text{ rectangle},\\ MQ = BF"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "M",
+     "N",
+     "P",
+     "Q"
+    ],
+    "conditions": [
+     "ABCDEFGH pavé droit",
+     "M ∈ [AB]",
+     "N ∈ [BC]",
+     "P ∈ [FG]",
+     "Q ∈ [EF]",
+     "(MQ) // (BF)",
+     "(NP) // (BF)"
+    ],
+    "gives": [
+     "MNPQ rectangle",
+     "MQ = BF"
+    ]
+   },
+   "used": [
+    "1s-sect-1 3a",
+    "1s-sect-1 4a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.section-pyramide-base",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Section parallèle à la base",
+   "card": "Un plan parallèle à la base d'une pyramide de sommet S coupe ses arêtes en M, N, P… : la section est une réduction de la base, de rapport k = SM/SA, et ses côtés sont parallèles à ceux de la base.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan parallèle à la base"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "la pyramide"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "une réduction de la base"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le rapport"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "k"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un plan parallèle à la base coupe la pyramide suivant une réduction de la base, de rapport k = SM/SA.",
+    "math": "(MNP) \\parallel (ABC) \\Rightarrow \\frac{MN}{AB} = \\frac{SM}{SA} = k"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "A",
+     "B",
+     "C",
+     "M",
+     "N",
+     "P"
+    ],
+    "conditions": [
+     "M ∈ [SA]",
+     "N ∈ [SB]",
+     "P ∈ [SC]",
+     "(MNP) // (ABC)"
+    ],
+    "gives": [
+     "(MN) // (AB)",
+     "MN/AB = SM/SA",
+     "SN/SB = SM/SA"
+    ]
+   },
+   "used": [
+    "1s-sect-1 5b",
+    "1s-sect-1 5c",
+    "2s-par-2 2b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.reduction",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Réduction de rapport k",
+   "card": "Dans une réduction de rapport k, les longueurs sont multipliées par k, les aires par k² et les volumes par k³.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Une réduction de rapport k"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "les longueurs"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "k"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les aires"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "k au carré"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "les volumes"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "k au cube"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Longueurs multipliées par k, aires par k², volumes par k³.",
+    "math": "\\mathcal{A}' = k^2 \\mathcal{A},\\quad \\mathcal{V}' = k^3 \\mathcal{V}"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "A",
+     "B",
+     "C",
+     "M",
+     "N",
+     "P"
+    ],
+    "conditions": [
+     "M ∈ [SA]",
+     "N ∈ [SB]",
+     "P ∈ [SC]",
+     "(MNP) // (ABC)"
+    ],
+    "gives": [
+     "aire(MNP) = (SM/SA)^2*aire(ABC)",
+     "vol(SMNP) = (SM/SA)^3*vol(SABC)"
+    ]
+   },
+   "used": [
+    "1s-sect-1 5c",
+    "1s-sect-1 5d",
+    "1s-sect-2 2b"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.section-sphere",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Section d'une sphère",
+   "card": "La section d'une sphère de centre O par un plan est un cercle dont le centre est le projeté orthogonal H de O sur le plan ; pour un point M du cercle, HM² = OM² − OH².",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "la sphère"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un cercle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le centre"
+     },
+     {
+      "ar": " متاعو هو "
+     },
+     {
+      "fr": "le projeté"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "O"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "le rayon"
+     },
+     {
+      "ar": " نلقاوه بـ"
+     },
+     {
+      "fr": "Pythagore"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "La section d'une sphère par un plan est un cercle centré au projeté H du centre ; son rayon vient de Pythagore.",
+    "math": "(OH) \\perp (P),\\ M \\in (P) \\Rightarrow HM^2 = OM^2 - OH^2"
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "H",
+     "M",
+     "P",
+     "Q"
+    ],
+    "conditions": [
+     "(OH) ⊥ (HPQ)",
+     "M ∈ (HPQ)"
+    ],
+    "gives": [
+     "HM^2 = OM^2 - OH^2"
+    ]
+   },
+   "used": [
+    "1s-sect-2 3a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.section-cone-base",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Section d'un cône parallèle à la base",
+   "card": "La section d'un cône de révolution de sommet S et de base de centre O par un plan parallèle à la base est un disque de centre P sur l'axe (SO), de rayon OA × SP/SO.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un plan parallèle à la base"
+     },
+     {
+      "ar": " يقصّ "
+     },
+     {
+      "fr": "le cône"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "un disque"
+     },
+     {
+      "ar": " على "
+     },
+     {
+      "fr": "l'axe"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le rayon"
+     },
+     {
+      "ar": " متاعو بـ"
+     },
+     {
+      "fr": "Thalès"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un plan parallèle à la base coupe le cône suivant un disque centré sur l'axe ; son rayon vient de Thalès.",
+    "math": "(PQ) \\parallel (OA) \\Rightarrow PQ = OA \\times \\frac{SP}{SO}"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "O",
+     "A",
+     "P",
+     "Q"
+    ],
+    "conditions": [
+     "(SO) ⊥ (OA)",
+     "P ∈ [SO]",
+     "Q ∈ [SA]",
+     "(PQ) // (OA)"
+    ],
+    "gives": [
+     "PQ = OA*SP/SO",
+     "(SP) ⊥ (PQ)"
+    ]
+   },
+   "used": [
+    "1s-sect-2 2a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-pave",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'un pavé",
+   "card": "Le volume d'un pavé droit est le produit de ses trois dimensions : V = L × l × h.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume du pavé"
+     },
+     {
+      "ar": " يساوي نضربو "
+     },
+     {
+      "fr": "les trois dimensions"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'un pavé : on multiplie ses trois dimensions.",
+    "math": "\\mathcal{V} = L \\times l \\times h"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "conditions": [
+     "ABCDEFGH pavé droit"
+    ],
+    "gives": [
+     "volpave(ABCDEFGH) = AB*AD*AE"
+    ]
+   },
+   "used": [
+    "1s-sect-1 1a",
+    "1s-sect-1 2b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-prisme",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'un prisme droit",
+   "card": "Le volume d'un prisme droit est l'aire de sa base multipliée par sa hauteur : V = 𝒜(base) × h.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume du prisme"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "l'aire de la base"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'un prisme : aire de la base fois la hauteur.",
+    "math": "\\mathcal{V} = \\mathcal{A}_{\\text{base}} \\times h"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "conditions": [
+     "ABCDEF prisme droit"
+    ],
+    "gives": [
+     "volprisme(ABCDEF) = aire(ABC)*AD"
+    ]
+   },
+   "used": [
+    "1s-sect-1 3b",
+    "1s-sect-1 4b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-pyramide",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'une pyramide",
+   "card": "Le volume d'une pyramide est le tiers du produit de l'aire de sa base par sa hauteur : V = (1/3) × 𝒜(base) × h, où h = SH et H est le pied de la hauteur.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume de la pyramide"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "le tiers"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l'aire de la base"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'une pyramide : un tiers de l'aire de la base fois la hauteur.",
+    "math": "\\mathcal{V} = \\frac{1}{3} \\times \\mathcal{A}_{\\text{base}} \\times h"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "A",
+     "B",
+     "C",
+     "D",
+     "H"
+    ],
+    "conditions": [
+     "A, B, C, D coplanaires",
+     "H ∈ (ABC)",
+     "(SH) ⊥ (ABC)"
+    ],
+    "gives": [
+     "vol(SABCD) = 1/3*aire(ABCD)*SH"
+    ]
+   },
+   "used": [
+    "1s-sect-1 5a",
+    "1s-sect-1 5d",
+    "2s-orth-1 5b",
+    "2s-orth-2 3",
+    "3s-esp-ps-2 4a"
+   ],
+   "count": 5,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-tetraedre",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'un tétraèdre",
+   "card": "Le volume d'un tétraèdre SABC est V = (1/3) × 𝒜(ABC) × SH, où H est le projeté orthogonal de S sur le plan (ABC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume du tétraèdre"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "le tiers"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l'aire d'une face"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": " اللي توصلها."
+     }
+    ],
+    "simple": "Volume d'un tétraèdre : un tiers de l'aire d'une face fois la hauteur relative à cette face.",
+    "math": "\\mathcal{V} = \\frac{1}{3} \\times \\mathcal{A}_{ABC} \\times SH"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "conditions": [
+     "H ∈ (ABC)",
+     "(SH) ⊥ (ABC)"
+    ],
+    "gives": [
+     "vol(SABC) = 1/3*aire(ABC)*SH"
+    ]
+   },
+   "used": [
+    "2s-orth-3 3c",
+    "3s-esp-ps-1 5",
+    "3s-esp-ps-3 5a",
+    "3s-esp-pv-2 4"
+   ],
+   "count": 4,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-cone",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'un cône",
+   "card": "Le volume d'un cône de révolution de rayon r et de hauteur h est V = (1/3) π r² h.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume du cône"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "le tiers"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l'aire du disque"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'un cône : un tiers de l'aire du disque de base fois la hauteur.",
+    "math": "\\mathcal{V} = \\frac{1}{3} \\pi r^2 h"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "O",
+     "A"
+    ],
+    "conditions": [
+     "(SO) ⊥ (OA)"
+    ],
+    "gives": [
+     "vcone(S;O;A) = 1/3*pi*OA^2*SO"
+    ]
+   },
+   "used": [
+    "1s-sect-2 1b",
+    "1s-sect-2 2b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-cylindre",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume d'un cylindre",
+   "card": "Le volume d'un cylindre de révolution de rayon r et de hauteur h est V = π r² h.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume du cylindre"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "l'aire du disque"
+     },
+     {
+      "ar": " مضروبة في "
+     },
+     {
+      "fr": "la hauteur"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'un cylindre : aire du disque de base fois la hauteur.",
+    "math": "\\mathcal{V} = \\pi r^2 h"
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "P",
+     "A"
+    ],
+    "conditions": [
+     "(OP) ⊥ (OA)"
+    ],
+    "gives": [
+     "vcyl(O;P;A) = pi*OA^2*OP"
+    ]
+   },
+   "used": [
+    "1s-sect-2 1b",
+    "1s-sect-2 4b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.volume-boule",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Volume et aire d'une sphère",
+   "card": "Une boule de rayon R a pour volume V = (4/3) π R³ ; la sphère a pour aire 4 π R².",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le volume de la boule"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "quatre tiers de pi R au cube"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "l'aire de la sphère"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "quatre pi R au carré"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Volume d'une boule : quatre tiers de π R³ ; aire de la sphère : 4 π R².",
+    "math": "\\mathcal{V} = \\frac{4}{3} \\pi R^3,\\quad \\mathcal{A} = 4 \\pi R^2"
+   },
+   "figure": {
+    "roles": [
+     "O",
+     "A"
+    ],
+    "conditions": [
+     "O ≠ A"
+    ],
+    "gives": [
+     "vboule(O;A) = 4/3*pi*OA^3",
+     "aboule(O;A) = 4*pi*OA^2"
+    ]
+   },
+   "used": [
+    "1s-sect-2 4a",
+    "1s-sect-2 4b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.aire-laterale-cone",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s"
+   ],
+   "short": "Aire latérale et patron du cône",
+   "card": "Le patron de la surface latérale d'un cône de rayon r et de génératrice g est un secteur de rayon g et d'angle 360 × r / g (en degrés) ; son aire est π r g.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le patron du cône"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un secteur de rayon g"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "l'aire latérale"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "pi r g"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Le patron d'un cône est un secteur de rayon g ; l'aire latérale vaut π r g.",
+    "math": "\\alpha = 360 \\times \\frac{r}{g},\\quad \\mathcal{A}_{\\ell} = \\pi r g"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "O",
+     "A"
+    ],
+    "conditions": [
+     "(SO) ⊥ (OA)"
+    ],
+    "gives": [
+     "acone(S;O;A) = pi*OA*SA",
+     "secteur(S;O;A) = 360*OA/SA"
+    ]
+   },
+   "used": [
+    "1s-sect-2 1c"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.hauteur-volume",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Une hauteur par le volume",
+   "card": "Si V est le volume du tétraèdre SABC et H le pied de la hauteur issue de S, alors SH = 3V / 𝒜(ABC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "La hauteur"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "trois fois le volume"
+     },
+     {
+      "ar": " مقسوم على "
+     },
+     {
+      "fr": "l'aire de la base"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "La hauteur vaut trois fois le volume divisé par l'aire de la base.",
+    "math": "SH = \\frac{3\\mathcal{V}}{\\mathcal{A}_{ABC}}"
+   },
+   "figure": {
+    "roles": [
+     "S",
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "conditions": [
+     "H ∈ (ABC)",
+     "(SH) ⊥ (ABC)"
+    ],
+    "gives": [
+     "SH = 3*vol(SABC)/aire(ABC)"
+    ]
+   },
+   "used": [
+    "2s-orth-1 5c",
+    "3s-esp-ps-2 4b",
+    "3s-esp-ps-3 5c"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.aire-hauteur",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Aire d'un triangle et hauteur",
+   "card": "L'aire d'un triangle ABC est la moitié du produit d'un côté par la hauteur relative : 𝒜 = AC × BH / 2, où H est le pied de la hauteur issue de B.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'aire du triangle"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "base fois hauteur"
+     },
+     {
+      "ar": " على زوز."
+     }
+    ],
+    "simple": "Aire d'un triangle : base fois hauteur divisé par deux.",
+    "math": "\\mathcal{A} = \\frac{AC \\times BH}{2}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "conditions": [
+     "H ∈ (AC)",
+     "(BH) ⊥ (AC)"
+    ],
+    "gives": [
+     "aire(ABC) = 1/2*AC*BH",
+     "BH = 2*aire(ABC)/AC"
+    ]
+   },
+   "used": [
+    "2s-orth-1 5a",
+    "3s-esp-pv-2 1c"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.ps-orthogonaux",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Produit scalaire nul",
+   "card": "Deux droites (AB) et (CD) sont orthogonales si et seulement si →AB · →CD = 0.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le produit scalaire"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "zéro"
+     },
+     {
+      "ar": " معناها "
+     },
+     {
+      "fr": "les droites orthogonales"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Produit scalaire nul : les droites sont orthogonales.",
+    "math": "\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = 0 \\iff (AB) \\perp (CD)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "vec(AB)·vec(CD) = 0"
+    ],
+    "gives": [
+     "(AB) ⊥ (CD)"
+    ]
+   },
+   "used": [
+    "3s-esp-ps-3 4a"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.ps-cosinus",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Produit scalaire et cosinus",
+   "card": "Pour trois points distincts A, B, C : →AB · →AC = AB × AC × cos(BAC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le produit scalaire"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "le produit des normes"
+     },
+     {
+      "ar": " مضروب في "
+     },
+     {
+      "fr": "le cosinus de l'angle"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Le produit scalaire est le produit des longueurs par le cosinus de l'angle.",
+    "math": "\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "A ≠ B",
+     "A ≠ C"
+    ],
+    "gives": [
+     "vec(AB)·vec(AC) = AB*AC*cos(ang(BAC))"
+    ]
+   },
+   "used": [
+    "3s-esp-ps-1 2b",
+    "3s-esp-ps-3 2"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.vecteur-normal",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Orthogonal à deux vecteurs non colinéaires du plan",
+   "card": "Un vecteur orthogonal à deux vecteurs non colinéaires d'un plan est un vecteur normal à ce plan.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Un vecteur orthogonal"
+     },
+     {
+      "ar": " لـ"
+     },
+     {
+      "fr": "deux vecteurs non colinéaires"
+     },
+     {
+      "ar": " في "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un vecteur normal"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Un vecteur orthogonal à deux vecteurs non colinéaires d'un plan est normal à ce plan.",
+    "math": "\\vec n \\cdot \\overrightarrow{AB} = \\vec n \\cdot \\overrightarrow{AC} = 0 \\Rightarrow \\vec n \\perp (ABC)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "vec(MN)·vec(AB) = 0",
+     "vec(MN)·vec(AC) = 0",
+     "A, B, C non alignés"
+    ],
+    "gives": [
+     "(MN) ⊥ (ABC)"
+    ]
+   },
+   "used": [
+    "3s-esp-ps-1 4a",
+    "3s-esp-ps-2 3a",
+    "3s-esp-ps-3 3a"
+   ],
+   "count": 3,
+   "reviewed": false
+  },
+  {
+   "id": "es.normaux-colineaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Deux vecteurs normaux sont colinéaires",
+   "card": "Deux vecteurs normaux à un même plan sont colinéaires.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux vecteurs normaux"
+     },
+     {
+      "ar": " لنفس "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": " هوما "
+     },
+     {
+      "fr": "colinéaires"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Deux vecteurs normaux au même plan sont colinéaires.",
+    "math": "\\vec n, \\vec n' \\perp (P) \\Rightarrow \\vec n \\wedge \\vec n' = \\vec 0"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "P",
+     "Q",
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "(MN) ⊥ (ABC)",
+     "(PQ) ⊥ (ABC)"
+    ],
+    "gives": [
+     "vec(MN)∧vec(PQ) = vec(0)",
+     "(MN) // (PQ)"
+    ]
+   },
+   "used": [
+    "3s-esp-ps-2 3b",
+    "3s-esp-pv-2 3a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.point-hors-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "n · AD ≠ 0 : D hors du plan",
+   "card": "Si →n est normal au plan (ABC) et →n · →AD ≠ 0, alors D n'appartient pas au plan (ABC).",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "le produit scalaire"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "le vecteur normal"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "le vecteur AD"
+     },
+     {
+      "ar": " موش "
+     },
+     {
+      "fr": "zéro"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "D"
+     },
+     {
+      "ar": " برّا "
+     },
+     {
+      "fr": "le plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Si le produit scalaire de n et de AD n'est pas nul, D n'est pas dans le plan.",
+    "math": "\\vec n \\perp (ABC),\\ \\vec n \\cdot \\overrightarrow{AD} \\ne 0 \\Rightarrow D \\notin (ABC)"
+   },
+   "figure": {
+    "roles": [
+     "M",
+     "N",
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "conditions": [
+     "(MN) ⊥ (ABC)",
+     "vec(MN)·vec(AD) ≠ 0"
+    ],
+    "gives": [
+     "D ∉ (ABC)"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-2 2b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.pv-base-directe",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Base orthonormée directe",
+   "card": "Dans une base orthonormée directe (i, j, k) : i ∧ j = k, j ∧ k = i et k ∧ i = j.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Base orthonormée directe"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "i vectoriel j"
+     },
+     {
+      "ar": " يعطي "
+     },
+     {
+      "fr": "k"
+     },
+     {
+      "ar": "، و نفس الحاجة كيف ندوّرو."
+     }
+    ],
+    "simple": "Dans une base orthonormée directe, i ∧ j = k, j ∧ k = i, k ∧ i = j.",
+    "math": "\\vec i \\wedge \\vec j = \\vec k,\\ \\vec j \\wedge \\vec k = \\vec i,\\ \\vec k \\wedge \\vec i = \\vec j"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "conditions": [
+     "(AB) ⊥ (AD)",
+     "(AB) ⊥ (AE)",
+     "(AD) ⊥ (AE)",
+     "AB = 1",
+     "AD = 1",
+     "AE = 1",
+     "det(vec(AB);vec(AD);vec(AE)) > 0"
+    ],
+    "gives": [
+     "vec(AB)∧vec(AD) = vec(AE)",
+     "vec(AD)∧vec(AE) = vec(AB)",
+     "vec(AE)∧vec(AB) = vec(AD)"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-1 1a",
+    "3s-esp-pv-1 1b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.pv-nul-colineaires",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Produit vectoriel nul : colinéaires",
+   "card": "Le produit vectoriel de deux vecteurs colinéaires est nul : si A, B, C sont alignés, →AB ∧ →AC = →0.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Deux vecteurs colinéaires"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "le produit vectoriel"
+     },
+     {
+      "ar": " متاعهم "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Le produit vectoriel de deux vecteurs colinéaires est le vecteur nul.",
+    "math": "A, B, C \\text{ alignés} \\Rightarrow \\overrightarrow{AB} \\wedge \\overrightarrow{AC} = \\vec 0"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "A, B, C alignés"
+    ],
+    "gives": [
+     "vec(AB)∧vec(AC) = vec(0)"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-1 1d"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.pv-non-nul-plan",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Produit vectoriel non nul : un plan",
+   "card": "Si →AB ∧ →AC ≠ →0, alors A, B et C ne sont pas alignés : ils déterminent un plan.",
+   "say": {
+    "ar": [
+     {
+      "ar": "كان "
+     },
+     {
+      "fr": "le produit vectoriel"
+     },
+     {
+      "ar": " موش "
+     },
+     {
+      "fr": "nul"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les trois points"
+     },
+     {
+      "ar": " موش على خطّ واحد و يعملو "
+     },
+     {
+      "fr": "un plan"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Produit vectoriel non nul : les trois points ne sont pas alignés, ils déterminent un plan.",
+    "math": "\\overrightarrow{AB} \\wedge \\overrightarrow{AC} \\ne \\vec 0 \\Rightarrow A, B, C \\text{ non alignés}"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "vec(AB)∧vec(AC) ≠ vec(0)"
+    ],
+    "gives": [
+     "A, B, C non alignés"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-2 1b"
+   ],
+   "count": 1,
+   "reviewed": false
+  },
+  {
+   "id": "es.pv-normal",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "AB ∧ AC est normal au plan",
+   "card": "Si A, B, C ne sont pas alignés, →AB ∧ →AC est un vecteur normal au plan (ABC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le produit vectoriel"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "deux vecteurs du plan"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "un vecteur normal"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Le produit vectoriel de deux vecteurs non colinéaires d'un plan est normal à ce plan.",
+    "math": "\\overrightarrow{AB} \\wedge \\overrightarrow{AC} \\perp (ABC)"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "A, B, C non alignés"
+    ],
+    "gives": [
+     "(vec(AB)∧vec(AC))·vec(AB) = 0",
+     "(vec(AB)∧vec(AC))·vec(AC) = 0"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-1 2d",
+    "3s-esp-pv-2 2a"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "es.pv-aire",
+   "subject": "space",
+   "level": "lower",
+   "classes": [
+    "3s"
+   ],
+   "short": "Aire et produit vectoriel",
+   "card": "L'aire du triangle ABC est 𝒜 = (1/2) ‖→AB ∧ →AC‖.",
+   "say": {
+    "ar": [
+     {
+      "fr": "L'aire du triangle"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "la moitié de la norme"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "le produit vectoriel"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "simple": "Aire d'un triangle : la moitié de la norme du produit vectoriel.",
+    "math": "\\mathcal{A}_{ABC} = \\frac{1}{2} \\left\\| \\overrightarrow{AB} \\wedge \\overrightarrow{AC} \\right\\|"
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "A, B, C non alignés"
+    ],
+    "gives": [
+     "aire(ABC) = 1/2*norm(vec(AB)∧vec(AC))"
+    ]
+   },
+   "used": [
+    "3s-esp-pv-1 2c",
+    "3s-esp-pv-2 1b"
+   ],
+   "count": 2,
+   "reviewed": false
+  },
+  {
+   "id": "gl.trig-cos-rectangle",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Cosinus dans un triangle rectangle",
+   "card": "Si ABC est rectangle en A, alors cos(ABC) = AB / BC (côté adjacent / hypoténuse).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Dans un triangle rectangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le cosinus"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un angle aigu"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "le côté adjacent"
+     },
+     {
+      "ar": " نقسموه على "
+     },
+     {
+      "fr": "l’hypoténuse"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{BAC} = 90^\\circ \\Rightarrow \\cos\\widehat{ABC} = \\frac{AB}{BC}",
+    "simple": "Dans un triangle rectangle, le cosinus d'un angle aigu est le côté adjacent divisé par l'hypoténuse."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "cos(ang(ABC)) = AB/BC"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.trig-sin-rectangle",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Sinus dans un triangle rectangle",
+   "card": "Si ABC est rectangle en A, alors sin(ABC) = AC / BC (côté opposé / hypoténuse).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Dans un triangle rectangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un angle aigu"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "le côté opposé"
+     },
+     {
+      "ar": " نقسموه على "
+     },
+     {
+      "fr": "l’hypoténuse"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{BAC} = 90^\\circ \\Rightarrow \\sin\\widehat{ABC} = \\frac{AC}{BC}",
+    "simple": "Dans un triangle rectangle, le sinus d'un angle aigu est le côté opposé divisé par l'hypoténuse."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "sin(ang(ABC)) = AC/BC"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.trig-tan-rectangle",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Tangente dans un triangle rectangle",
+   "card": "Si ABC est rectangle en A, alors tan(ABC) = AC / AB (côté opposé / côté adjacent).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Dans un triangle rectangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "la tangente"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un angle aigu"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "le côté opposé"
+     },
+     {
+      "ar": " نقسموه على "
+     },
+     {
+      "fr": "le côté adjacent"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\widehat{BAC} = 90^\\circ \\Rightarrow \\tan\\widehat{ABC} = \\frac{AC}{AB}",
+    "simple": "Dans un triangle rectangle, la tangente d'un angle aigu est le côté opposé divisé par le côté adjacent."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "tan(ang(ABC)) = AC/AB"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.angles-complementaires",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Angles complémentaires",
+   "card": "Si ABC est rectangle en A, ses deux angles aigus sont complémentaires : ABC + ACB = 90°, et cos(ABC) = sin(ACB).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Dans un triangle rectangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "les deux angles aigus"
+     },
+     {
+      "ar": " هوما "
+     },
+     {
+      "fr": "complémentaires"
+     },
+     {
+      "ar": "، و "
+     },
+     {
+      "fr": "le cosinus"
+     },
+     {
+      "ar": " متاع واحد هو "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " متاع الآخر."
+     }
+    ],
+    "math": "\\widehat{ABC} + \\widehat{ACB} = 90^\\circ, \\quad \\cos\\widehat{ABC} = \\sin\\widehat{ACB}",
+    "simple": "Dans un triangle rectangle, les deux angles aigus sont complémentaires : le cosinus de l'un est le sinus de l'autre."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "ang(ABC) + ang(ACB) = 90",
+     "cos(ang(ABC)) = sin(ang(ACB))"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.trig-cos2-sin2",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "cos² + sin² = 1",
+   "card": "Pour tout angle ABC : cos²(ABC) + sin²(ABC) = 1.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Le carré du cosinus"
+     },
+     {
+      "ar": " زايد "
+     },
+     {
+      "fr": "le carré du sinus"
+     },
+     {
+      "ar": " متاع نفس "
+     },
+     {
+      "fr": "l’angle"
+     },
+     {
+      "ar": " ديما يعطي واحد."
+     }
+    ],
+    "math": "\\cos^2\\widehat{ABC} + \\sin^2\\widehat{ABC} = 1",
+    "simple": "Le carré du cosinus plus le carré du sinus d'un même angle donne toujours un."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "cos(ang(ABC))^2 + sin(ang(ABC))^2 = 1"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.trig-tan-quotient",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "tan = sin / cos",
+   "card": "Pour un angle aigu ABC : tan(ABC) = sin(ABC) / cos(ABC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "La tangente"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "un angle aigu"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " نقسموه على "
+     },
+     {
+      "fr": "le cosinus"
+     },
+     {
+      "ar": "."
+     }
+    ],
+    "math": "\\tan\\widehat{ABC} = \\frac{\\sin\\widehat{ABC}}{\\cos\\widehat{ABC}}",
+    "simple": "La tangente d'un angle aigu est le sinus divisé par le cosinus."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [
+     "ABC rectangle en A"
+    ],
+    "gives": [
+     "tan(ang(ABC)) = sin(ang(ABC))/cos(ang(ABC))"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "al.trig-valeurs-remarquables",
+   "subject": "algebra",
+   "level": "lower",
+   "classes": [
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "short": "Valeurs remarquables",
+   "card": "cos 30° = √3/2, sin 30° = 1/2 ; cos 45° = sin 45° = √2/2 ; cos 60° = 1/2, sin 60° = √3/2.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Les valeurs remarquables"
+     },
+     {
+      "ar": " نحفظوهم: "
+     },
+     {
+      "fr": "le cosinus"
+     },
+     {
+      "ar": " و "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "les angles"
+     },
+     {
+      "ar": " هاذوما."
+     }
+    ],
+    "math": "\\cos 30^\\circ = \\tfrac{\\sqrt3}{2},\\ \\sin 30^\\circ = \\tfrac12,\\ \\cos 45^\\circ = \\sin 45^\\circ = \\tfrac{\\sqrt2}{2},\\ \\cos 60^\\circ = \\tfrac12,\\ \\sin 60^\\circ = \\tfrac{\\sqrt3}{2}",
+    "simple": "Les valeurs remarquables à connaître : le cosinus et le sinus de ces angles."
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.loi-des-sinus",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Loi des sinus",
+   "card": "Dans un triangle ABC : BC / sin(BAC) = AC / sin(ABC) = AB / sin(ACB).",
+   "say": {
+    "ar": [
+     {
+      "fr": "Dans un triangle"
+     },
+     {
+      "ar": "، "
+     },
+     {
+      "fr": "chaque côté"
+     },
+     {
+      "ar": " نقسموه على "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l’angle opposé"
+     },
+     {
+      "ar": "، نلقاو ديما نفس العدد."
+     }
+    ],
+    "math": "\\frac{BC}{\\sin\\widehat{BAC}} = \\frac{AC}{\\sin\\widehat{ABC}} = \\frac{AB}{\\sin\\widehat{ACB}}",
+    "simple": "Dans un triangle, chaque côté divisé par le sinus de l'angle opposé donne le même nombre."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "BC/sin(ang(BAC)) = AC/sin(ang(ABC))",
+     "AC/sin(ang(ABC)) = AB/sin(ang(ACB))"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "gl.aire-sinus",
+   "subject": "geometry",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Aire avec un sinus",
+   "card": "Dans un triangle ABC : aire(ABC) = ½ × AB × AC × sin(BAC).",
+   "say": {
+    "ar": [
+     {
+      "fr": "L’aire d’un triangle"
+     },
+     {
+      "ar": " هي "
+     },
+     {
+      "fr": "la moitié"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "le produit de deux côtés"
+     },
+     {
+      "ar": " ضرب "
+     },
+     {
+      "fr": "le sinus"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "l’angle"
+     },
+     {
+      "ar": " اللي بيناتهم."
+     }
+    ],
+    "math": "\\mathcal{A}_{ABC} = \\tfrac12 \\times AB \\times AC \\times \\sin\\widehat{BAC}",
+    "simple": "L'aire d'un triangle est la moitié du produit de deux côtés par le sinus de l'angle entre eux."
+   },
+   "figure": {
+    "roles": [
+     "A",
+     "B",
+     "C"
+    ],
+    "conditions": [],
+    "gives": [
+     "aire(ABC) = 1/2*AB*AC*sin(ang(BAC))"
+    ]
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "sq.trois-termes-arithmetique",
+   "subject": "sequences",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Trois termes consécutifs d'une suite arithmétique",
+   "card": "a, b et c sont, dans cet ordre, trois termes consécutifs d'une suite arithmétique si et seulement si 2b = a + c.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Trois termes consécutifs"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une suite arithmétique"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "le terme du milieu"
+     },
+     {
+      "ar": " هو "
+     },
+     {
+      "fr": "la moyenne"
+     },
+     {
+      "ar": " متاع الزوز الآخرين."
+     }
+    ],
+    "math": "2b = a + c",
+    "simple": "Trois termes consécutifs d'une suite arithmétique : le terme du milieu est la moyenne des deux autres."
+   },
+   "used": [],
+   "count": 0,
+   "reviewed": false
+  },
+  {
+   "id": "sq.trois-termes-geometrique",
+   "subject": "sequences",
+   "level": "lower",
+   "classes": [
+    "2s",
+    "3s"
+   ],
+   "short": "Trois termes consécutifs d'une suite géométrique",
+   "card": "a, b et c (non nuls) sont, dans cet ordre, trois termes consécutifs d'une suite géométrique si et seulement si b² = a × c.",
+   "say": {
+    "ar": [
+     {
+      "fr": "Trois termes consécutifs"
+     },
+     {
+      "ar": " متاع "
+     },
+     {
+      "fr": "une suite géométrique"
+     },
+     {
+      "ar": ": "
+     },
+     {
+      "fr": "le carré du terme du milieu"
+     },
+     {
+      "ar": " يساوي "
+     },
+     {
+      "fr": "le produit"
+     },
+     {
+      "ar": " متاع الزوز الآخرين."
+     }
+    ],
+    "math": "b^2 = a \\times c",
+    "simple": "Trois termes consécutifs d'une suite géométrique : le carré du terme du milieu est le produit des deux autres."
    },
    "used": [],
    "count": 0,

@@ -250,6 +250,8 @@ export function nameTiles(
 /** Subscript characters of a term's index (ₙ ₊ ₋ ₀ … ₉), as escapes. */
 const SUBSCRIPT: Readonly<Record<string, string>> = {
   n: '\u2099',
+  // Pack E2: Uₖ, Uₖ₊₁ on a line in k.
+  k: '\u2096',
   '+': '\u208A',
   '-': '\u208B',
   ...Object.fromEntries(
@@ -264,7 +266,7 @@ const SUBSCRIPT: Readonly<Record<string, string>> = {
  */
 export function termTiles(terms: readonly string[]): Tile[] {
   return terms.flatMap(t => {
-    const m = /^([A-Za-z])\(([n0-9+-]+)\)$/.exec(t);
+    const m = /^([A-Za-z])\(([nk0-9+-]+)\)$/.exec(t);
     if (!m) {
       return [];
     }

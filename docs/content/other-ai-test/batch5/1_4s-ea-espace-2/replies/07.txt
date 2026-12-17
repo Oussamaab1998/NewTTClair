@@ -1,0 +1,3094 @@
+B5-1
+
+Question 5 of 10 — es2Q2c — 5 left.
+
+=== FILE: part.es2Q2c.json ===
+```json
+{
+  "id": "es2Q2c",
+  "goal": {
+    "fr": "Calculer la distance d(A, P′).",
+    "math": "A(\\val{n1};-\\val{n2};\\val{n0}), P':x+y-z+\\val{n4}=\\val{n0}"
+  },
+  "expected": "es2rQ2c",
+  "uses": [
+    "es2rQ2b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es2Q2c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نلقاو أقصر بعد من "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " لـ "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On cherche la plus courte distance du point au plan.",
+            "math": "A(\\val{n1};-\\val{n2};\\val{n0}), P':x+y-z+\\val{n4}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mes2Q2c",
+          "blockId": "es2Q2c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو طول "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونسميّوه "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine la norme N du vecteur normal."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقسمو "
+                  },
+                  {
+                    "fr": "la valeur absolue"
+                  },
+                  {
+                    "ar": " على "
+                  },
+                  {
+                    "fr": "la norme"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On divise la valeur absolue par la norme de la normale."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو البعد بعد التبسيط."
+                  }
+                ],
+                "simple": "On donne la distance sous forme simplifiée."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو أقصر بعد من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche la plus courte distance du point au plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "طول "
+                  },
+                  {
+                    "fr": "un vecteur"
+                  },
+                  {
+                    "ar": " يتحدّد بالمركّبات الثلاثة."
+                  }
+                ],
+                "simple": "La norme dépend des trois composantes du vecteur."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو طول "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونسميّوه "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine la norme N du vecteur normal."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو البعد بعد التبسيط."
+                  }
+                ],
+                "simple": "On donne la distance sous forme simplifiée."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "La norme"
+                    }
+                  ],
+                  "simple": "Norme"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو طول "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": " ونسميّوه "
+                      },
+                      {
+                        "fr": "N"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine la norme N du vecteur normal."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "طول "
+                      },
+                      {
+                        "fr": "un vecteur"
+                      },
+                      {
+                        "ar": " يتحدّد بالمركّبات الثلاثة."
+                      }
+                    ],
+                    "simple": "La norme dépend des trois composantes du vecteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو "
+                      },
+                      {
+                        "fr": "la valeur absolue"
+                      },
+                      {
+                        "ar": " على "
+                      },
+                      {
+                        "fr": "la norme"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On divise la valeur absolue par la norme de la normale."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو طول "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونسميّوه "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine la norme N du vecteur normal.",
+                  "math": "n'=(\\val{n1};\\val{n1};-\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "طول "
+                      },
+                      {
+                        "fr": "un vecteur"
+                      },
+                      {
+                        "ar": " يتحدّد بالمركّبات الثلاثة."
+                      }
+                    ],
+                    "simple": "La norme dépend des trois composantes du vecteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع المعاملات الثلاثة، زيد النتايج لبعضها وبعد خذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Additionne les carrés des trois coefficients puis prends la racine carrée."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو طول "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونسميّوه "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine la norme N du vecteur normal."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "البعد"
+                    }
+                  ],
+                  "simple": "Distance"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو "
+                      },
+                      {
+                        "fr": "la valeur absolue"
+                      },
+                      {
+                        "ar": " على "
+                      },
+                      {
+                        "fr": "la norme"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On divise la valeur absolue par la norme de la normale."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو البعد بعد التبسيط."
+                      }
+                    ],
+                    "simple": "On donne la distance sous forme simplifiée."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la norme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On divise la valeur absolue par la norme de la normale.",
+                  "math": "A(\\val{n1};-\\val{n2};\\val{n0}), n'=(\\val{n1};\\val{n1};-\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": "، خذ "
+                      },
+                      {
+                        "fr": "la valeur absolue"
+                      },
+                      {
+                        "ar": "، وبعد اقسم على جذر مجموع مربّعات المعاملات."
+                      }
+                    ],
+                    "simple": "Évalue le premier membre au point, prends sa valeur absolue et divise par la racine de la somme des carrés des coefficients."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la norme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On divise la valeur absolue par la norme de la normale."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو البعد بعد التبسيط."
+                      }
+                    ],
+                    "simple": "On donne la distance sous forme simplifiée."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو البعد بعد التبسيط."
+                    }
+                  ],
+                  "simple": "On donne la distance sous forme simplifiée.",
+                  "math": "d(A,P')≥\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اضرب البسط والمقام في نفس "
+                      },
+                      {
+                        "fr": "racine"
+                      },
+                      {
+                        "ar": " باش تبسّط."
+                      }
+                    ],
+                    "simple": "Multiplie en haut et en bas par la même racine pour simplifier."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو البعد بعد التبسيط."
+                    }
+                  ],
+                  "simple": "On donne la distance sous forme simplifiée."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو أقصر بعد من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche la plus courte distance du point au plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نلقاو طول "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونسميّوه "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine la norme N du vecteur normal."
+              }
+            },
+            "sentence": "Calculer la distance d(A, P′).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو أقصر بعد من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche la plus courte distance du point au plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو أقصر بعد من "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche la plus courte distance du point au plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    -2,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "id": "I",
+                  "at": [
+                    0,
+                    -3,
+                    -2
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0,
+                    -3,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  1,
+                  2
+                ],
+                "n": [
+                  2,
+                  -1,
+                  1
+                ],
+                "n'": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "abs(x_A+y_A-z_A+4)/sqrt(3)",
+                  "goal": "sqrt(3)",
+                  "nameless": true,
+                  "label": "d(A, P')",
+                  "given": true,
+                  "knownWrong": [
+                    {
+                      "expr": "3",
+                      "id": "sp_no_root"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "fr": "La norme"
+                  }
+                ],
+                "simple": "Norme"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو طول "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونسميّوه "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine la norme N du vecteur normal."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "طول "
+                    },
+                    {
+                      "fr": "un vecteur"
+                    },
+                    {
+                      "ar": " يتحدّد بالمركّبات الثلاثة."
+                    }
+                  ],
+                  "simple": "La norme dépend des trois composantes du vecteur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la norme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On divise la valeur absolue par la norme de la normale."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نلقاو طول "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونسميّوه "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine la norme N du vecteur normal.",
+                "math": "n'=(\\val{n1};\\val{n1};-\\val{n1})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "طول "
+                    },
+                    {
+                      "fr": "un vecteur"
+                    },
+                    {
+                      "ar": " يتحدّد بالمركّبات الثلاثة."
+                    }
+                  ],
+                  "simple": "La norme dépend des trois composantes du vecteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ربّع المعاملات الثلاثة، زيد النتايج لبعضها وبعد خذ "
+                    },
+                    {
+                      "fr": "la racine carrée"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Additionne les carrés des trois coefficients puis prends la racine carrée."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "N=\\val{n3}"
+                  },
+                  "truth": "false",
+                  "copy": "N=\\val{n3}",
+                  "misconceptionId": "es2_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "N=\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "N=\\val{n1}",
+                  "misconceptionId": "es2_norm",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقسم على جذر مجموع مربّعات المعاملات الثلاثة."
+                      }
+                    ],
+                    "simple": "Divise par la racine de la somme des carrés des trois coefficients."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "N=\\sqrt{\\val{n3}}"
+                  },
+                  "truth": "true",
+                  "copy": "N=√\\val{n3}"
+                }
+              ],
+              "copy": {
+                "title": "Norme"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو البعد بعد التبسيط."
+                    }
+                  ],
+                  "simple": "On donne la distance sous forme simplifiée."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                    }
+                  ],
+                  "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو البعد بعد التبسيط."
+                  }
+                ],
+                "simple": "On donne la distance sous forme simplifiée.",
+                "math": "d(A,P')≥\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                    }
+                  ],
+                  "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اضرب البسط والمقام في نفس "
+                    },
+                    {
+                      "fr": "racine"
+                    },
+                    {
+                      "ar": " باش تبسّط."
+                    }
+                  ],
+                  "simple": "Multiplie en haut et en bas par la même racine pour simplifier."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "d(A,P')=\\sqrt{\\val{n3}}"
+                  },
+                  "truth": "true",
+                  "copy": "d(A, P′) = |\\val{n1} − \\val{n2} − \\val{n0} + \\val{n4}| / √\\val{n3} = \\val{n3}/√\\val{n3} = √\\val{n3}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "d(A,P')=\\val{n3}"
+                  },
+                  "truth": "false",
+                  "copy": "d(A,P′)=\\val{n3}",
+                  "misconceptionId": "es2_norm",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقسم على جذر مجموع مربّعات المعاملات الثلاثة."
+                      }
+                    ],
+                    "simple": "Divise par la racine de la somme des carrés des trois coefficients."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "d(A,P')=\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "d(A,P′)=\\val{n1}",
+                  "misconceptionId": "es2_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On divise la valeur absolue par la norme de la normale.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Calculer la distance de l’origine au plan \\val{n3}x + \\val{n4}y − \\val{n30} = \\val{n0}."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        1,
+                        -2,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "B",
+                      "at": [
+                        3,
+                        0,
+                        4
+                      ]
+                    },
+                    {
+                      "id": "I",
+                      "at": [
+                        0,
+                        -3,
+                        -2
+                      ]
+                    },
+                    {
+                      "id": "K",
+                      "at": [
+                        0,
+                        -3,
+                        1
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      1,
+                      2
+                    ],
+                    "n": [
+                      2,
+                      -1,
+                      1
+                    ],
+                    "n'": [
+                      1,
+                      1,
+                      -1
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "abs(-30)/sqrt(9+16)",
+                      "goal": "6",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Calculer la distance du point (\\val{n5}, \\val{n1}, \\val{n1}) au plan x − y + z − \\val{n9} = \\val{n0}."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        1,
+                        -2,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "B",
+                      "at": [
+                        3,
+                        0,
+                        4
+                      ]
+                    },
+                    {
+                      "id": "I",
+                      "at": [
+                        0,
+                        -3,
+                        -2
+                      ]
+                    },
+                    {
+                      "id": "K",
+                      "at": [
+                        0,
+                        -3,
+                        1
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      1,
+                      2
+                    ],
+                    "n": [
+                      2,
+                      -1,
+                      1
+                    ],
+                    "n'": [
+                      1,
+                      1,
+                      -1
+                    ]
+                  },
+                  "values": [
+                    {
+                      "ref": "abs(5-1+1-9)/sqrt(3)",
+                      "goal": "4/sqrt(3)",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو طول "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": " ونسميّوه "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine la norme N du vecteur normal."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": " على "
+                    },
+                    {
+                      "fr": "la norme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On divise la valeur absolue par la norme de la normale."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو البعد بعد التبسيط."
+                    }
+                  ],
+                  "simple": "On donne la distance sous forme simplifiée."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+                    }
+                  ],
+                  "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبوا مربّع الطول في بلاصة الطول."
+                    }
+                  ],
+                  "simple": "On donne le carré de la longueur à sa place."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نوقّفو قبل القسمة على "
+                    },
+                    {
+                      "fr": "la norme"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On s’arrête avant la division par la norme."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نلقاو أقصر بعد من "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On cherche la plus courte distance du point au plan."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو طول "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": " ونسميّوه "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine la norme N du vecteur normal."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقسمو "
+                  },
+                  {
+                    "fr": "la valeur absolue"
+                  },
+                  {
+                    "ar": " على "
+                  },
+                  {
+                    "fr": "la norme"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On divise la valeur absolue par la norme de la normale."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو البعد بعد التبسيط."
+                  }
+                ],
+                "simple": "On donne la distance sous forme simplifiée."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+                  }
+                ],
+                "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "La normale n′ a pour norme √(\\val{n1} + \\val{n1} + \\val{n1}) = √\\val{n3}.",
+      "d(A, P′) = |\\val{n1} − \\val{n2} − \\val{n0} + \\val{n4}| / √\\val{n3} = \\val{n3}/√\\val{n3} = √\\val{n3}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              -2,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              3,
+              0,
+              4
+            ]
+          },
+          {
+            "id": "I",
+            "at": [
+              0,
+              -3,
+              -2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "A"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es2Q2c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "A(1;-2;0), P':x+y-z+4=0"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في الاتجاه وبعد في نقطة باش ننحّيو الاحتواء."
+          }
+        ],
+        "simple": "On contrôle la direction puis un point pour exclure l’inclusion.",
+        "math": "P':x+y-z+4=0, u(1;1;2)"
+      },
+      "carried": {
+        "from": "es2Q2b",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو أقصر بعد من "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " لـ "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On cherche la plus courte distance du point au plan."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "fr": "La norme"
+          }
+        ],
+        "simple": "Norme"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو طول "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": " ونسميّوه "
+          },
+          {
+            "fr": "N"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine la norme N du vecteur normal."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "البعد"
+          }
+        ],
+        "simple": "Distance"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقسمو "
+          },
+          {
+            "fr": "la valeur absolue"
+          },
+          {
+            "ar": " على "
+          },
+          {
+            "fr": "la norme"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On divise la valeur absolue par la norme de la normale."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو البعد بعد التبسيط."
+          }
+        ],
+        "simple": "On donne la distance sous forme simplifiée."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+        }
+      ],
+      "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es2Q2c.json ===
+```json
+{
+  "mes2Q2c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "طول "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": " يتحدّد بالمركّبات الثلاثة."
+            }
+          ],
+          "simple": "La norme dépend des trois composantes du vecteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو طول "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": " بثلاثة مركّبات."
+            }
+          ],
+          "simple": "Calculons la longueur d’un vecteur à trois composantes."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(3;4;12)"
+        },
+        {
+          "math": "N^{2}=9+16+144=169"
+        },
+        {
+          "math": "N=13"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "طول "
+          },
+          {
+            "fr": "un vecteur"
+          },
+          {
+            "ar": " يتحدّد بالمركّبات الثلاثة."
+          }
+        ],
+        "simple": "La norme dépend des trois composantes du vecteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في مجموع "
+          },
+          {
+            "fr": "les carrés"
+          },
+          {
+            "ar": " قبل ما تاخذ "
+          },
+          {
+            "fr": "la racine"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Contrôle la somme des carrés avant de prendre la racine."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع المعاملات الثلاثة، زيد النتايج لبعضها وبعد خذ "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Additionne les carrés des trois coefficients puis prends la racine carrée."
+        },
+        {
+          "math": "n'=(1;1;-1)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "\\sqrt{169}=13"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "طول "
+              },
+              {
+                "fr": "un vecteur"
+              },
+              {
+                "ar": " يتحدّد بالمركّبات الثلاثة."
+              }
+            ],
+            "simple": "La norme dépend des trois composantes du vecteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "N=\\sqrt{a^{2}+b^{2}+c^{2}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "طول "
+                  },
+                  {
+                    "fr": "un vecteur"
+                  },
+                  {
+                    "ar": " يتحدّد بالمركّبات الثلاثة."
+                  }
+                ],
+                "simple": "La norme dépend des trois composantes du vecteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في مجموع "
+              },
+              {
+                "fr": "les carrés"
+              },
+              {
+                "ar": " قبل ما تاخذ "
+              },
+              {
+                "fr": "la racine"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Contrôle la somme des carrés avant de prendre la racine."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "العلامة السالبة تبقى كي نربّع؟"
+            }
+          ],
+          "simple": "Le signe négatif reste-t-il après élévation au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، مربّع عدد سالب يكون موجب."
+                }
+              ],
+              "simple": "Le carré d’un nombre négatif est positif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "es2_square"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نحطّ في المقام؟"
+            }
+          ],
+          "simple": "Quel diviseur faut-il utiliser ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم على جذر مجموع مربّعات المعاملات الثلاثة."
+                }
+              ],
+              "simple": "Divise par la racine de la somme des carrés des trois coefficients."
+            }
+          ]
+        },
+        "misconception": "es2_norm"
+      }
+    ]
+  },
+  "mes2Q2c.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+            }
+          ],
+          "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو نقطة أصل ومعادلة فيها ثابت سالب."
+            }
+          ],
+          "simple": "Prenons l’origine et un plan dont la constante est négative."
+        }
+      ],
+      "lines": [
+        {
+          "math": "3x+4y-35=0"
+        },
+        {
+          "math": "3^{2}+4^{2}=25"
+        },
+        {
+          "math": "d=35/5=7"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+          }
+        ],
+        "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+          }
+        ],
+        "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": "، خذ "
+            },
+            {
+              "fr": "la valeur absolue"
+            },
+            {
+              "ar": "، وبعد اقسم على جذر مجموع مربّعات المعاملات."
+            }
+          ],
+          "simple": "Évalue le premier membre au point, prends sa valeur absolue et divise par la racine de la somme des carrés des coefficients."
+        },
+        {
+          "math": "A(1;-2;0), n'=(1;1;-1)"
+        }
+      ],
+      "fill": {
+        "template": "abs(1-2-0+4)/sqrt(1+1+1)=3/sqrt(3)=sqrt({})",
+        "chips": [
+          "3"
+        ],
+        "answer": [
+          "3"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "35/5=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+              }
+            ],
+            "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "d=\\frac{|F(T)|}{\\sqrt{a^{2}+b^{2}+c^{2}}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                  }
+                ],
+                "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+              }
+            ],
+            "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقسم على "
+            },
+            {
+              "fr": "la norme"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Pourquoi diviser par la norme ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي نضربو "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " في عدد موجب، الطرف الأوّل و "
+                },
+                {
+                  "fr": "la norme"
+                },
+                {
+                  "ar": " يكبرو بنفس النسبة كان العدد أكبر من واحد."
+                }
+              ],
+              "simple": "Multiplier l’équation par un nombre positif multiplie le numérateur et le dénominateur par ce même nombre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+                }
+              ],
+              "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes2Q2c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+            }
+          ],
+          "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقسمو عدد موجب على "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": " متاعو."
+            }
+          ],
+          "simple": "Divisons un nombre positif par sa racine."
+        }
+      ],
+      "lines": [
+        {
+          "math": "\\sqrt{49}=7"
+        },
+        {
+          "math": "49/7=7"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+          }
+        ],
+        "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+          }
+        ],
+        "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اضرب البسط والمقام في نفس "
+            },
+            {
+              "fr": "racine"
+            },
+            {
+              "ar": " باش تبسّط."
+            }
+          ],
+          "simple": "Multiplie en haut et en bas par la même racine pour simplifier."
+        },
+        {
+          "math": "d(A,P')≥0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7\\times 7=49"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+              }
+            ],
+            "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\frac{a}{\\sqrt{a}}=\\sqrt{a}, a>0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                  }
+                ],
+                "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+              }
+            ],
+            "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقسم على "
+            },
+            {
+              "fr": "la norme"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Pourquoi diviser par la norme ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي نضربو "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " في عدد موجب، الطرف الأوّل و "
+                },
+                {
+                  "fr": "la norme"
+                },
+                {
+                  "ar": " يكبرو بنفس النسبة كان العدد أكبر من واحد."
+                }
+              ],
+              "simple": "Multiplier l’équation par un nombre positif multiplie le numérateur et le dénominateur par ce même nombre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نحطّ في المقام؟"
+            }
+          ],
+          "simple": "Quel diviseur faut-il utiliser ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم على جذر مجموع مربّعات المعاملات الثلاثة."
+                }
+              ],
+              "simple": "Divise par la racine de la somme des carrés des trois coefficients."
+            }
+          ]
+        },
+        "misconception": "es2_norm"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "es2_square"
+      }
+    ]
+  }
+}
+```

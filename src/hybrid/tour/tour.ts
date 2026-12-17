@@ -161,6 +161,13 @@ import ex2sT1Ch032 from '../../content/trips.2s-t1-ch03-2.json';
 import ex1sTransl2 from '../../content/trips.1s-transl-2.json';
 import ex2sT1Ch031 from '../../content/trips.2s-t1-ch03-1.json';
 import ex1sTransl3 from '../../content/trips.1s-transl-3.json';
+import ex2sT1Ch073 from '../../content/trips.2s-t1-ch07-3.json';
+import ex3sEspVec1 from '../../content/trips.3s-esp-vec-1.json';
+import ex4sPsStat1 from '../../content/trips.4s-ps-stat-1.json';
+import ex2sSuar2 from '../../content/trips.2s-suar-2.json';
+import ex3sDiscretAri1 from '../../content/trips.3s-discret-ari-1.json';
+import ex1sTrigo1 from '../../content/trips.1s-trigo-1.json';
+import ex2sPar1 from '../../content/trips.2s-par-1.json';
 // new-exercise: imports (npm run new-exercise -- <id> --register writes above)
 import type { QuestionCtx } from '../conductor/conductor';
 import type { ActOut, ConductorState, Reason } from '../conductor/types';
@@ -323,6 +330,13 @@ const SOURCES: readonly unknown[] = [
   ex1sTransl2,
   ex2sT1Ch031,
   ex1sTransl3,
+  ex2sT1Ch073,
+  ex3sEspVec1,
+  ex4sPsStat1,
+  ex2sSuar2,
+  ex3sDiscretAri1,
+  ex1sTrigo1,
+  ex2sPar1,
   // new-exercise: sources
 ];
 export const TRIP_FILE_ISSUES: string[] = [];

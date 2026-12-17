@@ -236,6 +236,15 @@ describe('labels', () => {
       body: 'n*7/10',
     });
     expect(exprSides("f'(x) = a = b")).toEqual(['a', 'b']);
+    // A line's or a tangent's equation written whole (2026-12-17).
+    expect(exprSides('y = -3x + 3', ['x'])).toEqual(['-3x + 3']);
+    expect(exprSides('T : y = -3(x - 0) + 3 = -3x + 3', ['x'])).toEqual([
+      '-3(x - 0) + 3',
+      '-3x + 3',
+    ]);
+    expect(exprSides('(D): y=2x', ['x'])).toEqual(['2x']);
+    // y as a letter of the line stays a side.
+    expect(exprSides('y = 2x', ['x', 'y'])).toEqual(['y', '2x']);
     expect(lineLatex('P(Y=1)=7n/10')).toMatch(/^P\(Y=1\) = /);
   });
 

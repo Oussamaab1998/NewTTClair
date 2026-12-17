@@ -1,0 +1,3514 @@
+B6-5
+
+Question 13 of 14 — dp4Q5a — 1 left.
+
+=== FILE: part.dp4Q5a.json ===
+```json
+{
+  "id": "dp4Q5a",
+  "goal": {
+    "fr": "Calculer les produits scalaires vec(IK)·vec(JF) et vec(JK)·vec(IF).",
+    "math": "K(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+  },
+  "expected": "dp4rQ5a",
+  "uses": [
+    "dp4rQ4b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q5a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو الزوز "
+              },
+              {
+                "fr": "produits scalaires"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les deux produits scalaires demandés.",
+            "math": "K(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+          }
+        },
+        {
+          "id": "mdp4Q5a",
+          "blockId": "dp4Q5a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →IK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "JF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de IK et JF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "JK"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de JK et IF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ رأس بالضلع المقابل."
+                  }
+                ],
+                "simple": "On associe chaque sommet à son côté opposé."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "produits scalaires"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux produits scalaires demandés."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →IK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ رأس بالضلع المقابل."
+                  }
+                ],
+                "simple": "On associe chaque sommet à son côté opposé."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مركّبات "
+                      },
+                      {
+                        "fr": "IK"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère les composantes de →IK."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "IK"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "JF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de IK et JF."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →IK.",
+                  "math": "I(\\val{n1};\\val{n0};\\val{n0}), K"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                      }
+                    ],
+                    "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →IK."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le produit scalaire"
+                    }
+                  ],
+                  "simple": "Produit scalaire"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "IK"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "JF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de IK et JF."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "JK"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de JK et IF."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "JF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de IK et JF.",
+                  "math": "JF=(\\val{n0};-\\val{n1};\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "JF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de IK et JF."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "JK"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de JK et IF."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نربطو كلّ رأس بالضلع المقابل."
+                      }
+                    ],
+                    "simple": "On associe chaque sommet à son côté opposé."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "JK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de JK et IF.",
+                  "math": "JK=(-\\val{n4}/\\val{n9};-\\val{n5}/\\val{n9};\\val{n2}/\\val{n9}), IF=(\\val{n1};\\val{n0};\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "JK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de JK et IF."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نربطو كلّ رأس بالضلع المقابل."
+                      }
+                    ],
+                    "simple": "On associe chaque sommet à son côté opposé."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ رأس بالضلع المقابل."
+                    }
+                  ],
+                  "simple": "On associe chaque sommet à son côté opposé.",
+                  "math": "IK\\cdot JF=JK\\cdot IF=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ رأس بالضلع المقابل."
+                    }
+                  ],
+                  "simple": "On associe chaque sommet à son côté opposé."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "produits scalaires"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux produits scalaires demandés."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →IK."
+              }
+            },
+            "sentence": "Calculer les produits scalaires vec(IK)·vec(JF) et vec(JK)·vec(IF).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "produits scalaires"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux produits scalaires demandés."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الزوز "
+                  },
+                  {
+                    "fr": "produits scalaires"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule les deux produits scalaires demandés."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": false
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "vec(IK).vec(JF)",
+                  "goal": "0"
+                },
+                {
+                  "ref": "vec(JK).vec(IF)",
+                  "goal": "0"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "(IK) ⊥ (JF)",
+                  "truth": "true"
+                },
+                {
+                  "text": "(IK) // (JF)",
+                  "truth": "false"
+                },
+                {
+                  "text": "(JK) ⊥ (JF)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →IK."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "JF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de IK et JF."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →IK.",
+                "math": "I(\\val{n1};\\val{n0};\\val{n0}), K"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                    }
+                  ],
+                  "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "IK=(\\val{n5}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "true",
+                  "copy": "IK=(\\val{n5}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "IK=(-\\val{n5}/\\val{n9};-\\val{n4}/\\val{n9};-\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "false",
+                  "copy": "IK=(-\\val{n5}/\\val{n9};-\\val{n4}/\\val{n9};-\\val{n2}/\\val{n9})",
+                  "misconceptionId": "dp4_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "IK=(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})"
+                  },
+                  "truth": "false",
+                  "copy": "IK=(\\val{n14}/\\val{n9};\\val{n4}/\\val{n9};\\val{n2}/\\val{n9})",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ رأس بالضلع المقابل."
+                    }
+                  ],
+                  "simple": "On associe chaque sommet à son côté opposé."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                    }
+                  ],
+                  "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ رأس بالضلع المقابل."
+                  }
+                ],
+                "simple": "On associe chaque sommet à son côté opposé.",
+                "math": "IK\\cdot JF=JK\\cdot IF=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                    }
+                  ],
+                  "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                    }
+                  ],
+                  "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "IK\\perp JF, JK\\perp IF"
+                  },
+                  "truth": "true",
+                  "copy": "JK = (−\\val{n4}/\\val{n9}, −\\val{n5}/\\val{n9}, \\val{n2}/\\val{n9}) et IF = (\\val{n1}, \\val{n0}, \\val{n2}), donc JK·IF = −\\val{n4}/\\val{n9} + \\val{n4}/\\val{n9} = \\val{n0}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "IK\\parallel JF, JK\\parallel IF"
+                  },
+                  "truth": "false",
+                  "copy": "IK∥JF, JK∥IF",
+                  "misconceptionId": "dp4_dot",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "الزوز "
+                      },
+                      {
+                        "fr": "vecteurs"
+                      },
+                      {
+                        "ar": " متعامدين."
+                      }
+                    ],
+                    "simple": "Les deux vecteurs sont orthogonaux."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "IK\\perp IF, JK\\perp JF"
+                  },
+                  "truth": "false",
+                  "copy": "IK⊥IF, JK⊥JF",
+                  "misconceptionId": "dp4_altitude",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اربط الرأس بالضلع المقابل وراقب التعامد."
+                      }
+                    ],
+                    "simple": "Associe le sommet au côté opposé et contrôle la perpendicularité."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule le produit scalaire de IK et JF.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On calcule le produit scalaire de JK et IF.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour u(\\val{n33};\\val{n2};-\\val{n1}) et v(\\val{n1};-\\val{n3};\\val{n2}), calculer u · v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u.v",
+                      "goal": "25"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      33,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      1,
+                      -3,
+                      2
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour u(\\val{n46};\\val{n2};-\\val{n1}) et v(-\\val{n2};\\val{n3};\\val{n1}), calculer u · v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u.v",
+                      "goal": "-87"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      46,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      -2,
+                      3,
+                      1
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →IK."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "IK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "JF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de IK et JF."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "JK"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de JK et IF."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو كلّ رأس بالضلع المقابل."
+                    }
+                  ],
+                  "simple": "On associe chaque sommet à son côté opposé."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                    }
+                  ],
+                  "simple": "Regroupe les termes de même signe pour vérifier la somme."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نطرح الوصول من البداية."
+                    }
+                  ],
+                  "simple": "On soustrait les coordonnées de l’arrivée de celles du départ."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو الزوز "
+                },
+                {
+                  "fr": "produits scalaires"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On calcule les deux produits scalaires demandés."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →IK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "IK"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "JF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de IK et JF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "JK"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de JK et IF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو كلّ رأس بالضلع المقابل."
+                  }
+                ],
+                "simple": "On associe chaque sommet à son côté opposé."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                  }
+                ],
+                "simple": "Regroupe les termes de même signe pour vérifier la somme."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "IK = (\\val{n5}/\\val{n9}, \\val{n4}/\\val{n9}, \\val{n2}/\\val{n9}) et JF = (\\val{n0}, −\\val{n1}, \\val{n2}), donc IK·JF = −\\val{n4}/\\val{n9} + \\val{n4}/\\val{n9} = \\val{n0}.",
+      "JK = (−\\val{n4}/\\val{n9}, −\\val{n5}/\\val{n9}, \\val{n2}/\\val{n9}) et IF = (\\val{n1}, \\val{n0}, \\val{n2}), donc JK·IF = −\\val{n4}/\\val{n9} + \\val{n4}/\\val{n9} = \\val{n0}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "K",
+            "foot": {
+              "of": "B",
+              "plane": [
+                "I",
+                "J",
+                "F"
+              ]
+            },
+            "hidden": false
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "I",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "F",
+              "K"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q5a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "K(14/9;4/9;2/9)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو نقطة تقاطع العمودي مع "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le pied de la perpendiculaire.",
+        "math": "2x-2y-z-2=0"
+      },
+      "carried": {
+        "from": "dp4Q4b",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو الزوز "
+        },
+        {
+          "fr": "produits scalaires"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule les deux produits scalaires demandés."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو مركّبات "
+          },
+          {
+            "fr": "IK"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On repère les composantes de →IK."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le produit scalaire"
+          }
+        ],
+        "simple": "Produit scalaire"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " بين "
+          },
+          {
+            "fr": "IK"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "JF"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le produit scalaire de IK et JF."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " بين "
+          },
+          {
+            "fr": "JK"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "IF"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le produit scalaire de JK et IF."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نربطو كلّ رأس بالضلع المقابل."
+          }
+        ],
+        "simple": "On associe chaque sommet à son côté opposé."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+        }
+      ],
+      "simple": "Regroupe les termes de même signe pour vérifier la somme."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q5a.json ===
+```json
+{
+  "mdp4Q5a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+            }
+          ],
+          "simple": "Inverser les extrémités change le sens du vecteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو التنقيلة من نقطة لأخرى."
+            }
+          ],
+          "simple": "Calculons un déplacement entre deux points."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(5;8;4), V(9;3;11)"
+        },
+        {
+          "math": "v=(9-5;3-8;11-4)"
+        },
+        {
+          "math": "v=(4;-5;7)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+          }
+        ],
+        "simple": "Inverser les extrémités change le sens du vecteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+          }
+        ],
+        "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+            }
+          ],
+          "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+        },
+        {
+          "math": "I(1;0;0), K"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-4=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+              }
+            ],
+            "simple": "Inverser les extrémités change le sens du vecteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{UV}=(x_V-x_U;y_V-y_U;z_V-z_U)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+              }
+            ],
+            "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نزيد بدل ما نطرح؟"
+            }
+          ],
+          "simple": "Que faire si la coordonnée de départ est négative ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تنقص عدد سالب تزيد عكسو."
+                }
+              ],
+              "simple": "Soustraire un nombre négatif revient à ajouter son opposé."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "dp4_reverse"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      }
+    ]
+  },
+  "mdp4Q5a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "JF=(0;-1;2)"
+        }
+      ],
+      "fill": {
+        "template": "vec(IK).vec(JF)=0-4/9+4/9={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                }
+              ],
+              "simple": "Regroupe les termes de même signe pour vérifier la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q5a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "JK=(-4/9;-5/9;2/9), IF=(1;0;2)"
+        }
+      ],
+      "fill": {
+        "template": "vec(JK).vec(IF)=-4/9+0+4/9={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                }
+              ],
+              "simple": "Regroupe les termes de même signe pour vérifier la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q5a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "IK\\cdot JF=JK\\cdot IF=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يعني "
+            },
+            {
+              "fr": "un produit scalaire nul"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Que signifie un produit scalaire nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الزوز "
+                },
+                {
+                  "fr": "vecteurs"
+                },
+                {
+                  "ar": " متعامدين."
+                }
+              ],
+              "simple": "Les deux vecteurs sont orthogonaux."
+            }
+          ]
+        },
+        "misconception": "dp4_dot"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "منين يمرّ الارتفاع؟"
+            }
+          ],
+          "simple": "Quel côté associer au sommet ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اربط الرأس بالضلع المقابل وراقب التعامد."
+                }
+              ],
+              "simple": "Associe le sommet au côté opposé et contrôle la perpendicularité."
+            }
+          ]
+        },
+        "misconception": "dp4_altitude"
+      }
+    ]
+  }
+}
+```

@@ -460,10 +460,9 @@
   "q": "1",
   "type": "drawing.place_points",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:comp.StatsDistribution"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "the cloud of six points in a repère with the given units"
  },
  {
@@ -471,13 +470,13 @@
   "q": "2",
   "type": "stats.mean_point",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc",
-   "need:comp.PointPlacer"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "G(3,5 ; 58/3), then placed"
  },
  {
@@ -485,12 +484,12 @@
   "q": "3a",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "r ≈ 0,997 (calculator value)"
  },
  {
@@ -509,13 +508,13 @@
   "q": "4.i",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.expr_x",
    "have:key.fx",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "y = 3,03x + 8,73 with rounded coefficients: the line is not the exact 106/35 x + 131/15"
  },
  {
@@ -523,10 +522,9 @@
   "q": "4.ii",
   "type": "drawing.line",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:comp.StatsDistribution"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "trace D on the cloud (through G)"
  },
  {
@@ -534,11 +532,11 @@
   "q": "5a",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "rank 8: 3,03 × 8 + 8,73 = 32,97 (exact with the rounded line)"
  },
  {
@@ -559,14 +557,14 @@
   "q": "6a",
   "type": "stats.mayer_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc",
    "have:line.expr_x",
    "have:key.fx"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "G₁(2 ; 44/3), G₂(5 ; 24), then (G₁G₂): y = 28/9 x + 76/9 (exact); Mayer is in engine.stats, not named in tpl.stats_two"
  },
  {
@@ -574,11 +572,11 @@
   "q": "6b",
   "type": "stats.point_on_line",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "28/9 × 3,5 + 76/9 = 58/3 = ȳ"
  },
  {
@@ -586,12 +584,12 @@
   "q": "6c",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:generic.cards",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "100/3 ≈ 33,33, compared with 32,97 (pick)"
  },
  {
@@ -599,12 +597,12 @@
   "q": "A1",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "r ≈ 0,959"
  },
  {
@@ -612,13 +610,13 @@
   "q": "A2",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.expr_x",
    "have:key.fx",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "y = 3,23x + 0,53"
  },
  {
@@ -626,11 +624,11 @@
   "q": "A3",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "x = 7: 23,14"
  },
  {
@@ -638,13 +636,13 @@
   "q": "B1",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "r′ ≈ 0,9999, then interpreted (pick)"
  },
  {
@@ -652,13 +650,13 @@
   "q": "B2",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.expr_x",
    "have:key.fx",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "z = 0,41x + 0,88 (z = ln y)"
  },
  {
@@ -680,11 +678,11 @@
   "q": "B4",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.exact_real",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "2,41 e^2,87 ≈ 42,5: not a fraction"
  },
  {
@@ -717,13 +715,13 @@
   "q": "I.1a",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.capital_letters",
    "have:line.rounded",
-   "need:comp.StatsDistribution"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "Pack B1 does not cover this: capital letters P and X. P = −5,5X + 92,2: letters P and X; the printed cloud (figure 1) counted here once | Pack B2.1 (2026-12-12): line.capital_letters built; waits on the stats pieces."
  },
  {
@@ -731,11 +729,11 @@
   "q": "I.1b",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "−5,5 × 14 + 92,2 = 15,2"
  },
  {
@@ -743,10 +741,9 @@
   "q": "I.2a.i",
   "type": "drawing.line",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:comp.StatsDistribution"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "trace Δ on the annex"
  },
  {
@@ -778,13 +775,13 @@
   "q": "II.1",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "r ≈ −0,9996, fit justified (pick)"
  },
  {
@@ -805,11 +802,11 @@
   "q": "II.3",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.exact_real",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "100 e^(−2) ≈ 13,5"
  },
  {
@@ -817,10 +814,9 @@
   "q": "1a",
   "type": "drawing.place_points",
   "needs": [
-   "need:comp.PointPlacer",
-   "need:comp.StatsDistribution"
+   "have:comp.StatsDistribution"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "the cloud (V, T) in the annex, origin at (5 ; 5)"
  },
  {
@@ -838,13 +834,13 @@
   "q": "2",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.letters",
    "have:line.rounded",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "T = −0,44V + 13,62: letters T and V"
  },
  {
@@ -852,11 +848,11 @@
   "q": "3",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.calc",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "−0,44 × 17 + 13,62 = 6,14"
  },
  {
@@ -900,12 +896,12 @@
   "q": "1",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "r ≈ 0,73"
  },
  {
@@ -924,13 +920,13 @@
   "q": "3",
   "type": "stats.correlation",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.rounded",
    "have:key.calc",
    "have:generic.cards"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "R ≈ 0,998 on (t, y = ln N), interpreted (pick)"
  },
  {
@@ -938,13 +934,13 @@
   "q": "4a",
   "type": "stats.regression_line",
   "needs": [
-   "need:engine.stats",
-   "need:tpl.stats_two",
+   "have:engine.stats",
+   "have:tpl.stats_two",
    "have:line.letters",
    "have:line.rounded",
    "have:key.letters"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "y = 1,03t + 0,52 (b from the unrounded slope): letters y and t"
  },
  {
@@ -966,11 +962,11 @@
   "q": "5",
   "type": "stats.estimate",
   "needs": [
-   "need:tpl.stats_two",
+   "have:tpl.stats_two",
    "have:line.exact_real",
    "have:line.rounded"
   ],
-  "status": "missing",
+  "status": "ok",
   "note": "1,68 e^8,24 ≈ 6366"
  },
  {

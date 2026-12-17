@@ -55,11 +55,15 @@ import {
 import { GridPlacerPropsSchema } from './analysis/gridSchema';
 import { AreaUnderCurvePropsSchema } from './analysis/areaSchema';
 import { GeometryCanvasPropsSchema } from './geometry/geometryCanvasSchema';
+import { LocusTracerPropsSchema } from './geometry/locusTracerSchema';
 import { IntervalBuilderPropsSchema } from './algebra/intervalSchema';
 import { TrigCirclePropsSchema } from './trig/trigCircleSchema';
 import { TableBuilderPropsSchema } from './algebra/tableSchema';
 import { PointPlacerPropsSchema } from './geometry/pointPlacerSchema';
 import { ComplexPlanePropsSchema } from './complex/complexPlaneSchema';
+import { SolidViewerPropsSchema } from './space/solidViewerSchema';
+import { StatsDistributionPropsSchema } from './stats/statsDistributionSchema';
+import { ArithBoardsPropsSchema } from './arith/arithBoardsSchema';
 import {
   CompareTwoPropsSchema,
   ExampleGeneratorPropsSchema,
@@ -417,6 +421,47 @@ export const REGISTRY: Partial<Record<ComponentName, Entry>> = {
   // Pack J4 (comp.ComplexPlane): points placed on the crossings of a repère
   // with Re and Im axes, their affixes written under it; the board step
   // judges his line (placeLine.ts), a task use checks `targets`.
+  // Pack I (comp.SolidViewer): the solid of the engine's model (src/engine/space.ts),
+  // drawn as on paper and turned by steps of 15°; a tap names a vertex; on a
+  // space step it draws his checked vectors and a point's coordinate staircase.
+  SolidViewer: entry({
+    schema: SolidViewerPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack H3 (comp.LocusTracer): he drags M on its path and N = f(M) leaves
+  // its trace (the engine's steps, locusModel.ts); the board's cards name the
+  // set. Events: trace_moved, trace_completed, trace_reset, fold_toggled.
+  LocusTracer: entry({
+    schema: LocusTracerPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack L (comp.StatsDistribution): a statistics chart; slice L1 the scatter
+  // mode (the cloud tapped point by point, a mean point, the line by two
+  // taps); the board judges his line (placeLine.ts), a task use checks
+  // `targets` (the engine's).
+  StatsDistribution: entry({
+    schema: StatsDistributionPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: [],
+    usesExperiment: false,
+  }),
+  // Pack K (comp.ArithBoards): a residue table he fills (the board judges
+  // the line, arithLine.ts), Euclid's ladder with «Remonter», the cycle of
+  // the powers modulo n; every number from the engine (src/engine/arith.ts).
+  ArithBoards: entry({
+    schema: ArithBoardsPropsSchema,
+    kind: 'task',
+    weight: 'light',
+    teaches: ['euclidean-division', 'gcd-lcm', 'congruences'],
+    usesExperiment: false,
+  }),
   ComplexPlane: entry({
     schema: ComplexPlanePropsSchema,
     kind: 'task',

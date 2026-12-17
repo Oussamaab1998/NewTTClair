@@ -1,0 +1,4011 @@
+B5-5
+
+Question 6 of 11 — pv3Q3b — 5 left.
+
+=== FILE: part.pv3Q3b.json ===
+```json
+{
+  "id": "pv3Q3b",
+  "goal": {
+    "fr": "Déterminer les coordonnées du projeté orthogonal K de E sur le plan (ABC), puis la distance EK.",
+    "math": "E(\\val{n2};\\val{n3};-\\val{n1}), -n=(\\val{n3};\\val{n2};-\\val{n1})"
+  },
+  "expected": "pv3rQ3b",
+  "uses": [
+    "pv3rQ3a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "pv3Q3b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نهبطو من "
+              },
+              {
+                "fr": "E"
+              },
+              {
+                "ar": " في اتجاه عمودي ونحسبو "
+              },
+              {
+                "fr": "EK"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On projette E sur le plan et on calcule EK.",
+            "math": "E(\\val{n2};\\val{n3};-\\val{n1}), -n=(\\val{n3};\\val{n2};-\\val{n1})"
+          }
+        },
+        {
+          "id": "mpv3Q3b",
+          "blockId": "pv3Q3b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المسار اللي فيه "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit une paramétrisation de la perpendiculaire."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونلقاو "
+                  },
+                  {
+                    "fr": "k"
+                  },
+                  {
+                    "ar": " ثمّ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine k par appartenance puis les coordonnées de K."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نهبطو من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": " في اتجاه عمودي ونحسبو "
+                  },
+                  {
+                    "fr": "EK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On projette E sur le plan et on calcule EK."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "وسط "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وعلى العمودي اللي يخرج من وسط "
+                  },
+                  {
+                    "fr": "la sphère"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المسار اللي فيه "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit une paramétrisation de la perpendiculaire."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو المسار اللي فيه "
+                      },
+                      {
+                        "fr": "K"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit une paramétrisation de la perpendiculaire."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " ونلقاو "
+                      },
+                      {
+                        "fr": "k"
+                      },
+                      {
+                        "ar": " ثمّ "
+                      },
+                      {
+                        "fr": "K"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine k par appartenance puis les coordonnées de K."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المسار اللي فيه "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit une paramétrisation de la perpendiculaire.",
+                  "math": "K=E-k n"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "انطلق من "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " في اتجاه عمودي واطلب اللي توصل لـ "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Pars du point dans une direction normale et impose l’appartenance au plan."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المسار اللي فيه "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit une paramétrisation de la perpendiculaire."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الوسط"
+                    }
+                  ],
+                  "simple": "Centre"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " ونلقاو "
+                      },
+                      {
+                        "fr": "k"
+                      },
+                      {
+                        "ar": " ثمّ "
+                      },
+                      {
+                        "fr": "K"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine k par appartenance puis les coordonnées de K."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " ونلقاو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " ثمّ "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine k par appartenance puis les coordonnées de K.",
+                  "math": "\\val{n8}+\\val{n14}k=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "وسط "
+                      },
+                      {
+                        "fr": "le cercle"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وعلى العمودي اللي يخرج من وسط "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "انطلق من "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " في اتجاه عمودي واطلب اللي توصل لـ "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Pars du point dans une direction normale et impose l’appartenance au plan."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " ونلقاو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " ثمّ "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine k par appartenance puis les coordonnées de K."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطول"
+                    }
+                  ],
+                  "simple": "Longueur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الطول الموجب."
+                      }
+                    ],
+                    "simple": "On retient la longueur positive."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes.",
+                  "math": "EK=(-\\val{n12}/\\val{n7};-\\val{n8}/\\val{n7};\\val{n4}/\\val{n7})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الطول الموجب."
+                      }
+                    ],
+                    "simple": "On retient la longueur positive."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive.",
+                  "math": "EK^{\\val{n2}}=\\val{n224}/\\val{n49}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                      }
+                    ],
+                    "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": "، خذ "
+                      },
+                      {
+                        "fr": "la valeur absolue"
+                      },
+                      {
+                        "ar": "، وبعد اقسم على جذر مجموع مربّعات المعاملات."
+                      }
+                    ],
+                    "simple": "Évalue le premier membre au point, prends sa valeur absolue et divise par la racine de la somme des carrés des coefficients."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نهبطو من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": " في اتجاه عمودي ونحسبو "
+                  },
+                  {
+                    "fr": "EK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On projette E sur le plan et on calcule EK."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو المسار اللي فيه "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit une paramétrisation de la perpendiculaire."
+              }
+            },
+            "sentence": "Déterminer les coordonnées du projeté orthogonal K de E sur le plan (ABC), puis la distance EK.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نهبطو من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": " في اتجاه عمودي ونحسبو "
+                  },
+                  {
+                    "fr": "EK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On projette E sur le plan et on calcule EK."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نهبطو من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": " في اتجاه عمودي ونحسبو "
+                  },
+                  {
+                    "fr": "EK"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On projette E sur le plan et on calcule EK."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    2,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    2,
+                    3,
+                    -1
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0.2857142857142857,
+                    1.8571428571428572,
+                    -0.42857142857142855
+                  ]
+                },
+                {
+                  "id": "M0",
+                  "at": [
+                    1,
+                    2,
+                    -2
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    2,
+                    1,
+                    -1
+                  ],
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  -3,
+                  -2,
+                  1
+                ],
+                "w": [
+                  1,
+                  2,
+                  1
+                ],
+                "u": [
+                  1,
+                  -1,
+                  1
+                ]
+              },
+              "cross": true,
+              "values": [
+                {
+                  "ref": "K",
+                  "goal": "(2/7;13/7;-3/7)",
+                  "known": {
+                    "k": "-4/7"
+                  }
+                },
+                {
+                  "ref": "EK",
+                  "goal": "4*sqrt(14)/7"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "(EK) ⊥ (ABC)",
+                  "truth": "true"
+                },
+                {
+                  "text": "(EA) ⊥ (ABC)",
+                  "truth": "false"
+                },
+                {
+                  "text": "E ∈ (ABC)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المسار اللي فيه "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit une paramétrisation de la perpendiculaire."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "وسط "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وعلى العمودي اللي يخرج من وسط "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " ونلقاو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " ثمّ "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine k par appartenance puis les coordonnées de K."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو المسار اللي فيه "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit une paramétrisation de la perpendiculaire.",
+                "math": "K=E-k n"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "وسط "
+                    },
+                    {
+                      "fr": "le cercle"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وعلى العمودي اللي يخرج من وسط "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "انطلق من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " في اتجاه عمودي واطلب اللي توصل لـ "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Pars du point dans une direction normale et impose l’appartenance au plan."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(\\val{n3}k;\\val{n2}k;-k)"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n3}k;\\val{n2}k;-k)",
+                  "misconceptionId": "pv3_origin",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ابدأ من "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي تعدّي منها "
+                      },
+                      {
+                        "fr": "la droite"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Pars du point de passage indiqué."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(\\val{n2}+\\val{n3}k;\\val{n3}+\\val{n2}k;-\\val{n1}-k)"
+                  },
+                  "truth": "true",
+                  "copy": "(\\val{n2}+\\val{n3}k;\\val{n3}+\\val{n2}k;-\\val{n1}-k)"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(\\val{n2}+\\val{n3}k;\\val{n3}+\\val{n2}k;-\\val{n1}+k)"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2}+\\val{n3}k;\\val{n3}+\\val{n2}k;-\\val{n1}+k)",
+                  "misconceptionId": "pv3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                    }
+                  ],
+                  "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive.",
+                "math": "EK^{\\val{n2}}=\\val{n224}/\\val{n49}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                    }
+                  ],
+                  "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": "، خذ "
+                    },
+                    {
+                      "fr": "la valeur absolue"
+                    },
+                    {
+                      "ar": "، وبعد اقسم على جذر مجموع مربّعات المعاملات."
+                    }
+                  ],
+                  "simple": "Évalue le premier membre au point, prends sa valeur absolue et divise par la racine de la somme des carrés des coefficients."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n224}/\\val{n49}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n224}/\\val{n49}",
+                  "misconceptionId": "pv3_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n4}\\sqrt{\\val{n14}}/\\val{n7}"
+                  },
+                  "truth": "true",
+                  "copy": "Ainsi K(\\val{n2}/\\val{n7}, \\val{n13}/\\val{n7}, −\\val{n3}/\\val{n7}). On vérifie (\\val{n6} + \\val{n26} + \\val{n3})/\\val{n7} − \\val{n5} = \\val{n0}. Enfin EK = |k|√\\val{n14} = \\val{n4}√\\val{n14}/\\val{n7}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "-\\val{n4}\\sqrt{\\val{n14}}/\\val{n7}"
+                  },
+                  "truth": "false",
+                  "copy": "-\\val{n4}√\\val{n14}/\\val{n7}",
+                  "misconceptionId": "pv3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On détermine k par appartenance puis les coordonnées de K.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On calcule la longueur à partir des composantes.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Déterminer le projeté J de U(\\val{n26};\\val{n26};−\\val{n1}) sur le plan x = \\val{n4}."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        26,
+                        26,
+                        -1
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        4,
+                        26,
+                        -1
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "J",
+                      "goal": "(4;26;-1)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Déterminer le projeté J de U(\\val{n39};\\val{n39};−\\val{n1}) sur le plan y = \\val{n3}."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        39,
+                        39,
+                        -1
+                      ]
+                    },
+                    {
+                      "id": "J",
+                      "at": [
+                        39,
+                        3,
+                        -1
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "J",
+                      "goal": "(39;3;-1)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المسار اللي فيه "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit une paramétrisation de la perpendiculaire."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " ونلقاو "
+                    },
+                    {
+                      "fr": "k"
+                    },
+                    {
+                      "ar": " ثمّ "
+                    },
+                    {
+                      "fr": "K"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine k par appartenance puis les coordonnées de K."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الطول الموجب."
+                    }
+                  ],
+                  "simple": "On retient la longueur positive."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+                    }
+                  ],
+                  "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نبدأو من "
+                    },
+                    {
+                      "fr": "l’origine"
+                    },
+                    {
+                      "ar": " ديما."
+                    }
+                  ],
+                  "simple": "On part toujours de l’origine."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نهبطو من "
+                },
+                {
+                  "fr": "E"
+                },
+                {
+                  "ar": " في اتجاه عمودي ونحسبو "
+                },
+                {
+                  "fr": "EK"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On projette E sur le plan et on calcule EK."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المسار اللي فيه "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit une paramétrisation de la perpendiculaire."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " ونلقاو "
+                  },
+                  {
+                    "fr": "k"
+                  },
+                  {
+                    "ar": " ثمّ "
+                  },
+                  {
+                    "fr": "K"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine k par appartenance puis les coordonnées de K."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الطول الموجب."
+                  }
+                ],
+                "simple": "On retient la longueur positive."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+                  }
+                ],
+                "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Écrivons EK = k(\\val{n3}, \\val{n2}, −\\val{n1}). Alors K(\\val{n2} + \\val{n3}k, \\val{n3} + \\val{n2}k, −\\val{n1} − k). La substitution dans le plan donne \\val{n8} + \\val{n14}k = \\val{n0}, donc k = −\\val{n4}/\\val{n7}.",
+      "Ainsi K(\\val{n2}/\\val{n7}, \\val{n13}/\\val{n7}, −\\val{n3}/\\val{n7}). On vérifie (\\val{n6} + \\val{n26} + \\val{n3})/\\val{n7} − \\val{n5} = \\val{n0}. Enfin EK = |k|√\\val{n14} = \\val{n4}√\\val{n14}/\\val{n7}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "E",
+            "at": [
+              2,
+              3,
+              -1
+            ]
+          },
+          {
+            "id": "K",
+            "at": [
+              0.2857142857142857,
+              1.8571428571428572,
+              -0.42857142857142855
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "E",
+              "K"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "K"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "A"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.pv3Q3b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "E(2;3;-1), -n=(3;2;-1)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نعوّضو بإحداثيات "
+          },
+          {
+            "fr": "E"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On teste les coordonnées de E dans le plan.",
+        "math": "3*x+2*y-z-5=0"
+      },
+      "carried": {
+        "from": "pv3Q3a",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نهبطو من "
+        },
+        {
+          "fr": "E"
+        },
+        {
+          "ar": " في اتجاه عمودي ونحسبو "
+        },
+        {
+          "fr": "EK"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On projette E sur le plan et on calcule EK."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو المسار اللي فيه "
+          },
+          {
+            "fr": "K"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On choisit une paramétrisation de la perpendiculaire."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الوسط"
+          }
+        ],
+        "simple": "Centre"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعوّضو في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " ونلقاو "
+          },
+          {
+            "fr": "k"
+          },
+          {
+            "ar": " ثمّ "
+          },
+          {
+            "fr": "K"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine k par appartenance puis les coordonnées de K."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الطول"
+          }
+        ],
+        "simple": "Longueur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الطول من المركّبات."
+          }
+        ],
+        "simple": "On calcule la longueur à partir des composantes."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الطول الموجب."
+          }
+        ],
+        "simple": "On retient la longueur positive."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+        }
+      ],
+      "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.pv3Q3b.json ===
+```json
+{
+  "mpv3Q3b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وعلى العمودي اللي يخرج من وسط "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نهبطو من نقطة على "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": " أفقي."
+            }
+          ],
+          "simple": "Projetons un point sur un plan horizontal."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(7;4;11), z=5"
+        },
+        {
+          "math": "11+k=5"
+        },
+        {
+          "math": "k=-6"
+        },
+        {
+          "math": "H(7;4;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "وسط "
+          },
+          {
+            "fr": "le cercle"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وعلى العمودي اللي يخرج من وسط "
+          },
+          {
+            "fr": "la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الوسط الجديد في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وثبّت في الاتجاه العمودي."
+          }
+        ],
+        "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "انطلق من "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في اتجاه عمودي واطلب اللي توصل لـ "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Pars du point dans une direction normale et impose l’appartenance au plan."
+        },
+        {
+          "math": "K=E-k n"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-6=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "وسط "
+              },
+              {
+                "fr": "le cercle"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وعلى العمودي اللي يخرج من وسط "
+              },
+              {
+                "fr": "la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{TH}=kn",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "وسط "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وعلى العمودي اللي يخرج من وسط "
+                  },
+                  {
+                    "fr": "la sphère"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الوسط الجديد في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وثبّت في الاتجاه العمودي."
+              }
+            ],
+            "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نبقى في نفس الاتجاه متاع "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " الأولى؟"
+            }
+          ],
+          "simple": "Faut-il suivre la direction de la droite initiale ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ الاتجاه العمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يقصّ "
+                },
+                {
+                  "fr": "la sphère"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Suis la normale au plan de section."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "pv3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "منين نبدأ؟"
+            }
+          ],
+          "simple": "Quel point prendre au départ ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ من "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " اللي تعدّي منها "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pars du point de passage indiqué."
+            }
+          ]
+        },
+        "misconception": "pv3_origin"
+      }
+    ]
+  },
+  "mpv3Q3b.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "وسط "
+            },
+            {
+              "fr": "le cercle"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وعلى العمودي اللي يخرج من وسط "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نهبطو من نقطة على "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": " أفقي."
+            }
+          ],
+          "simple": "Projetons un point sur un plan horizontal."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(7;4;11), z=5"
+        },
+        {
+          "math": "11+k=5"
+        },
+        {
+          "math": "k=-6"
+        },
+        {
+          "math": "H(7;4;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "وسط "
+          },
+          {
+            "fr": "le cercle"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وعلى العمودي اللي يخرج من وسط "
+          },
+          {
+            "fr": "la sphère"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الوسط الجديد في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وثبّت في الاتجاه العمودي."
+          }
+        ],
+        "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "انطلق من "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في اتجاه عمودي واطلب اللي توصل لـ "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Pars du point dans une direction normale et impose l’appartenance au plan."
+        },
+        {
+          "math": "8+14k=0"
+        },
+        {
+          "math": "k=-8/14"
+        }
+      ],
+      "fill": {
+        "template": "K({};13/7;-3/7)",
+        "chips": [
+          "2/7"
+        ],
+        "answer": [
+          "2/7"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-6=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "وسط "
+              },
+              {
+                "fr": "le cercle"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وعلى العمودي اللي يخرج من وسط "
+              },
+              {
+                "fr": "la sphère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{TH}=kn",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "وسط "
+                  },
+                  {
+                    "fr": "le cercle"
+                  },
+                  {
+                    "ar": " في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وعلى العمودي اللي يخرج من وسط "
+                  },
+                  {
+                    "fr": "la sphère"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le centre du cercle appartient au plan et à la normale passant par le centre de la sphère."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الوسط الجديد في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وثبّت في الاتجاه العمودي."
+              }
+            ],
+            "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نبقى في نفس الاتجاه متاع "
+            },
+            {
+              "fr": "la droite"
+            },
+            {
+              "ar": " الأولى؟"
+            }
+          ],
+          "simple": "Faut-il suivre la direction de la droite initiale ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ الاتجاه العمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يقصّ "
+                },
+                {
+                  "fr": "la sphère"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Suis la normale au plan de section."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض الوسط الجديد في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " وثبّت في الاتجاه العمودي."
+                }
+              ],
+              "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mpv3Q3b.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+            }
+          ],
+          "simple": "Le carré de la longueur est la somme des carrés des composantes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو طول من ثلاثة أعداد."
+            }
+          ],
+          "simple": "Calculons une longueur à partir de trois composantes."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(8;-4;8)"
+        },
+        {
+          "math": "8^{2}+(-4)^{2}+8^{2}=144"
+        },
+        {
+          "math": "L=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "Le carré de la longueur est la somme des carrés des composantes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+          }
+        ],
+        "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+        },
+        {
+          "math": "EK=(-12/7;-8/7;4/7)"
+        }
+      ],
+      "fill": {
+        "template": "EK=sqrt(144+64+16)/7=4*sqrt({})/7",
+        "chips": [
+          "14"
+        ],
+        "answer": [
+          "14"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8^{2}=64"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "Le carré de la longueur est la somme des carrés des composantes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "L=\\sqrt{a^{2}+b^{2}+c^{2}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "Le carré de la longueur est la somme des carrés des composantes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+              }
+            ],
+            "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نخلي العدد السالب من غير "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Comment élever une composante négative au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّها بعلامتها بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " وبعد ربّع."
+                }
+              ],
+              "simple": "Place le nombre avec son signe entre parenthèses avant de le mettre au carré."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+                }
+              ],
+              "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mpv3Q3b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+            }
+          ],
+          "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو نقطة أصل ومعادلة فيها ثابت سالب."
+            }
+          ],
+          "simple": "Prenons l’origine et un plan dont la constante est négative."
+        }
+      ],
+      "lines": [
+        {
+          "math": "3x+4y-35=0"
+        },
+        {
+          "math": "3^{2}+4^{2}=25"
+        },
+        {
+          "math": "d=35/5=7"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+          }
+        ],
+        "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+          }
+        ],
+        "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": "، خذ "
+            },
+            {
+              "fr": "la valeur absolue"
+            },
+            {
+              "ar": "، وبعد اقسم على جذر مجموع مربّعات المعاملات."
+            }
+          ],
+          "simple": "Évalue le premier membre au point, prends sa valeur absolue et divise par la racine de la somme des carrés des coefficients."
+        },
+        {
+          "math": "EK^{2}=224/49"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "35/5=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+              }
+            ],
+            "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "d=\\frac{|F(T)|}{\\sqrt{a^{2}+b^{2}+c^{2}}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "البعد ما يكونش سالب، وطول العمودي يدخل في المقام."
+                  }
+                ],
+                "simple": "La distance est positive ou nulle. La norme du vecteur normal sert de diviseur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي البعد موجب ولا صفر، وبعد ربّعو باش تثبّت في التبسيط."
+              }
+            ],
+            "simple": "Contrôle le signe de la distance puis son carré pour vérifier la simplification."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقسم على "
+            },
+            {
+              "fr": "la norme"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Pourquoi diviser par la norme ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي نضربو "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " في عدد موجب، الطرف الأوّل و "
+                },
+                {
+                  "fr": "la norme"
+                },
+                {
+                  "ar": " يكبرو بنفس النسبة كان العدد أكبر من واحد."
+                }
+              ],
+              "simple": "Multiplier l’équation par un nombre positif multiplie le numérateur et le dénominateur par ce même nombre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "pv3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "pv3_square"
+      }
+    ]
+  }
+}
+```

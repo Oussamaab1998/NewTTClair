@@ -871,6 +871,10 @@ function FrameInput(p: InputProps) {
   // «Vérifier» sends his points as his line.
   const circleBoard =
     placeKey === null ? undefined : p.notationOf?.(placeKey)?.circle;
+  // A residue table (pack K, comp.ArithBoards): the table replaces the pad;
+  // once every cell is right it sends his table as his line.
+  const arithBoard =
+    placeKey === null ? undefined : p.notationOf?.(placeKey)?.arithBoard;
   const placeSpec = useMemo<ComponentSpec | null>(
     () =>
       board
@@ -895,8 +899,13 @@ function FrameInput(p: InputProps) {
             component: 'TrigCircle',
             props: circleBoard as unknown as JsonObject,
           }
+        : arithBoard
+        ? {
+            component: 'ArithBoards',
+            props: arithBoard as unknown as JsonObject,
+          }
         : null,
-    [board, areaBoard, tableBoard, intervalBoard, circleBoard],
+    [board, areaBoard, tableBoard, intervalBoard, circleBoard, arithBoard],
   );
   // On a small case his lines go under the case on his page, not under the step.
   const onCase = p.state.onCase !== null;

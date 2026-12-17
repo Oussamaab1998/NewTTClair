@@ -43,6 +43,9 @@ import { judgeWithIntegrals, plainIntegralSpec, expandIntegrals } from './integr
 import { geoEqualsRef, judgeGeoValueLine, type GeoFigureArg } from './geoLine';
 import { judgePsLine, psEqualsRef } from './psLine';
 import { judgeRepLine, repEqualsRef } from './repLine';
+import { judgeSpaceLine, spaceEqualsRef, type SpaceLineArg } from './spaceLine';
+import { judgeStatsLine, statsEqualsRef, type StatsLineArg } from './statsLine';
+import { arithEqualsRef, judgeArithLine, type ArithLineArg } from './arithLine';
 import {
   constantNames,
   letterRange,
@@ -163,6 +166,26 @@ export interface ExprSpec {
    * Absent: off.
    */
   geo?: GeoFigureArg;
+  /**
+   * Pack I (`tpl.space`): a line about a solid or a 3-D repère (vectors,
+   * coordinates, ·, ∧, a plane, a sphere, a parametric line), judged on the
+   * solid's model (src/method/spaceLine.ts). Absent: off.
+   */
+  space?: SpaceLineArg;
+  /**
+   * Pack L (`tpl.stats_two`): a statistics point «G(3,5 ; 58/3)» or a fitted
+   * line «y = 3,03x + 8,73», judged against the engine's values
+   * (src/method/statsLine.ts). Absent: off.
+   */
+  stats?: StatsLineArg;
+  /** Pack L: a statistics value step; its `knownWrong` ids are named slips (methodMutations.stats). */
+  statsSlips?: true;
+  /**
+   * Pack K (`tpl.integers_basic`, `tpl.residues`, `tpl.euclid_bezout`): a
+   * whole-number line, a division, Euclid's ladder, a congruence chain, a
+   * set of residues or of solutions (src/method/arithLine.ts). Absent: off.
+   */
+  arith?: ArithLineArg;
 }
 
 export type ExprVerdict =
@@ -228,13 +251,20 @@ export function splitLabels(
   return { labels, body };
 }
 
+/** A leading `y =`, `T : y =`, `(T) : y =` or `(D): y =`. */
+const EQUATION_OF = /^\s*(?:\(?[A-Za-z][A-Za-z0-9_']*\)?\s*:\s*)?y\s*=/;
+
 /** His line without its leading labels (`f(-x) =`, `P(Y=1) =`), split at its "=". */
 export function exprSides(raw: string, letters: readonly string[] = []): string[] {
   const { body } = splitLabels(
     raw.replace(/[×·]/g, '*').replace(/\u2212/g, '-'),
     letters,
   );
-  return body.split('=').map(x => x.trim());
+  // `y = …` (or `T : y = …`) on a line where y is not a letter: the equation
+  // of a line or a tangent, written whole (owner, 2026-12-17: `y = -3x + 3`
+  // read nothing before; the paper's skeleton prints «T : y =»).
+  const plain = letters.includes('y') ? body : body.replace(EQUATION_OF, '');
+  return plain.split('=').map(x => x.trim());
 }
 
 const squash = (s: string): string => s.replace(/\s+/g, '');
@@ -457,6 +487,18 @@ export function judgeExprLine(
   accepted: readonly string[],
   raw: string,
 ): ExprVerdict {
+  if (spec.arith) {
+    // Pack K: a whole-number line (arithLine.ts).
+    return judgeArithLine(spec, accepted, raw);
+  }
+  if (spec.stats) {
+    // Pack L: a statistics point or fitted line (statsLine.ts).
+    return judgeStatsLine(spec, accepted, raw);
+  }
+  if (spec.space) {
+    // Pack I: a space line (spaceLine.ts).
+    return judgeSpaceLine(spec, accepted, raw);
+  }
   if (spec.geo?.rep) {
     // Pack V2: a repère line, coordinates or an equation (repLine.ts).
     return judgeRepLine(spec, accepted, raw);
@@ -594,6 +636,15 @@ function wrongLine(
 
 /** Does a written expression equal the spec's question at every sample (content checks)? */
 export function equalsRef(spec: ExprSpec, expr: string): boolean {
+  if (spec.arith) {
+    return arithEqualsRef(spec, expr);
+  }
+  if (spec.stats) {
+    return statsEqualsRef(spec, expr);
+  }
+  if (spec.space) {
+    return spaceEqualsRef(spec, expr);
+  }
   if (spec.geo?.rep) {
     return repEqualsRef(spec, expr);
   }

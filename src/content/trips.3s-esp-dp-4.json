@@ -1,0 +1,2769 @@
+{
+  "exerciseId": "3s-esp-dp-4",
+  "contentVersion": "3s-esp-dp-4-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحدّدو الإحداثيات في "
+        },
+        {
+          "fr": "le cube"
+        },
+        {
+          "ar": " ونلقاو وين تتلاقى الارتفاعات."
+        }
+      ],
+      "simple": "On repère les points du cube et on cherche la rencontre des hauteurs."
+    },
+    "questions": [
+      {
+        "id": "dp4Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في التعامد وطول كلّ اتجاه."
+            }
+          ],
+          "simple": "On contrôle l’orthogonalité et les longueurs des trois vecteurs de base."
+        }
+      },
+      {
+        "id": "dp4Q1b1",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو النقاط على المحاور."
+            }
+          ],
+          "simple": "On lit les sommets situés sur les axes."
+        }
+      },
+      {
+        "id": "dp4Q1b2",
+        "says": {
+          "ar": [
+            {
+              "ar": "نمشيو من رأس لرأس على الحروف."
+            }
+          ],
+          "simple": "On atteint les autres sommets en suivant les arêtes."
+        }
+      },
+      {
+        "id": "dp4Q1b3",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو الوسط متاع كلّ حرف."
+            }
+          ],
+          "simple": "On calcule les milieux des deux arêtes."
+        }
+      },
+      {
+        "id": "dp4Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن زوز اتجاهات من "
+            },
+            {
+              "fr": "I"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare deux vecteurs issus de I."
+        }
+      },
+      {
+        "id": "dp4Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+            }
+          ],
+          "simple": "On contrôle deux directions indépendantes du plan."
+        }
+      },
+      {
+        "id": "dp4Q2c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو "
+            },
+            {
+              "fr": "I"
+            },
+            {
+              "ar": " باش نحدّدو الثابت."
+            }
+          ],
+          "simple": "On fixe la constante à l’aide de I."
+        }
+      },
+      {
+        "id": "dp4Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن الاتجاهات ونجرّبو "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare les directions et on teste A."
+        }
+      },
+      {
+        "id": "dp4Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+            }
+          ],
+          "simple": "On détermine la droite commune avec le plan de la face supérieure."
+        }
+      },
+      {
+        "id": "dp4Q4a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو من "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " في اتجاه عمودي على "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On trace la perpendiculaire au plan passant par B."
+        }
+      },
+      {
+        "id": "dp4Q4b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو نقطة تقاطع العمودي مع "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule le pied de la perpendiculaire."
+        }
+      },
+      {
+        "id": "dp4Q4c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو طول التنقيلة من "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " لـ "
+            },
+            {
+              "fr": "K"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule la distance de B à son projeté."
+        }
+      },
+      {
+        "id": "dp4Q5a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو الزوز "
+            },
+            {
+              "fr": "produits scalaires"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule les deux produits scalaires demandés."
+        }
+      },
+      {
+        "id": "dp4Q5b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحدّدو دور "
+            },
+            {
+              "fr": "K"
+            },
+            {
+              "ar": " في المثلّث."
+            }
+          ],
+          "simple": "On identifie le rôle de K dans le triangle IJF."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "dp4Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB=AD=AE=2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في التعامد وطول كلّ اتجاه."
+            }
+          ],
+          "simple": "On contrôle l’orthogonalité et les longueurs des trois vecteurs de base."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستخرجو أوّل اتجاه."
+              }
+            ],
+            "simple": "On isole le premier vecteur de base."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الطول"
+              }
+            ],
+            "simple": "Longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الطول من المركّبات."
+              }
+            ],
+            "simple": "On calcule la longueur à partir des composantes."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "AB"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "AD"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de AB et AD."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو نوع "
+              },
+              {
+                "fr": "le repère"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On caractérise le repère."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+            }
+          ],
+          "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q1b1": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB=2i, AD=2j, AE=2k"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في التعامد وطول كلّ اتجاه."
+              }
+            ],
+            "simple": "On contrôle l’orthogonalité et les longueurs des trois vecteurs de base.",
+            "math": "AB=AD=AE=2"
+          },
+          "carried": {
+            "from": "dp4Q1a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقراو النقاط على المحاور."
+            }
+          ],
+          "simple": "On lit les sommets situés sur les axes."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الأصل."
+              }
+            ],
+            "simple": "On identifie l’origine."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الإحداثيات"
+              }
+            ],
+            "simple": "Coordonnées"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point B."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "D"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point D."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "E"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point E."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن الإحداثيات اللي موش صفر."
+              }
+            ],
+            "simple": "On compare les coordonnées non nulles."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+            }
+          ],
+          "simple": "Reconstruis le déplacement avec les trois nombres."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q1b2": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "B(2;0;0), D(0;2;0), E(0;0;2)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو النقاط على المحاور."
+              }
+            ],
+            "simple": "On lit les sommets situés sur les axes.",
+            "math": "AB=2i, AD=2j, AE=2k"
+          },
+          "carried": {
+            "from": "dp4Q1b1",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نمشيو من رأس لرأس على الحروف."
+            }
+          ],
+          "simple": "On atteint les autres sommets en suivant les arêtes."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو طريق من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " لـ "
+              },
+              {
+                "fr": "C"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On choisit un trajet de A vers C."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الإحداثيات"
+              }
+            ],
+            "simple": "Coordonnées"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "C"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point C."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "F"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point F."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "G"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point G."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو ارتفاع الوجه الفوقاني."
+              }
+            ],
+            "simple": "On vérifie la cote de la face supérieure."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+            }
+          ],
+          "simple": "Reconstruis le déplacement avec les trois nombres."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q1b3": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "I\\in [AB], J\\in [BC]"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو النقاط على المحاور."
+              }
+            ],
+            "simple": "On lit les sommets situés sur les axes.",
+            "math": "AB=2i, AD=2j, AE=2k"
+          },
+          "carried": {
+            "from": "dp4Q1b1",
+            "node": "coords3"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نمشيو من رأس لرأس على الحروف."
+              }
+            ],
+            "simple": "On atteint les autres sommets en suivant les arêtes.",
+            "math": "B(2;0;0), D(0;2;0), E(0;0;2)"
+          },
+          "carried": {
+            "from": "dp4Q1b2",
+            "node": "coords3"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو الوسط متاع كلّ حرف."
+            }
+          ],
+          "simple": "On calcule les milieux des deux arêtes."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الأطراف الصحيحة."
+              }
+            ],
+            "simple": "On identifie les extrémités utiles."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الوسط"
+              }
+            ],
+            "simple": "Milieu"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point I."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو إحداثيات "
+              },
+              {
+                "fr": "J"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère le point J."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في نصّ الطول."
+              }
+            ],
+            "simple": "On vérifie les demi-longueurs."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+            }
+          ],
+          "simple": "Vérifie que les deux déplacements successifs sont égaux."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "I(1;0;0), J(2;1;0), F(2;0;2)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نمشيو من رأس لرأس على الحروف."
+              }
+            ],
+            "simple": "On atteint les autres sommets en suivant les arêtes.",
+            "math": "B(2;0;0), D(0;2;0), E(0;0;2)"
+          },
+          "carried": {
+            "from": "dp4Q1b2",
+            "node": "coords3"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الوسط متاع كلّ حرف."
+              }
+            ],
+            "simple": "On calcule les milieux des deux arêtes.",
+            "math": "I\\in [AB], J\\in [BC]"
+          },
+          "carried": {
+            "from": "dp4Q1b3",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن زوز اتجاهات من "
+            },
+            {
+              "fr": "I"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare deux vecteurs issus de I."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "IJ"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère les composantes de →IJ."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Les composantes"
+              }
+            ],
+            "simple": "Composantes"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "IF"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les composantes de →IF."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "k"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine k."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو آخر مركّبة."
+              }
+            ],
+            "simple": "On teste la dernière composante."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت في الثلاثة أسطر بنفس العامل."
+            }
+          ],
+          "simple": "Contrôle les trois lignes avec le même facteur."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "n=(2;-2;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن زوز اتجاهات من "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare deux vecteurs issus de I.",
+            "math": "I(1;0;0), J(2;1;0), F(2;0;2)"
+          },
+          "carried": {
+            "from": "dp4Q2a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+            }
+          ],
+          "simple": "On contrôle deux directions indépendantes du plan."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الزوز اتجاهات في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On choisit les deux directions du plan."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le produit scalaire"
+              }
+            ],
+            "simple": "Produit scalaire"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "n"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "IJ"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de n et IJ."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "n"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "IF"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de n et IF."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+              }
+            ],
+            "simple": "On utilise l’indépendance des deux directions."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+            }
+          ],
+          "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q2c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "n=(2;-2;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+              }
+            ],
+            "simple": "On contrôle deux directions indépendantes du plan.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q2b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو "
+            },
+            {
+              "fr": "I"
+            },
+            {
+              "ar": " باش نحدّدو الثابت."
+            }
+          ],
+          "simple": "On fixe la constante à l’aide de I."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اتجاه عمودي على "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On identifie un vecteur normal au plan."
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le plan"
+              }
+            ],
+            "simple": "Équation du plan"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": " ونثبّتو الثابت بنقطة."
+              }
+            ],
+            "simple": "On utilise une normale et un point pour fixer la constante."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في الثابت وفي العلامات."
+              }
+            ],
+            "simple": "On contrôle la constante et les signes."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+            }
+          ],
+          "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "2x-2y-z-2=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": " باش نحدّدو الثابت."
+              }
+            ],
+            "simple": "On fixe la constante à l’aide de I.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q2c",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن الاتجاهات ونجرّبو "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare les directions et on teste A."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن "
+              },
+              {
+                "fr": "AC"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "IJ"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare AC à IJ."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نقطة البداية في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On évalue le membre de gauche au point de départ."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+              }
+            ],
+            "simple": "On distingue inclusion et parallélisme strict."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+            }
+          ],
+          "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "2x-2y-z-2=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": " باش نحدّدو الثابت."
+              }
+            ],
+            "simple": "On fixe la constante à l’aide de I.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q2c",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+            }
+          ],
+          "simple": "On détermine la droite commune avec le plan de la face supérieure."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الإحداثية المشتركة."
+              }
+            ],
+            "simple": "On identifie la coordonnée constante."
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "ar": "الإحداثيات"
+              }
+            ],
+            "simple": "Coordonnées"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+              }
+            ],
+            "simple": "On lit les coordonnées dans l’ordre des axes."
+          }
+        },
+        {
+          "card": "c_line",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الأسطر الثلاثة بنفس "
+              },
+              {
+                "fr": "paramètre"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On écrit les trois équations avec le même paramètre."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نراجعو نقطة واتجاه."
+              }
+            ],
+            "simple": "On contrôle le point de passage et la direction."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض بالصفر وارجع لـ "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " الأوّل."
+            }
+          ],
+          "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q4a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "n=(2;-2;-1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+              }
+            ],
+            "simple": "On contrôle deux directions indépendantes du plan.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q2b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو من "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " في اتجاه عمودي على "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On trace la perpendiculaire au plan passant par B."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اتجاه الخطّ."
+              }
+            ],
+            "simple": "On choisit une direction de la droite."
+          }
+        },
+        {
+          "card": "c_line",
+          "title": {
+            "ar": [
+              {
+                "ar": "الأسطر"
+              }
+            ],
+            "simple": "Équations"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الأسطر الثلاثة بنفس "
+              },
+              {
+                "fr": "paramètre"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On écrit les trois équations avec le même paramètre."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو الصفر."
+              }
+            ],
+            "simple": "On teste le paramètre nul."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض بالصفر وارجع لـ "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " الأوّل."
+            }
+          ],
+          "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q4b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "2x-2y-z-2=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّيو من "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": " في اتجاه عمودي على "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On trace la perpendiculaire au plan passant par B.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q4a",
+            "node": "line"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "I"
+              },
+              {
+                "ar": " باش نحدّدو الثابت."
+              }
+            ],
+            "simple": "On fixe la constante à l’aide de I.",
+            "math": "n=(2;-2;-1)"
+          },
+          "carried": {
+            "from": "dp4Q2c",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نلقاو نقطة تقاطع العمودي مع "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule le pied de la perpendiculaire."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو الخطّ ونرتّبو."
+              }
+            ],
+            "simple": "On substitue la droite et on réduit."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "التقاطع"
+              }
+            ],
+            "simple": "Intersection"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine t."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نرجعو للثلاثة أسطر."
+              }
+            ],
+            "simple": "On reporte le paramètre dans les trois lignes."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو نتيجة التعويض."
+              }
+            ],
+            "simple": "On interprète le test d’appartenance."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تثبّت اللي خذيت معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " المطلوب."
+            }
+          ],
+          "simple": "Vérifie que tu as utilisé le bon plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q4c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "B(2;0;0), K(14/9;4/9;2/9)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نقطة تقاطع العمودي مع "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le pied de la perpendiculaire.",
+            "math": "2x-2y-z-2=0"
+          },
+          "carried": {
+            "from": "dp4Q4b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو طول التنقيلة من "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " لـ "
+            },
+            {
+              "fr": "K"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule la distance de B à son projeté."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "BK"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère les composantes de →BK."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الطول"
+              }
+            ],
+            "simple": "Longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الطول من المركّبات."
+              }
+            ],
+            "simple": "On calcule la longueur à partir des composantes."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الطول الموجب."
+              }
+            ],
+            "simple": "On retient la longueur positive."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+            }
+          ],
+          "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q5a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "K(14/9;4/9;2/9)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نقطة تقاطع العمودي مع "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le pied de la perpendiculaire.",
+            "math": "2x-2y-z-2=0"
+          },
+          "carried": {
+            "from": "dp4Q4b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو الزوز "
+            },
+            {
+              "fr": "produits scalaires"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On calcule les deux produits scalaires demandés."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "IK"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère les composantes de →IK."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le produit scalaire"
+              }
+            ],
+            "simple": "Produit scalaire"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "IK"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "JF"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de IK et JF."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "JK"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "IF"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de JK et IF."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نربطو كلّ رأس بالضلع المقابل."
+              }
+            ],
+            "simple": "On associe chaque sommet à son côté opposé."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+            }
+          ],
+          "simple": "Regroupe les termes de même signe pour vérifier la somme."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp4Q5b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "IK\\perp JF, JK\\perp IF"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو نقطة تقاطع العمودي مع "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le pied de la perpendiculaire.",
+            "math": "2x-2y-z-2=0"
+          },
+          "carried": {
+            "from": "dp4Q4b",
+            "node": "coords2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الزوز "
+              },
+              {
+                "fr": "produits scalaires"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule les deux produits scalaires demandés.",
+            "math": "K(14/9;4/9;2/9)"
+          },
+          "carried": {
+            "from": "dp4Q5a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحدّدو دور "
+            },
+            {
+              "fr": "K"
+            },
+            {
+              "ar": " في المثلّث."
+            }
+          ],
+          "simple": "On identifie le rôle de K dans le triangle IJF."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الزوز ارتفاعات."
+              }
+            ],
+            "simple": "On repère les deux hauteurs."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le produit scalaire"
+              }
+            ],
+            "simple": "Produit scalaire"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " بين "
+              },
+              {
+                "fr": "FK"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "IJ"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le produit scalaire de FK et IJ."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نسمّيو تقاطع الارتفاعات."
+              }
+            ],
+            "simple": "On nomme le point commun des hauteurs."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تأكّد اللي التقاطع في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " متاع المثلّث."
+            }
+          ],
+          "simple": "Contrôle que le point commun appartient au plan du triangle."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    }
+  }
+}

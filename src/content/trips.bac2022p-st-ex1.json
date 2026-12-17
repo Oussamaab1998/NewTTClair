@@ -1,0 +1,2286 @@
+{
+  "exerciseId": "bac2022p-st-ex1",
+  "contentVersion": "bac2022p-st-ex1-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو عمودي على القاعدة ونستعملوه للحجم، وبعد نحدّدو وين يتلاقاو زوز "
+        },
+        {
+          "fr": "cercles"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On projette le sommet pour calculer un volume puis on cherche les points communs à deux cercles."
+    },
+    "questions": [
+      {
+        "id": "bt2Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "le produit vectoriel"
+            },
+            {
+              "ar": " ونقارنو مع "
+            },
+            {
+              "fr": "N"
+            },
+            {
+              "ar": " اللي نكتبوه "
+            },
+            {
+              "fr": "n"
+            },
+            {
+              "ar": " على السبّورة."
+            }
+          ],
+          "simple": "On compare le produit vectoriel à N, noté n au tableau."
+        }
+      },
+      {
+        "id": "bt2Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " باستعمال "
+            },
+            {
+              "fr": "N"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On construit le plan de normale N passant par A."
+        }
+      },
+      {
+        "id": "bt2Q1c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في الاتجاه وفي بلاصة "
+            },
+            {
+              "fr": "H"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On vérifie la direction de HE et la position de H."
+        }
+      },
+      {
+        "id": "bt2Q1d",
+        "says": {
+          "ar": [
+            {
+              "ar": "نختارو القاعدة والارتفاع متاع "
+            },
+            {
+              "fr": "le tétraèdre"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On associe la base ABC à sa hauteur issue de E."
+        }
+      },
+      {
+        "id": "bt2Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نكمّلو الزوز "
+            },
+            {
+              "fr": "carrés"
+            },
+            {
+              "ar": " باش نقراو المركز و "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On complète deux carrés pour lire le centre et le rayon."
+        }
+      },
+      {
+        "id": "bt2Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن "
+            },
+            {
+              "fr": "la distance"
+            },
+            {
+              "ar": " بـ "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": " وبعد نحسبو "
+            },
+            {
+              "fr": "le rayon de la section"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare la distance au rayon puis on calcule le rayon de section."
+        }
+      },
+      {
+        "id": "bt2Q2c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في بُعد كلّ نقطة على "
+            },
+            {
+              "fr": "H"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On contrôle les deux distances au centre H."
+        }
+      },
+      {
+        "id": "bt2Q3a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن الاتجاهات ونلوّجو على زوز نقاط مشتركة."
+            }
+          ],
+          "simple": "On compare les normales puis on cherche deux points communs."
+        }
+      },
+      {
+        "id": "bt2Q3b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو المركز في "
+            },
+            {
+              "fr": "l’équation"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "Q"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste le centre E dans l’équation de Q."
+        }
+      },
+      {
+        "id": "bt2Q3c",
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو مرور "
+            },
+            {
+              "fr": "Q"
+            },
+            {
+              "ar": " من المركز."
+            }
+          ],
+          "simple": "On exploite le passage de Q par le centre."
+        }
+      },
+      {
+        "id": "bt2Q3d",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+            }
+          ],
+          "simple": "On limite les points possibles puis on vérifie les deux candidats."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "bt2Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB=(-1;0;1), AC=(2;2;-4), n=(1;1;1)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحسبو "
+            },
+            {
+              "fr": "le produit vectoriel"
+            },
+            {
+              "ar": " ونقارنو مع "
+            },
+            {
+              "fr": "N"
+            },
+            {
+              "ar": " اللي نكتبوه "
+            },
+            {
+              "fr": "n"
+            },
+            {
+              "ar": " على السبّورة."
+            }
+          ],
+          "simple": "On compare le produit vectoriel à N, noté n au tableau."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو المركّبة الثانية."
+              }
+            ],
+            "simple": "On choisit la deuxième composante."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le produit vectoriel"
+              }
+            ],
+            "simple": "Produit vectoriel"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+              }
+            ],
+            "simple": "On calcule les trois composantes du produit vectoriel."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقرّرو كان النقاط على نفس الخطّ."
+              }
+            ],
+            "simple": "On détermine si les trois points sont alignés."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي الزوز "
+            },
+            {
+              "fr": "vecteurs"
+            },
+            {
+              "ar": " يخرجو من نفس البلاصة."
+            }
+          ],
+          "simple": "Vérifie que les deux vecteurs partent du même point."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "A(-1;-1;-1), n=(1;1;1)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit vectoriel"
+              },
+              {
+                "ar": " ونقارنو مع "
+              },
+              {
+                "fr": "N"
+              },
+              {
+                "ar": " اللي نكتبوه "
+              },
+              {
+                "fr": "n"
+              },
+              {
+                "ar": " على السبّورة."
+              }
+            ],
+            "simple": "On compare le produit vectoriel à N, noté n au tableau.",
+            "math": "AB=(-1;0;1), AC=(2;2;-4), n=(1;1;1)"
+          },
+          "carried": {
+            "from": "bt2Q1a",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " باستعمال "
+            },
+            {
+              "fr": "N"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On construit le plan de normale N passant par A."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اتجاه عمودي على "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On identifie un vecteur normal au plan."
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le plan"
+              }
+            ],
+            "simple": "Équation du plan"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": " ونثبّتو الثابت بنقطة."
+              }
+            ],
+            "simple": "On utilise une normale et un point pour fixer la constante."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في الثابت وفي العلامات."
+              }
+            ],
+            "simple": "On contrôle la constante et les signes."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+            }
+          ],
+          "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q1c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x+y+z+3=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّيو "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " باستعمال "
+              },
+              {
+                "fr": "N"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On construit le plan de normale N passant par A.",
+            "math": "A(-1;-1;-1), n=(1;1;1)"
+          },
+          "carried": {
+            "from": "bt2Q1b",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في الاتجاه وفي بلاصة "
+            },
+            {
+              "fr": "H"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On vérifie la direction de HE et la position de H."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مركّبات "
+              },
+              {
+                "fr": "HE"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On repère les composantes de →HE."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "اتجاه عمودي"
+              }
+            ],
+            "simple": "Direction normale"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن الاتجاه بـ "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare le vecteur à une normale du plan."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نقطة البداية في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On évalue le membre de gauche au point de départ."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نسمّيو "
+              },
+              {
+                "fr": "le projeté orthogonal"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On identifie le projeté orthogonal."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض الوسط الجديد في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وثبّت في الاتجاه العمودي."
+            }
+          ],
+          "simple": "Vérifie que le centre obtenu est dans le plan et que le déplacement est normal au plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q1d": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "AB∧AC=-2n, HE=2n"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit vectoriel"
+              },
+              {
+                "ar": " ونقارنو مع "
+              },
+              {
+                "fr": "N"
+              },
+              {
+                "ar": " اللي نكتبوه "
+              },
+              {
+                "fr": "n"
+              },
+              {
+                "ar": " على السبّورة."
+              }
+            ],
+            "simple": "On compare le produit vectoriel à N, noté n au tableau.",
+            "math": "AB=(-1;0;1), AC=(2;2;-4), n=(1;1;1)"
+          },
+          "carried": {
+            "from": "bt2Q1a",
+            "node": "coords"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في الاتجاه وفي بلاصة "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On vérifie la direction de HE et la position de H.",
+            "math": "x+y+z+3=0"
+          },
+          "carried": {
+            "from": "bt2Q1c",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نختارو القاعدة والارتفاع متاع "
+            },
+            {
+              "fr": "le tétraèdre"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On associe la base ABC à sa hauteur issue de E."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الارتفاع على القاعدة."
+              }
+            ],
+            "simple": "On choisit la hauteur relative à la base."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "L’aire"
+              }
+            ],
+            "simple": "Aire"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "ناخذو نصّ "
+              },
+              {
+                "fr": "la norme du produit vectoriel"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On prend la moitié de la norme du produit vectoriel."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "fr": "Le volume"
+              }
+            ],
+            "simple": "Volume"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نضربو "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " في الارتفاع ونقسمو على ثلاثة."
+              }
+            ],
+            "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الحجم بوحدات مكعّبة."
+              }
+            ],
+            "simple": "On choisit le volume en unités cubes."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "اكتب النتيجة بوحدات مكعّبة."
+            }
+          ],
+          "simple": "Exprime le résultat en unités de volume."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x^2+y^2+z^2-2*x-4*z-9=0"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نكمّلو الزوز "
+            },
+            {
+              "fr": "carrés"
+            },
+            {
+              "ar": " باش نقراو المركز و "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On complète deux carrés pour lire le centre et le rayon."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكملو "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " ونعدّلو الثابت."
+              }
+            ],
+            "simple": "On complète le carré en compensant la constante."
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "fr": "Les carrés"
+              }
+            ],
+            "simple": "Carrés"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكمّلو "
+              },
+              {
+                "fr": "les carrés"
+              },
+              {
+                "ar": " ونقراو الوسط و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On complète les carrés pour lire le centre et le rayon."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو المركز و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On lit le centre et le rayon."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "انشر "
+            },
+            {
+              "fr": "les carrés"
+            },
+            {
+              "ar": " وارجع لـ "
+            },
+            {
+              "fr": "l’équation"
+            },
+            {
+              "ar": " الأولى."
+            }
+          ],
+          "simple": "Développe les carrés pour retrouver l’équation de départ."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "EH=2\\sqrt{3}, R=\\sqrt{14}"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في الاتجاه وفي بلاصة "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On vérifie la direction de HE et la position de H.",
+            "math": "x+y+z+3=0"
+          },
+          "carried": {
+            "from": "bt2Q1c",
+            "node": "coords2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نكمّلو الزوز "
+              },
+              {
+                "fr": "carrés"
+              },
+              {
+                "ar": " باش نقراو المركز و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On complète deux carrés pour lire le centre et le rayon.",
+            "math": "x^2+y^2+z^2-2*x-4*z-9=0"
+          },
+          "carried": {
+            "from": "bt2Q2a",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن "
+            },
+            {
+              "fr": "la distance"
+            },
+            {
+              "ar": " بـ "
+            },
+            {
+              "fr": "le rayon"
+            },
+            {
+              "ar": " وبعد نحسبو "
+            },
+            {
+              "fr": "le rayon de la section"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On compare la distance au rayon puis on calcule le rayon de section."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو علاقة "
+              },
+              {
+                "fr": "Pythagore"
+              },
+              {
+                "ar": " في المثلّث القايم."
+              }
+            ],
+            "simple": "On applique Pythagore dans la section."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الشعاع"
+              }
+            ],
+            "simple": "Rayon"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le rayon du cercle"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "Pythagore"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le rayon du cercle avec Pythagore."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو المركز و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": " متاع الدائرة."
+              }
+            ],
+            "simple": "On identifie le cercle de section."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود التثبّت لكلّ نقطة وحدها."
+            }
+          ],
+          "simple": "Reprends les deux contrôles pour chaque point."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q2c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "A\\in P, B\\in P, r^{2}=2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن "
+              },
+              {
+                "fr": "la distance"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": " وبعد نحسبو "
+              },
+              {
+                "fr": "le rayon de la section"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare la distance au rayon puis on calcule le rayon de section.",
+            "math": "EH=2\\sqrt{3}, R=\\sqrt{14}"
+          },
+          "carried": {
+            "from": "bt2Q2b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبّتو في بُعد كلّ نقطة على "
+            },
+            {
+              "fr": "H"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On contrôle les deux distances au centre H."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "شنوّة الزوز أطوال اللي نقارنوهم بـ "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": "؟"
+              }
+            ],
+            "simple": "Quelles longueurs comparer au rayon du cercle ?"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "مربّع الطول"
+              }
+            ],
+            "simple": "Carré de la longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "On additionne les carrés des trois composantes."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت الثاني"
+              }
+            ],
+            "simple": "Second calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "On additionne les carrés des trois composantes."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نستنتجو شكون ينتمي للدائرة."
+              }
+            ],
+            "simple": "On conclut sur les appartenances."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود التثبّت لكلّ نقطة وحدها."
+            }
+          ],
+          "simple": "Reprends les deux contrôles pour chaque point."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q3a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x-5y+z-3=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّيو "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " باستعمال "
+              },
+              {
+                "fr": "N"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On construit le plan de normale N passant par A.",
+            "math": "A(-1;-1;-1), n=(1;1;1)"
+          },
+          "carried": {
+            "from": "bt2Q1b",
+            "node": "equation"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نقارن الاتجاهات ونلوّجو على زوز نقاط مشتركة."
+            }
+          ],
+          "simple": "On compare les normales puis on cherche deux points communs."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن المركّبات."
+              }
+            ],
+            "simple": "On compare les composantes des normales."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بـ "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On substitue les coordonnées de A."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت الثاني"
+              }
+            ],
+            "simple": "Second calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بـ "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On substitue les coordonnées de B."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو التقاطع."
+              }
+            ],
+            "simple": "On identifie l’intersection."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "كلّ نقطة مختارة يلزم تحقّق الزوز "
+            },
+            {
+              "fr": "équations"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Contrôle chaque point dans les deux équations."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q3b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x-5y+z-3=0"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو المركز في "
+            },
+            {
+              "fr": "l’équation"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "Q"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste le centre E dans l’équation de Q."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو الحدّ اللي فيه "
+              },
+              {
+                "fr": "y"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le terme en y."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو بـ "
+              },
+              {
+                "fr": "E"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On substitue les coordonnées de E."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو النتيجة."
+              }
+            ],
+            "simple": "On interprète le résultat."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تثبّت اللي خذيت معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " المطلوب."
+            }
+          ],
+          "simple": "Vérifie que tu as utilisé le bon plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q3c": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "E\\in Q, R=\\sqrt{14}"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نكمّلو الزوز "
+              },
+              {
+                "fr": "carrés"
+              },
+              {
+                "ar": " باش نقراو المركز و "
+              },
+              {
+                "fr": "le rayon"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On complète deux carrés pour lire le centre et le rayon.",
+            "math": "x^2+y^2+z^2-2*x-4*z-9=0"
+          },
+          "carried": {
+            "from": "bt2Q2a",
+            "node": "equation"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو المركز في "
+              },
+              {
+                "fr": "l’équation"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "Q"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On teste le centre E dans l’équation de Q.",
+            "math": "x-5y+z-3=0"
+          },
+          "carried": {
+            "from": "bt2Q3b",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نستعملو مرور "
+            },
+            {
+              "fr": "Q"
+            },
+            {
+              "ar": " من المركز."
+            }
+          ],
+          "simple": "On exploite le passage de Q par le centre."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو بُعد المركز على "
+              },
+              {
+                "fr": "Q"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On donne la distance du centre à Q."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "الشعاع"
+              }
+            ],
+            "simple": "Rayon"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le rayon du cercle"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "Pythagore"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule le rayon du cercle avec Pythagore."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحدّدو الدائرة الكبيرة."
+              }
+            ],
+            "simple": "On caractérise le grand cercle."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عاود التثبّت لكلّ نقطة وحدها."
+            }
+          ],
+          "simple": "Reprends les deux contrôles pour chaque point."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "bt2Q3d": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "P∩Q=(AB)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في بُعد كلّ نقطة على "
+              },
+              {
+                "fr": "H"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On contrôle les deux distances au centre H.",
+            "math": "A\\in P, B\\in P, r^{2}=2"
+          },
+          "carried": {
+            "from": "bt2Q2c",
+            "node": "coords2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نقارن الاتجاهات ونلوّجو على زوز نقاط مشتركة."
+              }
+            ],
+            "simple": "On compare les normales puis on cherche deux points communs.",
+            "math": "x-5y+z-3=0"
+          },
+          "carried": {
+            "from": "bt2Q3a",
+            "node": "coords2"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نستعملو مرور "
+              },
+              {
+                "fr": "Q"
+              },
+              {
+                "ar": " من المركز."
+              }
+            ],
+            "simple": "On exploite le passage de Q par le centre.",
+            "math": "E\\in Q, R=\\sqrt{14}"
+          },
+          "carried": {
+            "from": "bt2Q3c",
+            "node": "coords"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+            }
+          ],
+          "simple": "On limite les points possibles puis on vérifie les deux candidats."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+              }
+            ],
+            "simple": "Où doit se trouver tout point commun ?"
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "مربّع الطول"
+              }
+            ],
+            "simple": "Carré de la longueur"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "On additionne les carrés des trois composantes."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "التثبّت الثاني"
+              }
+            ],
+            "simple": "Second calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "On additionne les carrés des trois composantes."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "قدّاش تنجم تعطينا "
+              },
+              {
+                "fr": "une droite"
+              },
+              {
+                "ar": " مع "
+              },
+              {
+                "fr": "une sphère"
+              },
+              {
+                "ar": " على الأكثر؟"
+              }
+            ],
+            "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+            },
+            {
+              "fr": "plans"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Vérifie la distance et l’appartenance aux deux plans."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    }
+  }
+}

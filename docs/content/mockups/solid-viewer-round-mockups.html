@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolidViewer: round solids and sections (pack I2)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1200px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 110px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 2px; font-size: 15px; line-height: 1.5; }
+  .strip { margin: 6px 16px 4px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; padding: 6px 0 4px; }
+  .strip svg { display: block; margin: 0 auto; }
+  .strip .tag { display: block; text-align: right; padding: 0 10px; font-size: 11px; color: #777; }
+  .views { display: flex; gap: 6px; justify-content: center; padding: 2px 8px 6px; }
+  .vbtn { font-size: 12px; padding: 5px 9px; border-radius: 8px; border: 1px solid #2f5ea8; color: #2f5ea8; background: #fff; }
+  .vbtn.on { background: #2f5ea8; color: #fff; }
+  .legend { margin: 0 16px 8px; font-size: 12px; color: #555; line-height: 1.6; }
+  .line { margin: 4px 16px 10px; padding: 8px 10px; border: 1px solid #cfd8e6; border-radius: 10px; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; background: #fff; }
+  .ok { border-color: #3c8a4a; }
+  .note { font-size: 12.5px; color: #444; max-width: 375px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<h1>SolidViewer: cones, cylinders, spheres and their sections (pack I2)</h1>
+<p class="lead">
+Pack I's viewer draws only solids with straight edges (cube, pavé, tetrahedron, pyramid) and shaded polygons. The 1ère chapter «Sections planes» also has a cone, a cylinder and a sphere (exercise 1s-sect-2, the ice-cream cone).
+The section of a pavé or a pyramid needs <b>no change</b>: it is a shaded polygon, which the viewer already draws (third column).
+Only the round solids are new. Two ways to show them; the numbers are the exercise's (SO = 12, r = 3.5, section at 6 from S).
+</p>
+
+<div class="row">
+
+<!-- Version A -->
+<div class="opt">
+<h2>A. The round solid drawn as in the textbook (recommended)</h2>
+<p class="why">The cone, the cylinder or the sphere drawn in the viewer like the cube: outlines, the back half of each circle dashed, the axis dashed, the paper's letters. It turns by the same 15° steps (a round solid looks the same from every side, so only the tilt changes). After a right answer about a section, the section is shaded (an ellipse in perspective). A button «Patron» shows the cone's development (the sector) when the question asks for it.</p>
+<div class="phone">
+  <div class="top"><span>1s-sect-2 · 2 a)</span><span>Sections planes</span></div>
+  <div class="q">Quelle est la nature de la section du cône par le plan 𝒫 ? Calculer son rayon O'A'.</div>
+  <div class="strip">
+    <svg width="320" height="260" viewBox="0 0 320 260">
+      <!-- top circle (front solid, back dashed) -->
+      <path d="M 90 50 A 70 18 0 0 0 230 50" fill="none" stroke="#1d2433" stroke-width="1.6"/>
+      <path d="M 90 50 A 70 18 0 0 1 230 50" fill="none" stroke="#1d2433" stroke-width="1.6"/>
+      <!-- generatrices -->
+      <line x1="90" y1="50" x2="160" y2="240" stroke="#1d2433" stroke-width="1.6"/>
+      <line x1="230" y1="50" x2="160" y2="240" stroke="#1d2433" stroke-width="1.6"/>
+      <!-- section at half height, shaded -->
+      <ellipse cx="160" cy="145" rx="35" ry="9" fill="#3c8a4a" fill-opacity="0.25" stroke="#3c8a4a" stroke-width="1.6"/>
+      <path d="M 125 145 A 35 9 0 0 1 195 145" fill="none" stroke="#3c8a4a" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <!-- axis -->
+      <line x1="160" y1="50" x2="160" y2="240" stroke="#1d2433" stroke-width="1" stroke-dasharray="4 3"/>
+      <line x1="160" y1="50" x2="230" y2="50" stroke="#1d2433" stroke-width="1"/>
+      <line x1="160" y1="145" x2="195" y2="145" stroke="#3c8a4a" stroke-width="1.2"/>
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="15" fill="#1d2433">
+        <text x="150" y="44">O</text><text x="234" y="47">A</text>
+        <text x="146" y="140">O'</text><text x="199" y="142">A'</text>
+        <text x="152" y="256">S</text>
+        <text x="248" y="150" fill="#3c8a4a">𝒫</text>
+      </g>
+    </svg>
+    <div class="views"><span class="vbtn on">Comme sur la feuille</span><span class="vbtn">Patron</span></div>
+    <span class="tag">← → tourner · ↑ ↓ incliner</span>
+  </div>
+  <div class="legend">Shaded after his right pick «un disque» : the section, with its name. The back half of each circle is dashed (never colour alone).</div>
+  <div class="line ok">O'A' = OA × SO'/SO = 3.5 × 6/12 = 1.75</div>
+</div>
+<div class="phone">
+  <div class="top"><span>1s-sect-2 · 1 c)</span><span>«Patron»</span></div>
+  <div class="strip">
+    <svg width="320" height="210" viewBox="0 0 320 210">
+      <!-- development: sector radius SA = 12.5 (scale 12 px), angle 100.8° -->
+      <path d="M 160 190 L 160 40 A 150 150 0 0 1 307.3 161.6 Z" fill="#2f5ea8" fill-opacity="0.12" stroke="#2f5ea8" stroke-width="1.6"/>
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="15" fill="#1d2433">
+        <text x="146" y="204">S</text><text x="150" y="34">A</text><text x="290" y="180">A</text>
+        <text x="176" y="160">α</text>
+      </g>
+      <path d="M 160 165 A 25 25 0 0 1 184.5 170" fill="none" stroke="#1d2433" stroke-width="1"/>
+    </svg>
+    <span class="tag">the sector: radius SA, arc = the circle's perimeter</span>
+  </div>
+  <div class="line ok">α = 360 × 3.5/12.5 = 100.8</div>
+</div>
+</div>
+
+<!-- Version B -->
+<div class="opt">
+<h2>B. No round solid in the viewer: the axial cut only</h2>
+<p class="why">The round solid is described in words and a small fixed picture; every computation happens in the flat cut through the axis (the triangle SOA for the cone, a rectangle for the cylinder, a disc for the sphere), drawn by the plane figure (GeometryCanvas), which exists. Cheaper (no viewer code), and it is the figure students draw to compute. But the student never sees the section as a disc in the solid, and the cone's development is not drawn.</p>
+<div class="phone">
+  <div class="top"><span>1s-sect-2 · 2 a)</span><span>Sections planes</span></div>
+  <div class="q">Quelle est la nature de la section du cône par le plan 𝒫 ? Calculer son rayon O'A'.</div>
+  <div class="strip">
+    <svg width="320" height="230" viewBox="0 0 320 230">
+      <polygon points="160,210 160,30 230,30" fill="none" stroke="#1d2433" stroke-width="1.6"/>
+      <line x1="160" y1="120" x2="195" y2="120" stroke="#3c8a4a" stroke-width="2"/>
+      <path d="M 160 42 L 172 42 L 172 30" fill="none" stroke="#1d2433" stroke-width="1"/>
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="15" fill="#1d2433">
+        <text x="146" y="30">O</text><text x="234" y="30">A</text>
+        <text x="140" y="124">O'</text><text x="199" y="124">A'</text>
+        <text x="152" y="226">S</text>
+      </g>
+    </svg>
+    <span class="tag">la coupe par l'axe : le triangle SOA</span>
+  </div>
+  <div class="legend">The section «un disque de centre O'» is only a word card; nothing is shaded on a solid.</div>
+  <div class="line ok">O'A' = OA × SO'/SO = 3.5 × 6/12 = 1.75</div>
+</div>
+</div>
+
+<!-- No change -->
+<div class="opt">
+<h2>Already there (no change): a section of a pavé</h2>
+<p class="why">For a pavé, a cube, a prism or a pyramid the section is a polygon of points the engine builds (on the edges). Pack I's viewer already shades a polygon with its name. Shown here only so you see what 1s-sect-1 and the 2ème sections look like; it is not a question.</p>
+<div class="phone">
+  <div class="top"><span>1s-sect-1 · 2 a)</span><span>Sections planes</span></div>
+  <div class="q">Quelle est la nature de la section IJKL ? Donner ses dimensions et son aire.</div>
+  <div class="strip">
+    <svg width="320" height="230" viewBox="0 0 320 230">
+      <!-- pavé 12 x 9 x 8, cavalière -->
+      <g stroke="#1d2433" stroke-width="1.6" fill="none">
+        <polyline points="40,200 220,200 220,80 40,80 40,200"/>
+        <polyline points="220,200 290,150 290,30 220,80"/>
+        <polyline points="40,80 110,30 290,30"/>
+      </g>
+      <g stroke="#1d2433" stroke-width="1" fill="none" stroke-dasharray="4 3">
+        <polyline points="40,200 110,150 290,150"/>
+        <line x1="110" y1="150" x2="110" y2="30"/>
+      </g>
+      <polygon points="100,200 170,150 170,30 100,80" fill="#3c8a4a" fill-opacity="0.25" stroke="#3c8a4a" stroke-width="1.6"/>
+      <g font-family="Times New Roman, serif" font-style="italic" font-size="14" fill="#1d2433">
+        <text x="26" y="214">A</text><text x="222" y="214">B</text><text x="294" y="160">C</text><text x="98" y="164">D</text>
+        <text x="26" y="80">E</text><text x="222" y="94">F</text><text x="294" y="28">G</text><text x="100" y="24">H</text>
+        <text x="94" y="214">I</text><text x="174" y="162">J</text><text x="174" y="28">K</text><text x="88" y="78">L</text>
+      </g>
+    </svg>
+    <span class="tag">← → tourner · ↑ ↓ incliner</span>
+  </div>
+  <div class="line ok">aire(IJKL) = 9 × 8 = 72</div>
+</div>
+<p class="note">Version A costs about 250 lines in the viewer (ellipses from the same 72 precomputed views, the sector drawn flat), no new library. Version B costs nothing in the viewer and about the same in content (each round-solid question needs its axial-cut figure). In both, every number is checked by the engine on the solid model.</p>
+</div>
+
+</div>
+</body>
+</html>

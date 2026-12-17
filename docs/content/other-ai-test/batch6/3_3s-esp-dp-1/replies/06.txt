@@ -1,0 +1,3784 @@
+B6-3
+
+Question 4 of 6 — dp1Q2b — 2 left.
+
+=== FILE: part.dp1Q2b.json ===
+```json
+{
+  "id": "dp1Q2b",
+  "goal": {
+    "fr": "Montrer que la droite (AB) coupe le plan P au seul point A.",
+    "math": "x=\\val{n2}+t, y=-\\val{n1}+\\val{n2}t, z=-\\val{n2}t"
+  },
+  "expected": "dp1rQ2b",
+  "uses": [
+    "dp1rQ1a",
+    "dp1rQ2a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp1Q2b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نثبتو وحدانيّة نقطة التقاطع."
+              }
+            ],
+            "simple": "On établit l’unicité de l’intersection.",
+            "math": "x=\\val{n2}+t, y=-\\val{n1}+\\val{n2}t, z=-\\val{n2}t"
+          }
+        },
+        {
+          "id": "mdp1Q2b",
+          "blockId": "dp1Q2b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو الخطّ في "
+                  },
+                  {
+                    "fr": "P"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On substitue la droite dans P."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلمّو معاملات "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On traduit l’unique solution."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو وحدانيّة نقطة التقاطع."
+                  }
+                ],
+                "simple": "On établit l’unicité de l’intersection."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو الخطّ في "
+                  },
+                  {
+                    "fr": "P"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On substitue la droite dans P."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On traduit l’unique solution."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو الخطّ في "
+                      },
+                      {
+                        "fr": "P"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On substitue la droite dans P."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلمّو معاملات "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On regroupe les coefficients de t."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الخطّ في "
+                    },
+                    {
+                      "fr": "P"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On substitue la droite dans P.",
+                  "math": "x+y+z-\\val{n1}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض الأسطر الثلاثة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                      }
+                    ],
+                    "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الخطّ في "
+                    },
+                    {
+                      "fr": "P"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On substitue la droite dans P."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العايلة"
+                    }
+                  ],
+                  "simple": "Famille de plans"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلمّو معاملات "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On regroupe les coefficients de t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلمّو معاملات "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t.",
+                  "math": "t+\\val{n2}t-\\val{n2}t"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                      }
+                    ],
+                    "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلمّو معاملات "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "t"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine t."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On traduit l’unique solution."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t.",
+                  "math": "\\val{n2}-\\val{n1}-\\val{n1}+t=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض الأسطر الثلاثة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                      }
+                    ],
+                    "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On traduit l’unique solution."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On traduit l’unique solution.",
+                  "math": "t=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي يبقى معامل ما يوفاش قدّام "
+                      },
+                      {
+                        "fr": "le paramètre"
+                      },
+                      {
+                        "ar": "، فمّا حلّ واحد."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض الأسطر الثلاثة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                      }
+                    ],
+                    "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On traduit l’unique solution."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو وحدانيّة نقطة التقاطع."
+                  }
+                ],
+                "simple": "On établit l’unicité de l’intersection."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو الخطّ في "
+                  },
+                  {
+                    "fr": "P"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On substitue la droite dans P."
+              }
+            },
+            "sentence": "Montrer que la droite (AB) coupe le plan P au seul point A.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبتو وحدانيّة نقطة التقاطع."
+                  }
+                ],
+                "simple": "On établit l’unicité de l’intersection."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نثبتو وحدانيّة نقطة التقاطع."
+                  }
+                ],
+                "simple": "On établit l’unicité de l’intersection."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    2,
+                    -1,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    3,
+                    1,
+                    -2
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    5,
+                    5,
+                    -6
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    0,
+                    -5,
+                    3
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  2,
+                  -2
+                ],
+                "v": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "1+2-2",
+                  "goal": "1",
+                  "nameless": true,
+                  "label": "a"
+                },
+                {
+                  "ref": "t",
+                  "goal": "0",
+                  "known": {
+                    "t": "0"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "text": "A ∈ (AUV)",
+                  "truth": "true"
+                },
+                {
+                  "text": "(AB) // (AUV)",
+                  "truth": "false"
+                },
+                {
+                  "text": "B ∈ (AUV)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الخطّ في "
+                    },
+                    {
+                      "fr": "P"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On substitue la droite dans P."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نلمّو معاملات "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو الخطّ في "
+                  },
+                  {
+                    "fr": "P"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On substitue la droite dans P.",
+                "math": "x+y+z-\\val{n1}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض الأسطر الثلاثة في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                    }
+                  ],
+                  "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)-\\val{n2}t-\\val{n1}"
+                  },
+                  "truth": "true",
+                  "copy": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)-\\val{n2}t-\\val{n1}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)+\\val{n2}t-\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)+\\val{n2}t-\\val{n1}",
+                  "misconceptionId": "dp1_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)-\\val{n2}t"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2}+t)+(-\\val{n1}+\\val{n2}t)-\\val{n2}t",
+                  "misconceptionId": "dp1_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On traduit l’unique solution."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On traduit l’unique solution.",
+                "math": "t=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي يبقى معامل ما يوفاش قدّام "
+                    },
+                    {
+                      "fr": "le paramètre"
+                    },
+                    {
+                      "ar": "، فمّا حلّ واحد."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض الأسطر الثلاثة في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+                    }
+                  ],
+                  "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(AB)∩P={A}"
+                  },
+                  "truth": "true",
+                  "copy": "Le point correspondant est A. Ainsi (AB) coupe P au seul point A."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(AB)∩P={B}"
+                  },
+                  "truth": "false",
+                  "copy": "(AB)∩P={B}",
+                  "misconceptionId": "dp1_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(AB)⊂P"
+                  },
+                  "truth": "false",
+                  "copy": "(AB)⊂P",
+                  "misconceptionId": "dp1_contains",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On regroupe les coefficients de t.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On détermine t.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n2};\\val{n1}) appartienne au plan x + y − z = \\val{n23}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "22",
+                      "known": {
+                        "t": "22"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n3};\\val{n1}) appartienne au plan x + y − z = -\\val{n33}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "-35",
+                      "known": {
+                        "t": "-35"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو الخطّ في "
+                    },
+                    {
+                      "fr": "P"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On substitue la droite dans P."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلمّو معاملات "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe les coefficients de t."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "t"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine t."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On traduit l’unique solution."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نثبتو وحدانيّة نقطة التقاطع."
+                }
+              ],
+              "simple": "On établit l’unicité de l’intersection."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو الخطّ في "
+                  },
+                  {
+                    "fr": "P"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On substitue la droite dans P."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلمّو معاملات "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe les coefficients de t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "t"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine t."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On traduit l’unique solution."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " في معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "En remplaçant dans P on trouve (\\val{n2} + t) + (−\\val{n1} + \\val{n2}t) − \\val{n2}t − \\val{n1} = t. Il faut et il suffit que t = \\val{n0}.",
+      "Le point correspondant est A. Ainsi (AB) coupe P au seul point A."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              2,
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              3,
+              1,
+              -2
+            ]
+          },
+          {
+            "id": "U",
+            "at": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "V",
+            "at": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "U"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "U",
+              "V"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "V",
+              "A"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp1Q2b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "x=2+t, y=-1+2t, z=-2t"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نعدّيو من "
+          },
+          {
+            "fr": "A"
+          },
+          {
+            "ar": " في اتجاه "
+          },
+          {
+            "fr": "AB"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On part de A dans la direction de AB.",
+        "math": "A(2;-1;0), B(3;1;-2)"
+      },
+      "carried": {
+        "from": "dp1Q1a",
+        "node": "line"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو "
+          },
+          {
+            "fr": "A"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "B"
+          },
+          {
+            "ar": " في "
+          },
+          {
+            "fr": "P"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On teste A et B dans P.",
+        "math": "x+y+z-1=0"
+      },
+      "carried": {
+        "from": "dp1Q2a",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نثبتو وحدانيّة نقطة التقاطع."
+        }
+      ],
+      "simple": "On établit l’unicité de l’intersection."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعوّضو الخطّ في "
+          },
+          {
+            "fr": "P"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On substitue la droite dans P."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "العايلة"
+          }
+        ],
+        "simple": "Famille de plans"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلمّو معاملات "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On regroupe les coefficients de t."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "t"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine t."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفسّرو الحلّ الوحيد."
+          }
+        ],
+        "simple": "On traduit l’unique solution."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " في معادلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+        }
+      ],
+      "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp1Q2b.json ===
+```json
+{
+  "mdp1Q2b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي يبقى معامل ما يوفاش قدّام "
+            },
+            {
+              "fr": "le paramètre"
+            },
+            {
+              "ar": "، فمّا حلّ واحد."
+            }
+          ],
+          "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "une droite"
+            },
+            {
+              "ar": " بمستوى يفرض آخر "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Coupons une droite par un plan qui fixe la dernière coordonnée."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=8-k, z=2k"
+        },
+        {
+          "math": "2k=10"
+        },
+        {
+          "math": "k=5"
+        },
+        {
+          "math": "J(12;3;10)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي يبقى معامل ما يوفاش قدّام "
+          },
+          {
+            "fr": "le paramètre"
+          },
+          {
+            "ar": "، فمّا حلّ واحد."
+          }
+        ],
+        "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض الأسطر الثلاثة في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+            }
+          ],
+          "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+        },
+        {
+          "math": "x+y+z-1"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+5=12"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي يبقى معامل ما يوفاش قدّام "
+              },
+              {
+                "fr": "le paramètre"
+              },
+              {
+                "ar": "، فمّا حلّ واحد."
+              }
+            ],
+            "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ak+b=0, a\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتب العدد وحدو؟"
+            }
+          ],
+          "simple": "Le paramètre seul est-il la réponse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم ترجع للأسطر الثلاثة وتكتب "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Reporte le paramètre dans les trois équations et écris le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp1_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "dp1_const"
+      }
+    ]
+  },
+  "mdp1Q2b.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+            }
+          ],
+          "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "F=x-6, G=y-7"
+        },
+        {
+          "math": "U(6;7;4)"
+        },
+        {
+          "math": "F(U)+kG(U)=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+          }
+        ],
+        "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "راقب الثابت ومعامل الحرف."
+          }
+        ],
+        "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+            }
+          ],
+          "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+        },
+        {
+          "math": "t+2t-2t"
+        }
+      ],
+      "fill": {
+        "template": "1+2-2={}",
+        "chips": [
+          "1"
+        ],
+        "answer": [
+          "1"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "F=x-6, G=y-7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+              }
+            ],
+            "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F+kG=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "راقب الثابت ومعامل الحرف."
+              }
+            ],
+            "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نجرّب قيمة وحدة؟"
+            }
+          ],
+          "simple": "Peut-on essayer une seule valeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تجربة وحدة ما تثبتش النتيجة لكلّ العايلة."
+                }
+              ],
+              "simple": "Un essai ne suffit pas pour toute la famille."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "راقب الثابت ومعامل الحرف."
+                }
+              ],
+              "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp1Q2b.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي يبقى معامل ما يوفاش قدّام "
+            },
+            {
+              "fr": "le paramètre"
+            },
+            {
+              "ar": "، فمّا حلّ واحد."
+            }
+          ],
+          "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "une droite"
+            },
+            {
+              "ar": " بمستوى يفرض آخر "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Coupons une droite par un plan qui fixe la dernière coordonnée."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=8-k, z=2k"
+        },
+        {
+          "math": "2k=10"
+        },
+        {
+          "math": "k=5"
+        },
+        {
+          "math": "J(12;3;10)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي يبقى معامل ما يوفاش قدّام "
+          },
+          {
+            "fr": "le paramètre"
+          },
+          {
+            "ar": "، فمّا حلّ واحد."
+          }
+        ],
+        "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض الأسطر الثلاثة في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+            }
+          ],
+          "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+        },
+        {
+          "math": "2-1-1+t=0"
+        }
+      ],
+      "fill": {
+        "template": "t={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+5=12"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي يبقى معامل ما يوفاش قدّام "
+              },
+              {
+                "fr": "le paramètre"
+              },
+              {
+                "ar": "، فمّا حلّ واحد."
+              }
+            ],
+            "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ak+b=0, a\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتب العدد وحدو؟"
+            }
+          ],
+          "simple": "Le paramètre seul est-il la réponse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم ترجع للأسطر الثلاثة وتكتب "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Reporte le paramètre dans les trois équations et écris le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+                }
+              ],
+              "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp1Q2b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي يبقى معامل ما يوفاش قدّام "
+            },
+            {
+              "fr": "le paramètre"
+            },
+            {
+              "ar": "، فمّا حلّ واحد."
+            }
+          ],
+          "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نقصّو "
+            },
+            {
+              "fr": "une droite"
+            },
+            {
+              "ar": " بمستوى يفرض آخر "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Coupons une droite par un plan qui fixe la dernière coordonnée."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=7+k, y=8-k, z=2k"
+        },
+        {
+          "math": "2k=10"
+        },
+        {
+          "math": "k=5"
+        },
+        {
+          "math": "J(12;3;10)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي يبقى معامل ما يوفاش قدّام "
+          },
+          {
+            "fr": "le paramètre"
+          },
+          {
+            "ar": "، فمّا حلّ واحد."
+          }
+        ],
+        "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض الأسطر الثلاثة في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وبعد رجّع العدد اللي تلقاه فيهم."
+            }
+          ],
+          "simple": "Substitue les trois expressions dans l’équation du plan puis reporte le paramètre obtenu dans la droite."
+        },
+        {
+          "math": "t=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7+5=12"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي يبقى معامل ما يوفاش قدّام "
+              },
+              {
+                "fr": "le paramètre"
+              },
+              {
+                "ar": "، فمّا حلّ واحد."
+              }
+            ],
+            "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ak+b=0, a\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي يبقى معامل ما يوفاش قدّام "
+                  },
+                  {
+                    "fr": "le paramètre"
+                  },
+                  {
+                    "ar": "، فمّا حلّ واحد."
+                  }
+                ],
+                "simple": "Un coefficient non nul devant le paramètre donne une solution unique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتب العدد وحدو؟"
+            }
+          ],
+          "simple": "Le paramètre seul est-il la réponse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم ترجع للأسطر الثلاثة وتكتب "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Reporte le paramètre dans les trois équations et écris le point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp1_point"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاحتواء؟"
+            }
+          ],
+          "simple": "Comment vérifier que toute la droite est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+            }
+          ]
+        },
+        "misconception": "dp1_contains"
+      }
+    ]
+  }
+}
+```

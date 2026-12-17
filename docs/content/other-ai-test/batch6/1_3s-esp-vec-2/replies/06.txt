@@ -1,0 +1,4080 @@
+B6-1
+
+Question 4 of 9 — ev2Q2a — 5 left.
+
+=== FILE: part.ev2Q2a.json ===
+```json
+{
+  "id": "ev2Q2a",
+  "goal": {
+    "fr": "Montrer que (vec(AB), vec(AC), w) est une base de W.",
+    "math": "AB=(\\val{n1};\\val{n1};-\\val{n2}), AC=(-\\val{n1};\\val{n3};-\\val{n1})"
+  },
+  "expected": "ev2rQ2a",
+  "uses": [
+    "ev2rQ1b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "ev2Q2a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-vec-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+              }
+            ],
+            "simple": "On étudie l’indépendance des trois vecteurs.",
+            "math": "AB=(\\val{n1};\\val{n1};-\\val{n2}), AC=(-\\val{n1};\\val{n3};-\\val{n1})"
+          }
+        },
+        {
+          "id": "mev2Q2a",
+          "blockId": "ev2Q2a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-vec-2-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                  }
+                ],
+                "simple": "On traduit la première composante de la combinaison nulle."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine a."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "c"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine c."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On interprète l’unique solution."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+                  }
+                ],
+                "simple": "On étudie l’indépendance des trois vecteurs."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                  }
+                ],
+                "simple": "On traduit la première composante de la combinaison nulle."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On interprète l’unique solution."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                      }
+                    ],
+                    "simple": "On traduit la première composante de la combinaison nulle."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                      }
+                    ],
+                    "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "a"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine a."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                    }
+                  ],
+                  "simple": "On traduit la première composante de la combinaison nulle.",
+                  "math": "a AB+b AC+c w=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                      }
+                    ],
+                    "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+                      }
+                    ],
+                    "simple": "Écris la combinaison nulle puis annule chaque composante."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                    }
+                  ],
+                  "simple": "On traduit la première composante de la combinaison nulle."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحذف"
+                    }
+                  ],
+                  "simple": "Élimination"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "a"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine a."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine b."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a.",
+                  "math": "(a-b+c)-(-\\val{n2}a-b+c)=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine b."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "c"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine c."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b.",
+                  "math": "a+\\val{n3}b=\\val{n0}, a=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_coords3",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثالث"
+                    }
+                  ],
+                  "simple": "Troisième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "c"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine c."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On interprète l’unique solution."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "c"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine c.",
+                  "math": "a-b+c=\\val{n0}, a=b=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords3",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "c"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine c."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On interprète l’unique solution."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                      }
+                    ],
+                    "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On interprète l’unique solution.",
+                  "math": "a=b=c=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                      }
+                    ],
+                    "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+                      }
+                    ],
+                    "simple": "Écris la combinaison nulle puis annule chaque composante."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On interprète l’unique solution."
+                },
+                "needs": [
+                  "c_coords3"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+                  }
+                ],
+                "simple": "On étudie l’indépendance des trois vecteurs."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                  }
+                ],
+                "simple": "On traduit la première composante de la combinaison nulle."
+              }
+            },
+            "sentence": "Montrer que (vec(AB), vec(AC), w) est une base de W.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+                  }
+                ],
+                "simple": "On étudie l’indépendance des trois vecteurs."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+                  }
+                ],
+                "simple": "On étudie l’indépendance des trois vecteurs."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    2,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    4,
+                    -1,
+                    -1
+                  ]
+                },
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    0,
+                    4,
+                    -3
+                  ]
+                },
+                {
+                  "id": "I",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "G",
+                  "centre": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    0,
+                    3
+                  ],
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "w": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "a",
+                  "goal": "0",
+                  "known": {
+                    "a": "0"
+                  }
+                },
+                {
+                  "ref": "b",
+                  "goal": "0",
+                  "known": {
+                    "b": "0"
+                  }
+                },
+                {
+                  "ref": "c",
+                  "goal": "0",
+                  "known": {
+                    "c": "0"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "text": "A, B, C, W non coplanaires",
+                  "truth": "true"
+                },
+                {
+                  "text": "W ∈ (ABC)",
+                  "truth": "false"
+                },
+                {
+                  "text": "A, B, W alignés",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2",
+            "c_coords3"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                    }
+                  ],
+                  "simple": "On traduit la première composante de la combinaison nulle."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                    }
+                  ],
+                  "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                  }
+                ],
+                "simple": "On traduit la première composante de la combinaison nulle.",
+                "math": "a AB+b AC+c w=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                    }
+                  ],
+                  "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+                    }
+                  ],
+                  "simple": "Écris la combinaison nulle puis annule chaque composante."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "a-b+c=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "a-b+c=\\val{n0}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "a+b+c=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "a+b+c=\\val{n0}",
+                  "misconceptionId": "ev2_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "a-b=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "a-b=\\val{n0}",
+                  "misconceptionId": "ev2_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On interprète l’unique solution."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                    }
+                  ],
+                  "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On interprète l’unique solution.",
+                "math": "a=b=c=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                    }
+                  ],
+                  "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+                    }
+                  ],
+                  "simple": "Écris la combinaison nulle puis annule chaque composante."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاهات مرتبطة."
+                      }
+                    ],
+                    "simple": "La famille est liée."
+                  },
+                  "truth": "false",
+                  "copy": "La famille est liée.",
+                  "misconceptionId": "ev2_dep",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب تنقيلة منعدمة وثبّت كان المعاملات يلزمها الكلّ تساوي صفر."
+                      }
+                    ],
+                    "simple": "Vérifie que seule la combinaison triviale donne le vecteur nul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "w"
+                      },
+                      {
+                        "ar": " منعدم."
+                      }
+                    ],
+                    "simple": "Le vecteur w est nul."
+                  },
+                  "truth": "false",
+                  "copy": "Le vecteur w est nul.",
+                  "misconceptionId": "ev2_zero",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Les trois composantes doivent être nulles à la fois."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاهات تعمل "
+                      },
+                      {
+                        "fr": "une base"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La famille est une base."
+                  },
+                  "truth": "true",
+                  "copy": "D’où a = \\val{n0}, puis b = \\val{n0} et c = \\val{n0}. Ces trois vecteurs sont indépendants et forment une base de W."
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On détermine a.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On détermine b.",
+              "math": "\\his{coords2}"
+            },
+            {
+              "id": "k3",
+              "fr": "On détermine c.",
+              "math": "\\his{coords3}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "On a u(\\val{n1};\\val{n0};\\val{n1}), v(\\val{n1};\\val{n1};\\val{n0}) et w(\\val{n22};\\val{n2};\\val{n20}). Trouver a puis b pour que w = au + bv."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "a",
+                      "goal": "20",
+                      "known": {
+                        "a": "20"
+                      }
+                    },
+                    {
+                      "ref": "b",
+                      "goal": "2",
+                      "known": {
+                        "b": "2"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "On a u(\\val{n1};\\val{n0};\\val{n1}), v(\\val{n1};\\val{n1};\\val{n0}) et w(-\\val{n30};\\val{n3};-\\val{n33}). Trouver a puis b pour que w = au + bv."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "a",
+                      "goal": "-33",
+                      "known": {
+                        "a": "-33"
+                      }
+                    },
+                    {
+                      "ref": "b",
+                      "goal": "3",
+                      "known": {
+                        "b": "3"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                    }
+                  ],
+                  "simple": "On traduit la première composante de la combinaison nulle."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "a"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine a."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine b."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "c"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine c."
+                }
+              },
+              {
+                "id": "r4",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On interprète l’unique solution."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+                    }
+                  ],
+                  "simple": "Vérifie qu’aucun coefficient ne reste libre."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو أوّل سطر برك."
+                    }
+                  ],
+                  "simple": "On ne vérifie que la première coordonnée."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+                }
+              ],
+              "simple": "On étudie l’indépendance des trois vecteurs."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+                  }
+                ],
+                "simple": "On traduit la première composante de la combinaison nulle."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "a"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine a."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "c"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine c."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On interprète l’unique solution."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+                  }
+                ],
+                "simple": "Vérifie qu’aucun coefficient ne reste libre."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "coords3",
+      "conclude"
+    ],
+    "modelFr": [
+      "Si a AB + b AC + c w = \\val{n0}, les composantes donnent a − b + c = \\val{n0}, a + \\val{n3}b = \\val{n0} et −\\val{n2}a − b + c = \\val{n0}. La première moins la dernière donne \\val{n3}a = \\val{n0}.",
+      "D’où a = \\val{n0}, puis b = \\val{n0} et c = \\val{n0}. Ces trois vecteurs sont indépendants et forment une base de W."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              2,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              0,
+              3,
+              1
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.ev2Q2a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو نفس العامل في الاتجاهات الثلاثة."
+          }
+        ],
+        "simple": "On teste un facteur commun aux trois composantes.",
+        "math": "AB=(1;1;-2), AC=(-1;3;-1)"
+      },
+      "carried": {
+        "from": "ev2Q1b",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نختبرو إذا الاتجاهات الثلاثة مستقلّة."
+        }
+      ],
+      "simple": "On étudie l’indépendance des trois vecteurs."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبو أوّل سطر من التركيبة المنعدمة."
+          }
+        ],
+        "simple": "On traduit la première composante de la combinaison nulle."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحذف"
+          }
+        ],
+        "simple": "Élimination"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "a"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine a."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "b"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine b."
+      }
+    },
+    {
+      "card": "c_coords3",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثالث"
+          }
+        ],
+        "simple": "Troisième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "c"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine c."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفسّرو الحلّ الوحيد."
+          }
+        ],
+        "simple": "On interprète l’unique solution."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+        }
+      ],
+      "simple": "Vérifie qu’aucun coefficient ne reste libre."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.ev2Q2a.json ===
+```json
+{
+  "mev2Q2a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+            }
+          ],
+          "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(5;0;0), v=(0;6;0), w=(0;0;7)"
+        },
+        {
+          "math": "5a=0, 6b=0, 7c=0"
+        },
+        {
+          "math": "a=b=c=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+          }
+        ],
+        "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+          }
+        ],
+        "simple": "Vérifie qu’aucun coefficient ne reste libre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+            }
+          ],
+          "simple": "Écris la combinaison nulle puis annule chaque composante."
+        },
+        {
+          "math": "a AB+b AC+c w=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "u=(5;0;0), v=(0;6;0), w=(0;0;7)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+              }
+            ],
+            "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "au+bv+cw=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+              }
+            ],
+            "simple": "Vérifie qu’aucun coefficient ne reste libre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يلزم الأطوال الكلّ كيف كيف؟"
+            }
+          ],
+          "simple": "Les longueurs doivent-elles être égales ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، المهمّ الاستقلاليّة."
+                }
+              ],
+              "simple": "Seule l’indépendance est nécessaire."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "ev2_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "ev2_one"
+      }
+    ]
+  },
+  "mev2Q2a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "(a-b+c)-(-2a-b+c)=0"
+        }
+      ],
+      "fill": {
+        "template": "a={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mev2Q2a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "a+3b=0, a=0"
+        }
+      ],
+      "fill": {
+        "template": "b={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mev2Q2a.c_coords3": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "a-b+c=0, a=b=0"
+        }
+      ],
+      "fill": {
+        "template": "c={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mev2Q2a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+            }
+          ],
+          "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(5;0;0), v=(0;6;0), w=(0;0;7)"
+        },
+        {
+          "math": "5a=0, 6b=0, 7c=0"
+        },
+        {
+          "math": "a=b=c=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+          }
+        ],
+        "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+          }
+        ],
+        "simple": "Vérifie qu’aucun coefficient ne reste libre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب المركّبات متاع المجموع وخلّي كلّ وحدة تساوي صفر."
+            }
+          ],
+          "simple": "Écris la combinaison nulle puis annule chaque composante."
+        },
+        {
+          "math": "a=b=c=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "u=(5;0;0), v=(0;6;0), w=(0;0;7)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+              }
+            ],
+            "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "au+bv+cw=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذا التنقيلة المنعدمة ما تجيش كان بمعاملات الكلّ صفر، الاتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "Les directions sont indépendantes si seule la combinaison à coefficients nuls donne le vecteur nul."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما يقعد حتى معامل حرّ."
+              }
+            ],
+            "simple": "Vérifie qu’aucun coefficient ne reste libre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يلزم الأطوال الكلّ كيف كيف؟"
+            }
+          ],
+          "simple": "Les longueurs doivent-elles être égales ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، المهمّ الاستقلاليّة."
+                }
+              ],
+              "simple": "Seule l’indépendance est nécessaire."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش الاتجاهات مستقلّة؟"
+            }
+          ],
+          "simple": "Quand une famille est-elle libre ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب تنقيلة منعدمة وثبّت كان المعاملات يلزمها الكلّ تساوي صفر."
+                }
+              ],
+              "simple": "Vérifie que seule la combinaison triviale donne le vecteur nul."
+            }
+          ]
+        },
+        "misconception": "ev2_dep"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نعرف اللي "
+            },
+            {
+              "fr": "le vecteur"
+            },
+            {
+              "ar": " يوفى؟"
+            }
+          ],
+          "simple": "Quand un vecteur est-il nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                }
+              ],
+              "simple": "Les trois composantes doivent être nulles à la fois."
+            }
+          ]
+        },
+        "misconception": "ev2_zero"
+      }
+    ]
+  }
+}
+```

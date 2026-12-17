@@ -1,0 +1,3341 @@
+B6-5
+
+Question 9 of 14 — dp4Q3b — 5 left.
+
+=== FILE: part.dp4Q3b.json ===
+```json
+{
+  "id": "dp4Q3b",
+  "goal": {
+    "fr": "Donner une équation cartésienne du plan (EFG). Déterminer une représentation paramétrique de la droite Δ intersection des plans (IJF) et (EFG). Vérifier que Δ passe par F et qu'elle est parallèle à la droite (EG).",
+    "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+  },
+  "expected": "dp4rQ3b",
+  "uses": [
+    "dp4rQ2c"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q3b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نقصّو "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+              }
+            ],
+            "simple": "On détermine la droite commune avec le plan de la face supérieure.",
+            "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mdp4Q3b",
+          "blockId": "dp4Q3b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الإحداثية المشتركة."
+                  }
+                ],
+                "simple": "On identifie la coordonnée constante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                  }
+                ],
+                "simple": "On lit les coordonnées dans l’ordre des axes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو الأسطر الثلاثة بنفس "
+                  },
+                  {
+                    "fr": "paramètre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On écrit les trois équations avec le même paramètre."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نراجعو نقطة واتجاه."
+                  }
+                ],
+                "simple": "On contrôle le point de passage et la direction."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقصّو "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+                  }
+                ],
+                "simple": "On détermine la droite commune avec le plan de la face supérieure."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                  }
+                ],
+                "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الإحداثية المشتركة."
+                  }
+                ],
+                "simple": "On identifie la coordonnée constante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نراجعو نقطة واتجاه."
+                  }
+                ],
+                "simple": "On contrôle le point de passage et la direction."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الإحداثية المشتركة."
+                      }
+                    ],
+                    "simple": "On identifie la coordonnée constante."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                      }
+                    ],
+                    "simple": "On lit les coordonnées dans l’ordre des axes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الإحداثية المشتركة."
+                    }
+                  ],
+                  "simple": "On identifie la coordonnée constante.",
+                  "math": "E, F, G"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "انطلق من الأصل واكتب الأعداد حسب ترتيب المحاور، حتى الأصفار."
+                      }
+                    ],
+                    "simple": "Pars de l’origine et écris les trois coefficients dans l’ordre, y compris les zéros."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الإحداثية المشتركة."
+                    }
+                  ],
+                  "simple": "On identifie la coordonnée constante."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_equation",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الإحداثيات"
+                    }
+                  ],
+                  "simple": "Coordonnées"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                      }
+                    ],
+                    "simple": "On lit les coordonnées dans l’ordre des axes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الأسطر الثلاثة بنفس "
+                      },
+                      {
+                        "fr": "paramètre"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On écrit les trois équations avec le même paramètre."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                    }
+                  ],
+                  "simple": "On lit les coordonnées dans l’ordre des axes.",
+                  "math": "E(\\val{n0};\\val{n0};\\val{n2}), F(\\val{n2};\\val{n0};\\val{n2}), G(\\val{n2};\\val{n2};\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "انطلق من الأصل واكتب الأعداد حسب ترتيب المحاور، حتى الأصفار."
+                      }
+                    ],
+                    "simple": "Pars de l’origine et écris les trois coefficients dans l’ordre, y compris les zéros."
+                  }
+                ],
+                "key": "equation",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                    }
+                  ],
+                  "simple": "On lit les coordonnées dans l’ordre des axes."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_line",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نكتبو الأسطر الثلاثة بنفس "
+                      },
+                      {
+                        "fr": "paramètre"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On écrit les trois équations avec le même paramètre."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نراجعو نقطة واتجاه."
+                      }
+                    ],
+                    "simple": "On contrôle le point de passage et la direction."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الأسطر الثلاثة بنفس "
+                    },
+                    {
+                      "fr": "paramètre"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On écrit les trois équations avec le même paramètre.",
+                  "math": "x-y=\\val{n2}, z=\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب بالترتيب بداية كلّ "
+                      },
+                      {
+                        "fr": "coordonnée"
+                      },
+                      {
+                        "ar": " وبعد زيد عليها التبديلة متاعها."
+                      }
+                    ],
+                    "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+                  }
+                ],
+                "key": "line",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الأسطر الثلاثة بنفس "
+                    },
+                    {
+                      "fr": "paramètre"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On écrit les trois équations avec le même paramètre."
+                },
+                "needs": [
+                  "c_equation"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نراجعو نقطة واتجاه."
+                      }
+                    ],
+                    "simple": "On contrôle le point de passage et la direction."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نراجعو نقطة واتجاه."
+                    }
+                  ],
+                  "simple": "On contrôle le point de passage et la direction.",
+                  "math": "t=\\val{n0}, EG=\\val{n2}u"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب بالترتيب بداية كلّ "
+                      },
+                      {
+                        "fr": "coordonnée"
+                      },
+                      {
+                        "ar": " وبعد زيد عليها التبديلة متاعها."
+                      }
+                    ],
+                    "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نراجعو نقطة واتجاه."
+                    }
+                  ],
+                  "simple": "On contrôle le point de passage et la direction."
+                },
+                "needs": [
+                  "c_line"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقصّو "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+                  }
+                ],
+                "simple": "On détermine la droite commune avec le plan de la face supérieure."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو الإحداثية المشتركة."
+                  }
+                ],
+                "simple": "On identifie la coordonnée constante."
+              }
+            },
+            "sentence": "Donner une équation cartésienne du plan (EFG). Déterminer une représentation paramétrique de la droite Δ intersection des plans (IJF) et (EFG). Vérifier que Δ passe par F et qu'elle est parallèle à la droite (EG).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقصّو "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+                  }
+                ],
+                "simple": "On détermine la droite commune avec le plan de la face supérieure."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقصّو "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+                  }
+                ],
+                "simple": "On détermine la droite commune avec le plan de la face supérieure."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_equations",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "equations": [
+                {
+                  "equation": "z-2=0",
+                  "form": "plane",
+                  "given": false,
+                  "label": "P"
+                }
+              ],
+              "line": {
+                "through": "F",
+                "dir": "u",
+                "example": "x=2+t ; y=t ; z=2",
+                "label": "Δ"
+              },
+              "cards": [
+                {
+                  "text": "F ∈ (IJF)",
+                  "truth": "true"
+                },
+                {
+                  "text": "E ∈ (IJF)",
+                  "truth": "false"
+                },
+                {
+                  "text": "G ∈ (IJF)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_equation",
+            "c_line"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الإحداثية المشتركة."
+                    }
+                  ],
+                  "simple": "On identifie la coordonnée constante."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                    }
+                  ],
+                  "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                    }
+                  ],
+                  "simple": "On lit les coordonnées dans l’ordre des axes."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الإحداثية المشتركة."
+                  }
+                ],
+                "simple": "On identifie la coordonnée constante.",
+                "math": "E, F, G"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                    }
+                  ],
+                  "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "انطلق من الأصل واكتب الأعداد حسب ترتيب المحاور، حتى الأصفار."
+                    }
+                  ],
+                  "simple": "Pars de l’origine et écris les trois coefficients dans l’ordre, y compris les zéros."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "z=\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "z=\\val{n1}",
+                  "misconceptionId": "dp4_scale",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                      }
+                    ],
+                    "simple": "Multiplie toutes les composantes par le même nombre."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "z=\\val{n2}"
+                  },
+                  "truth": "true",
+                  "copy": "z=\\val{n2}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "x=\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "x=\\val{n2}",
+                  "misconceptionId": "dp4_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نراجعو نقطة واتجاه."
+                    }
+                  ],
+                  "simple": "On contrôle le point de passage et la direction."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                    }
+                  ],
+                  "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نراجعو نقطة واتجاه."
+                  }
+                ],
+                "simple": "On contrôle le point de passage et la direction.",
+                "math": "t=\\val{n0}, EG=\\val{n2}u"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                    }
+                  ],
+                  "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب بالترتيب بداية كلّ "
+                    },
+                    {
+                      "fr": "coordonnée"
+                    },
+                    {
+                      "ar": " وبعد زيد عليها التبديلة متاعها."
+                    }
+                  ],
+                  "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "F\\in \\Delta , \\Delta \\perp (EG)"
+                  },
+                  "truth": "false",
+                  "copy": "F∈Δ, Δ⊥(EG)",
+                  "misconceptionId": "dp4_dot",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "الزوز "
+                      },
+                      {
+                        "fr": "vecteurs"
+                      },
+                      {
+                        "ar": " متعامدين."
+                      }
+                    ],
+                    "simple": "Les deux vecteurs sont orthogonaux."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "F\\in \\Delta , \\Delta \\parallel (EG)"
+                  },
+                  "truth": "true",
+                  "copy": "Pour t = \\val{n0} on retrouve F. Son directeur u = (\\val{n1}, \\val{n1}, \\val{n0}) vérifie EG = \\val{n2}u, donc Δ est parallèle à (EG)."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "E\\in \\Delta , \\Delta \\parallel (EG)"
+                  },
+                  "truth": "false",
+                  "copy": "E∈Δ, Δ∥(EG)",
+                  "misconceptionId": "dp4_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On lit les coordonnées dans l’ordre des axes.",
+              "math": "\\his{equation}"
+            },
+            {
+              "id": "k2",
+              "fr": "On écrit les trois équations avec le même paramètre.",
+              "math": "\\his{line}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Donner la droite passant par A(\\val{n29};\\val{n1};\\val{n0}) de direction u(\\val{n1};-\\val{n2};\\val{n3})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        29,
+                        1,
+                        0
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      -2,
+                      3
+                    ]
+                  },
+                  "line": {
+                    "through": "A",
+                    "dir": "u",
+                    "example": "x=29+t ; y=1-2t ; z=3t"
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Donner la droite passant par A(\\val{n42};\\val{n1};\\val{n0}) de direction u(-\\val{n1};\\val{n0};\\val{n2})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        42,
+                        1,
+                        0
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      -1,
+                      0,
+                      2
+                    ]
+                  },
+                  "line": {
+                    "through": "A",
+                    "dir": "u",
+                    "example": "x=42-t ; y=1 ; z=2t"
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الإحداثية المشتركة."
+                    }
+                  ],
+                  "simple": "On identifie la coordonnée constante."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                    }
+                  ],
+                  "simple": "On lit les coordonnées dans l’ordre des axes."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نكتبو الأسطر الثلاثة بنفس "
+                    },
+                    {
+                      "fr": "paramètre"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On écrit les trois équations avec le même paramètre."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نراجعو نقطة واتجاه."
+                    }
+                  ],
+                  "simple": "On contrôle le point de passage et la direction."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض بالصفر وارجع لـ "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " الأوّل."
+                    }
+                  ],
+                  "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نضربو أوّل مركّبة برك."
+                    }
+                  ],
+                  "simple": "On multiplie uniquement la première composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نقصّو "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+                }
+              ],
+              "simple": "On détermine la droite commune avec le plan de la face supérieure."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الإحداثية المشتركة."
+                  }
+                ],
+                "simple": "On identifie la coordonnée constante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+                  }
+                ],
+                "simple": "On lit les coordonnées dans l’ordre des axes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نكتبو الأسطر الثلاثة بنفس "
+                  },
+                  {
+                    "fr": "paramètre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On écrit les trois équations avec le même paramètre."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نراجعو نقطة واتجاه."
+                  }
+                ],
+                "simple": "On contrôle le point de passage et la direction."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض بالصفر وارجع لـ "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " الأوّل."
+                  }
+                ],
+                "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "equation",
+      "line",
+      "conclude"
+    ],
+    "modelFr": [
+      "Le plan (EFG) a pour équation z = \\val{n2}. Dans (IJF), il reste x − y = \\val{n2}. Avec y = t, on obtient Δ donnée par x = \\val{n2} + t, y = t et z = \\val{n2}.",
+      "Pour t = \\val{n0} on retrouve F. Son directeur u = (\\val{n1}, \\val{n1}, \\val{n0}) vérifie EG = \\val{n2}u, donc Δ est parallèle à (EG)."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "E",
+              "G"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q3b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "2x-2y-z-2=0"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نستعملو "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": " باش نحدّدو الثابت."
+          }
+        ],
+        "simple": "On fixe la constante à l’aide de I.",
+        "math": "n=(2;-2;-1)"
+      },
+      "carried": {
+        "from": "dp4Q2c",
+        "node": "equation"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نقصّو "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " بالوجه الفوقاني ونحدّدو الخطّ."
+        }
+      ],
+      "simple": "On détermine la droite commune avec le plan de la face supérieure."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الإحداثية المشتركة."
+          }
+        ],
+        "simple": "On identifie la coordonnée constante."
+      }
+    },
+    {
+      "card": "c_equation",
+      "title": {
+        "ar": [
+          {
+            "ar": "الإحداثيات"
+          }
+        ],
+        "simple": "Coordonnées"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو الإحداثيات حسب ترتيب المحاور."
+          }
+        ],
+        "simple": "On lit les coordonnées dans l’ordre des axes."
+      }
+    },
+    {
+      "card": "c_line",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نكتبو الأسطر الثلاثة بنفس "
+          },
+          {
+            "fr": "paramètre"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On écrit les trois équations avec le même paramètre."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نراجعو نقطة واتجاه."
+          }
+        ],
+        "simple": "On contrôle le point de passage et la direction."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض بالصفر وارجع لـ "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " الأوّل."
+        }
+      ],
+      "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q3b.json ===
+```json
+{
+  "mdp4Q3b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+            }
+          ],
+          "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UT=6i+5k"
+        },
+        {
+          "math": "T(6;0;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+          }
+        ],
+        "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+          }
+        ],
+        "simple": "Reconstruis le déplacement avec les trois nombres."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "انطلق من الأصل واكتب الأعداد حسب ترتيب المحاور، حتى الأصفار."
+            }
+          ],
+          "simple": "Pars de l’origine et écris les trois coefficients dans l’ordre, y compris les zéros."
+        },
+        {
+          "math": "E, F, G"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "UT=6i+5k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+              }
+            ],
+            "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "UX=xi+yj+zk",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                  }
+                ],
+                "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+              }
+            ],
+            "simple": "Reconstruis le déplacement avec les trois nombres."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نحذف الصفر؟"
+            }
+          ],
+          "simple": "Peut-on omettre le zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، هو يحفظ بلاصة الاتجاه الغايب."
+                }
+              ],
+              "simple": "Il maintient la place de la direction absente."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_point"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يلزم نضرب في نفس العدد؟"
+            }
+          ],
+          "simple": "Où appliquer le facteur commun ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                }
+              ],
+              "simple": "Multiplie toutes les composantes par le même nombre."
+            }
+          ]
+        },
+        "misconception": "dp4_scale"
+      }
+    ]
+  },
+  "mdp4Q3b.c_equation": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+            }
+          ],
+          "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UT=6i+5k"
+        },
+        {
+          "math": "T(6;0;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+          }
+        ],
+        "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+          }
+        ],
+        "simple": "Reconstruis le déplacement avec les trois nombres."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "انطلق من الأصل واكتب الأعداد حسب ترتيب المحاور، حتى الأصفار."
+            }
+          ],
+          "simple": "Pars de l’origine et écris les trois coefficients dans l’ordre, y compris les zéros."
+        },
+        {
+          "math": "E(0;0;2), F(2;0;2), G(2;2;2)"
+        }
+      ],
+      "fill": {
+        "template": "z-{}=0",
+        "chips": [
+          "2"
+        ],
+        "answer": [
+          "2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "UT=6i+5k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+              }
+            ],
+            "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "UX=xi+yj+zk",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ إحداثية تبيّن قداش نمشيو في اتجاه معيّن."
+                  }
+                ],
+                "simple": "Chaque coordonnée indique le déplacement dans une direction de la base."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+              }
+            ],
+            "simple": "Reconstruis le déplacement avec les trois nombres."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نحذف الصفر؟"
+            }
+          ],
+          "simple": "Peut-on omettre le zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، هو يحفظ بلاصة الاتجاه الغايب."
+                }
+              ],
+              "simple": "Il maintient la place de la direction absente."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ركّب التنقيلة من الأعداد الثلاثة."
+                }
+              ],
+              "simple": "Reconstruis le déplacement avec les trois nombres."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q3b.c_line": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+            }
+          ],
+          "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نبدأو من "
+            },
+            {
+              "fr": "U"
+            },
+            {
+              "ar": " ونتبعو اتجاه "
+            },
+            {
+              "fr": "UV"
+            },
+            {
+              "ar": " في الرسم."
+            }
+          ],
+          "simple": "Partons de U dans la direction de UV sur le dessin."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(-4;1;0)"
+        },
+        {
+          "math": "v=(4;2;1)"
+        },
+        {
+          "math": "x=-4+4k"
+        },
+        {
+          "math": "y=1+2k, z=k"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+          }
+        ],
+        "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض بالصفر وارجع لـ "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " الأوّل."
+          }
+        ],
+        "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب بالترتيب بداية كلّ "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " وبعد زيد عليها التبديلة متاعها."
+            }
+          ],
+          "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+        },
+        {
+          "math": "x-y=2, z=2"
+        }
+      ],
+      "fill": {
+        "template": "x=2+t ; y=t ; z={}",
+        "chips": [
+          "2"
+        ],
+        "answer": [
+          "2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "x=7+4k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+              }
+            ],
+            "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x=x_U+ka",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                  }
+                ],
+                "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض بالصفر وارجع لـ "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " الأوّل."
+              }
+            ],
+            "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نفس الحرف في الأسطر الكلّ؟"
+            }
+          ],
+          "simple": "Pourquoi garder la même lettre dans les trois équations ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ اختيار يعطي نقطة وحدة بإحداثياتها الكلّ."
+                }
+              ],
+              "simple": "Un seul choix du paramètre fixe les trois coordonnées du même point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض بالصفر وارجع لـ "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " الأوّل."
+                }
+              ],
+              "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q3b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+            }
+          ],
+          "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نبدأو من "
+            },
+            {
+              "fr": "U"
+            },
+            {
+              "ar": " ونتبعو اتجاه "
+            },
+            {
+              "fr": "UV"
+            },
+            {
+              "ar": " في الرسم."
+            }
+          ],
+          "simple": "Partons de U dans la direction de UV sur le dessin."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(-4;1;0)"
+        },
+        {
+          "math": "v=(4;2;1)"
+        },
+        {
+          "math": "x=-4+4k"
+        },
+        {
+          "math": "y=1+2k, z=k"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+          }
+        ],
+        "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض بالصفر وارجع لـ "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " الأوّل."
+          }
+        ],
+        "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب بالترتيب بداية كلّ "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " وبعد زيد عليها التبديلة متاعها."
+            }
+          ],
+          "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+        },
+        {
+          "math": "t=0, EG=2u"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "x=7+4k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+              }
+            ],
+            "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x=x_U+ka",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                  }
+                ],
+                "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض بالصفر وارجع لـ "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " الأوّل."
+              }
+            ],
+            "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نفس الحرف في الأسطر الكلّ؟"
+            }
+          ],
+          "simple": "Pourquoi garder la même lettre dans les trois équations ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ اختيار يعطي نقطة وحدة بإحداثياتها الكلّ."
+                }
+              ],
+              "simple": "Un seul choix du paramètre fixe les trois coordonnées du même point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_point"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يعني "
+            },
+            {
+              "fr": "un produit scalaire nul"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Que signifie un produit scalaire nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الزوز "
+                },
+                {
+                  "fr": "vecteurs"
+                },
+                {
+                  "ar": " متعامدين."
+                }
+              ],
+              "simple": "Les deux vecteurs sont orthogonaux."
+            }
+          ]
+        },
+        "misconception": "dp4_dot"
+      }
+    ]
+  }
+}
+```

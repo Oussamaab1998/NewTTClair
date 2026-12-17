@@ -51,6 +51,14 @@ export const COMPONENT_NAMES = [
   'TableBuilder',
   // Pack J4 (comp.ComplexPlane): the complex plane, mockup A «Repère + affixes».
   'ComplexPlane',
+  // Pack I (comp.SolidViewer): the solid, mockup A «Papier, puis tourner par crans».
+  'SolidViewer',
+  // Pack L (comp.StatsDistribution): a statistics chart, mockup A «Je tape sur la grille».
+  'StatsDistribution',
+  // Pack H3 (comp.LocusTracer): a moving point and its image's trace, mockup A «Je bouge, ça trace».
+  'LocusTracer',
+  // Pack K (comp.ArithBoards): residue table, Euclid's ladder, cycle of powers, mockup A «Tableau et échelle».
+  'ArithBoards',
   // Generic primitives (COMPONENT_CATALOG.md)
   'ParameterPlayground',
   'PredictReveal',

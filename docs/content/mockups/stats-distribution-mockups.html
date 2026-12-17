@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack L: StatsDistribution (mockups)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 26px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 76px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #887; font-size: 11.5px; }
+  .tutor bdi { font-family: -apple-system, system-ui, sans-serif; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  .data { margin: 4px 16px 6px; border-collapse: collapse; font-size: 13px; background: #fff; direction: ltr; }
+  .data td, .data th { border: 1px solid #d8d4c8; padding: 3px 6px; text-align: center; font-family: "Times New Roman", serif; }
+  .data th { background: #f1ece0; font-weight: 600; font-family: -apple-system, system-ui, sans-serif; font-size: 12px; }
+  .data td.hl { background: #fde9c9; outline: 2px dashed #b45309; }
+  svg { display: block; margin: 0 auto; touch-action: manipulation; }
+  .strip { margin: 0 16px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; padding: 4px 0; }
+  .strip .tag { position: absolute; right: 8px; top: 6px; font-size: 11px; color: #777; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; cursor: pointer; user-select: none; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.ghost { border-style: dashed; color: #555; border-color: #999; }
+  .fb { margin: 6px 16px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: none; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.show { display: flex; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .chips { padding: 4px 16px 2px; }
+  .chip { display: inline-block; padding: 4px 9px; border-radius: 8px; background: #fff; border: 1px solid #ccc; font-size: 13px; margin: 0 4px 4px 0; font-family: "Times New Roman", serif; }
+  .chip.now { border: 2px solid #2f5ea8; color: #2f5ea8; font-weight: 700; }
+  .chip.done { border-color: #2e8b47; color: #1f6b33; }
+  .hint { font-size: 12px; color: #666; margin: 2px 16px 4px; }
+  .step { margin: 6px 16px; padding: 8px 10px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; font-size: 13px; }
+  .step .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; }
+  .slots { display: flex; justify-content: space-between; margin: 0 22px 6px 46px; direction: ltr; }
+  .slots input { width: 30px; text-align: center; font-family: "Times New Roman", serif; font-size: 15px; border: 1.5px solid #2f5ea8; border-radius: 6px; padding: 2px 0; }
+  .slots input.empty { border-style: dashed; border-color: #999; }
+  .cards { margin: 4px 16px 6px; }
+  .card { border: 1px solid #ccc; border-radius: 10px; padding: 6px 8px; margin-bottom: 6px; font-size: 13px; background: #fff; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .card .dot { flex: none; width: 18px; font-weight: 700; }
+  .card.pick { border: 2px solid #2f5ea8; background: #f2f6fc; }
+  .note { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1180px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1180px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+  .legend { font-size: 12px; color: #555; margin: 2px 16px 6px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Pack L: StatsDistribution, three versions, and the pictures it draws</h1>
+<p class="lead">Nothing here is built: you choose first (<code>docs/content/PACK_L_PLAN.md</code>, section (d) and question 1). The numbers are our own exercises: <b>2s-stat-1</b> (45 élèves, livres empruntés : 0 à 7 livres) and <b>4s-ps-stat-1</b> (chiffre d'affaires 2019 à 2024). The question is how a student <b>«Représente»</b> a series on a phone: bars, a box plot, a cloud of points with G and the line D. Panels A1 to A3 can be tapped. Every derja line is a draft, <code>reviewed: false</code>; its French twin is under it.</p>
+
+<h3>Version A «Je tape sur la grille» (recommended): he draws by taps, the engine judges the drawing</h3>
+<div class="row">
+
+<!-- A1 bars -->
+<div class="opt">
+  <h2>A1 · Diagramme en bâtons (2s-stat-1, 1b)</h2>
+  <p class="why">He taps in the column of each value: the bar rises to that graduation (tap again lower to shorten it). The axes and the scale are drawn, as on squared paper. «Vérifier» names the bar that does not follow the table, never its height.</p>
+  <div class="phone">
+    <div class="top"><span>2s-stat-1 · 1b</span><span>Étape 1/1</span></div>
+    <div class="q">Représenter la série par un diagramme en bâtons.</div>
+    <table class="data" id="a1table">
+      <tr><th>xᵢ</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      <tr><th>nᵢ</th><td>3</td><td>6</td><td>9</td><td>11</td><td>7</td><td>5</td><td>3</td><td>1</td></tr>
+    </table>
+    <div class="tutor">اكبس في العمود متاع كل <bdi dir="ltr">valeur</bdi>: الـ <bdi dir="ltr">barre</bdi> تطلع حتى للـ <bdi dir="ltr">effectif</bdi> متاعها.<small>Touche la colonne de chaque valeur : sa barre monte jusqu'à son effectif.</small></div>
+    <div class="strip"><span class="tag">effectif ↑ · valeur →</span><svg id="a1" width="343" height="210"></svg></div>
+    <div class="fb" id="a1fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a1clear">Effacer</div><div class="btn main" id="a1check">Vérifier</div></div>
+  </div>
+</div>
+
+<!-- A2 box -->
+<div class="opt">
+  <h2>A2 · Diagramme en boîte (2s-stat-1, 2d)</h2>
+  <p class="why">The five marks are chips; the one to place is framed. He taps the axis: the mark snaps to the nearest graduation and the box draws itself as the marks come. Min, Q1, Me, Q3, max were found in 2b and 2c, so here he only draws.</p>
+  <div class="phone">
+    <div class="top"><span>2s-stat-1 · 2d</span><span>Étape 1/2</span></div>
+    <div class="q">Construire le diagramme en boîte de la série.</div>
+    <div class="tutor">حط الخمسة علامات على الـ <bdi dir="ltr">axe</bdi>، وحدة وحدة. الـ <bdi dir="ltr">boîte</bdi> تترسم وحدها.<small>Place les cinq repères sur l'axe, un par un. La boîte se dessine toute seule.</small></div>
+    <div class="chips" id="a2chips"></div>
+    <div class="strip"><svg id="a2" width="343" height="150"></svg></div>
+    <div class="fb" id="a2fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a2clear">Effacer</div><div class="btn main" id="a2check">Vérifier</div></div>
+  </div>
+</div>
+
+<!-- A3 cloud -->
+<div class="opt">
+  <h2>A3 · Nuage, G et la droite D (4s-ps-stat-1, 1, 2, 4)</h2>
+  <p class="why">Three steps on one grid. 1: he taps the six points (in any order, no names: a cloud is a set). 2: he places G (a cross, not a dot). 3: D by two taps, G and one more point; it is right when both taps are within half a square of D. The y-axis has 1 cm for 2 milliers, as the paper says.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ps-stat-1 · 1</span><span id="a3stepno">Étape 1/3</span></div>
+    <div class="q" id="a3q">Représenter le nuage de points de la série (x, y).</div>
+    <table class="data">
+      <tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      <tr><th>y</th><td>12</td><td>15</td><td>17</td><td>21</td><td>24</td><td>27</td></tr>
+    </table>
+    <div class="chips" id="a3chips"></div>
+    <div class="strip"><span class="tag">1 carreau = 1 rang · 2 milliers</span><svg id="a3" width="343" height="250"></svg></div>
+    <div class="fb" id="a3fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a3clear">Effacer</div><div class="btn main" id="a3check">Vérifier</div></div>
+  </div>
+</div>
+</div>
+
+<h3>Version B «Je tape les nombres, le dessin suit» and version C «Le dessin reste sur papier»</h3>
+<div class="row">
+
+<div class="opt">
+  <h2>B · He types the heights, the bars follow</h2>
+  <p class="why">One slot under each value. As he types an effectif, its bar grows. The board judges the numbers. Easiest to use, but he never chooses a scale or a height himself: the drawing becomes a copy of the table.</p>
+  <div class="phone">
+    <div class="top"><span>2s-stat-1 · 1b</span><span>Étape 1/1</span></div>
+    <div class="q">Représenter la série par un diagramme en bâtons.</div>
+    <div class="tutor">اكتب الـ <bdi dir="ltr">effectif</bdi> تحت كل <bdi dir="ltr">valeur</bdi>.<small>Écris l'effectif sous chaque valeur.</small></div>
+    <div class="strip"><svg id="b1" width="343" height="190"></svg></div>
+    <div class="slots" id="b1slots"></div>
+    <div class="bar"><div class="btn main">Vérifier</div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>C · He draws on paper, then picks his drawing</h2>
+  <p class="why">The app does not draw for him: «Dessine sur ta feuille». Then it shows three boxes, one right and two with a known slip (whiskers to Q1 and Q3, a median at rank 22.5), and he picks the one like his. Cheapest to build; it cannot see a drawing he got wrong in another way.</p>
+  <div class="phone">
+    <div class="top"><span>2s-stat-1 · 2d</span><span>Étape 2/2</span></div>
+    <div class="q">Construire le diagramme en boîte de la série.</div>
+    <div class="tutor">ارسم الـ <bdi dir="ltr">boîte</bdi> على الورقة، من بعد اختار اللي تشبه متاعك.<small>Dessine la boîte sur ta feuille, puis choisis celle qui ressemble à la tienne.</small></div>
+    <div class="cards" id="ccards"></div>
+    <div class="bar"><div class="btn main">Vérifier</div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>What each version costs</h2>
+  <table class="cmp">
+    <tr><th></th><th>A taps</th><th>B numbers</th><th>C paper</th></tr>
+    <tr><td>He chooses heights, places, a scale</td><td>yes</td><td>no</td><td>yes, on paper</td></tr>
+    <tr><td>The engine sees his drawing</td><td>yes</td><td>only the numbers</td><td>only his pick</td></tr>
+    <tr><td>Bars, histogram, box, polygon, cloud, D</td><td>all six</td><td>bars, box</td><td>all, as picks</td></tr>
+    <tr><td>Cheap Android</td><td>one tap = one redraw of the strip</td><td>same</td><td>3 small pictures</td></tr>
+    <tr><td>Size (code)</td><td>M (≈ 700 lines)</td><td>S</td><td>S</td></tr>
+  </table>
+  <p class="note">The cloud already has a placer (pack G0, PointPlacer), but it places named points one by one, at most 8, with the axes from 0. Statistics needs 10 unnamed points, an axis that starts at 1800, G as its own mark and D by two taps: that is A3.</p>
+</div>
+</div>
+
+<h3>The pictures it draws (read-only: after «Vérifier», in the help levels, in «Explique autrement»)</h3>
+<div class="row">
+<div class="opt">
+  <h2>P1 · The band [x̄ − σ ; x̄ + σ]</h2>
+  <p class="why">After 3c is right: the band shaded over the bars, the bars inside drawn solid, the others hatched (not colour alone), and their count under it. In a help level it is drawn on a model series, never on the question's.</p>
+  <div class="phone"><div class="strip" style="margin:12px 16px"><svg id="p1" width="343" height="200"></svg></div>
+  <div class="legend">Dans la bande : <b>2, 3, 4</b> → 9 + 11 + 7 = 27 élèves sur 45.</div></div>
+</div>
+<div class="opt">
+  <h2>P2 · Reading the cumulative polygon</h2>
+  <p class="why">2s-stat-2 3c: the polygon of fréquences cumulées, with the dashed reading at 0.25, 0.5 and 0.75 down to Q1, Me and Q3. This is what «interpolation linéaire» means, drawn.</p>
+  <div class="phone"><div class="strip" style="margin:12px 16px"><svg id="p2" width="343" height="210"></svg></div>
+  <div class="legend">0,5 → Me = 25 · 0,25 → Q1 = 18 · 0,75 → Q3 = 32,5 (minutes)</div></div>
+</div>
+<div class="opt">
+  <h2>P3 · G₁, G₂ and the residuals</h2>
+  <p class="why">Mayer and residuals (3s-discret-sta-3, 4s-ps-stat-1 6): the two halves of the cloud with different marks (dots, squares), G₁ and G₂, the line (G₁G₂), and each residual as a vertical segment from the point to the line.</p>
+  <div class="phone"><div class="strip" style="margin:12px 16px"><svg id="p3" width="343" height="230"></svg></div>
+  <div class="legend">● rangs 1 à 3 · ■ rangs 4 à 6 · ✚ G₁, G₂ · traits : les résidus</div></div>
+</div>
+</div>
+
+<div class="reco">
+<b>Recommended: version A</b>, one component with six task modes (bars, histogram, box, cumulative polygon, cloud with G and D, chronological series) and the read-only pictures P1 to P3.
+<ul>
+<li>It is what the paper asks («Représenter», «Construire», «Tracer D»), and the engine checks the drawing itself, as pack C does for a curve.</li>
+<li>Taps, not drags: one tap redraws only the strip, never the feed; no Reanimated; react-native-svg only, like GeometryCanvas.</li>
+<li>«Vérifier» names the bar, the mark or the point that is wrong, never its value. Marks differ by shape (dot, square, cross), never by colour alone.</li>
+<li>Version C stays as the fallback for a drawing A cannot judge (a pie chart, which only one question asks for, is a calculation of angles plus a pick).</li>
+</ul>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+/** A frame: maps data (x, y) to pixels, draws grid, axes and labels. */
+function frame(svg, o) {
+  svg.innerHTML = '';
+  const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  const L = o.left || 38, R = 12, T = 12, B = o.bottom || 26;
+  const X = v => L + (v - o.x[0]) / (o.x[1] - o.x[0]) * (W - L - R);
+  const Y = v => H - B - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - T - B);
+  if (o.grid !== false) {
+    for (let v = o.x[0]; v <= o.x[1] + 1e-9; v += o.gx) el(svg, 'line', {x1: X(v), x2: X(v), y1: Y(o.y[0]), y2: Y(o.y[1]), stroke: '#ece8dc'});
+    for (let v = o.y[0]; v <= o.y[1] + 1e-9; v += o.gy) el(svg, 'line', {x1: X(o.x[0]), x2: X(o.x[1]), y1: Y(v), y2: Y(v), stroke: '#ece8dc'});
+  }
+  el(svg, 'line', {x1: X(o.x[0]), x2: X(o.x[1]), y1: Y(o.y[0]), y2: Y(o.y[0]), stroke: '#333', 'stroke-width': 1.2});
+  if (o.yaxis !== false) el(svg, 'line', {x1: X(o.x[0]), x2: X(o.x[0]), y1: Y(o.y[0]), y2: Y(o.y[1]), stroke: '#333', 'stroke-width': 1.2});
+  for (let v = o.x[0]; v <= o.x[1] + 1e-9; v += (o.lx || o.gx)) el(svg, 'text', {x: X(v), y: Y(o.y[0]) + 15, 'font-size': 11, 'text-anchor': 'middle', fill: '#444'}, fmt(v));
+  if (o.yaxis !== false) for (let v = o.y[0]; v <= o.y[1] + 1e-9; v += (o.ly || o.gy)) el(svg, 'text', {x: X(o.x[0]) - 5, y: Y(v) + 4, 'font-size': 11, 'text-anchor': 'end', fill: '#444'}, fmt(v));
+  return {X, Y, W, H, L, T, B};
+}
+const fmt = v => (Math.round(v * 100) / 100).toString().replace('.', ',');
+function fb(id, ok, text) {
+  const f = document.getElementById(id);
+  f.className = 'fb show ' + (ok ? 'ok' : 'no');
+  f.querySelector('.ic').textContent = ok ? '✓' : '✗';
+  f.querySelector('.tx').textContent = text;
+}
+function hideFb(id) { document.getElementById(id).className = 'fb'; }
+function svgPoint(svg, ev) {
+  const r = svg.getBoundingClientRect();
+  return {x: ev.clientX - r.left, y: ev.clientY - r.top};
+}
+
+/* ---------- A1: bars by taps ---------- */
+const A1N = [3, 6, 9, 11, 7, 5, 3, 1];
+const a1 = {h: [null, null, null, null, null, null, null, null]};
+const a1o = {x: [-0.5, 7.5], y: [0, 12], gx: 1, gy: 1, lx: 1, ly: 2, grid: true};
+function drawA1() {
+  const svg = document.getElementById('a1');
+  const f = frame(svg, a1o);
+  svg.querySelectorAll('text')[0];
+  // hide the -0.5 .. labels: redraw x labels at integers only
+  svg.querySelectorAll('text').forEach(t => { if (t.textContent.includes(',')) t.remove(); });
+  for (let i = 0; i < 8; i++) {
+    const h = a1.h[i];
+    if (h !== null && h > 0) {
+      const bad = a1.bad && a1.bad.includes(i);
+      el(svg, 'line', {x1: f.X(i), x2: f.X(i), y1: f.Y(0), y2: f.Y(h), stroke: bad ? '#9a3412' : '#2f5ea8', 'stroke-width': 7, 'stroke-dasharray': bad ? '4 3' : ''});
+      el(svg, 'text', {x: f.X(i), y: f.Y(h) - 4, 'font-size': 11, 'text-anchor': 'middle', fill: '#2f5ea8'}, h);
+    }
+  }
+  el(svg, 'rect', {x: 0, y: 0, width: f.W, height: f.H, fill: 'transparent', id: 'a1hit'});
+}
+document.getElementById('a1').addEventListener('click', ev => {
+  const svg = ev.currentTarget, p = svgPoint(svg, ev);
+  const W = 343, H = 210, L = 38, R = 12, T = 12, B = 26;
+  const xv = a1o.x[0] + (p.x - L) / (W - L - R) * (a1o.x[1] - a1o.x[0]);
+  const yv = a1o.y[0] + (H - B - p.y) / (H - T - B) * (a1o.y[1] - a1o.y[0]);
+  const i = Math.round(xv); if (i < 0 || i > 7) return;
+  const h = Math.max(0, Math.min(12, Math.round(yv)));
+  a1.h[i] = h; a1.bad = null; hideFb('a1fb'); markCell(-1); drawA1();
+});
+function markCell(i) { document.querySelectorAll('#a1table tr:nth-child(2) td').forEach((td, k) => td.classList.toggle('hl', k === i)); }
+document.getElementById('a1check').onclick = () => {
+  const missing = a1.h.findIndex(h => h === null);
+  if (missing >= 0) { fb('a1fb', false, `Il manque la barre de la valeur ${missing}.`); return; }
+  const bad = a1.h.map((h, i) => h === A1N[i] ? -1 : i).filter(i => i >= 0);
+  a1.bad = bad; drawA1();
+  if (!bad.length) { fb('a1fb', true, 'Les 8 barres suivent le tableau.'); markCell(-1); }
+  else { fb('a1fb', false, `La barre de la valeur ${bad[0]} ne suit pas son effectif : relis sa colonne dans le tableau.`); markCell(bad[0]); }
+};
+document.getElementById('a1clear').onclick = () => { a1.h = a1.h.map(() => null); a1.bad = null; hideFb('a1fb'); markCell(-1); drawA1(); };
+// start with a few bars placed, one wrong, so the panel shows its states
+a1.h = [3, 6, 9, 10, null, null, null, null];
+drawA1();
+
+/* ---------- A2: box plot by taps ---------- */
+const A2K = [['min', 0], ['Q₁', 2], ['Me', 3], ['Q₃', 4], ['max', 7]];
+const a2 = {v: [null, null, null, null, null], bad: null};
+const a2o = {x: [0, 8], y: [0, 4], gx: 1, gy: 4, lx: 1, ly: 4, yaxis: false, left: 20, bottom: 30};
+function drawA2() {
+  const svg = document.getElementById('a2');
+  const f = frame(svg, a2o);
+  const chips = document.getElementById('a2chips'); chips.innerHTML = '';
+  const next = a2.v.findIndex(v => v === null);
+  A2K.forEach(([name], i) => {
+    const c = document.createElement('span');
+    c.className = 'chip' + (i === next ? ' now' : a2.v[i] !== null ? ' done' : '');
+    c.textContent = name + (a2.v[i] !== null ? ' = ' + a2.v[i] : '');
+    chips.appendChild(c);
+  });
+  const yb = f.Y(2.6), yt = f.Y(1.4), ym = f.Y(2);
+  const v = a2.v;
+  if (v[1] !== null && v[3] !== null) el(svg, 'rect', {x: f.X(v[1]), y: f.Y(3), width: f.X(v[3]) - f.X(v[1]), height: f.Y(1) - f.Y(3), fill: '#e8eef8', stroke: '#2f5ea8', 'stroke-width': 1.5});
+  if (v[0] !== null && v[1] !== null) el(svg, 'line', {x1: f.X(v[0]), x2: f.X(v[1]), y1: ym, y2: ym, stroke: '#2f5ea8', 'stroke-width': 1.5});
+  if (v[3] !== null && v[4] !== null) el(svg, 'line', {x1: f.X(v[3]), x2: f.X(v[4]), y1: ym, y2: ym, stroke: '#2f5ea8', 'stroke-width': 1.5});
+  v.forEach((x, i) => {
+    if (x === null) return;
+    const bad = a2.bad === i;
+    el(svg, 'line', {x1: f.X(x), x2: f.X(x), y1: f.Y(i === 2 ? 3 : (i === 1 || i === 3) ? 3 : 2.5), y2: f.Y(i === 2 ? 1 : (i === 1 || i === 3) ? 1 : 1.5), stroke: bad ? '#9a3412' : '#1d2433', 'stroke-width': i === 2 ? 3 : 1.6, 'stroke-dasharray': bad ? '3 2' : ''});
+    el(svg, 'text', {x: f.X(x), y: f.Y(3) - 5 - (i % 2) * 11, 'font-size': 11, 'text-anchor': 'middle', fill: bad ? '#9a3412' : '#444'}, A2K[i][0]);
+  });
+  el(svg, 'text', {x: f.W - 14, y: f.Y(0) + 26, 'font-size': 10, 'text-anchor': 'end', fill: '#777'}, 'nombre de livres');
+}
+document.getElementById('a2').addEventListener('click', ev => {
+  const p = svgPoint(ev.currentTarget, ev);
+  const W = 343, L = 20, R = 12;
+  const xv = Math.round(a2o.x[0] + (p.x - L) / (W - L - R) * (a2o.x[1] - a2o.x[0]));
+  const i = a2.v.findIndex(v => v === null); if (i < 0) return;
+  a2.v[i] = Math.max(0, Math.min(8, xv)); a2.bad = null; hideFb('a2fb'); drawA2();
+});
+document.getElementById('a2check').onclick = () => {
+  if (a2.v.some(v => v === null)) { fb('a2fb', false, 'Place les cinq repères avant de vérifier.'); return; }
+  const i = a2.v.findIndex((v, k) => v !== A2K[k][1]);
+  a2.bad = i < 0 ? null : i; drawA2();
+  if (i < 0) fb('a2fb', true, 'La boîte va de Q₁ à Q₃, coupée par la médiane ; les moustaches vont au min et au max.');
+  else fb('a2fb', false, `Le repère ${A2K[i][0]} n'est pas à sa place : ` + (i === 0 || i === 4 ? 'relis la plus petite et la plus grande valeur du tableau.' : 'reprends sa valeur dans 2b ou 2c.'));
+};
+document.getElementById('a2clear').onclick = () => { a2.v = a2.v.map(() => null); a2.bad = null; hideFb('a2fb'); drawA2(); };
+a2.v = [0, 2, 3, null, null];
+drawA2();
+
+/* ---------- A3: cloud, G, D ---------- */
+const A3X = [1, 2, 3, 4, 5, 6], A3Y = [12, 15, 17, 21, 24, 27];
+const Gx = 3.5, Gy = 116 / 6, Da = 3.03, Db = 8.73;
+const a3 = {step: 0, pts: [], G: null, D: [], bad: null};
+const a3o = {x: [0, 8], y: [0, 34], gx: 0.5, gy: 2, lx: 1, ly: 4};
+const a3steps = [
+  ['Représenter le nuage de points de la série (x, y).', 'nuage : 0/6'],
+  ['Placer le point moyen G(3,5 ; 58/3) trouvé en 2.', 'G'],
+  ['Tracer la droite D : y = 3,03x + 8,73.', 'D : 2 points'],
+];
+function drawA3() {
+  const svg = document.getElementById('a3');
+  const f = frame(svg, a3o);
+  document.getElementById('a3q').textContent = a3steps[a3.step][0];
+  document.getElementById('a3stepno').textContent = `Étape ${a3.step + 1}/3`;
+  const chips = document.getElementById('a3chips'); chips.innerHTML = '';
+  ['nuage : ' + a3.pts.length + '/6', 'G', 'D : ' + a3.D.length + '/2'].forEach((t, i) => {
+    const c = document.createElement('span');
+    c.className = 'chip' + (i === a3.step ? ' now' : i < a3.step ? ' done' : '');
+    c.textContent = t; chips.appendChild(c);
+  });
+  if (a3.D.length === 2) {
+    const [p, q] = a3.D; const m = (q.y - p.y) / (q.x - p.x);
+    el(svg, 'line', {x1: f.X(0), y1: f.Y(p.y - m * p.x), x2: f.X(8), y2: f.Y(p.y + m * (8 - p.x)), stroke: a3.bad === 'D' ? '#9a3412' : '#2f5ea8', 'stroke-width': 1.8, 'stroke-dasharray': a3.bad === 'D' ? '5 3' : ''});
+    el(svg, 'text', {x: f.X(7.6), y: f.Y(p.y + m * (7.6 - p.x)) - 6, 'font-size': 12, 'font-style': 'italic', fill: '#2f5ea8'}, 'D');
+  }
+  a3.D.forEach(p => el(svg, 'circle', {cx: f.X(p.x), cy: f.Y(p.y), r: 5, fill: 'none', stroke: '#2f5ea8', 'stroke-width': 1.5}));
+  a3.pts.forEach((p, k) => {
+    const bad = a3.bad && a3.bad.includes(k);
+    el(svg, 'circle', {cx: f.X(p.x), cy: f.Y(p.y), r: 3.6, fill: bad ? '#fff' : '#1d2433', stroke: bad ? '#9a3412' : '#1d2433', 'stroke-width': 1.6});
+  });
+  if (a3.G) {
+    const c = {x: f.X(a3.G.x), y: f.Y(a3.G.y)}, s = 6, col = a3.bad === 'G' ? '#9a3412' : '#b45309';
+    el(svg, 'line', {x1: c.x - s, x2: c.x + s, y1: c.y, y2: c.y, stroke: col, 'stroke-width': 2.2});
+    el(svg, 'line', {x1: c.x, x2: c.x, y1: c.y - s, y2: c.y + s, stroke: col, 'stroke-width': 2.2});
+    el(svg, 'text', {x: c.x - 12, y: c.y - 6, 'font-size': 12, 'font-style': 'italic', fill: col}, 'G');
+  }
+  el(svg, 'text', {x: f.L + 4, y: 12, 'font-size': 10, fill: '#777'}, 'y (milliers de dinars)');
+}
+document.getElementById('a3').addEventListener('click', ev => {
+  const p = svgPoint(ev.currentTarget, ev);
+  const W = 343, H = 250, L = 38, R = 12, T = 12, B = 26;
+  let xv = a3o.x[0] + (p.x - L) / (W - L - R) * (a3o.x[1] - a3o.x[0]);
+  let yv = a3o.y[0] + (H - B - p.y) / (H - T - B) * (a3o.y[1] - a3o.y[0]);
+  // snap: half a square across (0.5), one unit up (half a 2-unit square)
+  xv = Math.round(xv * 2) / 2; yv = Math.round(yv);
+  hideFb('a3fb'); a3.bad = null;
+  if (a3.step === 0) {
+    const k = a3.pts.findIndex(q => q.x === xv && q.y === yv);
+    if (k >= 0) a3.pts.splice(k, 1); else if (a3.pts.length < 6) a3.pts.push({x: xv, y: yv});
+  } else if (a3.step === 1) a3.G = {x: xv, y: yv};
+  else { if (a3.D.length === 2) a3.D = []; a3.D.push({x: xv, y: yv}); }
+  drawA3();
+});
+document.getElementById('a3check').onclick = () => {
+  if (a3.step === 0) {
+    if (a3.pts.length < 6) { fb('a3fb', false, `Il manque ${6 - a3.pts.length} point(s) du nuage.`); return; }
+    const bad = a3.pts.map((p, k) => A3X.some((x, i) => x === p.x && A3Y[i] === p.y) ? -1 : k).filter(k => k >= 0);
+    a3.bad = bad; drawA3();
+    if (!bad.length) { fb('a3fb', true, 'Les six points du nuage sont placés.'); a3.step = 1; setTimeout(drawA3, 900); }
+    else fb('a3fb', false, 'Un point (cercle vide) n\'est pas un couple (x ; y) du tableau.');
+  } else if (a3.step === 1) {
+    if (!a3.G) { fb('a3fb', false, 'Place G.'); return; }
+    if (Math.abs(a3.G.x - Gx) <= 0.25 && Math.abs(a3.G.y - Gy) <= 1) { fb('a3fb', true, 'G est au centre du nuage.'); a3.step = 2; setTimeout(drawA3, 900); }
+    else { a3.bad = 'G'; drawA3(); fb('a3fb', false, 'G n\'est pas à (x̄ ; ȳ) : relis sa ligne en 2.'); }
+  } else {
+    if (a3.D.length < 2) { fb('a3fb', false, 'Touche deux points de D.'); return; }
+    const off = a3.D.some(p => Math.abs(p.y - (Da * p.x + Db)) > 1);
+    if (!off && a3.D[0].x !== a3.D[1].x) fb('a3fb', true, 'D passe par G : c\'est la droite des moindres carrés.');
+    else { a3.bad = 'D'; drawA3(); fb('a3fb', false, 'Un des deux points n\'est pas sur D : calcule y pour son x.'); }
+  }
+};
+document.getElementById('a3clear').onclick = () => { if (a3.step === 0) a3.pts = []; else if (a3.step === 1) a3.G = null; else a3.D = []; a3.bad = null; hideFb('a3fb'); drawA3(); };
+a3.pts = [{x: 1, y: 12}, {x: 2, y: 15}, {x: 3, y: 17}, {x: 4, y: 21}];
+drawA3();
+
+/* ---------- B1: typed heights ---------- */
+const b1 = [3, 6, 9, 11, '', '', '', ''];
+function drawB1() {
+  const svg = document.getElementById('b1');
+  const f = frame(svg, {x: [-0.5, 7.5], y: [0, 12], gx: 1, gy: 1, lx: 1, ly: 2});
+  svg.querySelectorAll('text').forEach(t => { if (t.textContent.includes(',')) t.remove(); });
+  b1.forEach((h, i) => { if (h !== '' && +h > 0) el(svg, 'line', {x1: f.X(i), x2: f.X(i), y1: f.Y(0), y2: f.Y(Math.min(12, +h)), stroke: '#2f5ea8', 'stroke-width': 7}); });
+  const s = document.getElementById('b1slots');
+  if (!s.children.length) b1.forEach((h, i) => {
+    const inp = document.createElement('input'); inp.value = h; inp.className = h === '' ? 'empty' : '';
+    inp.oninput = () => { b1[i] = inp.value.replace(/[^0-9]/g, ''); inp.className = b1[i] === '' ? 'empty' : ''; drawB1(); };
+    s.appendChild(inp);
+  });
+}
+drawB1();
+
+/* ---------- C: three boxes to pick ---------- */
+function box(svg, v, label) {
+  const f = frame(svg, {x: [0, 8], y: [0, 4], gx: 1, gy: 4, lx: 1, ly: 4, yaxis: false, left: 10, bottom: 20, grid: false});
+  const ym = f.Y(2);
+  el(svg, 'rect', {x: f.X(v[1]), y: f.Y(3.2), width: f.X(v[3]) - f.X(v[1]), height: f.Y(0.8) - f.Y(3.2), fill: '#f2f6fc', stroke: '#1d2433'});
+  el(svg, 'line', {x1: f.X(v[0]), x2: f.X(v[1]), y1: ym, y2: ym, stroke: '#1d2433'});
+  el(svg, 'line', {x1: f.X(v[3]), x2: f.X(v[4]), y1: ym, y2: ym, stroke: '#1d2433'});
+  el(svg, 'line', {x1: f.X(v[2]), x2: f.X(v[2]), y1: f.Y(3.2), y2: f.Y(0.8), stroke: '#1d2433', 'stroke-width': 2.5});
+  [0, 4].forEach(i => el(svg, 'line', {x1: f.X(v[i]), x2: f.X(v[i]), y1: f.Y(2.6), y2: f.Y(1.4), stroke: '#1d2433'}));
+}
+const cBoxes = [[0, 2, 3.5, 4, 7], [0, 2, 3, 4, 7], [2, 0, 3, 7, 4]];
+const cc = document.getElementById('ccards');
+cBoxes.forEach((v, i) => {
+  const d = document.createElement('div'); d.className = 'card' + (i === 1 ? ' pick' : '');
+  d.innerHTML = `<span class="dot">${'ABC'[i]}</span>`;
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', 290); s.setAttribute('height', 62);
+  d.appendChild(s); cc.appendChild(d);
+  // draw after insertion so sizes are known
+  if (v[1] > v[3]) { // the slip: whiskers drawn to Q1 and Q3, box from min to max
+    box(s, [2, 0, 3, 7, 4].map((x, k) => [2, 0, 3, 7, 4][k]), '');
+    s.innerHTML = '';
+    const f = frame(s, {x: [0, 8], y: [0, 4], gx: 1, gy: 4, lx: 1, ly: 4, yaxis: false, left: 10, bottom: 20, grid: false});
+    el(s, 'rect', {x: f.X(0), y: f.Y(3.2), width: f.X(7) - f.X(0), height: f.Y(0.8) - f.Y(3.2), fill: '#f2f6fc', stroke: '#1d2433'});
+    el(s, 'line', {x1: f.X(3), x2: f.X(3), y1: f.Y(3.2), y2: f.Y(0.8), stroke: '#1d2433', 'stroke-width': 2.5});
+    [2, 4].forEach(x => el(s, 'line', {x1: f.X(x), x2: f.X(x), y1: f.Y(2.6), y2: f.Y(1.4), stroke: '#1d2433'}));
+  } else box(s, v, '');
+  d.onclick = () => { cc.querySelectorAll('.card').forEach(c => c.classList.remove('pick')); d.classList.add('pick'); };
+});
+
+/* ---------- P1: sigma band over bars ---------- */
+(function () {
+  const svg = document.getElementById('p1');
+  const f = frame(svg, {x: [-0.5, 7.5], y: [0, 12], gx: 1, gy: 2, lx: 1, ly: 2});
+  svg.querySelectorAll('text').forEach(t => { if (t.textContent.includes(',')) t.remove(); });
+  const m = 3, s = Math.sqrt(26 / 9);
+  el(svg, 'defs', {}).innerHTML = '<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa6b8" stroke-width="2"/></pattern>';
+  el(svg, 'rect', {x: f.X(m - s), y: f.Y(12), width: f.X(m + s) - f.X(m - s), height: f.Y(0) - f.Y(12), fill: '#fdf1dc', stroke: '#b45309', 'stroke-dasharray': '4 3'});
+  A1N.forEach((n, i) => {
+    const inside = i >= m - s && i <= m + s;
+    el(svg, 'rect', {x: f.X(i) - 6, y: f.Y(n), width: 12, height: f.Y(0) - f.Y(n), fill: inside ? '#2f5ea8' : 'url(#hatch)', stroke: inside ? '#2f5ea8' : '#7d8899'});
+  });
+  el(svg, 'text', {x: f.X(m - s), y: f.Y(12) + 12, 'font-size': 11, 'text-anchor': 'middle', fill: '#b45309', 'font-style': 'italic'}, 'x̄ − σ');
+  el(svg, 'text', {x: f.X(m + s), y: f.Y(12) + 12, 'font-size': 11, 'text-anchor': 'middle', fill: '#b45309', 'font-style': 'italic'}, 'x̄ + σ');
+})();
+
+/* ---------- P2: cumulative polygon reading ---------- */
+(function () {
+  const svg = document.getElementById('p2');
+  const f = frame(svg, {x: [0, 50], y: [0, 1], gx: 5, gy: 0.05, lx: 10, ly: 0.25});
+  const P = [[0, 0], [10, 0.05], [20, 0.3], [30, 0.7], [40, 0.9], [50, 1]];
+  el(svg, 'polyline', {points: P.map(([x, y]) => f.X(x) + ',' + f.Y(y)).join(' '), fill: 'none', stroke: '#2f5ea8', 'stroke-width': 2});
+  P.forEach(([x, y]) => el(svg, 'circle', {cx: f.X(x), cy: f.Y(y), r: 3, fill: '#2f5ea8'}));
+  [[0.25, 18, 'Q₁'], [0.5, 25, 'Me'], [0.75, 32.5, 'Q₃']].forEach(([y, x, n]) => {
+    el(svg, 'polyline', {points: `${f.X(0)},${f.Y(y)} ${f.X(x)},${f.Y(y)} ${f.X(x)},${f.Y(0)}`, fill: 'none', stroke: '#b45309', 'stroke-dasharray': '4 3', 'stroke-width': 1.4});
+    el(svg, 'text', {x: f.X(x) + 3, y: f.Y(0) - 4, 'font-size': 11, fill: '#b45309', 'font-style': 'italic'}, n);
+  });
+})();
+
+/* ---------- P3: Mayer halves and residuals ---------- */
+(function () {
+  const svg = document.getElementById('p3');
+  const f = frame(svg, {x: [0, 7], y: [8, 30], gx: 0.5, gy: 2, lx: 1, ly: 4});
+  const m = 28 / 9, p = 76 / 9;
+  el(svg, 'line', {x1: f.X(0), y1: f.Y(p), x2: f.X(7), y2: f.Y(m * 7 + p), stroke: '#2f5ea8', 'stroke-width': 1.6});
+  A3X.forEach((x, i) => {
+    const y = A3Y[i], yl = m * x + p;
+    el(svg, 'line', {x1: f.X(x), x2: f.X(x), y1: f.Y(y), y2: f.Y(yl), stroke: '#b45309', 'stroke-width': 2});
+    if (i < 3) el(svg, 'circle', {cx: f.X(x), cy: f.Y(y), r: 3.8, fill: '#1d2433'});
+    else el(svg, 'rect', {x: f.X(x) - 3.6, y: f.Y(y) - 3.6, width: 7.2, height: 7.2, fill: '#1d2433'});
+  });
+  [[2, 44 / 3, 'G₁'], [5, 24, 'G₂']].forEach(([x, y, n]) => {
+    const c = {x: f.X(x), y: f.Y(y)};
+    el(svg, 'line', {x1: c.x - 6, x2: c.x + 6, y1: c.y, y2: c.y, stroke: '#2f5ea8', 'stroke-width': 2.2});
+    el(svg, 'line', {x1: c.x, x2: c.x, y1: c.y - 6, y2: c.y + 6, stroke: '#2f5ea8', 'stroke-width': 2.2});
+    el(svg, 'text', {x: c.x - 18, y: c.y - 6, 'font-size': 12, 'font-style': 'italic', fill: '#2f5ea8'}, n);
+  });
+})();
+</script>
+</body>
+</html>

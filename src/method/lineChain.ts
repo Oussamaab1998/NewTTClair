@@ -9,6 +9,7 @@
  * `10*9*8/(3*2*1)` (fix list B5). Nothing here grades a line: it only says
  * what the line is and whether its sides agree.
  */
+import { arithLatex, isArithLine } from './arithLatex';
 import { toRational } from '../engine/analysis';
 import { isVectorLine, vectorLineLatex } from '../engine/vectors';
 import { isPsLine, psLooseLatex } from '../engine/scalarProduct';
@@ -162,6 +163,63 @@ function parseSide(
     return unreadable('not_a_number', index);
   }
   return { raw: raw.trim(), ast: p.ast, value };
+}
+
+/** A name with its point: `f(-1)`, `f'(0)`, `g′(π/6)`, `f(0,5)`. */
+const NAMED_AT = /^\s*([A-Za-z]+(?:'|′)*)\s*\(((?:[^()]|\([^()]*\))*)\)\s*/;
+
+const primes = (name: string): string => name.replace(/′/g, "'");
+
+/** A label's point as a real (`-1`, `0,5`, `π/6`), or null. */
+function pointValue(text: string): number | null {
+  const p = parseExpression(
+    text.replace(/,/g, '.').replace(/π/g, 'pi').trim(),
+    { variables: [], constants: ['e', 'pi'] },
+  );
+  if (!p.ok) {
+    return null;
+  }
+  try {
+    const v = evaluateReal(p.ast);
+    return Number.isFinite(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * His line without a leading name that is the step's own (`f(-1) = 1` on the
+ * step labelled `f(-1)`): the same function, primes included, at the same
+ * point, written any way (`f(0.5)`, `f(1/2)` for `f(0,5)`). Any other name is
+ * left in place, so the line reads as before (owner, 2026-12-17: students
+ * write `f(-3) = -6`, `f'(0) = -3`; these lines read nothing before).
+ */
+export function withoutOwnLabel(
+  raw: string,
+  labels: readonly (string | undefined)[],
+): string {
+  const m = NAMED_AT.exec(raw);
+  if (!m || raw.charAt(m[0].length) !== '=') {
+    return raw;
+  }
+  const at = pointValue(m[2] ?? '');
+  const own = labels.some(label => {
+    const l = label === undefined ? null : NAMED_AT.exec(label);
+    if (
+      !l ||
+      l[0].length !== label!.length ||
+      primes(l[1]!) !== primes(m[1]!)
+    ) {
+      return false;
+    }
+    const want = pointValue(l[2] ?? '');
+    return (
+      at !== null &&
+      want !== null &&
+      Math.abs(at - want) <= 1e-12 * Math.max(1, Math.abs(want))
+    );
+  });
+  return own ? raw.slice(m[0].length + 1) : raw;
 }
 
 /**
@@ -456,6 +514,13 @@ export function lineLatex(raw: string): string {
     const ps = psLooseLatex(raw);
     if (ps !== null) {
       return ps;
+    }
+  }
+  // A whole-number line (pack K): ≡ … [7], ∣, PGCD(a ; b), a ∧ b, sets.
+  if (isArithLine(raw)) {
+    const ar = arithLatex(raw);
+    if (ar !== null) {
+      return ar;
     }
   }
   // A vector line (pack V1): →AB drawn with its arrow.

@@ -1,0 +1,3403 @@
+B6-4
+
+Question 6 of 9 — dp3Q3b1 — 3 left.
+
+=== FILE: part.dp3Q3b1.json ===
+```json
+{
+  "id": "dp3Q3b1",
+  "goal": {
+    "fr": "Selon les valeurs de m, déterminer l'intersection de Δ et de P_m. Traiter le cas où le coefficient de β est non nul.",
+    "math": "x=\\val{n1}+b, y=b, z=\\val{n1}+b"
+  },
+  "expected": "dp3rQ3b1",
+  "uses": [
+    "dp3rQ1"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp3Q3b1-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نلقاو التقاطع كي معامل "
+              },
+              {
+                "fr": "β"
+              },
+              {
+                "ar": " موش صفر، ونكتبوه "
+              },
+              {
+                "fr": "b"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul.",
+            "math": "x=\\val{n1}+b, y=b, z=\\val{n1}+b"
+          }
+        },
+        {
+          "id": "mdp3Q3b1",
+          "blockId": "dp3Q3b1-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو حسب "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe selon b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو الاستثناء قبل القسمة."
+                  }
+                ],
+                "simple": "On repère la valeur exceptionnelle avant de diviser."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو الحلّ بالتعويض كي "
+                  },
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": " موش ناقص زوز."
+                  }
+                ],
+                "simple": "On contrôle le quotient pour m différent de moins deux."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On donne l’unique paramètre."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو التقاطع كي معامل "
+                  },
+                  {
+                    "fr": "β"
+                  },
+                  {
+                    "ar": " موش صفر، ونكتبوه "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                  }
+                ],
+                "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو حسب "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe selon b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On donne l’unique paramètre."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرتّبو حسب "
+                      },
+                      {
+                        "fr": "b"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On regroupe selon b."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو الاستثناء قبل القسمة."
+                      }
+                    ],
+                    "simple": "On repère la valeur exceptionnelle avant de diviser."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نرتّبو حسب "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe selon b.",
+                  "math": "(\\val{n1}+m)(\\val{n1}+b)+(\\val{n1}-m)b+m(\\val{n1}+b)-\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                      }
+                    ],
+                    "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نرتّبو حسب "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe selon b."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحالات"
+                    }
+                  ],
+                  "simple": "Étude des cas"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو الاستثناء قبل القسمة."
+                      }
+                    ],
+                    "simple": "On repère la valeur exceptionnelle avant de diviser."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو الحلّ بالتعويض كي "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": " موش ناقص زوز."
+                      }
+                    ],
+                    "simple": "On contrôle le quotient pour m différent de moins deux."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو الاستثناء قبل القسمة."
+                    }
+                  ],
+                  "simple": "On repère la valeur exceptionnelle avant de diviser.",
+                  "math": "m+\\val{n2}=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                      }
+                    ],
+                    "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو الاستثناء قبل القسمة."
+                    }
+                  ],
+                  "simple": "On repère la valeur exceptionnelle avant de diviser."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو الحلّ بالتعويض كي "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": " موش ناقص زوز."
+                      }
+                    ],
+                    "simple": "On contrôle le quotient pour m différent de moins deux."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On donne l’unique paramètre."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو الحلّ بالتعويض كي "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": " موش ناقص زوز."
+                    }
+                  ],
+                  "simple": "On contrôle le quotient pour m différent de moins deux.",
+                  "math": "b=(\\val{n1}-\\val{n2}m)/(m+\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                      }
+                    ],
+                    "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو الحلّ بالتعويض كي "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": " موش ناقص زوز."
+                    }
+                  ],
+                  "simple": "On contrôle le quotient pour m différent de moins deux."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الحلّ الوحيد."
+                      }
+                    ],
+                    "simple": "On donne l’unique paramètre."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On donne l’unique paramètre.",
+                  "math": "m\\neq -\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                      }
+                    ],
+                    "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                      }
+                    ],
+                    "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On donne l’unique paramètre."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو التقاطع كي معامل "
+                  },
+                  {
+                    "fr": "β"
+                  },
+                  {
+                    "ar": " موش صفر، ونكتبوه "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو حسب "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe selon b."
+              }
+            },
+            "sentence": "Selon les valeurs de m, déterminer l'intersection de Δ et de P_m. Traiter le cas où le coefficient de β est non nul.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو التقاطع كي معامل "
+                  },
+                  {
+                    "fr": "β"
+                  },
+                  {
+                    "ar": " موش صفر، ونكتبوه "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نلقاو التقاطع كي معامل "
+                  },
+                  {
+                    "fr": "β"
+                  },
+                  {
+                    "ar": " موش صفر، ونكتبوه "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    2,
+                    0
+                  ]
+                },
+                {
+                  "id": "X",
+                  "at": [
+                    0,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  -1,
+                  -2
+                ],
+                "v": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "0-2",
+                  "goal": "-2",
+                  "nameless": true,
+                  "label": "m"
+                },
+                {
+                  "ref": "(m+2)*((1-2*m)/(m+2))+2*m-1",
+                  "goal": "0",
+                  "nameless": true,
+                  "label": "r",
+                  "free": [
+                    "m"
+                  ]
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نرتّبو حسب "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe selon b."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو الاستثناء قبل القسمة."
+                    }
+                  ],
+                  "simple": "On repère la valeur exceptionnelle avant de diviser."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو حسب "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe selon b.",
+                "math": "(\\val{n1}+m)(\\val{n1}+b)+(\\val{n1}-m)b+m(\\val{n1}+b)-\\val{n2}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                    }
+                  ],
+                  "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(\\val{n2}m+\\val{n2})b-\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "(\\val{n2}m+\\val{n2})b-\\val{n1}",
+                  "misconceptionId": "dp3_const",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                      }
+                    ],
+                    "simple": "Garde seulement les coefficients des trois variables."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(m+\\val{n2})b+\\val{n2}m-\\val{n1}"
+                  },
+                  "truth": "true",
+                  "copy": "(m+\\val{n2})b+\\val{n2}m-\\val{n1}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(m+\\val{n2})b+\\val{n2}m+\\val{n1}"
+                  },
+                  "truth": "false",
+                  "copy": "(m+\\val{n2})b+\\val{n2}m+\\val{n1}",
+                  "misconceptionId": "dp3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On donne l’unique paramètre."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On donne l’unique paramètre.",
+                "math": "m\\neq -\\val{n2}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                    }
+                  ],
+                  "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+                    }
+                  ],
+                  "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "β=\\val{n1}-\\val{n2}m"
+                  },
+                  "truth": "false",
+                  "copy": "β=\\val{n1}-\\val{n2}m",
+                  "misconceptionId": "dp3_divide",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اختبر المعامل وحدو قبل القسمة وخذ حالة الصفر وحدها."
+                      }
+                    ],
+                    "simple": "Isole le cas où le diviseur est nul."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "β=(\\val{n1}-\\val{n2}m)/(m+\\val{n2})"
+                  },
+                  "truth": "true",
+                  "copy": "Si m ≠ −\\val{n2}, il y a un unique point commun (\\val{n1} + β, β, \\val{n1} + β) avec β = (\\val{n1} − \\val{n2}m)/(m + \\val{n2})."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "β=(\\val{n2}m-\\val{n1})/(m+\\val{n2})"
+                  },
+                  "truth": "false",
+                  "copy": "β=(\\val{n2}m-\\val{n1})/(m+\\val{n2})",
+                  "misconceptionId": "dp3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On repère la valeur exceptionnelle avant de diviser.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On contrôle le quotient pour m différent de moins deux.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n2};\\val{n1}) appartienne au plan x + y − z = \\val{n26}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "25",
+                      "known": {
+                        "t": "25"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour que U(t;\\val{n3};\\val{n1}) appartienne au plan x + y − z = -\\val{n36}, déterminer t."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "t",
+                      "goal": "-38",
+                      "known": {
+                        "t": "-38"
+                      }
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نرتّبو حسب "
+                    },
+                    {
+                      "fr": "b"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On regroupe selon b."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو الاستثناء قبل القسمة."
+                    }
+                  ],
+                  "simple": "On repère la valeur exceptionnelle avant de diviser."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو الحلّ بالتعويض كي "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": " موش ناقص زوز."
+                    }
+                  ],
+                  "simple": "On contrôle le quotient pour m différent de moins deux."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحلّ الوحيد."
+                    }
+                  ],
+                  "simple": "On donne l’unique paramètre."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض الحلّ في العلاقة الأصليّة."
+                    }
+                  ],
+                  "simple": "Teste la solution dans la relation initiale."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحطّو الثابت في آخر مركّبة."
+                    }
+                  ],
+                  "simple": "On utilise la constante comme dernière composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نلقاو التقاطع كي معامل "
+                },
+                {
+                  "fr": "β"
+                },
+                {
+                  "ar": " موش صفر، ونكتبوه "
+                },
+                {
+                  "fr": "b"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو حسب "
+                  },
+                  {
+                    "fr": "b"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On regroupe selon b."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو الاستثناء قبل القسمة."
+                  }
+                ],
+                "simple": "On repère la valeur exceptionnelle avant de diviser."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو الحلّ بالتعويض كي "
+                  },
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": " موش ناقص زوز."
+                  }
+                ],
+                "simple": "On contrôle le quotient pour m différent de moins deux."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحلّ الوحيد."
+                  }
+                ],
+                "simple": "On donne l’unique paramètre."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض الحلّ في العلاقة الأصليّة."
+                  }
+                ],
+                "simple": "Teste la solution dans la relation initiale."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Sur Δ on obtient (\\val{n1} + m)(\\val{n1} + β) + (\\val{n1} − m)β + m(\\val{n1} + β) − \\val{n2} = (m + \\val{n2})β + \\val{n2}m − \\val{n1}.",
+      "Si m ≠ −\\val{n2}, il y a un unique point commun (\\val{n1} + β, β, \\val{n1} + β) avec β = (\\val{n1} − \\val{n2}m)/(m + \\val{n2})."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "U",
+            "at": [
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "id": "V",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "F",
+            "at": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "H",
+            "at": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "U",
+              "V"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "F",
+              "H"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "U",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "V",
+              "H"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp3Q3b1.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "x=1+b, y=b, z=1+b"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبتو اللي المعاملات ما ينعدموش مع بعضهم."
+          }
+        ],
+        "simple": "On vérifie que les coefficients ne peuvent pas tous s’annuler.",
+        "math": "(1+m)x+(1-m)y+mz-2=0"
+      },
+      "carried": {
+        "from": "dp3Q1",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نلقاو التقاطع كي معامل "
+        },
+        {
+          "fr": "β"
+        },
+        {
+          "ar": " موش صفر، ونكتبوه "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On cherche l’intersection quand le coefficient de β, noté b au tableau, est non nul."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نرتّبو حسب "
+          },
+          {
+            "fr": "b"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On regroupe selon b."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحالات"
+          }
+        ],
+        "simple": "Étude des cas"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو الاستثناء قبل القسمة."
+          }
+        ],
+        "simple": "On repère la valeur exceptionnelle avant de diviser."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو الحلّ بالتعويض كي "
+          },
+          {
+            "fr": "m"
+          },
+          {
+            "ar": " موش ناقص زوز."
+          }
+        ],
+        "simple": "On contrôle le quotient pour m différent de moins deux."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الحلّ الوحيد."
+          }
+        ],
+        "simple": "On donne l’unique paramètre."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض الحلّ في العلاقة الأصليّة."
+        }
+      ],
+      "simple": "Teste la solution dans la relation initiale."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp3Q3b1.json ===
+```json
+{
+  "mdp3Q3b1.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+            }
+          ],
+          "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(k-7)b+6=0"
+        },
+        {
+          "math": "k=7"
+        },
+        {
+          "math": "0b+6=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+          }
+        ],
+        "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الحلّ في العلاقة الأصليّة."
+          }
+        ],
+        "simple": "Teste la solution dans la relation initiale."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+            }
+          ],
+          "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+        },
+        {
+          "math": "(1+m)(1+b)+(1-m)b+m(1+b)-2"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(k-7)b+6=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+              }
+            ],
+            "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ab+c=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                  }
+                ],
+                "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الحلّ في العلاقة الأصليّة."
+              }
+            ],
+            "simple": "Teste la solution dans la relation initiale."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نعملو حالتين؟"
+            }
+          ],
+          "simple": "Pourquoi séparer deux cas ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على صفر ما تتعملش."
+                }
+              ],
+              "simple": "La division par zéro est impossible."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الثابت يدخل في الاتجاه؟"
+            }
+          ],
+          "simple": "La constante entre-t-elle dans le vecteur normal ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ كان المعاملات قدّام الحروف الثلاثة."
+                }
+              ],
+              "simple": "Garde seulement les coefficients des trois variables."
+            }
+          ]
+        },
+        "misconception": "dp3_const"
+      }
+    ]
+  },
+  "mdp3Q3b1.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+            }
+          ],
+          "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(k-7)b+6=0"
+        },
+        {
+          "math": "k=7"
+        },
+        {
+          "math": "0b+6=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+          }
+        ],
+        "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الحلّ في العلاقة الأصليّة."
+          }
+        ],
+        "simple": "Teste la solution dans la relation initiale."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+            }
+          ],
+          "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+        },
+        {
+          "math": "m+2=0"
+        }
+      ],
+      "fill": {
+        "template": "0-2={}",
+        "chips": [
+          "-2"
+        ],
+        "answer": [
+          "-2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(k-7)b+6=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+              }
+            ],
+            "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ab+c=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                  }
+                ],
+                "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الحلّ في العلاقة الأصليّة."
+              }
+            ],
+            "simple": "Teste la solution dans la relation initiale."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نعملو حالتين؟"
+            }
+          ],
+          "simple": "Pourquoi séparer deux cas ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على صفر ما تتعملش."
+                }
+              ],
+              "simple": "La division par zéro est impossible."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض الحلّ في العلاقة الأصليّة."
+                }
+              ],
+              "simple": "Teste la solution dans la relation initiale."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q3b1.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+            }
+          ],
+          "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(k-7)b+6=0"
+        },
+        {
+          "math": "k=7"
+        },
+        {
+          "math": "0b+6=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+          }
+        ],
+        "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الحلّ في العلاقة الأصليّة."
+          }
+        ],
+        "simple": "Teste la solution dans la relation initiale."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+            }
+          ],
+          "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+        },
+        {
+          "math": "b=(1-2m)/(m+2)"
+        }
+      ],
+      "fill": {
+        "template": "(m+2)*((1-2*m)/(m+2))+2*m-1={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(k-7)b+6=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+              }
+            ],
+            "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ab+c=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                  }
+                ],
+                "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الحلّ في العلاقة الأصليّة."
+              }
+            ],
+            "simple": "Teste la solution dans la relation initiale."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نعملو حالتين؟"
+            }
+          ],
+          "simple": "Pourquoi séparer deux cas ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على صفر ما تتعملش."
+                }
+              ],
+              "simple": "La division par zéro est impossible."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض الحلّ في العلاقة الأصليّة."
+                }
+              ],
+              "simple": "Teste la solution dans la relation initiale."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q3b1.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+            }
+          ],
+          "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "(k-7)b+6=0"
+        },
+        {
+          "math": "k=7"
+        },
+        {
+          "math": "0b+6=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+          }
+        ],
+        "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض الحلّ في العلاقة الأصليّة."
+          }
+        ],
+        "simple": "Teste la solution dans la relation initiale."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خلّي المعامل وحدو. في الحالة الاستثنائية عوّض قبل ما تقسّم."
+            }
+          ],
+          "simple": "Isole le coefficient. Pour sa valeur exceptionnelle, remplace avant toute division."
+        },
+        {
+          "math": "m\\neq -2"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "(k-7)b+6=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+              }
+            ],
+            "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "La droite"
+                },
+                {
+                  "ar": " اللي تعدّي من "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " تفوت من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "La droite passant par J et T traverse U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " زادة. هاذي نقطة التقاطع."
+                }
+              ],
+              "simple": "U appartient aussi au plan défini par U, V et W. C’est le point commun."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    1,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    -2,
+                    -1,
+                    -6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "J",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "ab+c=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي المعامل موش صفر فما حلّ وحيد. كي يساوي صفر نرجعو للثابت."
+                  }
+                ],
+                "simple": "Un coefficient non nul donne une solution unique. Sinon la constante décide."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض الحلّ في العلاقة الأصليّة."
+              }
+            ],
+            "simple": "Teste la solution dans la relation initiale."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نعملو حالتين؟"
+            }
+          ],
+          "simple": "Pourquoi séparer deux cas ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على صفر ما تتعملش."
+                }
+              ],
+              "simple": "La division par zéro est impossible."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "قبل القسمة شنوّة نثبّت؟"
+            }
+          ],
+          "simple": "Que contrôler avant de diviser ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اختبر المعامل وحدو قبل القسمة وخذ حالة الصفر وحدها."
+                }
+              ],
+              "simple": "Isole le cas où le diviseur est nul."
+            }
+          ]
+        },
+        "misconception": "dp3_divide"
+      }
+    ]
+  }
+}
+```

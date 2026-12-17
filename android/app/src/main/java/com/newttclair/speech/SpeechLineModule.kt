@@ -599,8 +599,8 @@ class SpeechLineModule(private val context: ReactApplicationContext) :
   // ---------------------------------------------------------------------------
   // Debug builds: recorded lines instead of the microphone (emulator checks,
   // like `-devVoiceFile` on iOS). Launch with
-  //   adb shell am start -n com.newttclair/.MainActivity -e devVoiceFile a.wav,b.wav
-  // the files in the app's own folder (Android/data/com.newttclair/files/voice/),
+  //   adb shell am start -n app.mathclair/com.newttclair.MainActivity -e devVoiceFile a.wav,b.wav
+  // the files in the app's own folder (Android/data/app.mathclair/files/voice/),
   // 16-bit PCM WAV (`afconvert -f WAVE -d LEI16@16000 -c 1 a.aiff a.wav`).
   // Each listening reads the next one at its real speed, then stops as if he
   // tapped «J'ai fini». Android 13+ (EXTRA_AUDIO_SOURCE).

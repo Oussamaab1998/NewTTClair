@@ -24,6 +24,8 @@ import {
 import { sameRat } from '../engine/rationalFormat';
 import type { Rich } from '../content/schema';
 import type { ExprSpec } from './exprLine';
+import { arithKeysOf, type ArithKeys } from './arithLine';
+import type { ArithBoardsProps } from '../components/arith/arithBoardsSchema';
 import type { LimitSpec } from './limitLine';
 import type { RelationSpec } from './relationLine';
 import type { AreaBoard, AreaSpec } from './areaLine';
@@ -36,6 +38,7 @@ import type { CircleBoard, CircleSpec } from './circleLine';
 import type { TrigSpec } from './trigLine';
 import type { ComplexSpec } from './complexLine';
 import { claimWordsOf, padPointsOf, type GeoClaimSpec } from './geoLine';
+import { trNotationOf } from './transformLine';
 import type { VectorSpec } from './vectorLine';
 
 export type Order = 'unordered' | 'ordered';
@@ -278,7 +281,11 @@ export interface StepNotation {
    * line the angle hat and ° (`angles`), on a claim line //, ⟂, ∈, the
    * brackets and the nature words (`claims`).
    */
-  geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean };
+  geo?: { points: readonly string[]; angles?: boolean; claims?: boolean; words?: readonly string[]; vectors?: boolean; named?: readonly string[]; scalar?: boolean; greek?: readonly string[]; repere?: boolean; xy?: boolean; compose?: boolean; circles?: readonly string[]; space?: boolean; cross?: boolean; spaceLetters?: readonly string[] };
+  /** Pack K: a whole-number line: its letters, ≡ [ ], PGCD/PPCM, ∣, { }, ℤ, «ou» (keys.ts ARITH rows). */
+  arith?: ArithKeys;
+  /** Pack K: a residue table (comp.ArithBoards) in place of the pad. */
+  arithBoard?: ArithBoardsProps;
 }
 
 export const MORE_FUNCTIONS = ['arctan', 'log', 'floor'] as const;
@@ -345,6 +352,16 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
   if (n.geoClaim) {
     // Pack G1: a claim about the figure, with its points and the claim keys.
     const words = claimWordsOf(n.geoClaim);
+    if (n.geoClaim.tr) {
+      // Pack H: a line about the step's maps: the maps as chips t(□), r(□), the
+      // constructors its claims use, ∘, «;» and the figure's circles.
+      const tr = trNotationOf(n.geoClaim);
+      return {
+        names: tr.names,
+        ...(tr.angle && { exact: true, congruence: true }),
+        geo: { points: padPointsOf(n.geoClaim), claims: true, compose: true, circles: tr.circles, ...(tr.vectors && { vectors: true }), ...(words.length > 0 && { words }) },
+      };
+    }
     return { geo: { points: padPointsOf(n.geoClaim), claims: true, ...(words.length > 0 && { words }) } };
   }
   if (n.vector) {
@@ -355,6 +372,43 @@ export function notationOf(n: GraphNode | undefined): StepNotation | null {
         points: padPointsOf(n.vector),
         vectors: true,
         ...(n.vector.named && { named: Object.keys(n.vector.named) }),
+      },
+    };
+  }
+  if (n.expr?.arith) {
+    // Pack K: a residue table on ArithBoards in place of the pad; else a
+    // whole-number line, with the keys its judge reads (arithLine.ts).
+    const a = n.expr.arith;
+    return a.kind === 'table'
+      ? { arithBoard: { board: 'residues', letter: a.letter, expr: a.expr, modulus: a.modulus, task: true, reveal: false } }
+      : { arith: arithKeysOf(a) };
+  }
+  if (n.expr?.stats) {
+    // Pack L: a mean point «G(3,5 ; 58/3)» (its name, «;») or a fitted line
+    // «y = 3,03x + 8,73» (x and y, or the paper's letters).
+    const st = n.expr.stats;
+    if (st.kind === 'point') {
+      return { exact: true, geo: { points: [st.name], repere: true } };
+    }
+    return st.letters
+      ? { exact: true, realLetters: [st.letters.x, st.letters.y], geo: { points: [], repere: true } }
+      : { exact: true, geo: { points: [], repere: true, xy: true } };
+  }
+  if (n.expr?.space) {
+    // Pack I: a space line: the solid's letters, → and the named vectors, then
+    // «;», ·, ∧ (where the exercise uses it), ‖□‖, det, √, the power, and x, y, z
+    // with the step's own letters (a, b, k, t, m).
+    const sp = n.expr.space;
+    const own = [...Object.keys(sp.known ?? {}), ...(sp.free ?? []), ...(sp.mode === 'line' ? ['t'] : [])].filter(l => !'xyz'.includes(l));
+    return {
+      exact: true,
+      geo: {
+        points: [...(sp.pad ?? [])],
+        vectors: true,
+        space: true,
+        ...(sp.cross === true && { cross: true }),
+        ...(own.length > 0 && { spaceLetters: [...new Set(own)] }),
+        ...(sp.named && { named: Object.keys(sp.named) }),
       },
     };
   }
@@ -595,6 +649,18 @@ export function graphNotationOf(g: Graph | undefined): StepNotation | null {
     ...(all.some(n => n.sets) && { sets: true }),
     ...(all.some(n => n.trig) && { trig: true }),
     ...(all.some(n => n.complex) && { complex: true }),
+    // Pack K: every whole-number key the question's lines use.
+    ...(all.some(n => n.arith) && {
+      arith: {
+        letters: [...new Set(all.flatMap(n => n.arith?.letters ?? []))],
+        ...(all.some(n => n.arith?.congruence) && { congruence: true }),
+        ...(all.some(n => n.arith?.gcd) && { gcd: all.some(n => n.arith?.gcd === 'infix') ? ('infix' as const) : true }),
+        ...(all.some(n => n.arith?.divides) && { divides: true }),
+        ...(all.some(n => n.arith?.sets) && { sets: true }),
+        ...(all.some(n => n.arith?.integers) && { integers: true }),
+        ...(all.some(n => n.arith?.or) && { or: true }),
+      },
+    }),
     // Pack G1: the figure's points, the angle and claim keys of its lines.
     ...(all.some(n => n.geo) && {
       geo: {

@@ -630,11 +630,11 @@
   "q": "1c",
   "type": "integrals.value_by_primitive",
   "needs": [
-   "need:line.integral",
+   "have:line.integral",
    "have:tpl.absolute_value"
   ],
-  "status": "missing",
-  "note": "|x| dropped by cases, Chasles, value 5/2 | Pack B2-line (2026-12-12): have:tpl.absolute_value built."
+  "status": "ok",
+  "note": "plays: Chasles splits ∫₋₁² |x| dx at 0, bars dropped by sign, F(b) − F(a) lines give 5/2"
  },
  {
   "exercise": "4sab-int-1",
@@ -754,14 +754,14 @@
   "q": "B2a",
   "type": "integrals.area_with_parameter",
   "needs": [
-   "need:tpl.ipp",
-   "need:line.integral",
+   "have:tpl.ipp",
+   "have:line.integral",
    "need:comp.AreaUnderCurve",
    "have:line.param",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "by parts, x and λ in one line | Pack D area (2026-12-11): not flipped: a bound or a line in a letter (λ, n, α, β); the region can be drawn at a sample value with area_region, untested beside int_value with param (A(λ) as it grows is mockup C, later)."
+  "note": "A(λ) as an area with a parameter bound (AreaUnderCurve has no bound in λ)"
  },
  {
   "exercise": "4sab-int-2",
@@ -896,15 +896,15 @@
   "type": "sequences.monotony",
   "needs": [
    "need:tpl.sequence_study",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:line.sequence",
+   "have:engine.sequences",
    "need:tpl.integral_bounds",
    "need:line.integral",
    "have:line.param",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "I_{n+1} - I_n as one integral, sign of the integrand"
+  "note": "Iₙ₊₁ − Iₙ written as one integral (no ∫ key) and its sign as a claim for every n (with n, int_bounds gives only a pick; seq_monotony has no sign claim for an integral sequence)"
  },
  {
   "exercise": "4sab-int-3",
@@ -936,13 +936,13 @@
   "type": "sequences.encadrement",
   "needs": [
    "need:tpl.integral_bounds",
-   "need:line.integral",
+   "have:line.integral",
    "need:line.sequence",
    "have:proof.chain",
    "have:generic.inputs"
   ],
   "status": "missing",
-  "note": "encadrement of I_n from 2a and the monotony"
+  "note": "the encadrement 1/(2(n + 1)) ≤ Iₙ ≤ 1/(2n) mixing n and the terms («terms» claims)"
  },
  {
   "exercise": "4sab-int-3",
@@ -986,14 +986,14 @@
   "q": "A3a",
   "type": "integrals.area_with_parameter",
   "needs": [
-   "need:line.integral",
+   "have:line.integral",
    "need:comp.AreaUnderCurve",
    "have:line.param",
    "have:generic.inputs",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": "A(n) with x and n in one line, primitive F given | Pack D area (2026-12-11): not flipped: a bound or a line in a letter (λ, n, α, β); the region can be drawn at a sample value with area_region, untested beside int_value with param (A(λ) as it grows is mockup C, later)."
+  "note": "A(n) as an area with a parameter bound (AreaUnderCurve has no bound in n)"
  },
  {
   "exercise": "4sab-int-4",
@@ -1022,12 +1022,13 @@
   "type": "integrals.sequence_relation",
   "needs": [
    "need:tpl.ipp",
-   "need:line.integral",
+   "have:line.integral",
    "have:line.param",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:key.letters"
   ],
-  "status": "missing"
+  "status": "missing",
+  "note": "integration by parts whose remaining integral is ((n + 1)/2)·Iₙ, not a primitive (int_parts wants the rest's primitive)"
  },
  {
   "exercise": "4sab-int-4",
@@ -1060,14 +1061,15 @@
   "type": "sequences.monotony",
   "needs": [
    "need:tpl.sequence_study",
-   "need:line.sequence",
-   "need:engine.sequences",
+   "have:line.sequence",
+   "have:engine.sequences",
    "need:tpl.integral_bounds",
    "need:line.integral",
    "have:line.param",
    "have:key.letters"
   ],
-  "status": "missing"
+  "status": "missing",
+  "note": "Iₙ₊₁ − Iₙ written as one integral (no ∫ key) and its sign as a claim for every n (with n, int_bounds gives only a pick; seq_monotony has no sign claim for an integral sequence)"
  },
  {
   "exercise": "4sab-int-4",
@@ -1075,12 +1077,12 @@
   "type": "sequences.encadrement",
   "needs": [
    "need:tpl.integral_bounds",
-   "need:line.integral",
+   "have:line.integral",
    "need:line.sequence",
    "have:generic.inputs"
   ],
   "status": "missing",
-  "note": "from the recurrence and I_{n+1} >= 0"
+  "note": "the bound Iₙ ≤ e²/(n + 1) mixing n and the terms («terms» claims)"
  },
  {
   "exercise": "4sab-int-4",
@@ -1224,11 +1226,11 @@
   "q": "A2",
   "type": "integrals.linearity_relation",
   "needs": [
-   "need:line.integral",
-   "need:tpl.trig"
+   "have:line.integral",
+   "have:tpl.trig"
   ],
-  "status": "missing",
-  "note": "cos²x - sin²x = cos 2x"
+  "status": "ok",
+  "note": "plays: I − J with the integrand cos²x − sin²x = cos 2x (expression line), primitive sin 2x / 2 by F(b) − F(a)"
  },
  {
   "exercise": "4sab-int-6",
@@ -1272,12 +1274,12 @@
   "q": "B3a",
   "type": "integrals.function_defined_by_integral",
   "needs": [
-   "need:tpl.integral_function",
-   "need:line.integral",
-   "need:tpl.trig"
+   "have:tpl.integral_function",
+   "have:line.integral",
+   "have:tpl.trig"
   ],
-  "status": "missing",
-  "note": "G'(x) = (1 + tan²x) F'(tan x) = 1"
+  "status": "ok",
+  "note": "plays: G(x) = F(tan x), G′(x) = (1 + tan²x)F′(tan x) = 1 by int_function compose"
  },
  {
   "exercise": "4sab-int-6",
@@ -1297,13 +1299,13 @@
   "q": "B3c",
   "type": "trig.exact_values",
   "needs": [
-   "need:tpl.integral_function",
-   "need:line.integral",
-   "need:tpl.trig",
+   "have:tpl.integral_function",
+   "have:line.integral",
+   "have:tpl.trig",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "F(1) = π/4, F(√3) = π/3"
+  "status": "ok",
+  "note": "plays: F(1) = G(π/4) = π/4 and F(√3) = G(π/3) = π/3, exact lines"
  },
  {
   "exercise": "4sab-int-6",
@@ -1486,14 +1488,14 @@
   "q": "C2a",
   "type": "integrals.area_with_parameter",
   "needs": [
-   "need:line.integral",
+   "have:line.integral",
    "need:comp.AreaUnderCurve",
    "have:line.param",
    "have:generic.inputs",
    "have:key.letters"
   ],
   "status": "missing",
-  "note": " | Pack D area (2026-12-11): not flipped: a bound or a line in a letter (λ, n, α, β); the region can be drawn at a sample value with area_region, untested beside int_value with param (A(λ) as it grows is mockup C, later)."
+  "note": "A(λ) as an area between C and Δ with a parameter bound (AreaUnderCurve has no bound in λ)"
  },
  {
   "exercise": "4sab-int-7",
@@ -1819,25 +1821,25 @@
   "q": "1b",
   "type": "integrals.sequence_relation",
   "needs": [
-   "need:line.integral",
+   "have:line.integral",
    "have:line.param",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:key.letters"
   ],
-  "status": "missing",
-  "note": "linearity"
+  "status": "ok",
+  "note": "plays: Kₙ₊₂ + Kₙ = 1/(n + 1) by linearity, K(n), K(n+2) chips"
  },
  {
   "exercise": "4sab-bac-se-int",
   "q": "1c",
   "type": "sequences.terms",
   "needs": [
-   "need:line.sequence",
+   "have:line.sequence",
    "have:line.exact_real",
    "have:generic.inputs"
   ],
-  "status": "missing",
-  "note": "K3 = 1/2 - (1/2) ln 2"
+  "status": "ok",
+  "note": "plays: K₃ = 1/2 − K₁ = 1/2 − (1/2)ln 2 as an exact term line"
  },
  {
   "exercise": "4sab-bac-se-int",
@@ -1857,11 +1859,11 @@
   "q": "1e",
   "type": "sequences.limit_squeeze",
   "needs": [
-   "need:line.limit_n",
-   "need:line.sequence"
+   "have:line.limit_n",
+   "have:line.sequence"
   ],
-  "status": "missing",
-  "note": "gendarmes"
+  "status": "ok",
+  "note": "plays: gendarmes as lim lines, lim Kₙ = 0"
  },
  {
   "exercise": "4sab-bac-se-int",
@@ -1869,24 +1871,25 @@
   "type": "integrals.sequence_relation",
   "needs": [
    "need:tpl.ipp",
-   "need:line.integral",
+   "have:line.integral",
    "have:line.param",
-   "need:line.sequence",
+   "have:line.sequence",
    "have:key.letters"
   ],
-  "status": "missing"
+  "status": "missing",
+  "note": "integration by parts whose remaining integral is (2/(n + 1))·Kₙ₊₂, not a primitive (int_parts wants the rest's primitive)"
  },
  {
   "exercise": "4sab-bac-se-int",
   "q": "2b",
   "type": "sequences.limit",
   "needs": [
-   "need:line.limit_n",
-   "need:line.sequence",
+   "have:line.limit_n",
+   "have:line.sequence",
    "have:line.exact_real"
   ],
-  "status": "missing",
-  "note": "lim I_n = 0 and lim n·I_n = ln 2"
+  "status": "ok",
+  "note": "plays: lim Iₙ = 0 and lim n·Iₙ = ln 2 as lim lines on I and K"
  },
  {
   "exercise": "4sab-bac-se-ln",

@@ -1,0 +1,747 @@
+[
+  {
+    "id": "mut.st_var_no_mean",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The variance taken as the mean of the squares: − x̄² forgotten.",
+    "signature": "V(x) = 91/6 for 35/12 (x = 1 … 6)",
+    "title": "Le − x̄² oublié dans la variance",
+    "why": "V(x) = (1/N)Σ nᵢxᵢ² − x̄² : la moyenne des carrés moins le carré de la moyenne.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة لازم تنقص بعد "
+        },
+        {
+          "fr": "la moyenne des carrés"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Que faut-il retirer après la moyenne des carrés ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تنقص مربّع "
+        },
+        {
+          "fr": "la moyenne"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "V(x)=\\frac{1}{N}\\sum n_i x_i^2-\\bar x^2",
+      "simple": "On retire le carré de la moyenne."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_var_mean_not_squared",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The variance with − x̄ in place of − x̄²: the mean not squared.",
+    "signature": "V(x) = 35/3 for 35/12 (x̄ = 7/2)",
+    "title": "La moyenne pas élevée au carré",
+    "why": "V(x) = (1/N)Σ nᵢxᵢ² − x̄² : c'est le carré de la moyenne qu'on retire, pas la moyenne.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة نقصت: "
+        },
+        {
+          "fr": "la moyenne"
+        },
+        {
+          "ar": " وإلا مربّعها؟"
+        }
+      ],
+      "simple": "Qu'as-tu retiré : la moyenne ou son carré ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تنقص مربّع "
+        },
+        {
+          "fr": "la moyenne"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "la moyenne"
+        },
+        {
+          "ar": " وحدها."
+        }
+      ],
+      "math": "V(x)=\\frac{1}{N}\\sum n_i x_i^2-\\bar x^2",
+      "simple": "On retire le carré de la moyenne, pas la moyenne seule."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_sd_is_var",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The standard deviation given as the variance (the root forgotten).",
+    "signature": "σ(x) = 35/12 for √(35/12)",
+    "title": "L'écart-type sans racine",
+    "why": "σ(x) = √V(x) : l'écart-type est la racine carrée de la variance.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة الفرق بين "
+        },
+        {
+          "fr": "l'écart-type"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quelle différence entre l'écart-type et la variance ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "L'écart-type"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "\\sigma(x)=\\sqrt{V(x)}",
+      "simple": "L'écart-type est la racine carrée de la variance."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_cov_no_product",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The covariance taken as the mean of the products: − x̄ȳ forgotten.",
+    "signature": "cov = 153/2 for 53/6",
+    "title": "Le − x̄ȳ oublié dans la covariance",
+    "why": "cov(x, y) = (1/N)Σ xᵢyᵢ − x̄ȳ : la moyenne des produits moins le produit des moyennes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شنوّة لازم تنقص بعد "
+        },
+        {
+          "fr": "la moyenne des produits"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Que faut-il retirer après la moyenne des produits ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "تنقص "
+        },
+        {
+          "fr": "le produit des moyennes"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "\\operatorname{cov}(x,y)=\\frac{1}{N}\\sum x_i y_i-\\bar x\\,\\bar y",
+      "simple": "On retire le produit des moyennes."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_a_swap",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The slope of the least-squares line of y in x divided by V(y) in place of V(x).",
+    "signature": "a = cov/V(y) ≈ 0.33 for 3.03",
+    "title": "a divisé par la mauvaise variance",
+    "why": "Pour la droite de y en x, a = cov(x, y)/V(x) : on divise par la variance de x.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "تقسم على "
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " وإلا "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "On divise par la variance de x ou de y ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على "
+        },
+        {
+          "fr": "V(x)"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "la variance"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "a=\\frac{\\operatorname{cov}(x,y)}{V(x)}",
+      "simple": "On divise par V(x), la variance de x."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_b_sign",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The intercept written b = ȳ + a x̄: the sign turned round.",
+    "signature": "b = ȳ + a x̄ ≈ 29.93 for 8.73",
+    "title": "Le signe de b",
+    "why": "b = ȳ − a x̄ : la droite passe par G, donc ȳ = a x̄ + b.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "G"
+        },
+        {
+          "ar": " لازم يكون على "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": ": ثبّت في الإشارة."
+        }
+      ],
+      "simple": "G doit être sur la droite : vérifie le signe."
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "b"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "ȳ"
+        },
+        {
+          "ar": " ناقص "
+        },
+        {
+          "fr": "a x̄"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "b=\\bar y-a\\,\\bar x",
+      "simple": "b = ȳ − a x̄."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_r_no_root",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The correlation coefficient divided by V(x)V(y): the root forgotten.",
+    "signature": "r = cov/(V(x)V(y)) ≈ 0.11 for 0.997",
+    "title": "La racine oubliée dans r",
+    "why": "r = cov(x, y)/(σ(x)σ(y)) : on divise par le produit des écarts-types, des racines.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شوف "
+        },
+        {
+          "fr": "r"
+        },
+        {
+          "ar": ": ضرب "
+        },
+        {
+          "fr": "les écarts-types"
+        },
+        {
+          "ar": " وإلا "
+        },
+        {
+          "fr": "les variances"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Regarde r : produit des écarts-types ou des variances ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو على ضرب "
+        },
+        {
+          "fr": "les écarts-types"
+        },
+        {
+          "ar": "، يعني "
+        },
+        {
+          "fr": "la racine carrée"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "r=\\frac{\\operatorname{cov}(x,y)}{\\sigma(x)\\,\\sigma(y)}",
+      "simple": "On divise par le produit des écarts-types : la racine carrée est là."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_year_rank",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "An estimate computed with the year in place of the rank xᵢ.",
+    "signature": "y = 3.03 × 2028 + 8.73 for x = 8",
+    "title": "L'année à la place du rang",
+    "why": "Dans la droite, x est le rang de l'année dans le tableau, pas l'année elle-même.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "la droite"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "le rang"
+        },
+        {
+          "ar": " وإلا "
+        },
+        {
+          "fr": "l'année"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dans la droite, x est le rang ou l'année ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحطّو "
+        },
+        {
+          "fr": "le rang"
+        },
+        {
+          "ar": " في بلاصة "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "l'année"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "x_i=\\text{rang}",
+      "simple": "On met le rang à la place de x, pas l'année."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_b_rounded_a",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The intercept computed from the rounded slope, so it differs at the last digit.",
+    "signature": "b = ȳ − 3.03 × x̄ for b with a exact",
+    "title": "b calculé avec a arrondi",
+    "why": "b = ȳ − a x̄ avec la valeur exacte de a ; on arrondit b seulement à la fin.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "حسبت "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": " بأنهو "
+        },
+        {
+          "fr": "a"
+        },
+        {
+          "ar": ": الصحيح وإلا المدوّر؟"
+        }
+      ],
+      "simple": "Avec quel a as-tu calculé b : l'exact ou l'arrondi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": " من "
+        },
+        {
+          "fr": "a"
+        },
+        {
+          "ar": " الصحيح، ومن بعد ندوّرو."
+        }
+      ],
+      "math": "b=\\bar y-a\\,\\bar x",
+      "simple": "On calcule b avec a exact, puis on arrondit."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_point_swap",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The mean point written G(ȳ ; x̄): the coordinates turned round.",
+    "signature": "G(58/3 ; 7/2) for G(7/2 ; 58/3)",
+    "title": "Les coordonnées de G à l'envers",
+    "why": "G(x̄ ; ȳ) : la moyenne des x d'abord, puis celle des y.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "أنهو يجي الأوّل في "
+        },
+        {
+          "fr": "G"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qu'est-ce qui vient en premier dans G ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "G"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "x̄"
+        },
+        {
+          "ar": " الأوّل، "
+        },
+        {
+          "fr": "ȳ"
+        },
+        {
+          "ar": " الثاني."
+        }
+      ],
+      "math": "G(\\bar x\\,;\\,\\bar y)",
+      "simple": "G a pour coordonnées (x̄ ; ȳ) : x̄ d'abord."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_line_swap",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The fitted line written y = b x + a: slope and intercept turned round.",
+    "signature": "y = 8.73x + 3.03 for y = 3.03x + 8.73",
+    "title": "a et b échangés dans la droite",
+    "why": "y = a x + b : a multiplie x (le coefficient directeur), b est seul (l'ordonnée à l'origine).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون "
+        },
+        {
+          "fr": "le coefficient directeur"
+        },
+        {
+          "ar": " و شكون "
+        },
+        {
+          "fr": "l'ordonnée à l'origine"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Lequel est le coefficient directeur, lequel l'ordonnée à l'origine ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "a"
+        },
+        {
+          "ar": " يتضرب في "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "b"
+        },
+        {
+          "ar": " وحدو."
+        }
+      ],
+      "math": "y=a\\,x+b",
+      "simple": "a multiplie x, b est seul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_round_early",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "A value rounded before the end, so the result differs at the last digit.",
+    "signature": "a ≈ 3 then b ≈ 8.83 for 8.73",
+    "title": "Arrondi trop tôt",
+    "why": "On garde les valeurs exactes dans les calculs ; on arrondit seulement le résultat demandé.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "دوّرت قبل الوقت؟"
+        }
+      ],
+      "simple": "As-tu arrondi trop tôt ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نخدمو بالقيم الصحيحة، وندوّرو كان في الآخر."
+        }
+      ],
+      "math": "a\\approx\\ldots",
+      "simple": "On calcule avec les valeurs exactes et on arrondit à la fin."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_mayer_unsorted",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The cloud split into two groups without ranking the points by x first.",
+    "signature": "G1 from the first three columns of an unsorted table",
+    "title": "Les points pas rangés avant de partager",
+    "why": "Pour la méthode de Mayer, on range les points selon x, puis on partage le nuage en deux groupes.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "رتّبت "
+        },
+        {
+          "fr": "les points"
+        },
+        {
+          "ar": " قبل ما تقسم؟"
+        }
+      ],
+      "simple": "As-tu rangé les points avant de partager le nuage ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نرتّبو "
+        },
+        {
+          "fr": "les points"
+        },
+        {
+          "ar": " حسب "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": "، ومن بعد نقسمو على زوز."
+        }
+      ],
+      "math": "G_1,\\;G_2",
+      "simple": "On range les points selon x, puis on partage en deux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.st_mean_no_counts",
+    "skillId": "statistics",
+    "category": "math",
+    "description": "The mean of a series with counts computed without the counts.",
+    "signature": "x̄ = 7/2 for 3 (values 0 … 7 with their counts)",
+    "title": "La moyenne sans les effectifs",
+    "why": "x̄ = (1/N)Σ nᵢxᵢ : chaque valeur compte autant de fois que son effectif.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل قيمة قدّاش من مرّة؟"
+        }
+      ],
+      "simple": "Chaque valeur compte combien de fois ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نضربو كل قيمة في "
+        },
+        {
+          "fr": "son effectif"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "\\bar x=\\frac{1}{N}\\sum n_i x_i",
+      "simple": "On multiplie chaque valeur par son effectif."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-stats-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

@@ -21,6 +21,7 @@ import {
   evaluateExact,
   evaluateReal,
   parseExpression,
+  PLACEHOLDERS,
   toString,
   type Node,
 } from './expression';
@@ -31,8 +32,17 @@ import { inInterval, type Interval } from './relation';
 export type SequenceDef =
   | { kind: 'recurrent'; f: Node; u0: Node; start: number; usesN: boolean }
   | { kind: 'explicit'; expr: Node; start: number }
-  | { kind: 'of'; g: Node; base: string; usesN: boolean }
-  | { kind: 'sum'; of: string; from: number | null }
+  /**
+   * vₙ = g(uₙ, n). Pack E2 (E2.6): `params`, the paper's free letters
+   * («Vₙ = Uₙ + c»): such a sequence has no numbers, only its reading in x.
+   */
+  | { kind: 'of'; g: Node; base: string; usesN: boolean; params?: readonly string[] }
+  /**
+   * Sₙ = sum of the terms of `of` from `from` to n (pack E). Pack E2 (E2.2):
+   * or the sum over k of an expression of terms (`body`: «U(k)*U(k+1)», its
+   * terms held aside as placeholder letters), and up to n − 1 (`upTo` −1).
+   */
+  | { kind: 'sum'; of: string; from: number | null; upTo: 0 | -1; body?: SumBody }
   /**
    * Pack D: Iₙ = ∫ from a to b of f(x, n) dx, its terms by quadrature
    * (src/engine/integral.ts), exact where content gave a closed form the
@@ -48,14 +58,49 @@ export type SequenceDef =
       exact: Readonly<Record<number, Node>>;
     };
 
+/** Pack E2 (E2.6): the letters a definition may leave free («Vₙ = Uₙ + c»). */
+export const SEQUENCE_PARAMS = ['c', 'm', 'p', 'k'] as const;
+
+/** The summand of a sum over k: an expression in k and in terms held aside. */
+export interface SumBody {
+  ast: Node;
+  /** Each placeholder letter of `ast`: the sequence and its index in k. */
+  refs: readonly { v: string; name: string; index: Node }[];
+}
+
 export interface SequenceSystem {
   defs: Readonly<Record<string, SequenceDef>>;
   /** Float terms already computed, by name (index from 0; NaN before the start). */
   cache: Map<string, number[]>;
 }
 
-/** The names a sequence may have (the editor's name letters). */
-export const SEQUENCE_NAMES = ['u', 'v', 'w', 'S', 'I', 'J', 'K'] as const;
+/**
+ * The names a sequence may have. Pack E: u, v, w, S (and pack D's integrals
+ * I, J, K). Pack E2 (docs/content/PACK_E2F2_PLAN.md, E2.1): the paper's own
+ * letters a, b, c, d, A, B, T and the capitals U, V, W of 2ème. A step reads
+ * as terms only the names its content declares, so «a(b + c)» stays a product
+ * on every other line; these letters are already pad keys, and «a(n)» comes
+ * back from the editor as the same text.
+ */
+export const SEQUENCE_NAMES = [
+  'u',
+  'v',
+  'w',
+  'S',
+  'I',
+  'J',
+  'K',
+  'a',
+  'b',
+  'c',
+  'd',
+  'A',
+  'B',
+  'T',
+  'U',
+  'V',
+  'W',
+] as const;
 
 const parseIn = (text: unknown, vars: string[], what: string): Node => {
   if (typeof text === 'number' && Number.isFinite(text)) {
@@ -132,12 +177,25 @@ export function makeSystem(raw: unknown): SequenceSystem {
         start: wholeArg(o.start, `${what}.start`, 0),
       };
     } else if (o.of !== undefined) {
-      const g = parseIn(o.of, ['x', 'n'], `${what}.of`);
+      const params = o.params ?? [];
+      if (
+        !Array.isArray(params) ||
+        !params.every(p => typeof p === 'string' && (SEQUENCE_PARAMS as readonly string[]).includes(p))
+      ) {
+        throw new EngineError(`${what}.params are letters among ${SEQUENCE_PARAMS.join(' ')}`);
+      }
+      const g = parseIn(o.of, ['x', 'n', ...(params as string[])], `${what}.of`);
       const base = o.base ?? 'u';
       if (typeof base !== 'string') {
         throw new EngineError(`${what}.base must be a sequence name`);
       }
-      defs[name] = { kind: 'of', g, base, usesN: usesVar(g, 'n') };
+      defs[name] = {
+        kind: 'of',
+        g,
+        base,
+        usesN: usesVar(g, 'n'),
+        ...(params.length > 0 && { params: params as string[] }),
+      };
     } else if (o.integral !== undefined) {
       // Pack D: { integral: "x^n/(1+x)", from: 0, to: 1, exact?: { "0": "ln(2)" } }.
       const v = o.variable ?? 'x';
@@ -171,13 +229,23 @@ export function makeSystem(raw: unknown): SequenceSystem {
       defs[name] = def;
     } else if (o.sum !== undefined) {
       if (typeof o.sum !== 'string') {
-        throw new EngineError(`${what}.sum must be a sequence name`);
+        throw new EngineError(`${what}.sum must be a sequence name or an expression of terms in k`);
       }
-      defs[name] = {
-        kind: 'sum',
-        of: o.sum,
-        from: o.from === undefined ? null : wholeArg(o.from, `${what}.from`, 0),
-      };
+      const to = o.to ?? 'n';
+      if (to !== 'n' && to !== 'n-1') {
+        throw new EngineError(`${what}.to is n or n-1`);
+      }
+      const upTo = to === 'n' ? 0 : -1;
+      const from = o.from === undefined ? null : wholeArg(o.from, `${what}.from`, 0);
+      if ((SEQUENCE_NAMES as readonly string[]).includes(o.sum.trim())) {
+        defs[name] = { kind: 'sum', of: o.sum.trim(), from, upTo };
+      } else {
+        // Pack E2: { "sum": "U(k)*U(k+1)", "from": 0, "to": "n" }.
+        if (from === null) {
+          throw new EngineError(`${what}: a sum over k needs from (its first k)`);
+        }
+        defs[name] = { kind: 'sum', of: '', from, upTo, body: sumBody(o.sum, `${what}.sum`) };
+      }
     } else {
       throw new EngineError(`${what} needs f and u0, expr, of, sum, or integral`);
     }
@@ -187,8 +255,13 @@ export function makeSystem(raw: unknown): SequenceSystem {
     if (d.kind === 'of' && !defs[d.base]) {
       throw new EngineError(`sequence ${name}: ${d.base} is not defined`);
     }
-    if (d.kind === 'sum' && !defs[d.of]) {
+    if (d.kind === 'sum' && !d.body && !defs[d.of]) {
       throw new EngineError(`sequence ${name}: ${d.of} is not defined`);
+    }
+    for (const r of d.kind === 'sum' && d.body ? d.body.refs : []) {
+      if (!defs[r.name] || r.name === name) {
+        throw new EngineError(`sequence ${name}: its sum writes ${r.name}, which is not another sequence`);
+      }
     }
     if (d.kind === 'of' && defs[d.base]?.kind === 'of') {
       throw new EngineError(`sequence ${name}: define it from a recurrent or explicit sequence`);
@@ -211,8 +284,63 @@ export function startOf(sys: SequenceSystem, name: string): number {
     case 'of':
       return startOf(sys, d.base);
     case 'sum':
-      return d.from ?? startOf(sys, d.of);
+      // The first n whose sum has a term: k runs from `from` to n + upTo.
+      return (d.from ?? startOf(sys, d.of)) - d.upTo;
   }
+}
+
+/**
+ * Pack E2: the summand of a sum over k read once: each term `U(k+1)` of a
+ * sequence name (not after a letter) held aside as a placeholder letter.
+ */
+function sumBody(text: string, what: string): SumBody {
+  const refs: { v: string; name: string; index: Node }[] = [];
+  const names = SEQUENCE_NAMES.join('');
+  const held = text.replace(
+    new RegExp(`(?<![A-Za-z])([${names}])\\(([^()]*)\\)`, 'g'),
+    (_m, name: string, index: string) => {
+      const v = PLACEHOLDERS[refs.length];
+      if (v === undefined) {
+        throw new EngineError(`${what}: too many terms`);
+      }
+      refs.push({ v, name, index: parseIn(index, ['k'], `${what} index`) });
+      return `(${v})`;
+    },
+  );
+  if (refs.length === 0) {
+    throw new EngineError(`${what}: ${text} writes no term (a sequence name, or U(k))`);
+  }
+  return { ast: parseIn(held, ['k', ...refs.map(r => r.v)], what), refs };
+}
+
+/** The k-th term of a sum's summand, as a float. */
+function summandValue(sys: SequenceSystem, d: Extract<SequenceDef, { kind: 'sum' }>, k: number): number {
+  if (!d.body) {
+    return termValue(sys, d.of, k);
+  }
+  const vals: Record<string, number> = { k };
+  for (const r of d.body.refs) {
+    const i = evaluateReal(r.index, { k });
+    vals[r.v] = Number.isInteger(i) && i >= startOf(sys, r.name) ? termValue(sys, r.name, i) : NaN;
+  }
+  return evaluateReal(d.body.ast, vals);
+}
+
+/** The k-th term of a sum's summand, exact, or null. */
+function summandAst(sys: SequenceSystem, d: Extract<SequenceDef, { kind: 'sum' }>, k: number): Node | null {
+  if (!d.body) {
+    return termAst(sys, d.of, k);
+  }
+  const put: Record<string, Node> = { k: numNode(k) };
+  for (const r of d.body.refs) {
+    const i = evaluateReal(r.index, { k });
+    const t = Number.isInteger(i) ? termAst(sys, r.name, i) : null;
+    if (!t) {
+      return null;
+    }
+    put[r.v] = t;
+  }
+  return SIMPLE(substitute(d.body.ast, put));
 }
 
 function defOf(sys: SequenceSystem, name: string): SequenceDef {
@@ -307,6 +435,9 @@ export function termAst(sys: SequenceSystem, name: string, k: number): Node | nu
       break;
     }
     case 'of': {
+      if (d.params) {
+        return null;
+      }
       const b = termAst(sys, d.base, k);
       out = b && SIMPLE(substitute(d.g, { x: b, n: numNode(k) }));
       break;
@@ -314,7 +445,7 @@ export function termAst(sys: SequenceSystem, name: string, k: number): Node | nu
     case 'sum': {
       let acc: Node | null = null;
       for (let i = start; i <= k; i++) {
-        const t = termAst(sys, d.of, i);
+        const t = summandAst(sys, d, i + d.upTo);
         if (!t) {
           return null;
         }
@@ -417,15 +548,18 @@ export function terms(sys: SequenceSystem, name: string, upTo: number): readonly
     case 'of': {
       const b = terms(sys, d.base, size - 1);
       for (let k = out.length; k < size; k++) {
-        out.push(evaluateReal(d.g, { x: b[k]!, n: k }));
+        // A free letter (pack E2): no number.
+        out.push(d.params ? NaN : evaluateReal(d.g, { x: b[k]!, n: k }));
       }
       break;
     }
     case 'sum': {
-      const t = terms(sys, d.of, size - 1);
+      const t = d.body ? null : terms(sys, d.of, size - 1);
       for (let k = out.length; k < size; k++) {
         out.push(
-          k < start ? NaN : (k === start ? 0 : out[k - 1]!) + t[k]!,
+          k < start
+            ? NaN
+            : (k === start ? 0 : out[k - 1]!) + (t ? t[k + d.upTo]! : summandValue(sys, d, k + d.upTo)),
         );
       }
       break;

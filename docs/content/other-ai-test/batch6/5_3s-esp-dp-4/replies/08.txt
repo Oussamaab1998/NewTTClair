@@ -1,0 +1,3567 @@
+B6-5
+
+Question 6 of 14 — dp4Q2b — 8 left.
+
+=== FILE: part.dp4Q2b.json ===
+```json
+{
+  "id": "dp4Q2b",
+  "goal": {
+    "fr": "Montrer que le vecteur n(\\val{n2}, −\\val{n2}, −\\val{n1}) est normal au plan (IJF).",
+    "math": "n=(\\val{n2};-\\val{n2};-\\val{n1})"
+  },
+  "expected": "dp4rQ2b",
+  "uses": [
+    "dp4rQ2a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q2b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+              }
+            ],
+            "simple": "On contrôle deux directions indépendantes du plan.",
+            "math": "n=(\\val{n2};-\\val{n2};-\\val{n1})"
+          }
+        },
+        {
+          "id": "mdp4Q2b",
+          "blockId": "dp4Q2b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز اتجاهات في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit les deux directions du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de n et IJ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de n et IF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                  }
+                ],
+                "simple": "On utilise l’indépendance des deux directions."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "On contrôle deux directions indépendantes du plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يكفي باش نلقاو عمودي عليه."
+                  }
+                ],
+                "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز اتجاهات في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit les deux directions du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                  }
+                ],
+                "simple": "On utilise l’indépendance des deux directions."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الزوز اتجاهات في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit les deux directions du plan."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يكفي باش نلقاو عمودي عليه."
+                      }
+                    ],
+                    "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IJ"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de n et IJ."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز اتجاهات في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit les deux directions du plan.",
+                  "math": "(IJF)"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يكفي باش نلقاو عمودي عليه."
+                      }
+                    ],
+                    "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "احسب الزوز "
+                      },
+                      {
+                        "fr": "produits scalaires"
+                      },
+                      {
+                        "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+                      }
+                    ],
+                    "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز اتجاهات في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit les deux directions du plan."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le produit scalaire"
+                    }
+                  ],
+                  "simple": "Produit scalaire"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IJ"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de n et IJ."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de n et IF."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IJ.",
+                  "math": "IJ=(\\val{n1};\\val{n1};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IJ."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " بين "
+                      },
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "IF"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire de n et IF."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                      }
+                    ],
+                    "simple": "On utilise l’indépendance des deux directions."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IF.",
+                  "math": "IF=(\\val{n1};\\val{n0};\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IF."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                      }
+                    ],
+                    "simple": "On utilise l’indépendance des deux directions."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يكفي باش نلقاو عمودي عليه."
+                      }
+                    ],
+                    "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                    }
+                  ],
+                  "simple": "On utilise l’indépendance des deux directions.",
+                  "math": "n\\cdot IJ=n\\cdot IF=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يكفي باش نلقاو عمودي عليه."
+                      }
+                    ],
+                    "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "احسب الزوز "
+                      },
+                      {
+                        "fr": "produits scalaires"
+                      },
+                      {
+                        "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+                      }
+                    ],
+                    "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                    }
+                  ],
+                  "simple": "On utilise l’indépendance des deux directions."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "On contrôle deux directions indépendantes du plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز اتجاهات في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit les deux directions du plan."
+              }
+            },
+            "sentence": "Montrer que le vecteur n(\\val{n2}, −\\val{n2}, −\\val{n1}) est normal au plan (IJF).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "On contrôle deux directions indépendantes du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+                  }
+                ],
+                "simple": "On contrôle deux directions indépendantes du plan."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "n.vec(IJ)",
+                  "goal": "0"
+                },
+                {
+                  "ref": "n.vec(IF)",
+                  "goal": "0"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز اتجاهات في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit les deux directions du plan."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يكفي باش نلقاو عمودي عليه."
+                    }
+                  ],
+                  "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IJ."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز اتجاهات في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit les deux directions du plan.",
+                "math": "(IJF)"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يكفي باش نلقاو عمودي عليه."
+                    }
+                  ],
+                  "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "احسب الزوز "
+                    },
+                    {
+                      "fr": "produits scalaires"
+                    },
+                    {
+                      "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+                    }
+                  ],
+                  "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "IJ, AE"
+                  },
+                  "truth": "false",
+                  "copy": "IJ, AE",
+                  "misconceptionId": "dp4_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "IJ, IF"
+                  },
+                  "truth": "true",
+                  "copy": "IJ, IF"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "IJ, JI"
+                  },
+                  "truth": "false",
+                  "copy": "IJ, JI",
+                  "misconceptionId": "dp4_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                    }
+                  ],
+                  "simple": "On utilise l’indépendance des deux directions."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يكفي باش نلقاو عمودي عليه."
+                    }
+                  ],
+                  "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                  }
+                ],
+                "simple": "On utilise l’indépendance des deux directions.",
+                "math": "n\\cdot IJ=n\\cdot IF=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يكفي باش نلقاو عمودي عليه."
+                    }
+                  ],
+                  "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "احسب الزوز "
+                    },
+                    {
+                      "fr": "produits scalaires"
+                    },
+                    {
+                      "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+                    }
+                  ],
+                  "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "n=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "n=\\val{n0}",
+                  "misconceptionId": "dp4_zero",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Les trois composantes doivent être nulles à la fois."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "n"
+                      },
+                      {
+                        "ar": " عمودي على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le vecteur n est normal à (IJF)."
+                  },
+                  "truth": "true",
+                  "copy": "Le vecteur n est non nul et orthogonal à deux directions non colinéaires du plan. Il est normal à (IJF)."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "n\\parallel IJ"
+                  },
+                  "truth": "false",
+                  "copy": "n∥IJ",
+                  "misconceptionId": "dp4_dot",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "الزوز "
+                      },
+                      {
+                        "fr": "vecteurs"
+                      },
+                      {
+                        "ar": " متعامدين."
+                      }
+                    ],
+                    "simple": "Les deux vecteurs sont orthogonaux."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule le produit scalaire de n et IJ.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On calcule le produit scalaire de n et IF.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour u(\\val{n26};\\val{n2};-\\val{n1}) et v(\\val{n1};-\\val{n3};\\val{n2}), calculer u · v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u.v",
+                      "goal": "18"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      26,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      1,
+                      -3,
+                      2
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour u(\\val{n39};\\val{n2};-\\val{n1}) et v(-\\val{n2};\\val{n3};\\val{n1}), calculer u · v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u.v",
+                      "goal": "-73"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      39,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      -2,
+                      3,
+                      1
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز اتجاهات في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit les deux directions du plan."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IJ."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " بين "
+                    },
+                    {
+                      "fr": "n"
+                    },
+                    {
+                      "ar": " و "
+                    },
+                    {
+                      "fr": "IF"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire de n et IF."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                    }
+                  ],
+                  "simple": "On utilise l’indépendance des deux directions."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+                    }
+                  ],
+                  "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو أوّل سطر برك."
+                    }
+                  ],
+                  "simple": "On ne vérifie que la première coordonnée."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+                }
+              ],
+              "simple": "On contrôle deux directions indépendantes du plan."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز اتجاهات في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit les deux directions du plan."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de n et IJ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " بين "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " و "
+                  },
+                  {
+                    "fr": "IF"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire de n et IF."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+                  }
+                ],
+                "simple": "On utilise l’indépendance des deux directions."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+                  }
+                ],
+                "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "On calcule n·IJ = \\val{n2} − \\val{n2} = \\val{n0} et n·IF = \\val{n2} − \\val{n2} = \\val{n0}.",
+      "Le vecteur n est non nul et orthogonal à deux directions non colinéaires du plan. Il est normal à (IJF)."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q2b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "n=(2;-2;-1)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن زوز اتجاهات من "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On compare deux vecteurs issus de I.",
+        "math": "I(1;0;0), J(2;1;0), F(2;0;2)"
+      },
+      "carried": {
+        "from": "dp4Q2a",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نختبرو التعامد مع زوز اتجاهات مستقلّة."
+        }
+      ],
+      "simple": "On contrôle deux directions indépendantes du plan."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الزوز اتجاهات في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On choisit les deux directions du plan."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le produit scalaire"
+          }
+        ],
+        "simple": "Produit scalaire"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " بين "
+          },
+          {
+            "fr": "n"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "IJ"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le produit scalaire de n et IJ."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " بين "
+          },
+          {
+            "fr": "n"
+          },
+          {
+            "ar": " و "
+          },
+          {
+            "fr": "IF"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On calcule le produit scalaire de n et IF."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نربطو الحساب باستقلاليّة الاتجاهات."
+          }
+        ],
+        "simple": "On utilise l’indépendance des deux directions."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+        }
+      ],
+      "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q2b.json ===
+```json
+{
+  "mdp4Q2b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يكفي باش نلقاو عمودي عليه."
+            }
+          ],
+          "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نستعملو ثلاثة محاور متعامدين."
+            }
+          ],
+          "simple": "Prenons trois axes orthogonaux."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(5;0;0), v=(0;4;0)"
+        },
+        {
+          "math": "w=(0;0;7)"
+        },
+        {
+          "math": "w\\cdot u=w\\cdot v=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يكفي باش نلقاو عمودي عليه."
+          }
+        ],
+        "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+          }
+        ],
+        "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "احسب الزوز "
+            },
+            {
+              "fr": "produits scalaires"
+            },
+            {
+              "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+            }
+          ],
+          "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+        },
+        {
+          "math": "(IJF)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "u\\perp w"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يكفي باش نلقاو عمودي عليه."
+              }
+            ],
+            "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "n\\cdot u=n\\cdot v=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يكفي باش نلقاو عمودي عليه."
+                  }
+                ],
+                "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+              }
+            ],
+            "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نحتاج زوز اتجاهات؟"
+            }
+          ],
+          "simple": "Pourquoi vérifier deux directions ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه واحد ما يحدّدش "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une seule direction ne détermine pas un plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_one"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_point"
+      }
+    ]
+  },
+  "mdp4Q2b.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "IJ=(1;1;0)"
+        }
+      ],
+      "fill": {
+        "template": "n.vec(IJ)=2-2+0={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                }
+              ],
+              "simple": "Regroupe les termes de même signe pour vérifier la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q2b.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "IF=(1;0;2)"
+        }
+      ],
+      "fill": {
+        "template": "n.vec(IF)=2+0-2={}",
+        "chips": [
+          "0"
+        ],
+        "answer": [
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                }
+              ],
+              "simple": "Regroupe les termes de même signe pour vérifier la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q2b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يكفي باش نلقاو عمودي عليه."
+            }
+          ],
+          "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نستعملو ثلاثة محاور متعامدين."
+            }
+          ],
+          "simple": "Prenons trois axes orthogonaux."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(5;0;0), v=(0;4;0)"
+        },
+        {
+          "math": "w=(0;0;7)"
+        },
+        {
+          "math": "w\\cdot u=w\\cdot v=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يكفي باش نلقاو عمودي عليه."
+          }
+        ],
+        "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+          }
+        ],
+        "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "احسب الزوز "
+            },
+            {
+              "fr": "produits scalaires"
+            },
+            {
+              "ar": " وثبّت اللي الزوز اتجاهات في القاعدة موش متوازيين."
+            }
+          ],
+          "simple": "Calcule les deux produits scalaires et vérifie que les directions de la base ne sont pas colinéaires."
+        },
+        {
+          "math": "n\\cdot IJ=n\\cdot IF=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "u\\perp w"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يكفي باش نلقاو عمودي عليه."
+              }
+            ],
+            "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "n\\cdot u=n\\cdot v=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "التعامد مع زوز اتجاهات موش على نفس الخطّ في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يكفي باش نلقاو عمودي عليه."
+                  }
+                ],
+                "simple": "Un vecteur orthogonal à deux directions non colinéaires du plan est normal au plan."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي ما استعملتش نفس الاتجاه مرّتين."
+              }
+            ],
+            "simple": "Contrôle que les deux directions ne sont pas colinéaires."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نحتاج زوز اتجاهات؟"
+            }
+          ],
+          "simple": "Pourquoi vérifier deux directions ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه واحد ما يحدّدش "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une seule direction ne détermine pas un plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يعني "
+            },
+            {
+              "fr": "un produit scalaire nul"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Que signifie un produit scalaire nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الزوز "
+                },
+                {
+                  "fr": "vecteurs"
+                },
+                {
+                  "ar": " متعامدين."
+                }
+              ],
+              "simple": "Les deux vecteurs sont orthogonaux."
+            }
+          ]
+        },
+        "misconception": "dp4_dot"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نعرف اللي "
+            },
+            {
+              "fr": "le vecteur"
+            },
+            {
+              "ar": " يوفى؟"
+            }
+          ],
+          "simple": "Quand un vecteur est-il nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                }
+              ],
+              "simple": "Les trois composantes doivent être nulles à la fois."
+            }
+          ]
+        },
+        "misconception": "dp4_zero"
+      }
+    ]
+  }
+}
+```

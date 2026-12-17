@@ -111,6 +111,9 @@ function nameKeyOf(ref: ReturnType<typeof readPsSide>): string {
   if (ref.t === 'len' || ref.t === 'norm' || (ref.t === 'pow' && (ref.a.t === 'len' || ref.a.t === 'norm'))) {
     return 'geoNode.length';
   }
+  if (ref.t === 'angle' && ref.name.startsWith('aire:')) {
+    return 'geoNode.area';
+  }
   if (ref.t === 'angle' || (ref.t === 'fn' && ref.fn === 'cos') || ref.t === 'cosv') {
     return 'geoNode.angle';
   }

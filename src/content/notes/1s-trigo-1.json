@@ -1,0 +1,247 @@
+{
+ "questions": {
+  "tg1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): cos of an acute angle = adjacent side / hypotenuse, in a right triangle. Confusion: opposite for adjacent (mut.t1_oppose_adjacent).",
+    "Claim (card claim, a line): cos(ang(ABC)) = BH/AB in ABH right-angled at H. Slip: AH/AB (mut.t1_oppose_adjacent).",
+    "Claim2 (card claim2, a line): cos(ang(ABC)) = AB/BC in ABC. Slip: BC/AB (mut.t1_rapport_inverse). Conclude (a pick): both ratios."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a right triangle K L M with its height [KN] (KL = 30, KM = 40), the adjacent side in bold; never A B C H."
+    }
+   ]
+  },
+  "tg1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): cross-multiply the equality of 1.a, BH/AB = AB/BC, so BC = AB²/BH; then Pythagore for AC.",
+    "Compute (card compute, a line): BC = 81/5,4 = 15. Slip: BC = AB × BH (mut.t1_produit_croise).",
+    "Compute2: AC = √(225 − 81) = √144 = 12. Slips: BC − AB (mut.t1_pythagore_sans_carres), √(225 + 81) (mut.t1_pythagore_somme). Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "pythagore-theorem"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "pythagore-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M right at K with height [KN], KL = 30, LN = 18 (LM = 50)."
+    }
+   ]
+  },
+  "tg1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): H is on [BC], so HC = BC − BH; AB × AC = AH × BC (twice the area).",
+    "Compute (a line): HC = 15 − 5,4 = 9,6. Slip: BC + BH (mut.t1_hc_somme).",
+    "Compute2 (a line): AH = 9 × 12 / 15 = 7,2. Slip: AB × BC / AC (mut.t1_relation_inverse). Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M right at K with height [KN] (LN = 18, NM = 32, KN = 24)."
+    }
+   ]
+  },
+  "tg1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): check an equality by computing each side and comparing.",
+    "Compute (a line): AH² = 7,2² = 51,84. Slip: 2 × AH (mut.t1_carre_double).",
+    "Compute2 (a line): HB × HC = 5,4 × 9,6 = 51,84. Slip: HB + HC (mut.t1_produit_somme). Conclude (a pick): equal, the equality holds."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M with height [KN], KN² = LN × NM = 576."
+    }
+   ]
+  },
+  "tg1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): name the sides for angle B: hypotenuse BC, adjacent AB, opposite AC.",
+    "Compute, compute2, compute3 (lines): cos B = 9/15 = 0,6; sin B = 12/15 = 0,8; tan B = 12/9 = 4/3. Slips: BC/AB (mut.t1_rapport_inverse), AC/BC for cos (mut.t1_oppose_adjacent), AB/BC for sin (mut.t1_sin_cos_echange), AB/AC for tan (mut.t1_tan_inverse).",
+    "Conclude (a pick): cos² + sin² = 0,36 + 0,64 = 1 and sin/cos = 4/3 = tan."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M right at K with KL = 5, KM = 12, LM = 13, the angle at L marked."
+    }
+   ]
+  },
+  "tg1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): the calculator in degree mode, 2ndF cos (cos⁻¹) of 0,6. Confusions: radian mode (t1_calculatrice_radian), cos instead of cos⁻¹ (t1_cos_au_lieu_inverse).",
+    "Approx, approx2 (lines, roundOnly): he writes the bare rounded value only, 53,13 then 36,87 (90 − 53,13, the acute angles are complementary). The pad has no cos⁻¹ key, and a line «90 − 53,13 = 36,87» does not read on these cards: ask for the number alone.",
+    "Conclude (a pick): ABC ≈ 53,13°, ACB ≈ 36,87°. Confusions: one decimal (t1_arrondi), 180° instead of 90° (t1_complementaire_180)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M with KL = 5, LM = 13 (angle L ≈ 67,38°, M ≈ 22,62°)."
+    }
+   ]
+  },
+  "tg1Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): complementary angles: sin C = cos B and cos C = sin B (no calculator).",
+    "Compute, compute2 (lines): sin(ang(ACB)) = cos(ang(ABC)) = 0,6; cos(ang(ACB)) = sin(ang(ABC)) = 0,8. Slip: the same function of B (mut.t1_meme_fonction).",
+    "Conclude (a pick): sin C = 0,6, cos C = 0,8."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "angles-and-parallels"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "angles-and-parallels"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M with both acute angles marked."
+    }
+   ]
+  },
+  "tg1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, BH = 5,4 with H the foot of the height from A on [BC] (so BC = 15, AC = 12, HC = 9,6, AH = 7,2). Lines are judged on the figure by engine.geoClaims; cos, sin and tan read degrees; an angle is written ang(ABC) or ABC^. Idea (card idea, a pick): the construction: 0,75 = 3/4, draw a leg of 4 on a line, the right angle with the set square, a leg of 3; the angle at the end of the 4-leg has tangent 3/4. Confusion: the hypotenuse used (t1_tangente_hypotenuse). The construction itself is a pick: the board does not draw.",
+    "Compute, compute2 (lines): tan(ang(ACB)) = AB/AC = 9/12 = 0,75 and tan(ang(BAH)) = BH/AH = 5,4/7,2 = 0,75. Slips: the inverted ratios AC/AB, AH/BH (mut.t1_tan_inverse).",
+    "Conclude (a pick): ACB and BAH (equal angles)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "geometric-construction"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "geometric-construction"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a right triangle I J K with IJ = 5, JK = 2 (tangent 2/5), never 3 and 4."
+    }
+   ]
+  },
+  "tg1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, AC = 12; D on [AC] with ang(ABD) = 30° (marked). The paper gives cos 30° = √3/2 and tan 30° = √3/3. Lines are judged on the figure by engine.geoClaims (degrees). Idea (card idea, a pick): ABD right-angled at A: tan for AD (opposite over adjacent), cos for BD (hypotenuse).",
+    "Compute (a line): AD = 9 × tan 30° = 9√3/3 = 3√3. Slip: 9 cos 30° (mut.t1_cos_pour_tan). Approx (a line): 5,20.",
+    "Compute2 (a line): BD = 9 / cos 30° = 18/√3 = 6√3. Slip: AB × cos 30° (mut.t1_cos_produit). Conclude (a pick): it also gives BD ≈ 10,39 (the plan holds at most five cards, so BD has no approx card of its own)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "radicals"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M right at K, KL = 4, angle L = 60° (KM = 4√3, LM = 8)."
+    }
+   ]
+  },
+  "tg1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, AC = 12; D on [AC] with ang(ABD) = 30° (marked). The paper gives cos 30° = √3/2 and tan 30° = √3/3. Lines are judged on the figure by engine.geoClaims (degrees). Idea (card idea, a pick): base DC on (AC), height AB perpendicular to (AC) (A outside [DC]). Confusion: BD as the height (t1_hauteur_oblique).",
+    "Compute (a line): aire(BDC) = 1/2 × (12 − 3√3) × 9 = 54 − 27√3/2. Slip: 54, the whole of ABC (mut.t1_aire_abc).",
+    "Approx (a line): 30,62. Conclude (a pick): exact and approximate values, in cm²."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "radicals"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M right at K with P on [KM], the triangle LPM and its height KL."
+    }
+   ]
+  },
+  "tg1Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): ABC right-angled at A, AB = 9, AC = 12; D on [AC] with ang(ABD) = 30° (marked). The paper gives cos 30° = √3/2 and tan 30° = √3/3. Lines are judged on the figure by engine.geoClaims (degrees). Idea (card idea, a pick): [BD) is inside angle ABC, so DBC = ABC − ABD. Confusion: the sum (t1_angle_somme).",
+    "Approx (a line, roundOnly): the bare value 23,13 (53,13 − 30).",
+    "Conclude (a pick): DBC ≈ 23,13°."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "angles-and-parallels"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "angles-and-parallels"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: K L M with [LP) inside angle L (KLP = 45°)."
+    }
+   ]
+  }
+ }
+}

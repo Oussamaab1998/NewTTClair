@@ -1,0 +1,3725 @@
+B5-3
+
+Question 11 of 11 — bt2Q3d — 0 left.
+
+=== FILE: part.bt2Q3d.json ===
+```json
+{
+  "id": "bt2Q3d",
+  "goal": {
+    "fr": "Montrer que (ζ₁) et (ζ₂) se coupent en A et B.",
+    "math": "P∩Q=(AB)"
+  },
+  "expected": "bt2rQ3d",
+  "uses": [
+    "bt2rQ2c",
+    "bt2rQ3a",
+    "bt2rQ3c"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "bt2Q3d-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "bac2022p-st-ex1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+              }
+            ],
+            "simple": "On limite les points possibles puis on vérifie les deux candidats.",
+            "math": "P∩Q=(AB)"
+          }
+        },
+        {
+          "id": "mbt2Q3d",
+          "blockId": "bt2Q3d-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "bac2022p-st-ex1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                  }
+                ],
+                "simple": "Où doit se trouver tout point commun ?"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "On additionne les carrés des trois composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "On additionne les carrés des trois composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "قدّاش تنجم تعطينا "
+                  },
+                  {
+                    "fr": "une droite"
+                  },
+                  {
+                    "ar": " مع "
+                  },
+                  {
+                    "fr": "une sphère"
+                  },
+                  {
+                    "ar": " على الأكثر؟"
+                  }
+                ],
+                "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+                  }
+                ],
+                "simple": "On limite les points possibles puis on vérifie les deux candidats."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                  },
+                  {
+                    "fr": "plans"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                  }
+                ],
+                "simple": "Où doit se trouver tout point commun ?"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "قدّاش تنجم تعطينا "
+                  },
+                  {
+                    "fr": "une droite"
+                  },
+                  {
+                    "ar": " مع "
+                  },
+                  {
+                    "fr": "une sphère"
+                  },
+                  {
+                    "ar": " على الأكثر؟"
+                  }
+                ],
+                "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                      }
+                    ],
+                    "simple": "Où doit se trouver tout point commun ?"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                      },
+                      {
+                        "fr": "plans"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "On additionne les carrés des trois composantes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                    }
+                  ],
+                  "simple": "Où doit se trouver tout point commun ?",
+                  "math": "ζ_\\val{n1}∩ζ_\\val{n2}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                      },
+                      {
+                        "fr": "plans"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض خطّ التقاطع في "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+                      }
+                    ],
+                    "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                    }
+                  ],
+                  "simple": "Où doit se trouver tout point commun ?"
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "مربّع الطول"
+                    }
+                  ],
+                  "simple": "Carré de la longueur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "On additionne les carrés des trois composantes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est déjà la somme des carrés."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "On additionne les carrés des trois composantes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes.",
+                  "math": "EA=(-\\val{n2};-\\val{n1};-\\val{n3})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est déjà la somme des carrés."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة وحدها، حتى السالبة، واجمع النتايج من غير "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Mets chaque composante au carré puis additionne sans prendre la racine."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "التثبّت الثاني"
+                    }
+                  ],
+                  "simple": "Second calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "On additionne les carrés des trois composantes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est déjà la somme des carrés."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "قدّاش تنجم تعطينا "
+                      },
+                      {
+                        "fr": "une droite"
+                      },
+                      {
+                        "ar": " مع "
+                      },
+                      {
+                        "fr": "une sphère"
+                      },
+                      {
+                        "ar": " على الأكثر؟"
+                      }
+                    ],
+                    "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes.",
+                  "math": "EB=(-\\val{n3};-\\val{n1};-\\val{n2})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est déjà la somme des carrés."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة وحدها، حتى السالبة، واجمع النتايج من غير "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Mets chaque composante au carré puis additionne sans prendre la racine."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "قدّاش تنجم تعطينا "
+                      },
+                      {
+                        "fr": "une droite"
+                      },
+                      {
+                        "ar": " مع "
+                      },
+                      {
+                        "fr": "une sphère"
+                      },
+                      {
+                        "ar": " على الأكثر؟"
+                      }
+                    ],
+                    "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                      },
+                      {
+                        "fr": "plans"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "قدّاش تنجم تعطينا "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": " مع "
+                    },
+                    {
+                      "fr": "une sphère"
+                    },
+                    {
+                      "ar": " على الأكثر؟"
+                    }
+                  ],
+                  "simple": "Combien de points au plus peut donner une droite avec une sphère ?",
+                  "math": "EA^{\\val{n2}}=EB^{\\val{n2}}=\\val{n14}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                      },
+                      {
+                        "fr": "plans"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض خطّ التقاطع في "
+                      },
+                      {
+                        "fr": "la sphère"
+                      },
+                      {
+                        "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+                      }
+                    ],
+                    "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "قدّاش تنجم تعطينا "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": " مع "
+                    },
+                    {
+                      "fr": "une sphère"
+                    },
+                    {
+                      "ar": " على الأكثر؟"
+                    }
+                  ],
+                  "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+                  }
+                ],
+                "simple": "On limite les points possibles puis on vérifie les deux candidats."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                  }
+                ],
+                "simple": "Où doit se trouver tout point commun ?"
+              }
+            },
+            "sentence": "Montrer que (ζ₁) et (ζ₂) se coupent en A et B.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+                  }
+                ],
+                "simple": "On limite les points possibles puis on vérifie les deux candidats."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+                  }
+                ],
+                "simple": "On limite les points possibles puis on vérifie les deux candidats."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    -2,
+                    -1,
+                    0
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    1,
+                    1,
+                    -5
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    -1,
+                    -2,
+                    0
+                  ]
+                }
+              ],
+              "named": {
+                "n": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "cross": true,
+              "values": [
+                {
+                  "ref": "EA^2",
+                  "goal": "14"
+                },
+                {
+                  "ref": "EB^2",
+                  "goal": "14"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                    }
+                  ],
+                  "simple": "Où doit se trouver tout point commun ?"
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                    },
+                    {
+                      "fr": "plans"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                  }
+                ],
+                "simple": "Où doit se trouver tout point commun ?",
+                "math": "ζ_\\val{n1}∩ζ_\\val{n2}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                    },
+                    {
+                      "fr": "plans"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض خطّ التقاطع في "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+                    }
+                  ],
+                  "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "S∩(HE)"
+                  },
+                  "truth": "false",
+                  "copy": "S∩(HE)",
+                  "misconceptionId": "bt2_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "P"
+                      },
+                      {
+                        "ar": " الكلّ."
+                      }
+                    ],
+                    "simple": "Tout le plan P."
+                  },
+                  "truth": "false",
+                  "copy": "Tout le plan P.",
+                  "misconceptionId": "bt2_plane",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ارجع لاسم "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " وخذ معاملاتو والثابت متاعو."
+                      }
+                    ],
+                    "simple": "Relis le nom du plan et reprends ses coefficients et sa constante."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "S∩(AB)"
+                  },
+                  "truth": "true",
+                  "copy": "S∩(AB)"
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "قدّاش تنجم تعطينا "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": " مع "
+                    },
+                    {
+                      "fr": "une sphère"
+                    },
+                    {
+                      "ar": " على الأكثر؟"
+                    }
+                  ],
+                  "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                    },
+                    {
+                      "fr": "plans"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "قدّاش تنجم تعطينا "
+                  },
+                  {
+                    "fr": "une droite"
+                  },
+                  {
+                    "ar": " مع "
+                  },
+                  {
+                    "fr": "une sphère"
+                  },
+                  {
+                    "ar": " على الأكثر؟"
+                  }
+                ],
+                "simple": "Combien de points au plus peut donner une droite avec une sphère ?",
+                "math": "EA^{\\val{n2}}=EB^{\\val{n2}}=\\val{n14}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                    },
+                    {
+                      "fr": "plans"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض خطّ التقاطع في "
+                    },
+                    {
+                      "fr": "la sphère"
+                    },
+                    {
+                      "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+                    }
+                  ],
+                  "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "نقطة برك."
+                      }
+                    ],
+                    "simple": "Un point."
+                  },
+                  "truth": "false",
+                  "copy": "Un point.",
+                  "misconceptionId": "bt2_tangent",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي البعد على "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يساوي "
+                      },
+                      {
+                        "fr": "le rayon"
+                      },
+                      {
+                        "ar": "، فمّا نقطة وحدة مشتركة."
+                      }
+                    ],
+                    "simple": "Il y a un seul point commun lorsque la distance au plan égale le rayon."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "عدد ما يوفاش."
+                      }
+                    ],
+                    "simple": "Une infinité."
+                  },
+                  "truth": "false",
+                  "copy": "Une infinité.",
+                  "misconceptionId": "bt2_chord",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Une droite"
+                      },
+                      {
+                        "ar": " تقصّ "
+                      },
+                      {
+                        "fr": "une sphère"
+                      },
+                      {
+                        "ar": " في زوز نقاط على أقصى تقدير."
+                      }
+                    ],
+                    "simple": "Une droite rencontre une sphère en deux points au plus."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "على الأكثر نقطتين مختلفين."
+                      }
+                    ],
+                    "simple": "Au plus deux points distincts."
+                  },
+                  "truth": "true",
+                  "copy": "EA² = \\val{n4} + \\val{n1} + \\val{n9} = \\val{n14} et EB² = \\val{n9} + \\val{n1} + \\val{n4} = \\val{n14}. A et B appartiennent à S et aux deux plans. Ainsi ζ₁ ∩ ζ₂ = {A, B}."
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On additionne les carrés des trois composantes.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On additionne les carrés des trois composantes.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour U(\\val{n0};\\val{n1};\\val{n0}) et V(\\val{n87};\\val{n1};\\val{n116}), calculer UV²."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        87,
+                        1,
+                        116
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "UV^2",
+                      "goal": "21025"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour U(\\val{n0};\\val{n1};\\val{n0}) et V(\\val{n126};\\val{n1};-\\val{n168}), calculer UV²."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        126,
+                        1,
+                        -168
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "UV^2",
+                      "goal": "44100"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                    }
+                  ],
+                  "simple": "Où doit se trouver tout point commun ?"
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مجموع مربّعات المركّبات."
+                    }
+                  ],
+                  "simple": "On additionne les carrés des trois composantes."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "قدّاش تنجم تعطينا "
+                    },
+                    {
+                      "fr": "une droite"
+                    },
+                    {
+                      "ar": " مع "
+                    },
+                    {
+                      "fr": "une sphère"
+                    },
+                    {
+                      "ar": " على الأكثر؟"
+                    }
+                  ],
+                  "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+                    },
+                    {
+                      "fr": "plans"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Vérifie la distance et l’appartenance aux deux plans."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " وسط الحساب."
+                    }
+                  ],
+                  "simple": "On change de plan au milieu du calcul."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+                }
+              ],
+              "simple": "On limite les points possibles puis on vérifie les deux candidats."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+                  }
+                ],
+                "simple": "Où doit se trouver tout point commun ?"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "On additionne les carrés des trois composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "On additionne les carrés des trois composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "قدّاش تنجم تعطينا "
+                  },
+                  {
+                    "fr": "une droite"
+                  },
+                  {
+                    "ar": " مع "
+                  },
+                  {
+                    "fr": "une sphère"
+                  },
+                  {
+                    "ar": " على الأكثر؟"
+                  }
+                ],
+                "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+                  },
+                  {
+                    "fr": "plans"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Vérifie la distance et l’appartenance aux deux plans."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Tout point commun aux deux cercles est sur S et sur P ∩ Q = (AB). Une droite rencontre une sphère en au plus deux points.",
+      "EA² = \\val{n4} + \\val{n1} + \\val{n9} = \\val{n14} et EB² = \\val{n9} + \\val{n1} + \\val{n4} = \\val{n14}. A et B appartiennent à S et aux deux plans. Ainsi ζ₁ ∩ ζ₂ = {A, B}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              -1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              -2,
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              1,
+              1,
+              -5
+            ]
+          },
+          {
+            "id": "E",
+            "at": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "id": "H",
+            "at": [
+              -1,
+              -2,
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "H",
+              "A"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "H",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "A"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "E",
+              "H"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.bt2Q3d.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "P∩Q=(AB)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في بُعد كلّ نقطة على "
+          },
+          {
+            "fr": "H"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On contrôle les deux distances au centre H.",
+        "math": "A\\in P, B\\in P, r^{2}=2"
+      },
+      "carried": {
+        "from": "bt2Q2c",
+        "node": "coords2"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن الاتجاهات ونلوّجو على زوز نقاط مشتركة."
+          }
+        ],
+        "simple": "On compare les normales puis on cherche deux points communs.",
+        "math": "x-5y+z-3=0"
+      },
+      "carried": {
+        "from": "bt2Q3a",
+        "node": "coords2"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نستعملو مرور "
+          },
+          {
+            "fr": "Q"
+          },
+          {
+            "ar": " من المركز."
+          }
+        ],
+        "simple": "On exploite le passage de Q par le centre.",
+        "math": "E\\in Q, R=\\sqrt{14}"
+      },
+      "carried": {
+        "from": "bt2Q3c",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحصرو النقاط المشتركة وبعد نثبّتو فيهم."
+        }
+      ],
+      "simple": "On limite les points possibles puis on vérifie les deux candidats."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "وين يلزم تكون كلّ نقطة مشتركة؟"
+          }
+        ],
+        "simple": "Où doit se trouver tout point commun ?"
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "مربّع الطول"
+          }
+        ],
+        "simple": "Carré de la longueur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "On additionne les carrés des trois composantes."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "التثبّت الثاني"
+          }
+        ],
+        "simple": "Second calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "On additionne les carrés des trois composantes."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "قدّاش تنجم تعطينا "
+          },
+          {
+            "fr": "une droite"
+          },
+          {
+            "ar": " مع "
+          },
+          {
+            "fr": "une sphère"
+          },
+          {
+            "ar": " على الأكثر؟"
+          }
+        ],
+        "simple": "Combien de points au plus peut donner une droite avec une sphère ?"
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+        },
+        {
+          "fr": "plans"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Vérifie la distance et l’appartenance aux deux plans."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.bt2Q3d.json ===
+```json
+{
+  "mbt2Q3d.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+            },
+            {
+              "fr": "plans"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نلقاو طرفي "
+            },
+            {
+              "fr": "une corde"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Cherchons les extrémités d’une corde."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}+y^{2}+z^{2}=25"
+        },
+        {
+          "math": "y=3, z=0"
+        },
+        {
+          "math": "x^{2}=16"
+        },
+        {
+          "math": "x=±4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+          },
+          {
+            "fr": "plans"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+          },
+          {
+            "fr": "plans"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Vérifie la distance et l’appartenance aux deux plans."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض خطّ التقاطع في "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+            }
+          ],
+          "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+        },
+        {
+          "math": "ζ_1∩ζ_2"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " على نفس البعد من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U et V sont à la même distance de T."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "25-9=16"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+              },
+              {
+                "fr": "plans"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " على نفس البعد من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U et V sont à la même distance de T."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " في الوسط بين "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "TW"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "W est le milieu de UV et TW est perpendiculaire à UV."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "M\\in P∩Q, TM^{2}=R^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                  },
+                  {
+                    "fr": "plans"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+              },
+              {
+                "fr": "plans"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Vérifie la distance et l’appartenance aux deux plans."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش ما فماش حلّ ثالث؟"
+            }
+          ],
+          "simple": "Pourquoi exclure un troisième point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بعد التعويض، "
+                },
+                {
+                  "fr": "une équation du second degré"
+                },
+                {
+                  "ar": " عندها على الأكثر زوز حلول."
+                }
+              ],
+              "simple": "Après substitution, une équation de degré deux a au plus deux racines réelles."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "bt2_point"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نختار "
+            },
+            {
+              "fr": "l’équation"
+            },
+            {
+              "ar": " الصحيحة؟"
+            }
+          ],
+          "simple": "Comment choisir la bonne équation ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ارجع لاسم "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " وخذ معاملاتو والثابت متاعو."
+                }
+              ],
+              "simple": "Relis le nom du plan et reprends ses coefficients et sa constante."
+            }
+          ]
+        },
+        "misconception": "bt2_plane"
+      }
+    ]
+  },
+  "mbt2Q3d.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le carré de la longueur est déjà la somme des carrés."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو مباشرة مربّع الطول."
+            }
+          ],
+          "simple": "Calculons directement le carré de la longueur."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UV=(-4;3;5)"
+        },
+        {
+          "math": "UV^{2}=16+9+25"
+        },
+        {
+          "math": "16+9+25=50"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+          },
+          {
+            "fr": "la racine"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le carré de la longueur est déjà la somme des carrés."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "قارن "
+          },
+          {
+            "fr": "le carré"
+          },
+          {
+            "ar": " بمربّع آخر."
+          }
+        ],
+        "simple": "Compare le résultat à une autre longueur au carré."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة وحدها، حتى السالبة، واجمع النتايج من غير "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Mets chaque composante au carré puis additionne sans prendre la racine."
+        },
+        {
+          "math": "EA=(-2;-1;-3)"
+        }
+      ],
+      "fill": {
+        "template": "EA^2=4+1+9={}",
+        "chips": [
+          "14"
+        ],
+        "answer": [
+          "14"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "16+9=25"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+              },
+              {
+                "fr": "la racine"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le carré de la longueur est déjà la somme des carrés."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "UV^{2}=a^{2}+b^{2}+c^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                  },
+                  {
+                    "fr": "la racine"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le carré de la longueur est déjà la somme des carrés."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "قارن "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " بمربّع آخر."
+              }
+            ],
+            "simple": "Compare le résultat à une autre longueur au carré."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "العلامة السالبة تقعد؟"
+            }
+          ],
+          "simple": "Que devient un signe négatif ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ضرب عدد سالب في روحو يعطي عدد موجب."
+                }
+              ],
+              "simple": "Le carré d’un nombre négatif est positif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قارن "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " بمربّع آخر."
+                }
+              ],
+              "simple": "Compare le résultat à une autre longueur au carré."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mbt2Q3d.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le carré de la longueur est déjà la somme des carrés."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو مباشرة مربّع الطول."
+            }
+          ],
+          "simple": "Calculons directement le carré de la longueur."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UV=(-4;3;5)"
+        },
+        {
+          "math": "UV^{2}=16+9+25"
+        },
+        {
+          "math": "16+9+25=50"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+          },
+          {
+            "fr": "la racine"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le carré de la longueur est déjà la somme des carrés."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "قارن "
+          },
+          {
+            "fr": "le carré"
+          },
+          {
+            "ar": " بمربّع آخر."
+          }
+        ],
+        "simple": "Compare le résultat à une autre longueur au carré."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة وحدها، حتى السالبة، واجمع النتايج من غير "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Mets chaque composante au carré puis additionne sans prendre la racine."
+        },
+        {
+          "math": "EB=(-3;-1;-2)"
+        }
+      ],
+      "fill": {
+        "template": "EB^2=9+1+4={}",
+        "chips": [
+          "14"
+        ],
+        "answer": [
+          "14"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "16+9=25"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+              },
+              {
+                "fr": "la racine"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le carré de la longueur est déjà la somme des carrés."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "UV^{2}=a^{2}+b^{2}+c^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي نحبّو مربّع الطول ننجمو نوقّفو الحساب قبل "
+                  },
+                  {
+                    "fr": "la racine"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le carré de la longueur est déjà la somme des carrés."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "قارن "
+              },
+              {
+                "fr": "le carré"
+              },
+              {
+                "ar": " بمربّع آخر."
+              }
+            ],
+            "simple": "Compare le résultat à une autre longueur au carré."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "العلامة السالبة تقعد؟"
+            }
+          ],
+          "simple": "Que devient un signe négatif ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ضرب عدد سالب في روحو يعطي عدد موجب."
+                }
+              ],
+              "simple": "Le carré d’un nombre négatif est positif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "قارن "
+                },
+                {
+                  "fr": "le carré"
+                },
+                {
+                  "ar": " بمربّع آخر."
+                }
+              ],
+              "simple": "Compare le résultat à une autre longueur au carré."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mbt2Q3d.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+            },
+            {
+              "fr": "plans"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نلقاو طرفي "
+            },
+            {
+              "fr": "une corde"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Cherchons les extrémités d’une corde."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x^{2}+y^{2}+z^{2}=25"
+        },
+        {
+          "math": "y=3, z=0"
+        },
+        {
+          "math": "x^{2}=16"
+        },
+        {
+          "math": "x=±4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+          },
+          {
+            "fr": "plans"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+          },
+          {
+            "fr": "plans"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Vérifie la distance et l’appartenance aux deux plans."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض خطّ التقاطع في "
+            },
+            {
+              "fr": "la sphère"
+            },
+            {
+              "ar": ". تلقى شرط من الدرجة الثانية، وبعد ثبّت في الحلول."
+            }
+          ],
+          "simple": "La substitution de la droite dans la sphère donne une équation de degré deux. Vérifie ensuite les candidats."
+        },
+        {
+          "math": "EA^{2}=EB^{2}=14"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " على نفس البعد من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U et V sont à la même distance de T."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "25-9=16"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+              },
+              {
+                "fr": "plans"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " على نفس البعد من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U et V sont à la même distance de T."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " في الوسط بين "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "TW"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "W est le milieu de UV et TW est perpendiculaire à UV."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "M\\in P∩Q, TM^{2}=R^{2}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "أيّ نقطة مشتركة بين الزوز دوائر يلزم تكون على السطح وفي الزوز "
+                  },
+                  {
+                    "fr": "plans"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Tout point commun aux deux cercles appartient à la sphère et aux deux plans."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في المسافة وفي الانتماء للزوز "
+              },
+              {
+                "fr": "plans"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Vérifie la distance et l’appartenance aux deux plans."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش ما فماش حلّ ثالث؟"
+            }
+          ],
+          "simple": "Pourquoi exclure un troisième point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "بعد التعويض، "
+                },
+                {
+                  "fr": "une équation du second degré"
+                },
+                {
+                  "ar": " عندها على الأكثر زوز حلول."
+                }
+              ],
+              "simple": "Après substitution, une équation de degré deux a au plus deux racines réelles."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نلقاو نقطة وحدة؟"
+            }
+          ],
+          "simple": "Quand obtient-on un seul point ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي البعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " يساوي "
+                },
+                {
+                  "fr": "le rayon"
+                },
+                {
+                  "ar": "، فمّا نقطة وحدة مشتركة."
+                }
+              ],
+              "simple": "Il y a un seul point commun lorsque la distance au plan égale le rayon."
+            }
+          ]
+        },
+        "misconception": "bt2_tangent"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "قدّاش من نقطة مشتركة تنجم تكون؟"
+            }
+          ],
+          "simple": "Combien de points communs peut-on obtenir sur cette droite ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Une droite"
+                },
+                {
+                  "ar": " تقصّ "
+                },
+                {
+                  "fr": "une sphère"
+                },
+                {
+                  "ar": " في زوز نقاط على أقصى تقدير."
+                }
+              ],
+              "simple": "Une droite rencontre une sphère en deux points au plus."
+            }
+          ]
+        },
+        "misconception": "bt2_chord"
+      }
+    ]
+  }
+}
+```

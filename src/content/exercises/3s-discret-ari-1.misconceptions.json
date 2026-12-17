@@ -1,0 +1,734 @@
+[
+  {
+    "id": "ari1_ordre_division",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "The divisor and the dividend swapped (17 divided by 2024).",
+    "signature": "17 = 2024 × q + r",
+    "title": "Le diviseur et le dividende inversés",
+    "why": "Dans la division de a par b, c'est a qu'on partage en paquets de b : a est à gauche du signe égal.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون اللي يتقسم: "
+        },
+        {
+          "fr": "2024"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "17"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Qui est partagé : 2024 ou 17 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "2024"
+        },
+        {
+          "ar": " هو اللي يتقسم على "
+        },
+        {
+          "fr": "17"
+        },
+        {
+          "ar": ": هو اللي على اليسار."
+        }
+      ],
+      "simple": "C'est 2024 qu'on divise par 17 : il est à gauche."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_quotient_reste",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "The quotient and the remainder swapped.",
+    "signature": "q = 1, r = 119",
+    "title": "Le quotient et le reste inversés",
+    "why": "Le quotient multiplie le diviseur ; le reste est ajouté et il est plus petit que le diviseur.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "شكون المضروب في "
+        },
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": "، وشكون الزايد؟"
+        }
+      ],
+      "simple": "Lequel multiplie le diviseur, lequel est ajouté ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le quotient"
+        },
+        {
+          "ar": " مضروب في "
+        },
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " زايد."
+        }
+      ],
+      "simple": "Le quotient multiplie le diviseur, et le reste est ajouté."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_euclide_premier_reste",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Euclid's algorithm stopped after the first division: the first remainder taken as the PGCD.",
+    "signature": "1386 ∧ 588 = 210",
+    "title": "S'arrêter à la première division",
+    "why": "L'algorithme d'Euclide continue jusqu'à un reste nul ; le PGCD est le dernier reste non nul, pas le premier.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "وقفنا كي "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " ولّى صفر؟"
+        }
+      ],
+      "simple": "Est-on arrivé à un reste nul ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نكمّلو حتى يولّي "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " صفر، و "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " هو اللي قبلو."
+        }
+      ],
+      "simple": "On continue jusqu'au reste nul, et le PGCD est celui d'avant."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_fraction_pas_finie",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "A fraction simplified once by a small common divisor, not by the PGCD, and left there.",
+    "signature": "588/1386 = 294/693",
+    "title": "Une fraction simplifiée à moitié",
+    "why": "Diviser par un petit diviseur commun ne suffit pas : on divise par le PGCD, et alors il ne reste que 1 comme diviseur commun.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "294"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "693"
+        },
+        {
+          "ar": " عندهم "
+        },
+        {
+          "fr": "diviseur commun"
+        },
+        {
+          "ar": " آخر؟"
+        }
+      ],
+      "simple": "294 et 693 ont-ils encore un diviseur commun ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه، "
+        },
+        {
+          "fr": "3"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "7"
+        },
+        {
+          "ar": " يقسمو الزوز: نقسمو على "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " مرّة وحدة."
+        }
+      ],
+      "simple": "Oui, 3 et 7 divisent les deux : on divise par le PGCD d'un coup."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_fraction_un_seul",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Only the numerator divided, which changes the fraction.",
+    "signature": "588/1386 = 14/1386",
+    "title": "Diviser un seul terme de la fraction",
+    "why": "Une fraction ne change pas quand on divise le numérateur et le dénominateur par le même nombre ; diviser un seul des deux la change.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قسمنا "
+        },
+        {
+          "fr": "le numérateur"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "le dénominateur"
+        },
+        {
+          "ar": " الزوز؟"
+        }
+      ],
+      "simple": "A-t-on divisé le numérateur et le dénominateur ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو الزوز بنفس العدد، وإلا الكسر يتبدّل."
+        }
+      ],
+      "simple": "On divise les deux par le même nombre, sinon la fraction change."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_irreductible_premier",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Irreducible read as «numerator and denominator are prime numbers».",
+    "signature": "33 = 3 × 11 donc 14/33 réductible",
+    "title": "Irréductible ne veut pas dire premier",
+    "why": "Une fraction est irréductible quand son numérateur et son dénominateur n'ont que 1 comme diviseur commun ; ils peuvent ne pas être premiers.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "لازم "
+        },
+        {
+          "fr": "14"
+        },
+        {
+          "ar": " و "
+        },
+        {
+          "fr": "33"
+        },
+        {
+          "ar": " يكونو "
+        },
+        {
+          "fr": "premiers"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "14 et 33 doivent-ils être premiers ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: يلزم برك "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " متاعهم يكون "
+        },
+        {
+          "fr": "1"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Non : il suffit que leur PGCD soit 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_irreductible_pair",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Only the divisor 2 checked to call a fraction irreducible.",
+    "signature": "14 pair, 33 impair donc irréductible",
+    "title": "Regarder seulement la parité",
+    "why": "Savoir que l'un est pair et l'autre impair ne suffit pas : un autre nombre peut les diviser tous les deux. Le PGCD règle tout d'un coup.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "2"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "le seul diviseur"
+        },
+        {
+          "ar": " اللي نشوفوه؟"
+        }
+      ],
+      "simple": "2 est-il le seul diviseur à regarder ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "لا: "
+        },
+        {
+          "fr": "3"
+        },
+        {
+          "ar": " ولا "
+        },
+        {
+          "fr": "7"
+        },
+        {
+          "ar": " ينجمو يقسمو الزوز. "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " يقول كل شي."
+        }
+      ],
+      "simple": "Non : 3 ou 7 pourraient diviser les deux. Le PGCD dit tout."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_ppcm_plus_grand",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "A number taken as a common multiple because it is larger than both.",
+    "signature": "19404 > 1386 donc multiple",
+    "title": "Plus grand ne veut pas dire multiple",
+    "why": "Un multiple commun est divisible par chacun des deux nombres ; être plus grand qu'eux ne suffit pas.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "1386"
+        },
+        {
+          "ar": " يقسم "
+        },
+        {
+          "fr": "19404"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "1386 divise-t-il 19404 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: "
+        },
+        {
+          "fr": "19404"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "1386"
+        },
+        {
+          "ar": " ضرب "
+        },
+        {
+          "fr": "14"
+        },
+        {
+          "ar": ". هكّا نعرفو اللي هو "
+        },
+        {
+          "fr": "multiple"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : 19404 est égal à 1386 fois 14. C'est ainsi qu'on sait que c'est un multiple."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_diviseurs_premiers",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Only the prime divisors listed.",
+    "signature": "D(42) = {2 ; 3 ; 7}",
+    "title": "Seulement les diviseurs premiers",
+    "why": "Les diviseurs d'un nombre ne sont pas seulement ses facteurs premiers : leurs produits, 1 et le nombre lui-même le divisent aussi.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "6"
+        },
+        {
+          "ar": " يقسم "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "6 divise-t-il 42 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "6"
+        },
+        {
+          "ar": " ضرب "
+        },
+        {
+          "fr": "7"
+        },
+        {
+          "ar": ". "
+        },
+        {
+          "fr": "6 diviseur"
+        },
+        {
+          "ar": " زادة."
+        }
+      ],
+      "simple": "Oui : 42 est égal à 6 fois 7. 6 est aussi un diviseur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_diviseurs_oubli",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "1 and the number itself forgotten in its divisors.",
+    "signature": "D(42) = {2 ; 3 ; 6 ; 7 ; 14 ; 21}",
+    "title": "Oublier 1 et le nombre lui-même",
+    "why": "Tout nombre est divisible par 1 et par lui-même : ce sont toujours deux de ses diviseurs.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "1"
+        },
+        {
+          "ar": " يقسم "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": "؟ و "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": " يقسم "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "1 divise-t-il 42 ? Et 42 divise-t-il 42 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه، الزوز: "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "1"
+        },
+        {
+          "ar": " ضرب "
+        },
+        {
+          "fr": "42"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui, les deux : 42 est égal à 1 fois 42."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_un_exemple",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "One example (n = 5) taken for every n with that remainder.",
+    "signature": "n = 5",
+    "title": "Un exemple au lieu de tous les cas",
+    "why": "Un reste ne fixe pas le nombre : beaucoup de nombres ont le même reste. On écrit n avec une lettre pour traiter tous les cas.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "11"
+        },
+        {
+          "ar": " عندو نفس "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "6"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "11 a-t-il le même reste par 6 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "إيه: "
+        },
+        {
+          "fr": "11"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "6"
+        },
+        {
+          "ar": " زائد "
+        },
+        {
+          "fr": "5"
+        },
+        {
+          "ar": ". لازم نكتبو "
+        },
+        {
+          "fr": "n = 6q + 5"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "Oui : 11 est égal à 6 plus 5. Il faut écrire n = 6q + 5."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "ari1_reste_meme",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "The remainder of n² taken equal to the remainder of n.",
+    "signature": "reste de n² = 5",
+    "title": "Le carré garderait le même reste",
+    "why": "Le reste d'un carré se calcule : on développe le carré et on met le diviseur en facteur, puis on lit ce qui reste.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "25"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "6"
+        },
+        {
+          "ar": "، شنوّة "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Quel est le reste de 25 par 6 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "25"
+        },
+        {
+          "ar": " يساوي "
+        },
+        {
+          "fr": "6"
+        },
+        {
+          "ar": " ضرب "
+        },
+        {
+          "fr": "4"
+        },
+        {
+          "ar": " زائد "
+        },
+        {
+          "fr": "1"
+        },
+        {
+          "ar": ": "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "1"
+        },
+        {
+          "ar": "، موش "
+        },
+        {
+          "fr": "5"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "25 est égal à 6 fois 4 plus 1 : le reste est 1, pas 5."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "3s-discret-ari-1-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

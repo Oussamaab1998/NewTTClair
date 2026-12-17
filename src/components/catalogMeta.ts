@@ -248,6 +248,26 @@ export const CATALOG_META: Partial<Record<ComponentName, CatalogMeta>> = {
       'Graded task: place points on the trigonometric circle (pack F2), each on a graduation (every π/12): the images of reals by their principal measures, or the points of a given sine or cosine. Lesson path only.',
     studentAction: 'Taps a graduation to put the next point (it names itself A, B, C), taps a point to take it away, then checks.',
   },
+  SolidViewer: {
+    whenToUse:
+      "The exercise's solid (pack I): a cube, a pavé, a tetrahedron or a pyramid with the paper's letters and the points built from it, drawn in the paper's perspective with hidden edges dashed; a finger turns it by steps of 15° and tilts it between three heights; a tap writes a vertex's letter on the line; on a space step it draws the student's checked vectors (`vectors`) and a point's coordinates as a staircase along the repère (`stairs`). Lesson path only.",
+    studentAction: 'Drags to turn the solid, taps «Comme sur la feuille» to go back, taps a vertex to write its letter.',
+  },
+  LocusTracer: {
+    whenToUse:
+      "A set of points as a trace (pack H3): the student drags M along a circle, a segment or a line of the figure and its image N by the exercise's map (a translation, a rotation, a homothety, a composition) leaves dots; past 80 % of the path the board's cards ask him to name the set; a point taken away from the path («privé de A») shows its image as an empty ring. It never names the set. Lesson path only.",
+    studentAction: 'Drags M along its path, watches N leave its trace, taps «Recommencer» to clear it.',
+  },
+  StatsDistribution: {
+    whenToUse:
+      "A statistics chart (pack L): in the scatter mode, a repère with the paper's graduations where the student draws the cloud point by point, places a mean point (G, G1, G2) or draws the fitted line by two taps; the cloud, the mean points and the line already found are drawn. Graded on the lesson path (the board judges the line); read-only as a picture.",
+    studentAction: 'Taps a crossing for each point of the table (a tap on his point takes it away), or one crossing for G, or two crossings of the line; then checks.',
+  },
+  ArithBoards: {
+    whenToUse:
+      "Arithmetic boards (pack K): a table of residues modulo n that the student fills from a pad of residues (the engine marks each wrong cell), Euclid's ladder of two numbers one row at a time with the last non-zero remainder ringed and «Remonter» lighting the rows back up for Bézout, or the cycle of the powers of a number modulo n with its period bracketed. Lesson path only; read-only as a picture.",
+    studentAction: 'Taps a cell then a residue, and checks; or taps «Ligne suivante» and «Remonter» on the ladder; or reveals the next power.',
+  },
   ComplexPlane: {
     whenToUse:
       'Graded task: place points of given affixes in the complex plane (pack J4), on the crossings of a repère with Re and Im axes; the paper\'s points, segments and circles drawn. Lesson path only.',

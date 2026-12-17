@@ -13,12 +13,10 @@ if [[ ! "$FOLDER" =~ '^[0-9]+_[a-z0-9-]+$' ]]; then
   exit 1
 fi
 case $1 in
-  batch[1234]/$FOLDER) DIR=$HERE/$1 ;;
+  batch[1-6]/$FOLDER) DIR=$HERE/$1 ;;
   $FOLDER) DIR=$HERE/batch1/$FOLDER
-    [[ -d $DIR ]] || DIR=$HERE/batch2/$FOLDER
-    [[ -d $DIR ]] || DIR=$HERE/batch3/$FOLDER
-    [[ -d $DIR ]] || DIR=$HERE/batch4/$FOLDER ;;
-  *) echo "Use batch1/<folder>, batch2/<folder>, batch3/<folder> or batch4/<folder>" >&2; exit 1 ;;
+    for b in 2 3 4 5 6; do [[ -d $DIR ]] || DIR=$HERE/batch$b/$FOLDER; done ;;
+  *) echo "Use batchN/<folder> (N = 1 to 6)" >&2; exit 1 ;;
 esac
 shift
 if [[ ! -f $DIR/0_PROMPT.txt || ! -d $DIR/replies ]]; then

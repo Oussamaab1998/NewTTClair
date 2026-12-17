@@ -8,6 +8,8 @@ chat with 0_PROMPT.txt pasted as the first message.
     python3 -I docs/content/other-ai-test/make_batch.py --batch 2
     python3 -I docs/content/other-ai-test/make_batch.py --batch 3
     python3 -I docs/content/other-ai-test/make_batch.py --batch 4
+    python3 -I docs/content/other-ai-test/make_batch.py --batch 5   # space, Bac + 3ème (pack I)
+    python3 -I docs/content/other-ai-test/make_batch.py --batch 6   # space, 3ème (pack I)
 
 Writes only the generated handoff files in the selected batch. Never copies a key or .env
 file, .claude/, or a PDF. The last lines it prints are the guard's result and
@@ -231,7 +233,11 @@ def gap_rows(ex):
 
 def note(rel):
     p = os.path.join(NOTES, rel)
-    return open(p, encoding='utf8').read() if os.path.exists(p) else '(note not found)'
+    if not os.path.exists(p):
+        return '(note not found)'
+    # no machine paths in a handoff: the notes folder and the checkout become plain names
+    text = open(p, encoding='utf8').read()
+    return text.replace(NOTES, '<side-session notes>').replace(ROOT + '/', '').replace(ROOT, '<repo>')
 
 
 def prompt(ex, files):
@@ -245,7 +251,11 @@ def prompt(ex, files):
     else:
         section_rule = 'This class has one programme for all its sections: the exercise JSON has NO `"section"` field.'
     pit = '\n'.join(f'- {p}' for p in ex['pitfalls'])
-    stmt = section(read(ex['src']), rf'^## {ex["ex"]}\b', r'^### Corrig')
+    if ex.get('paper'):
+        # a Bac paper: the statement is in its own file (docs/bac/...), the bank row only points to it
+        stmt = section(read(ex['paper']), r'^## Énoncé', r'^## ')
+    else:
+        stmt = section(read(ex['src']), rf'^## {ex["ex"]}\b', r'^### Corrig')
     stmt = '\n'.join('    ' + l if l.strip() else '' for l in stmt.split('\n')).rstrip()
     flist = '\n'.join(f'- {name}: {why}' for name, why in files)
     route_note = ('The last block of 2_SOURCE.md gives engine-tested graph inputs grouped by paper question. '
@@ -387,6 +397,7 @@ def build(ex, out):
         ]),
         '2_SOURCE.md': merged(f'2. The exercise to build: its statement, our corrigé, its check script, its {mapping}', [
             (f'{ex["src"]} (chapter header)', header),
+            *([(ex['paper'], read(ex['paper']))] if ex.get('paper') else []),
             (f'{ex["src"]}#{ex["ex"]}', body),
             (ex['check'], read(ex['check'])),
             (f'{ex["b1"]} (rows of {ex["index"]})', gap_rows(ex)),
@@ -431,12 +442,14 @@ def guard(d, files):
                 bad.append(f'{name}: includes {path}')
         if re.search(r'sk-ant-[A-Za-z0-9_-]{10,}', text):
             bad.append(f'{name}: something shaped like an API key')
+        if re.search(r'/Users/[A-Za-z]', text):
+            bad.append(f'{name}: a home-folder path')
     return bad
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', choices=['1', '2', '3', '4'], default='1')
+    parser.add_argument('--batch', choices=['1', '2', '3', '4', '5', '6'], default='1')
     batch = parser.parse_args().batch
     out = os.path.join(HERE, 'batch' + batch)
     exercises = EXERCISES

@@ -162,6 +162,71 @@ const CASES: DemoCase[] = [
     replay: { snapshot: { placed: '(T):(2;0)(3;2)' } },
   },
   {
+    // Pack L, comp.StatsDistribution, mockup A (4s-ps-stat-1 1a): the cloud tapped point by point.
+    title: 'StatsDistribution A (task: the cloud)',
+    spec: {
+      component: 'StatsDistribution',
+      props: {
+        mode: 'scatter',
+        grid: { x: [0, 7], y: [10, 30], stepX: 1, stepY: 1 },
+        xLabel: 'x_i',
+        yLabel: 'y_i',
+        task: { draw: 'cloud', id: 'M', label: 'M', count: 6 },
+        targets: {
+          cloud: [
+            { x: 1, y: 12 },
+            { x: 2, y: 15 },
+            { x: 3, y: 17 },
+            { x: 4, y: 21 },
+            { x: 5, y: 24 },
+            { x: 6, y: 27 },
+          ],
+        },
+      },
+    },
+    replay: { snapshot: { placed: 'M1(1;12) M2(2;15) M3(3;17)' } },
+  },
+  {
+    // Pack L, comp.StatsDistribution, mockup A (4s-ps-stat-1 3a): the line by two taps, G drawn.
+    title: 'StatsDistribution A (task: the line D by two taps)',
+    spec: {
+      component: 'StatsDistribution',
+      props: {
+        mode: 'scatter',
+        grid: { x: [0, 7], y: [10, 30], stepX: 1, stepY: 1 },
+        cloud: [
+          { x: 1, y: 12 },
+          { x: 2, y: 15 },
+          { x: 3, y: 17 },
+          { x: 4, y: 21 },
+          { x: 5, y: 24 },
+          { x: 6, y: 27 },
+        ],
+        marks: [{ label: 'G', x: 3.5, y: 19.33 }],
+        task: { draw: 'line', id: 'D', label: 'D' },
+        targets: { line: { a: 3.03, b: 8.73 } },
+      },
+    },
+    replay: { snapshot: { placed: '(D):(1;12)(6;27)' } },
+  },
+  {
+    // Pack K, comp.ArithBoards, mockup A1 (4s-ea-arith-1 3a): the squares modulo 5, filled from the pad.
+    title: 'ArithBoards A1 (task: residues of x² modulo 5)',
+    spec: { component: 'ArithBoards', props: { board: 'residues', expr: 'x^(2)', modulus: 5, task: true } },
+    replay: { snapshot: { cells: [0, 1, 4, 4, 1] } },
+  },
+  {
+    // Pack K, comp.ArithBoards, mockup A2 (4s-ea-arith-3 1a): Euclid's ladder of 17 and 12, then «Remonter».
+    title: 'ArithBoards A2 (ladder 17, 12, Remonter)',
+    spec: { component: 'ArithBoards', props: { board: 'ladder', a: 17, b: 12, shown: 1, back: true } },
+    replay: { snapshot: { shown: 4, back: 2 } },
+  },
+  {
+    // Pack K, comp.ArithBoards, mockup A3: the cycle of 3^k modulo 5.
+    title: 'ArithBoards A3 (cycle of 3^k modulo 5)',
+    spec: { component: 'ArithBoards', props: { board: 'cycle', base: 3, modulus: 5, count: 5 } },
+  },
+  {
     // Pack J4, comp.ComplexPlane (4s-ct-cpx-1 2a): A(2 + 3i), B(1 − 2i), C(−4 − i).
     title: 'ComplexPlane (task: place three affixes)',
     spec: {
@@ -364,6 +429,54 @@ const CASES: DemoCase[] = [
         folded: false,
       },
     },
+  },
+  {
+    // Pack I, comp.SolidViewer, mockup A (3s-esp-vec-1 1a and 2): the cube in
+    // the paper's view, a finger turns it; Chasles →AB + →BC + →CG drawn
+    // after «Vérifier», →CG dashed, and G's coordinates as a staircase.
+    title: 'SolidViewer A (cube: turn by steps, vectors, staircase)',
+    spec: {
+      component: 'SolidViewer',
+      props: {
+        solid: { kind: 'cube' },
+        points: [
+          { id: 'O', mid: ['A', 'G'] },
+          { id: 'K', mid: ['B', 'C'] },
+          { id: 'J', mid: ['F', 'G'] },
+        ],
+        segments: [{ segment: ['A', 'G'] }, { segment: ['D', 'F'] }],
+        frame: { origin: 'A', axes: [['A', 'B'], ['A', 'D'], ['A', 'E']] },
+        vectors: [
+          { from: 'A', to: 'B', tone: 'ok' },
+          { from: 'B', to: 'C', tone: 'ok' },
+          { from: 'C', to: 'G', tone: 'off' },
+        ],
+        stairs: { point: 'G', tone: 'ok' },
+        pick: true,
+        folded: false,
+      },
+    },
+    replay: { snapshot: { view: { yaw: 4, tilt: 2 }, folded: false } },
+  },
+  {
+    // Pack H3, comp.LocusTracer, mockup A «Je bouge, ça trace» (3s-gp-rot-3 2b):
+    // M on 𝒞 (centre O, radius 2) minus A, N = r(M) with r the rotation of
+    // centre A and angle π/3; A's image is the empty ring.
+    title: 'LocusTracer A (M on 𝒞 privé de A, N = r(M))',
+    spec: {
+      component: 'LocusTracer',
+      props: {
+        points: [
+          { id: 'O', at: [0, 0] },
+          { id: 'A', polar: { centre: 'O', r: 2, deg: 210 } },
+        ],
+        objects: [{ circle: { centre: 'O', through: 'A' }, label: '\u{1D49E}' }],
+        maps: { r: 'r(A; pi/3)' },
+        mover: { id: 'M', on: { circle: { centre: 'O', through: 'A' } }, minus: ['A'] },
+        image: { id: 'N', map: 'r' },
+      },
+    },
+    replay: { snapshot: { visited: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], at: 20, done: false } },
   },
   {
     // Pack B2-line, comp.IntervalBuilder, mockup A (1s-num2-1 6a): [1 ; 7/4] on a line in quarters.

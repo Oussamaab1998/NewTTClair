@@ -54,6 +54,7 @@ import {
   type PlaceVerdict,
   type PointDef,
 } from '../../engine/geo2d';
+import { conicOf, conicPolylines } from '../../engine/conics';
 import { useEmit, type ViewProps } from '../host';
 import { ActionButton, Note, styles as ui } from '../probability/ui';
 import { theme } from '../../theme';
@@ -286,6 +287,7 @@ export function GeometryCanvas(p: ViewProps<GeometryCanvasProps>) {
         <Pressable onPress={onTap} disabled={!live && !folded} accessibilityLabel={a11y} testID="geo-board">
           <Svg width={width} height={height}>
             {props.grid && <GridLayer grid={props.grid} view={view} />}
+            {props.grid && props.conic && !folded && <ConicLayer equation={props.conic.equation} view={view} />}
             <FigureDrawing fig={fig} view={view} visible={visible} active={!folded && live ? current?.on as Carrier | undefined : undefined} activeN={current?.n} picked={picked} />
             {props.grid &&
               (props.vectors ?? []).map((v, i) => (
@@ -371,7 +373,7 @@ export function GeometryCanvas(p: ViewProps<GeometryCanvasProps>) {
   );
 }
 
-type Fig = ReturnType<typeof figureOf>;
+export type Fig = ReturnType<typeof figureOf>;
 
 /**
  * Pack V1: one of his vectors, beside its segment (shifted a little so the
@@ -547,7 +549,22 @@ const strokeOf = (s: LineStyle | undefined) =>
   s === 'thick' ? G0.thick : s === 'thin' ? G0.thin : G0.stroke;
 
 /** The figure itself: objects, marks, points and their names. */
-function FigureDrawing({
+/** Pack H4: the conic of the grid, as polylines of the engine's points (once per view). */
+function ConicLayer({ equation, view }: { equation: string; view: GeoView }) {
+  const d = useMemo(
+    () =>
+      conicPolylines(conicOf(equation), view.box)
+        .map(b => b.map(([x, y], i) => {
+          const q = view.px({ x, y });
+          return `${i === 0 ? 'M' : 'L'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+        }).join(' '))
+        .join(' '),
+    [equation, view],
+  );
+  return <Path d={d} fill="none" stroke={P.color.secondCurve} strokeWidth={G0.stroke} testID="geo-conic" />;
+}
+
+export function FigureDrawing({
   fig,
   view,
   visible,

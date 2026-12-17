@@ -58,6 +58,9 @@ export const nightPalette = {
   oliveTint: '#2b3014',
   seaFill: '#2479aa',
   seaTint: '#16303f',
+  /** Pack L: the statistics subject (white on it 5.2:1). */
+  ochreFill: '#8f6418',
+  ochreTint: '#352b17',
   scrim: 'rgba(0,0,0,0.6)',
   series1: '#6f9cf2',
   series2: '#e8954a',

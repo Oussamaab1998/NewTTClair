@@ -653,6 +653,9 @@ const LABEL: Record<string, string> = {
   // Pack V2: the column of components (two boxes, one above the other) and det.
   col: '(\u22EE)',
   det: 'd\u00E9t',
+  // Pack K: PGCD( ; ) and PPCM( ; ), as the copy writes them.
+  pgcd: 'PGCD',
+  ppcm: 'PPCM',
   lim: 'lim',
   // The pad's relation keys (keys.ts) and the symbols the line draws.
   lt: '<',
@@ -672,6 +675,8 @@ const FN_GLYPH: Partial<Record<string, string>> = {
   arccos: 'cos\u207B\u00B9',
   floor: 'E',
   det: 'd\u00E9t',
+  pgcd: 'PGCD',
+  ppcm: 'PPCM',
 };
 
 export type KeyId =

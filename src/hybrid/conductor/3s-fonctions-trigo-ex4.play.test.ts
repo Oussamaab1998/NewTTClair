@@ -360,10 +360,10 @@ describe(`${ID}: the lines a student writes naturally (stage 3 board gaps)`, () 
     }
   });
 
-  it('3.b: f(x) − 1 expanded is credited; known limit: «f(x) − 1 = …» is not read yet (fn_relation, x steps)', () => {
+  it('3.b: f(x) − 1 expanded is credited, and «f(x) − 1 = …» too (names put in on x steps, 2026-12-17)', () => {
     for (const raw of ['sin(x)^2+cos(x)-1=cos(x)(1-cos(x))', 'cos(x)-cos(x)^2=cos(x)(1-cos(x))']) {
       expect({ raw, ...lineAt('tf4Q3b2', raw) }).toEqual({ raw, reason: 'credit', verdict: 'credit' });
     }
-    expect(lineAt('tf4Q3b2', 'f(x)-1=cos(x)(1-cos(x))').reason).toBe('unreadable');
+    expect(lineAt('tf4Q3b2', 'f(x)-1=cos(x)(1-cos(x))')).toEqual({ reason: 'credit', verdict: 'credit' });
   });
 });

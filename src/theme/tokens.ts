@@ -154,6 +154,7 @@ export const color = {
     complex: v(p.plum700, n.plumFill),
     geometry: v(p.olive700, n.oliveFill),
     space: v(p.sea700, n.seaFill),
+    statistics: v(p.ochre700, n.ochreFill),
   },
   /** Behind a subject's icon (home domain cards). */
   subjectTint: {
@@ -163,6 +164,7 @@ export const color = {
     complex: v(p.plum50, n.plumTint),
     geometry: v(p.olive50, n.oliveTint),
     space: v(p.sea50, n.seaTint),
+    statistics: v(p.ochre50, n.ochreTint),
   },
   /** Behind the sheet and menus. */
   scrim: v(p.inkScrim, n.scrim),

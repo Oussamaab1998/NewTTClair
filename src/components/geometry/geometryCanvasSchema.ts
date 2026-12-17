@@ -17,6 +17,7 @@
  */
 import { z } from 'zod';
 
+import { conicOf } from '../../engine/conics';
 import { figureIssues, type FigObject, type Mark, type PointDef } from '../../engine/geo2d';
 
 const Num = z.number().refine(Number.isFinite, { message: 'a finite number' });
@@ -30,14 +31,14 @@ const CircleRef = z.union([
   z.strictObject({ centre: Id, through: Id }),
   z.strictObject({ centre: Id, radius: z.number().positive() }),
 ]);
-const Carrier = z.union([
+export const CarrierSchema = z.union([
   z.strictObject({ segment: Pair }),
   z.strictObject({ line: Pair }),
   z.strictObject({ circle: CircleRef }),
 ]);
 
 const base = { id: Id, hidden: z.boolean().optional() };
-const PointDefSchema = z.union([
+export const PointDefSchema = z.union([
   z.strictObject({ ...base, at: z.tuple([Num, Num]) }),
   z.strictObject({ ...base, free: z.literal(true), at: z.tuple([Num, Num]).optional() }),
   z.strictObject({ ...base, mid: Pair }),
@@ -51,7 +52,7 @@ const PointDefSchema = z.union([
   z.strictObject({ ...base, polar: z.strictObject({ centre: Id, r: z.number().positive(), deg: Num }) }),
   z.strictObject({ ...base, second: z.strictObject({ from: Id, toward: Id, centre: Id }) }),
   z.strictObject({ ...base, centroid: z.array(Id).min(2).max(6) }),
-  z.strictObject({ ...base, on: Carrier, t: Num }),
+  z.strictObject({ ...base, on: CarrierSchema, t: Num }),
   z.strictObject({ ...base, cut: z.strictObject({ line: Pair, circle: CircleRef }), pick: z.enum(['first', 'second']) }),
   z.strictObject({ ...base, circles: z.tuple([CircleRef, CircleRef]), side: z.enum(['left', 'right']) }),
   z.strictObject({ ...base, normal: z.strictObject({ through: Id, to: Pair }) }),
@@ -61,7 +62,7 @@ const PointDefSchema = z.union([
 const Style = z.enum(['solid', 'dashed', 'thick', 'thin']).optional();
 /** An object may carry an id, so a construction step can show it. */
 const oid = { id: z.string().min(1).max(16).optional() };
-const ObjectSchema = z.union([
+export const ObjectSchema = z.union([
   z.strictObject({ ...oid, segment: Pair, style: Style }),
   z.strictObject({ ...oid, line: Pair, style: Style }),
   z.strictObject({ ...oid, ray: Pair, style: Style }),
@@ -69,7 +70,7 @@ const ObjectSchema = z.union([
   z.strictObject({ ...oid, polygon: z.array(Id).min(3).max(8), fill: z.boolean().optional(), style: Style }),
 ]);
 
-const MarkSchema = z.union([
+export const MarkSchema = z.union([
   z.strictObject({ right: Triple }),
   z.strictObject({ ticks: z.array(Pair).min(1).max(4), n: z.number().int().min(1).max(3) }),
   z.strictObject({ arrows: z.array(Pair).min(1).max(4), n: z.number().int().min(1).max(2) }),
@@ -94,7 +95,7 @@ export const GeometryCanvasPropsSchema = z
           /** A hidden point of `points`: the engine's target. */
           id: Id,
           label: Label.optional(),
-          on: Carrier,
+          on: CarrierSchema,
           /** The snap: 1/n of a segment or a line (default 12), 360/n degrees on a circle (default 24). */
           n: z.number().int().min(2).max(36).optional(),
         }),
@@ -137,6 +138,8 @@ export const GeometryCanvasPropsSchema = z
       })
       .refine(g => g.x[0] < 0 && g.x[1] > 0 && g.y[0] < 0 && g.y[1] > 0, 'the grid must contain the origin')
       .optional(),
+    /** Pack H4 (mockup panel 5): a conic drawn on the grid from its equation (src/engine/conics.ts). */
+    conic: z.strictObject({ equation: z.string().min(3).max(80), label: Label.optional() }).optional(),
   })
   .superRefine((p, ctx) => {
     const defs = p.points as unknown as PointDef[];
@@ -156,6 +159,16 @@ export const GeometryCanvasPropsSchema = z
         if (!byId.has(r)) {
           ctx.addIssue({ code: 'custom', path: ['place', i], message: `no point ${r} for ${x.id}` });
         }
+      }
+    }
+    if (p.conic) {
+      if (!p.grid) {
+        ctx.addIssue({ code: 'custom', path: ['conic'], message: 'a conic is drawn on a grid' });
+      }
+      try {
+        conicOf(p.conic.equation);
+      } catch (e) {
+        ctx.addIssue({ code: 'custom', path: ['conic'], message: e instanceof Error ? e.message : 'the conic does not read' });
       }
     }
     for (const [i, v] of (p.vectors ?? []).entries()) {

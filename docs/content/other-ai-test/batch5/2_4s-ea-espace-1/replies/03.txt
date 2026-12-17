@@ -1,0 +1,3467 @@
+B5-2
+
+Question 1 of 8 — es1Q1a — 7 left.
+
+=== FILE: part.es1Q1a.json ===
+```json
+{
+  "id": "es1Q1a",
+  "goal": {
+    "fr": "Calculer AB·AC. Le triangle ABC est-il rectangle en A ? En déduire une valeur de cos(BAC).",
+    "math": "A(\\val{n1};\\val{n1};\\val{n1}),B(\\val{n4};-\\val{n1};\\val{n1}),C(\\val{n1};\\val{n3};\\val{n0})"
+  },
+  "expected": "es1rQ1a",
+  "uses": [],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es1Q1a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نربطو الزاوية في "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " بـ "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On étudie l’angle en A à partir du produit scalaire.",
+            "math": "A(\\val{n1};\\val{n1};\\val{n1}),B(\\val{n4};-\\val{n1};\\val{n1}),C(\\val{n1};\\val{n3};\\val{n0})"
+          }
+        },
+        {
+          "id": "mes1Q1a",
+          "blockId": "es1Q1a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →AB."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " للضلعين."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire des côtés issus de A."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقسمو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " على حاصل ضرب الطولين."
+                  }
+                ],
+                "simple": "On divise le produit scalaire par le produit des longueurs."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو نوع الزاوية."
+                  }
+                ],
+                "simple": "On détermine la nature de l’angle."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نربطو الزاوية في "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On étudie l’angle en A à partir du produit scalaire."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →AB."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو نوع الزاوية."
+                  }
+                ],
+                "simple": "On détermine la nature de l’angle."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو مركّبات "
+                      },
+                      {
+                        "fr": "AB"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère les composantes de →AB."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " للضلعين."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire des côtés issus de A."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →AB.",
+                  "math": "A(\\val{n1};\\val{n1};\\val{n1}), B(\\val{n4};-\\val{n1};\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                      }
+                    ],
+                    "simple": "Inverser les extrémités change le sens du vecteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                      }
+                    ],
+                    "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →AB."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le produit scalaire"
+                    }
+                  ],
+                  "simple": "Produit scalaire"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " للضلعين."
+                      }
+                    ],
+                    "simple": "On calcule le produit scalaire des côtés issus de A."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " على حاصل ضرب الطولين."
+                      }
+                    ],
+                    "simple": "On divise le produit scalaire par le produit des longueurs."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " للضلعين."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire des côtés issus de A.",
+                  "math": "AB=(\\val{n3};-\\val{n2};\\val{n0}), AC=(\\val{n0};\\val{n2};-\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " للضلعين."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire des côtés issus de A."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le cosinus"
+                    }
+                  ],
+                  "simple": "Cosinus"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقسمو "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " على حاصل ضرب الطولين."
+                      }
+                    ],
+                    "simple": "On divise le produit scalaire par le produit des longueurs."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "علامة "
+                      },
+                      {
+                        "fr": "le cosinus"
+                      },
+                      {
+                        "ar": " هي علامة "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " خاطر الطولين موجبين."
+                      }
+                    ],
+                    "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو نوع الزاوية."
+                      }
+                    ],
+                    "simple": "On détermine la nature de l’angle."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " على حاصل ضرب الطولين."
+                    }
+                  ],
+                  "simple": "On divise le produit scalaire par le produit des longueurs.",
+                  "math": "AB^{\\val{n2}}=\\val{n13}, AC^{\\val{n2}}=\\val{n5}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "علامة "
+                      },
+                      {
+                        "fr": "le cosinus"
+                      },
+                      {
+                        "ar": " هي علامة "
+                      },
+                      {
+                        "fr": "le produit scalaire"
+                      },
+                      {
+                        "ar": " خاطر الطولين موجبين."
+                      }
+                    ],
+                    "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "احسب كلّ طول من مربّعات المركّبات، وبعد خلّي "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": " في المقام."
+                      }
+                    ],
+                    "simple": "Calcule les longueurs à partir des carrés des composantes, puis conserve la forme exacte du quotient."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " على حاصل ضرب الطولين."
+                    }
+                  ],
+                  "simple": "On divise le produit scalaire par le produit des longueurs."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو نوع الزاوية."
+                      }
+                    ],
+                    "simple": "On détermine la nature de l’angle."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو نوع الزاوية."
+                    }
+                  ],
+                  "simple": "On détermine la nature de l’angle.",
+                  "math": "AB\\cdot AC=-\\val{n4}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                      }
+                    ],
+                    "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                      }
+                    ],
+                    "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو نوع الزاوية."
+                    }
+                  ],
+                  "simple": "On détermine la nature de l’angle."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نربطو الزاوية في "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On étudie l’angle en A à partir du produit scalaire."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →AB."
+              }
+            },
+            "sentence": "Calculer AB·AC. Le triangle ABC est-il rectangle en A ? En déduire une valeur de cos(BAC).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نربطو الزاوية في "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On étudie l’angle en A à partir du produit scalaire."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نربطو الزاوية في "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On étudie l’angle en A à partir du produit scalaire."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    4,
+                    -1,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    1,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    3,
+                    4,
+                    7
+                  ]
+                }
+              ],
+              "cross": true,
+              "values": [
+                {
+                  "ref": "vec(AB).vec(AC)",
+                  "goal": "-4"
+                },
+                {
+                  "ref": "(vec(AB).vec(AC))/(AB*AC)",
+                  "goal": "-4/sqrt(65)",
+                  "nameless": true,
+                  "label": "cos(BAC)"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "A, B, C non alignés",
+                  "truth": "true"
+                },
+                {
+                  "text": "ABC rectangle en A",
+                  "truth": "false"
+                },
+                {
+                  "text": "(AB) ⊥ (AC)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →AB."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " للضلعين."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire des côtés issus de A."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →AB.",
+                "math": "A(\\val{n1};\\val{n1};\\val{n1}), B(\\val{n4};-\\val{n1};\\val{n1})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                    }
+                  ],
+                  "simple": "Inverser les extrémités change le sens du vecteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+                    }
+                  ],
+                  "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "AB=(\\val{n3};-\\val{n2};\\val{n0})"
+                  },
+                  "truth": "true",
+                  "copy": "AB=(\\val{n3};-\\val{n2};\\val{n0})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "AB=(-\\val{n3};\\val{n2};\\val{n0})"
+                  },
+                  "truth": "false",
+                  "copy": "AB=(-\\val{n3};\\val{n2};\\val{n0})",
+                  "misconceptionId": "es1_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "AB=(\\val{n3};\\val{n2};\\val{n0})"
+                  },
+                  "truth": "false",
+                  "copy": "AB=(\\val{n3};\\val{n2};\\val{n0})",
+                  "misconceptionId": "es1_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو نوع الزاوية."
+                    }
+                  ],
+                  "simple": "On détermine la nature de l’angle."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                    }
+                  ],
+                  "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نحدّدو نوع الزاوية."
+                  }
+                ],
+                "simple": "On détermine la nature de l’angle.",
+                "math": "AB\\cdot AC=-\\val{n4}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                    }
+                  ],
+                  "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+                    }
+                  ],
+                  "simple": "Garde les signes et additionne les trois termes après les multiplications."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الزاوية في "
+                      },
+                      {
+                        "fr": "A"
+                      },
+                      {
+                        "ar": " منفرجة."
+                      }
+                    ],
+                    "simple": "L’angle en A est obtus."
+                  },
+                  "truth": "true",
+                  "copy": "Comme AB² = \\val{n13} et AC² = \\val{n5}, cos(BAC) = −\\val{n4}/√\\val{n65}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الزاوية في "
+                      },
+                      {
+                        "fr": "A"
+                      },
+                      {
+                        "ar": " قايمة."
+                      }
+                    ],
+                    "simple": "Le triangle est rectangle en A."
+                  },
+                  "truth": "false",
+                  "copy": "Le triangle est rectangle en A.",
+                  "misconceptionId": "es1_dot",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "الزوز "
+                      },
+                      {
+                        "fr": "vecteurs"
+                      },
+                      {
+                        "ar": " متعامدين."
+                      }
+                    ],
+                    "simple": "Les deux vecteurs sont orthogonaux."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الزاوية في "
+                      },
+                      {
+                        "fr": "A"
+                      },
+                      {
+                        "ar": " حادّة."
+                      }
+                    ],
+                    "simple": "L’angle en A est aigu."
+                  },
+                  "truth": "false",
+                  "copy": "L’angle en A est aigu.",
+                  "misconceptionId": "es1_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule le produit scalaire des côtés issus de A.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On divise le produit scalaire par le produit des longueurs.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Calculer le cosinus de l’angle entre u(-\\val{n18};\\val{n1};\\val{n0}) et v(\\val{n1};\\val{n0};\\val{n0})."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "(u.v)/(norm(u)*norm(v))",
+                      "goal": "-18/sqrt(325)",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      -18,
+                      1,
+                      0
+                    ],
+                    "v": [
+                      1,
+                      0,
+                      0
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Calculer le cosinus de l’angle entre u(-\\val{n31};\\val{n1};\\val{n0}) et v(-\\val{n1};\\val{n0};\\val{n0})."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "(u.v)/(norm(u)*norm(v))",
+                      "goal": "31/sqrt(962)",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      -31,
+                      1,
+                      0
+                    ],
+                    "v": [
+                      -1,
+                      0,
+                      0
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو مركّبات "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère les composantes de →AB."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " للضلعين."
+                    }
+                  ],
+                  "simple": "On calcule le produit scalaire des côtés issus de A."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسمو "
+                    },
+                    {
+                      "fr": "le produit scalaire"
+                    },
+                    {
+                      "ar": " على حاصل ضرب الطولين."
+                    }
+                  ],
+                  "simple": "On divise le produit scalaire par le produit des longueurs."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو نوع الزاوية."
+                    }
+                  ],
+                  "simple": "On détermine la nature de l’angle."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                    }
+                  ],
+                  "simple": "Regroupe les termes de même signe pour vérifier la somme."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نطرح الوصول من البداية."
+                    }
+                  ],
+                  "simple": "On soustrait les coordonnées de l’arrivée de celles du départ."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نربطو الزاوية في "
+                },
+                {
+                  "fr": "A"
+                },
+                {
+                  "ar": " بـ "
+                },
+                {
+                  "fr": "le produit scalaire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On étudie l’angle en A à partir du produit scalaire."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو مركّبات "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère les composantes de →AB."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " للضلعين."
+                  }
+                ],
+                "simple": "On calcule le produit scalaire des côtés issus de A."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقسمو "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " على حاصل ضرب الطولين."
+                  }
+                ],
+                "simple": "On divise le produit scalaire par le produit des longueurs."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو نوع الزاوية."
+                  }
+                ],
+                "simple": "On détermine la nature de l’angle."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                  }
+                ],
+                "simple": "Regroupe les termes de même signe pour vérifier la somme."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "AB a pour composantes (\\val{n3}, −\\val{n2}, \\val{n0}) et AC a pour composantes (\\val{n0}, \\val{n2}, −\\val{n1}). Le produit scalaire vaut −\\val{n4}. Il est négatif, donc l’angle en A est obtus et le triangle n’est pas rectangle en A.",
+      "Comme AB² = \\val{n13} et AC² = \\val{n5}, cos(BAC) = −\\val{n4}/√\\val{n65}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              4,
+              -1,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              1,
+              3,
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es1Q1a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "A(1;1;1),B(4;-1;1),C(1;3;0)"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نربطو الزاوية في "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": " بـ "
+        },
+        {
+          "fr": "le produit scalaire"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On étudie l’angle en A à partir du produit scalaire."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو مركّبات "
+          },
+          {
+            "fr": "AB"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On repère les composantes de →AB."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le produit scalaire"
+          }
+        ],
+        "simple": "Produit scalaire"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " للضلعين."
+          }
+        ],
+        "simple": "On calcule le produit scalaire des côtés issus de A."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le cosinus"
+          }
+        ],
+        "simple": "Cosinus"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقسمو "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " على حاصل ضرب الطولين."
+          }
+        ],
+        "simple": "On divise le produit scalaire par le produit des longueurs."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو نوع الزاوية."
+          }
+        ],
+        "simple": "On détermine la nature de l’angle."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+        }
+      ],
+      "simple": "Regroupe les termes de même signe pour vérifier la somme."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es1Q1a.json ===
+```json
+{
+  "mes1Q1a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+            }
+          ],
+          "simple": "Inverser les extrémités change le sens du vecteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو التنقيلة من نقطة لأخرى."
+            }
+          ],
+          "simple": "Calculons un déplacement entre deux points."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(5;8;4), V(9;3;11)"
+        },
+        {
+          "math": "v=(9-5;3-8;11-4)"
+        },
+        {
+          "math": "v=(4;-5;7)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+          }
+        ],
+        "simple": "Inverser les extrémités change le sens du vecteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+          }
+        ],
+        "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الأعداد متاع الوصول، وبعد اطرح من كلّ واحد العدد اللي يقابلو في البداية."
+            }
+          ],
+          "simple": "Écris les coordonnées de l’arrivée puis retranche, dans le même ordre, celles du départ."
+        },
+        {
+          "math": "A(1;1;1), B(4;-1;1)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "11-4=7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+              }
+            ],
+            "simple": "Inverser les extrémités change le sens du vecteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{UV}=(x_V-x_U;y_V-y_U;z_V-z_U)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الاتجاه يتبدّل كي نقلبو البداية والوصول."
+                  }
+                ],
+                "simple": "Inverser les extrémités change le sens du vecteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "زيد التنقيلة للبداية، يلزم توصل للآخر."
+              }
+            ],
+            "simple": "Ajoute le déplacement au départ pour retrouver l’arrivée."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش نزيد بدل ما نطرح؟"
+            }
+          ],
+          "simple": "Que faire si la coordonnée de départ est négative ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تنقص عدد سالب تزيد عكسو."
+                }
+              ],
+              "simple": "Soustraire un nombre négatif revient à ajouter son opposé."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "es1_reverse"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "es1_sign"
+      }
+    ]
+  },
+  "mes1Q1a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "AB=(3;-2;0), AC=(0;2;-1)"
+        }
+      ],
+      "fill": {
+        "template": "vec(AB).vec(AC)=3*0+(-2)*2+0*(-1)={}",
+        "chips": [
+          "-4"
+        ],
+        "answer": [
+          "-4"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+                }
+              ],
+              "simple": "Regroupe les termes de même signe pour vérifier la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q1a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "علامة "
+            },
+            {
+              "fr": "le cosinus"
+            },
+            {
+              "ar": " هي علامة "
+            },
+            {
+              "fr": "le produit scalaire"
+            },
+            {
+              "ar": " خاطر الطولين موجبين."
+            }
+          ],
+          "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو مثال فيه زاوية منفرجة."
+            }
+          ],
+          "simple": "Prenons un angle obtus."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UV=5, UW=10"
+        },
+        {
+          "math": "u\\cdot v=-20"
+        },
+        {
+          "math": "-20/(5\\times 10)=-2/5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "علامة "
+          },
+          {
+            "fr": "le cosinus"
+          },
+          {
+            "ar": " هي علامة "
+          },
+          {
+            "fr": "le produit scalaire"
+          },
+          {
+            "ar": " خاطر الطولين موجبين."
+          }
+        ],
+        "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في العلامة وفي حدود "
+          },
+          {
+            "fr": "le cosinus"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Contrôle le signe et les bornes du cosinus."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "احسب كلّ طول من مربّعات المركّبات، وبعد خلّي "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": " في المقام."
+            }
+          ],
+          "simple": "Calcule les longueurs à partir des carrés des composantes, puis conserve la forme exacte du quotient."
+        },
+        {
+          "math": "AB^{2}=13, AC^{2}=5"
+        }
+      ],
+      "fill": {
+        "template": "-4/(sqrt(13)*sqrt(5))=-4/sqrt({})",
+        "chips": [
+          "65"
+        ],
+        "answer": [
+          "65"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5\\times 10=50"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "علامة "
+              },
+              {
+                "fr": "le cosinus"
+              },
+              {
+                "ar": " هي علامة "
+              },
+              {
+                "fr": "le produit scalaire"
+              },
+              {
+                "ar": " خاطر الطولين موجبين."
+              }
+            ],
+            "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\cos(α)=\\frac{u\\cdot v}{UV\\times UW}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "علامة "
+                  },
+                  {
+                    "fr": "le cosinus"
+                  },
+                  {
+                    "ar": " هي علامة "
+                  },
+                  {
+                    "fr": "le produit scalaire"
+                  },
+                  {
+                    "ar": " خاطر الطولين موجبين."
+                  }
+                ],
+                "simple": "Les longueurs étant positives, le cosinus a le signe du produit scalaire."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في العلامة وفي حدود "
+              },
+              {
+                "fr": "le cosinus"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Contrôle le signe et les bornes du cosinus."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نلقى عدد أكبر من واحد؟"
+            }
+          ],
+          "simple": "Le cosinus peut-il dépasser un ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، يبقى بين ناقص واحد وواحد."
+                }
+              ],
+              "simple": "Non, il est compris entre moins un et un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في العلامة وفي حدود "
+                },
+                {
+                  "fr": "le cosinus"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Contrôle le signe et les bornes du cosinus."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q1a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+            }
+          ],
+          "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو مع زوز اتجاهات متعامدين."
+            }
+          ],
+          "simple": "Testons deux directions perpendiculaires."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;5;3), v=(1;-1;1)"
+        },
+        {
+          "math": "u\\cdot v=2-5+3"
+        },
+        {
+          "math": "2-5+3=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+          }
+        ],
+        "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+          }
+        ],
+        "simple": "Regroupe les termes de même signe pour vérifier la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "حافظ على العلامات وقت تضرب، وبعد اجمع الثلاثة حدود."
+            }
+          ],
+          "simple": "Garde les signes et additionne les trois termes après les multiplications."
+        },
+        {
+          "math": "AB\\cdot AC=-4"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "6-9+3=0"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+              }
+            ],
+            "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u\\cdot v=aa'+bb'+cc'",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نضربو الأعداد اللي في نفس البلاصة. كي المجموع يطلع صفر يكون فمّا تعامد."
+                  }
+                ],
+                "simple": "Le produit scalaire additionne les produits terme à terme. Un résultat nul traduit l’orthogonalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عاود اجمع الحدود الموجبة وحدها والسالبة وحدها."
+              }
+            ],
+            "simple": "Regroupe les termes de même signe pour vérifier la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "الناتج عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Le résultat a-t-il des composantes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "هو عدد واحد، ينجم يكون سالب."
+                }
+              ],
+              "simple": "C’est un seul nombre, éventuellement négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يعني "
+            },
+            {
+              "fr": "un produit scalaire nul"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Que signifie un produit scalaire nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الزوز "
+                },
+                {
+                  "fr": "vecteurs"
+                },
+                {
+                  "ar": " متعامدين."
+                }
+              ],
+              "simple": "Les deux vecteurs sont orthogonaux."
+            }
+          ]
+        },
+        "misconception": "es1_dot"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "es1_sign"
+      }
+    ]
+  }
+}
+```

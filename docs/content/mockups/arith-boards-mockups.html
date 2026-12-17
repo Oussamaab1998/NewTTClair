@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack K: ArithBoards (mockups)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 26px 0 6px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 76px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.5; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #887; font-size: 11.5px; }
+  .tutor bdi { font-family: -apple-system, system-ui, sans-serif; }
+  .math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; font-size: 16px; text-align: center; padding: 2px 0 6px; }
+  .strip { margin: 0 16px; border: 1px solid #e0dccf; border-radius: 12px; background: #fff; position: relative; padding: 22px 0 8px; }
+  .strip .tag { position: absolute; right: 8px; top: 5px; font-size: 11px; color: #777; }
+  svg { display: block; margin: 0 auto; touch-action: manipulation; }
+  .bar { display: flex; gap: 8px; padding: 8px 16px 16px; }
+  .btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1.5px solid #2f5ea8; color: #2f5ea8; background: #fff; cursor: pointer; user-select: none; }
+  .btn.main { background: #2f5ea8; color: #fff; }
+  .btn.ghost { border-style: dashed; color: #555; border-color: #999; }
+  .fb { margin: 6px 16px; padding: 8px 10px; border-radius: 10px; font-size: 14px; display: none; gap: 8px; align-items: flex-start; line-height: 1.35; }
+  .fb.show { display: flex; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb .ic { font-weight: 700; font-size: 16px; width: 20px; text-align: center; flex: none; }
+  .hint { font-size: 12px; color: #666; margin: 2px 16px 4px; }
+  /* residue table */
+  table.rt { margin: 18px auto 6px; border-collapse: collapse; direction: ltr; font-family: "Times New Roman", serif; font-size: 16px; }
+  table.rt th { background: #f1ece0; font: 600 12px -apple-system, system-ui, sans-serif; padding: 6px 6px; border: 1px solid #d8d4c8; text-align: left; max-width: 92px; line-height: 1.25; }
+  table.rt td { border: 1px solid #d8d4c8; width: 40px; height: 36px; text-align: center; background: #fff; }
+  table.rt td.given { background: #faf8f2; }
+  table.rt td.cell { cursor: pointer; }
+  table.rt td.cell.empty { background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f5f3ec 5px, #f5f3ec 10px); }
+  table.rt td.cell.sel { outline: 2.5px solid #2f5ea8; outline-offset: -3px; }
+  table.rt td.cell.bad { outline: 2px dashed #b45309; outline-offset: -3px; background: #fdf0e6; position: relative; }
+  table.rt td.cell.bad::after { content: "✗"; position: absolute; right: 2px; top: 0; font: 700 11px -apple-system, sans-serif; color: #b45309; }
+  table.rt tr.framed td.cell { background: #e8f0fb; }
+  .pad { display: flex; gap: 6px; justify-content: center; padding: 6px 16px 2px; flex-wrap: wrap; }
+  .key { min-width: 38px; padding: 8px 0; text-align: center; border-radius: 9px; border: 1px solid #bbb; background: #fff; font-family: "Times New Roman", serif; font-size: 17px; cursor: pointer; user-select: none; }
+  .key.sm { font: 13px -apple-system, sans-serif; padding: 9px 8px; min-width: 0; }
+  .key:active { background: #e8eef9; }
+  /* ladder */
+  .board { margin: 6px 16px; border: 1px solid #e0dccf; border-radius: 10px; background: #fff; padding: 6px 8px; font-size: 13px; }
+  .board .lbl { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .03em; }
+  .board .ln { font-family: "Times New Roman", serif; font-size: 16px; direction: ltr; padding: 2px 0; }
+  .board .ln.bad { color: #9a3412; text-decoration: underline dashed #b45309; }
+  .entry { display: flex; gap: 6px; margin-top: 4px; }
+  .entry input { flex: 1; font-family: "Times New Roman", serif; font-size: 16px; border: 1.5px solid #2f5ea8; border-radius: 8px; padding: 5px 8px; direction: ltr; }
+  .entry .key { min-width: 0; padding: 4px 10px; font: 600 13px -apple-system, sans-serif; }
+  .cards { margin: 4px 16px 6px; }
+  .card { border: 1px solid #ccc; border-radius: 10px; padding: 6px 8px; margin-bottom: 6px; font-size: 13px; background: #fff; }
+  .slider { display: flex; align-items: center; gap: 8px; padding: 4px 16px; font-family: "Times New Roman", serif; font-size: 15px; direction: ltr; }
+  .slider input { flex: 1; }
+  table.cmp { border-collapse: collapse; font-size: 13px; background: #fff; max-width: 1180px; }
+  table.cmp th, table.cmp td { border: 1px solid #d8d4c8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #f1ece0; }
+  .reco { max-width: 1180px; background: #fff; border: 2px solid #2f5ea8; border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.5; margin-top: 18px; }
+  .note { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+  .note ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<h1>Pack K: ArithBoards, three versions</h1>
+<p class="lead">Nothing here is built: you choose first (<code>docs/content/PACK_K_PLAN.md</code>, section (d) and question 1). The numbers are our own Bac exercises: <b>4s-ea-arith-1</b> (carrés modulo 5), <b>4s-ea-arith-2</b> (3ⁿ modulo 5) and <b>4s-ea-arith-3</b> (17x − 12y = 3). The paper asks for two things a phone keyboard does badly: <b>a table to complete</b> and <b>a ladder of divisions</b>. Panels A1 to A3, B and C can be tapped. Every derja line is a draft, <code>reviewed: false</code>; its French twin is under it. The ArithBoards strip is pinned above the board, like the other figures; the student's lines are still typed on the board as today.</p>
+
+<h3>Version A «Tableau et échelle» (recommended): the table and the ladder as on the paper</h3>
+<div class="row">
+
+<!-- A1 residue table -->
+<div class="opt">
+  <h2>A1 · Tableau des restes (4s-ea-arith-1, 3a)</h2>
+  <p class="why">The header row is given. He taps a cell, then a residue: the pad shows only 0 to 4, and the next cell is selected. «Vérifier» marks a wrong cell and says which one in words, never its value. A right table frames the row question 3b needs.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ea-arith-1 · 3a</span><span>Étape 1/2</span></div>
+    <div class="q">Recopier et compléter le tableau.</div>
+    <div class="tutor">عمّر كل خانة بالـ <bdi dir="ltr">reste</bdi> متاع المربّع في القسمة.<small>Remplis chaque case avec le reste du carré dans la division.</small></div>
+    <div class="strip"><span class="tag">ArithBoards · tableau</span>
+      <table class="rt" id="a1t">
+        <tr><th>Reste de x modulo 5</th><td class="given">0</td><td class="given">1</td><td class="given">2</td><td class="given">3</td><td class="given">4</td></tr>
+        <tr id="a1row"><th>Reste de x² modulo 5</th><td class="cell empty" data-i="0"></td><td class="cell empty" data-i="1"></td><td class="cell empty" data-i="2"></td><td class="cell empty" data-i="3"></td><td class="cell empty" data-i="4"></td></tr>
+      </table>
+    </div>
+    <div class="pad" id="a1pad"></div>
+    <div class="fb" id="a1fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a1clear">Effacer</div><div class="btn ghost" id="a1wrong">Essayer avec une erreur</div><div class="btn main" id="a1check">Vérifier</div></div>
+  </div>
+</div>
+
+<!-- A2 Euclid ladder -->
+<div class="opt">
+  <h2>A2 · Échelle d'Euclide (4s-ea-arith-3, 1a)</h2>
+  <p class="why">He types each division on the board as today. The ladder above puts it in columns; the divisor and the remainder slide down to start the next row. «Vérifier» names a line whose remainder is too big or that does not start from the row above. The last non-zero remainder is ringed. Then «Remonter» (K3) lights the rows from the bottom for Bézout.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ea-arith-3 · 1a</span><span>Étape 1/2</span></div>
+    <div class="q">À l'aide de l'algorithme d'Euclide, montrer que PGCD(17, 12) = 1.</div>
+    <div class="tutor">اكتب كل قسمة في سطر. الـ <bdi dir="ltr">diviseur</bdi> والـ <bdi dir="ltr">reste</bdi> ينزلو للسطر اللي بعدو.<small>Écris chaque division sur une ligne. Le diviseur et le reste descendent à la ligne suivante.</small></div>
+    <div class="strip"><span class="tag">ArithBoards · échelle</span><svg id="a2" width="343" height="190"></svg></div>
+    <div class="board">
+      <div class="lbl">Ton tableau</div>
+      <div id="a2lines"></div>
+      <div class="entry"><input id="a2in" value="12 = 5 × 2 + 2" aria-label="ligne"><div class="key" id="a2add">Ajouter</div></div>
+    </div>
+    <div class="fb" id="a2fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a2reset">Recommencer</div><div class="btn ghost" id="a2up">Remonter</div><div class="btn main" id="a2check">Vérifier</div></div>
+    <div class="hint">Écris « a = b × q + r ». Essaie aussi « 12 = 5 × 1 + 7 ».</div>
+  </div>
+</div>
+
+<!-- A3 cycle -->
+<div class="opt">
+  <h2>A3 · Cycle des puissances (4s-ea-arith-2, 2a)</h2>
+  <p class="why">The same table, one row: the residue of 3ⁿ for n = 0 to 8. He fills it; when the table is right, the strip brackets the first return of 1 and writes the length of the cycle in words. The congruence lines «3⁴ ≡ 1 [5], donc …» are typed on the board after it.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ea-arith-2 · 2a</span><span>Étape 1/3</span></div>
+    <div class="q">Déterminer, suivant les valeurs de n, le reste de 3ⁿ modulo 5.</div>
+    <div class="tutor">عمّر الـ <bdi dir="ltr">restes</bdi> وشوف وقتاش يرجع نفس الـ <bdi dir="ltr">reste</bdi>.<small>Remplis les restes et regarde quand le même reste revient.</small></div>
+    <div class="strip"><span class="tag">ArithBoards · cycle</span>
+      <table class="rt" id="a3t" style="font-size:15px">
+        <tr><th>n</th><td class="given">0</td><td class="given">1</td><td class="given">2</td><td class="given">3</td><td class="given">4</td><td class="given">5</td><td class="given">6</td></tr>
+        <tr id="a3row"><th>Reste de 3ⁿ mod 5</th><td class="cell empty" data-i="0"></td><td class="cell empty" data-i="1"></td><td class="cell empty" data-i="2"></td><td class="cell empty" data-i="3"></td><td class="cell empty" data-i="4"></td><td class="cell empty" data-i="5"></td><td class="cell empty" data-i="6"></td></tr>
+      </table>
+      <svg id="a3b" width="343" height="34"></svg>
+    </div>
+    <div class="pad" id="a3pad"></div>
+    <div class="fb" id="a3fb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="a3fill">Remplir juste</div><div class="btn main" id="a3check">Vérifier</div></div>
+  </div>
+</div>
+</div>
+
+<h3>Version B «Horloge des restes»: the residues on a circle</h3>
+<div class="row">
+<div class="opt">
+  <h2>B · Horloge modulo 5 (4s-ea-arith-2, 2a)</h2>
+  <p class="why">The residues 0 to 4 on a circle. He taps where 3¹, 3², 3³, … land; each tap draws an arrow from the last one. When the arrow comes back to 1 the cycle closes. It shows a cycle very well, but the paper never draws it: he still has to copy a table onto his sheet.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ea-arith-2 · 2a</span><span>Étape 1/3</span></div>
+    <div class="q">Déterminer le reste de 3ⁿ modulo 5.</div>
+    <div class="tutor">اكبس على الدّورة وين يطيح كل <bdi dir="ltr">reste</bdi>.<small>Touche le cercle là où tombe chaque reste.</small></div>
+    <div class="strip"><span class="tag">ArithBoards · horloge</span><svg id="b" width="343" height="250"></svg></div>
+    <div class="math" id="bnow">3¹ ≡ ? [5]</div>
+    <div class="fb" id="bfb"><span class="ic"></span><span class="tx"></span></div>
+    <div class="bar"><div class="btn ghost" id="breset">Recommencer</div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>C · Réseau de points (4s-ea-arith-3, 1c and 2)</h2>
+  <p class="why">Shown after a right solution set: the line 17x − 12y = 3 and its integer points. A stepped slider moves k; the window 0 &lt; x &lt; 50 of question 2 is shaded. A good picture of «de 12 en 12 et de 17 en 17», but only the Bézout questions use it, and it is the most code.</p>
+  <div class="phone">
+    <div class="top"><span>4s-ea-arith-3 · 2</span><span>Après «Vérifier»</span></div>
+    <div class="q">Les solutions (x, y) de (E) telles que 0 &lt; x &lt; 50.</div>
+    <div class="tutor">حرّك الـ <bdi dir="ltr">curseur</bdi> وشوف الحلول اللي في الشريط.<small>Fais glisser le curseur et regarde les solutions dans la bande.</small></div>
+    <div class="strip"><span class="tag">ArithBoards · réseau</span><svg id="c" width="343" height="250"></svg></div>
+    <div class="slider"><span>k</span><input type="range" id="ck" min="-2" max="4" step="1" value="0"><span id="ckv">k = 0</span></div>
+    <div class="math" id="cpt">(3 ; 4)</div>
+  </div>
+</div>
+</div>
+
+<h3>Compared</h3>
+<table class="cmp">
+  <tr><th></th><th>A «Tableau et échelle»</th><th>B «Horloge des restes»</th><th>C «Réseau de points»</th></tr>
+  <tr><td>Like the paper</td><td>Yes: «Recopier et compléter le tableau», and Euclid as a ladder of lines</td><td>No: he copies a table afterwards</td><td>No: a picture after the answer</td></tr>
+  <tr><td>Questions it serves</td><td>Tables of residues (one or two letters), cycles, Euclid, Bézout, divisions by 2, «poser la division»: about 30 questions</td><td>Cycles and tables of one letter: about 10</td><td>Solution sets of ax + by = c and windows: about 12</td></tr>
+  <tr><td>What it checks</td><td>Each cell, each ladder line (r &lt; b, the chain)</td><td>Each tap</td><td>Nothing: the set is checked on the board</td></tr>
+  <tr><td>Cost</td><td>about 450 lines, plain views + a few SVG arrows</td><td>about 300 lines</td><td>about 350 lines, and a slider</td></tr>
+  <tr><td>Cheap Android</td><td>a tap redraws one cell</td><td>a tap redraws one arrow</td><td>a slider step redraws one point</td></tr>
+</table>
+
+<div class="reco"><b>Recommended: A.</b> It is what the paper asks for, so what he does on the phone is what he writes on his sheet. One component covers every K slice: the table (K2), the ladder (K1, also for bases and «poser la division») and «Remonter» (K3). B and C are nice pictures but they add a step the paper does not have. C could come later as a picture after a right solution set, if students ask for it.</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+const fb = (id, ok, msg) => { const f = document.getElementById(id); f.className = 'fb show ' + (ok ? 'ok' : 'no'); f.querySelector('.ic').textContent = ok ? '✓' : '!'; f.querySelector('.tx').textContent = msg; };
+const fbHide = id => { document.getElementById(id).className = 'fb'; };
+const mod = (a, n) => ((a % n) + n) % n;
+
+/* ---------- A1 and A3: a fillable residue row ---------- */
+function residueRow(rowId, padId, n, target, fbId, onRight, wordOf) {
+  const cells = [...document.querySelectorAll('#' + rowId + ' td.cell')];
+  const vals = cells.map(() => null);
+  let sel = 0;
+  const pad = document.getElementById(padId);
+  const paint = () => cells.forEach((c, i) => { c.textContent = vals[i] === null ? '' : vals[i]; c.classList.toggle('empty', vals[i] === null); c.classList.toggle('sel', i === sel); });
+  for (let r = 0; r < n; r++) {
+    const k = document.createElement('div'); k.className = 'key'; k.textContent = r;
+    k.onclick = () => { vals[sel] = r; cells[sel].classList.remove('bad'); sel = Math.min(sel + 1, cells.length - 1); fbHide(fbId); paint(); };
+    pad.appendChild(k);
+  }
+  const back = document.createElement('div'); back.className = 'key sm'; back.textContent = '⌫';
+  back.onclick = () => { vals[sel] = null; cells[sel].classList.remove('bad'); paint(); };
+  pad.appendChild(back);
+  cells.forEach((c, i) => c.onclick = () => { sel = i; paint(); });
+  paint();
+  return {
+    set(v) { v.forEach((x, i) => vals[i] = x); cells.forEach(c => c.classList.remove('bad')); document.getElementById(rowId).classList.remove('framed'); fbHide(fbId); paint(); },
+    check() {
+      cells.forEach(c => c.classList.remove('bad'));
+      if (vals.some(v => v === null)) { fb(fbId, false, 'Il reste des cases vides.'); return; }
+      const bad = vals.map((v, i) => v !== target[i] ? i : -1).filter(i => i >= 0);
+      if (bad.length === 0) { onRight(); return; }
+      bad.forEach(i => cells[i].classList.add('bad'));
+      fb(fbId, false, bad.length === 1 ? 'La case ' + wordOf(bad[0]) + ' n\'est pas juste. Calcule de nouveau, puis prends le reste.' : bad.length + ' cases ne sont pas justes (marquées ✗).');
+    },
+  };
+}
+
+const a1 = residueRow('a1row', 'a1pad', 5, [0, 1, 4, 4, 1], 'a1fb', () => {
+  document.getElementById('a1row').classList.add('framed');
+  fb('a1fb', true, 'Juste. Regarde la ligne encadrée : quels restes un carré peut-il avoir modulo 5 ? (question 3b)');
+}, i => 'sous ' + i);
+document.getElementById('a1check').onclick = () => a1.check();
+document.getElementById('a1clear').onclick = () => a1.set([null, null, null, null, null]);
+document.getElementById('a1wrong').onclick = () => a1.set([0, 1, 4, 9, 1]);
+
+const a3target = [0, 1, 2, 3, 4, 5, 6].map(k => mod(3 ** k, 5));
+const a3svg = document.getElementById('a3b');
+const a3 = residueRow('a3row', 'a3pad', 5, a3target, 'a3fb', () => {
+  a3svg.innerHTML = '';
+  const row = document.querySelectorAll('#a3row td.cell');
+  const box = a3svg.getBoundingClientRect();
+  const x0 = row[0].getBoundingClientRect(), x4 = row[4].getBoundingClientRect();
+  const l = x0.left - box.left + 4, r = x4.left - box.left + 4;
+  el('path', { d: `M${l + 8} 4 L${l + 8} 12 L${r + 14} 12 L${r + 14} 4`, fill: 'none', stroke: '#2f5ea8', 'stroke-width': 2 }, a3svg);
+  el('text', { x: (l + r) / 2 + 12, y: 28, 'text-anchor': 'middle', 'font-size': 12, fill: '#2f5ea8' }, a3svg, 'le reste 1 revient à n = 4 : un cycle de 4');
+  fb('a3fb', true, 'Juste. Le reste 1 revient : écris maintenant les lignes « 3⁴ ≡ 1 [5], donc … ».');
+}, i => 'n = ' + i);
+document.getElementById('a3check').onclick = () => a3.check();
+document.getElementById('a3fill').onclick = () => { a3svg.innerHTML = ''; a3.set(a3target); };
+
+/* ---------- A2: Euclid ladder ---------- */
+const a2svg = document.getElementById('a2');
+let a2lines = [];
+let a2bad = -1, a2ring = false, a2up = -1;
+const start = [17, 12];
+function parseDiv(s) {
+  const t = s.replace(/\s+/g, '').replace(/[x*·]/g, '×');
+  const m = t.match(/^(\d+)=(\d+)×(\d+)\+(\d+)$/);
+  return m ? m.slice(1).map(Number) : null;
+}
+function drawA2() {
+  a2svg.innerHTML = '';
+  const cols = [34, 112, 186, 262]; // a = b × q + r
+  ['dividende', 'diviseur', 'quotient', 'reste'].forEach((h, i) => el('text', { x: cols[i], y: 14, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#888' }, a2svg, h));
+  a2lines.forEach((L, i) => {
+    const y = 40 + i * 34;
+    const lit = a2up >= 0 && i >= a2up && i <= a2lines.length - 2;
+    if (lit) el('rect', { x: 4, y: y - 18, width: 335, height: 28, rx: 6, fill: '#fff4d6' }, a2svg);
+    if (i === a2bad) el('rect', { x: 4, y: y - 18, width: 335, height: 28, rx: 6, fill: '#fdf0e6', stroke: '#b45309', 'stroke-dasharray': '4 3' }, a2svg);
+    const [a, b, q, r] = L;
+    el('text', { x: cols[0], y, 'text-anchor': 'middle', 'font-size': 17, 'font-family': 'Times New Roman' }, a2svg, a);
+    el('text', { x: 72, y, 'text-anchor': 'middle', 'font-size': 15 }, a2svg, '=');
+    el('text', { x: cols[1], y, 'text-anchor': 'middle', 'font-size': 17, 'font-family': 'Times New Roman' }, a2svg, b);
+    el('text', { x: 150, y, 'text-anchor': 'middle', 'font-size': 15 }, a2svg, '×');
+    el('text', { x: cols[2], y, 'text-anchor': 'middle', 'font-size': 17, 'font-family': 'Times New Roman' }, a2svg, q);
+    el('text', { x: 224, y, 'text-anchor': 'middle', 'font-size': 15 }, a2svg, '+');
+    el('text', { x: cols[3], y, 'text-anchor': 'middle', 'font-size': 17, 'font-family': 'Times New Roman', fill: r === 0 ? '#999' : '#1d2433' }, a2svg, r);
+    if (i < a2lines.length - 1) {
+      // divisor slides to dividend, remainder slides to divisor
+      el('path', { d: `M${cols[1] - 6} ${y + 6} Q ${cols[1] - 40} ${y + 16} ${cols[0] + 10} ${y + 22}`, fill: 'none', stroke: '#9bb3d9', 'stroke-width': 1.5, 'marker-end': 'url(#ar)' }, a2svg);
+      el('path', { d: `M${cols[3] - 8} ${y + 6} Q ${cols[3] - 70} ${y + 18} ${cols[1] + 12} ${y + 22}`, fill: 'none', stroke: '#9bb3d9', 'stroke-width': 1.5, 'marker-end': 'url(#ar)' }, a2svg);
+    }
+  });
+  if (a2ring) {
+    const i = a2lines.length - 2;
+    const y = 40 + i * 34;
+    el('circle', { cx: cols[3], cy: y - 5, r: 13, fill: 'none', stroke: '#2e8b47', 'stroke-width': 2 }, a2svg);
+    el('text', { x: 310, y: y - 1, 'font-size': 12, fill: '#1f6b33', 'text-anchor': 'middle' }, a2svg, 'PGCD');
+  }
+  const defs = el('defs', {}, a2svg);
+  const mk = el('marker', { id: 'ar', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#9bb3d9' }, mk);
+  const box = document.getElementById('a2lines');
+  box.innerHTML = '';
+  a2lines.forEach((L, i) => { const d = document.createElement('div'); d.className = 'ln' + (i === a2bad ? ' bad' : ''); d.textContent = `${L[0]} = ${L[1]} × ${L[2]} + ${L[3]}`; box.appendChild(d); });
+}
+function resetA2() { a2lines = [[17, 12, 1, 5]]; a2bad = -1; a2ring = false; a2up = -1; document.getElementById('a2in').value = '12 = 5 × 2 + 2'; fbHide('a2fb'); drawA2(); }
+document.getElementById('a2add').onclick = () => {
+  const L = parseDiv(document.getElementById('a2in').value);
+  if (!L) { fb('a2fb', false, 'Écris la ligne sous la forme « a = b × q + r ».'); return; }
+  if (a2lines.length >= 5) { fb('a2fb', false, 'L\'échelle est pleine dans cette maquette.'); return; }
+  a2lines.push(L); a2bad = -1; a2ring = false; a2up = -1; fbHide('a2fb'); drawA2();
+  const next = { '12,5': '12 = 5 × 2 + 2', '5,2': '5 = 2 × 2 + 1', '2,1': '2 = 1 × 2 + 0' }[L[1] + ',' + L[3]];
+  document.getElementById('a2in').value = next || '';
+};
+document.getElementById('a2check').onclick = () => {
+  a2bad = -1; a2ring = false;
+  for (let i = 0; i < a2lines.length; i++) {
+    const [a, b, q, r] = a2lines[i];
+    const prev = i === 0 ? start : [a2lines[i - 1][1], a2lines[i - 1][3]];
+    if (a !== prev[0] || b !== prev[1]) { a2bad = i; drawA2(); fb('a2fb', false, `La ligne ${i + 1} doit commencer par le diviseur et le reste de la ligne au-dessus.`); return; }
+    if (a !== b * q + r) { a2bad = i; drawA2(); fb('a2fb', false, `La ligne ${i + 1} n'est pas une égalité juste.`); return; }
+    if (r >= b) { a2bad = i; drawA2(); fb('a2fb', false, `Ligne ${i + 1} : l'égalité est juste, mais le reste doit être plus petit que ${b}.`); return; }
+  }
+  const last = a2lines[a2lines.length - 1];
+  if (last[3] !== 0) { drawA2(); fb('a2fb', true, 'Tes lignes sont justes. Continue jusqu\'à un reste nul.'); return; }
+  a2ring = true; drawA2();
+  fb('a2fb', true, 'Juste : le dernier reste non nul est entouré. Écris maintenant ta conclusion sur le PGCD.');
+};
+document.getElementById('a2up').onclick = () => {
+  if (!a2ring) { fb('a2fb', false, '« Remonter » s\'ouvre quand l\'échelle est juste (étape de Bézout, K3).'); return; }
+  a2up = a2up < 0 ? a2lines.length - 2 : Math.max(0, a2up - 1);
+  drawA2();
+  const msg = ['Pars de la ligne éclairée : écris le dernier reste non nul à l\'aide de cette ligne, sur ton tableau.', 'Une ligne de plus est éclairée : remplace le reste qu\'elle donne dans ta ligne.', 'Toute l\'échelle est éclairée : remplace encore, jusqu\'à n\'avoir que 17 et 12.'];
+  const step = a2lines.length - 2 - a2up;
+  fb('a2fb', true, msg[Math.min(step, 2)]);
+};
+document.getElementById('a2reset').onclick = resetA2;
+resetA2();
+
+/* ---------- B: clock ---------- */
+const bsvg = document.getElementById('b');
+const bc = { x: 171, y: 125, r: 90 };
+let bpath = [1];
+const bpos = k => { const t = -Math.PI / 2 + k * 2 * Math.PI / 5; return [bc.x + bc.r * Math.cos(t), bc.y + bc.r * Math.sin(t)]; };
+function drawB() {
+  bsvg.innerHTML = '';
+  const defs = el('defs', {}, bsvg);
+  const mk = el('marker', { id: 'ba', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#2f5ea8' }, mk);
+  el('circle', { cx: bc.x, cy: bc.y, r: bc.r, fill: 'none', stroke: '#d8d4c8', 'stroke-width': 2 }, bsvg);
+  for (let i = 1; i < bpath.length; i++) {
+    const [x1, y1] = bpos(bpath[i - 1]), [x2, y2] = bpos(bpath[i]);
+    const mx = (x1 + x2) / 2 + (bc.x - (x1 + x2) / 2) * 0.35, my = (y1 + y2) / 2 + (bc.y - (y1 + y2) / 2) * 0.35;
+    el('path', { d: `M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, fill: 'none', stroke: '#2f5ea8', 'stroke-width': 2, 'marker-end': 'url(#ba)' }, bsvg);
+  }
+  for (let k = 0; k < 5; k++) {
+    const [x, y] = bpos(k);
+    const g = el('g', { style: 'cursor:pointer' }, bsvg);
+    el('circle', { cx: x, cy: y, r: 17, fill: bpath.includes(k) ? '#e8f0fb' : '#fff', stroke: '#2f5ea8', 'stroke-width': 1.5 }, g);
+    el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-family': 'Times New Roman' }, g, k);
+    g.onclick = () => tapB(k);
+  }
+  const done = bpath.length > 1 && bpath[bpath.length - 1] === 1;
+  document.getElementById('bnow').textContent = done ? 'Le cycle se ferme : longueur ' + (bpath.length - 1) : `3${['⁰','¹','²','³','⁴','⁵'][bpath.length]} ≡ ? [5]`;
+}
+function tapB(k) {
+  const n = bpath.length;
+  if (bpath.length > 1 && bpath[bpath.length - 1] === 1) return;
+  if (k !== mod(3 ** n, 5)) { fb('bfb', false, `Pas là : 3${['⁰','¹','²','³','⁴','⁵'][n]} est 3 fois le reste d'avant ; prends son reste modulo 5.`); return; }
+  bpath.push(k); fbHide('bfb'); drawB();
+  if (k === 1) fb('bfb', true, 'Le reste 1 revient : le cycle a 4 restes. Écris ensuite le tableau sur ta feuille.');
+}
+document.getElementById('breset').onclick = () => { bpath = [1]; fbHide('bfb'); drawB(); };
+drawB();
+
+/* ---------- C: lattice ---------- */
+const csvg = document.getElementById('c');
+const X = x => 30 + x * 5.6, Y = y => 230 - y * 2.7; // x in [-5, 55], y in [-5, 80]
+function drawC(k) {
+  csvg.innerHTML = '';
+  el('rect', { x: X(0), y: 6, width: X(50) - X(0), height: 228, fill: '#eef4fb' }, csvg);
+  el('text', { x: X(25), y: 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#5a7bb0' }, csvg, '0 < x < 50');
+  el('line', { x1: X(-4), y1: Y(0), x2: X(55), y2: Y(0), stroke: '#999' }, csvg);
+  el('line', { x1: X(0), y1: Y(-4), x2: X(0), y2: Y(80), stroke: '#999' }, csvg);
+  for (let t = 10; t <= 50; t += 10) { el('line', { x1: X(t), y1: Y(0) - 3, x2: X(t), y2: Y(0) + 3, stroke: '#999' }, csvg); el('text', { x: X(t), y: Y(0) + 14, 'text-anchor': 'middle', 'font-size': 10, fill: '#777' }, csvg, t); }
+  for (let t = 20; t <= 80; t += 20) { el('line', { x1: X(0) - 3, y1: Y(t), x2: X(0) + 3, y2: Y(t), stroke: '#999' }, csvg); el('text', { x: X(0) - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#777' }, csvg, t); }
+  const yl = x => (17 * x - 3) / 12;
+  el('line', { x1: X(-3), y1: Y(yl(-3)), x2: X(55), y2: Y(yl(55)), stroke: '#2f5ea8', 'stroke-width': 1.5 }, csvg);
+  el('text', { x: X(26), y: Y(yl(26)) - 10, 'text-anchor': 'end', 'font-size': 12, fill: '#2f5ea8', 'font-style': 'italic' }, csvg, '17x − 12y = 3');
+  for (let j = -2; j <= 4; j++) {
+    const x = 3 + 12 * j, y = 4 + 17 * j;
+    if (x < -5 || x > 55) continue;
+    const inside = x > 0 && x < 50;
+    el('circle', { cx: X(x), cy: Y(y), r: j === k ? 7 : 4.5, fill: j === k ? '#2f5ea8' : (inside ? '#fff' : '#eee'), stroke: '#2f5ea8', 'stroke-width': 1.5 }, csvg);
+  }
+  document.getElementById('ckv').textContent = 'k = ' + k;
+  const x = 3 + 12 * k, y = 4 + 17 * k;
+  document.getElementById('cpt').textContent = `(3 + 12 × ${k} ; 4 + 17 × ${k}) = (${x} ; ${y})` + (x > 0 && x < 50 ? '  dans la bande' : '  hors de la bande');
+}
+document.getElementById('ck').oninput = e => drawC(Number(e.target.value));
+drawC(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packs E2 and F2: four mockups</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #eef0f3; margin: 0; padding: 24px; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #555; max-width: 1180px; font-size: 14px; line-height: 1.45; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt .why { font-size: 13px; color: #555; margin: 0 0 10px; min-height: 96px; line-height: 1.4; }
+  .phone { width: 375px; background: #fbfaf6; border-radius: 28px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; border: 1px solid #d8d4c8; margin-bottom: 18px; }
+  .top { padding: 14px 16px 8px; border-bottom: 1px solid #e6e2d6; font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+  .q { padding: 12px 16px 4px; font-size: 15px; line-height: 1.4; }
+  .tutor { margin: 6px 16px 8px; padding: 8px 10px; background: #f1ece0; border-radius: 10px; font-size: 14px; direction: rtl; text-align: right; line-height: 1.6; }
+  .tutor small { display: block; direction: ltr; text-align: left; color: #998; font-size: 11px; }
+  .fr { unicode-bidi: isolate; direction: ltr; }
+  .card { margin: 6px 16px; padding: 8px 10px; border: 1px solid #ddd6c6; border-radius: 10px; background: #fff; font-size: 13px; color: #555; }
+  .card b { color: #1d2433; }
+  .card.done { border-color: #2e8b47; background: #f2faf3; }
+  .card.now { border: 2px solid #2f5ea8; }
+  .line { direction: ltr; font-family: "Times New Roman", serif; font-size: 17px; padding: 4px 16px; display: flex; gap: 8px; align-items: center; }
+  .line .mark { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; font-weight: 700; width: 18px; text-align: center; }
+  .line.ok .mark { color: #2e8b47; }
+  .line.no .mark { color: #c2410c; }
+  .line.typing { border-bottom: 2px solid #2f5ea8; margin: 0 16px; padding: 4px 0; }
+  .fb { margin: 2px 16px 6px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.35; }
+  .fb.no { background: #fbe9e4; color: #9a3412; }
+  .fb.ok { background: #e3f3e6; color: #1f6b33; }
+  .pad { margin: 8px 12px 14px; padding: 8px; background: #e9e7df; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+  .key { min-width: 34px; padding: 7px 6px; text-align: center; background: #fff; border-radius: 8px; font-family: "Times New Roman", serif; font-size: 16px; box-shadow: 0 1px 0 #c9c5b8; }
+  .key.new { outline: 2px solid #e0a100; }
+  .key.chip { background: #eef3fb; border: 1px solid #9bb3dc; }
+  .note { font-size: 12px; color: #777; padding: 0 16px 12px; line-height: 1.4; }
+  .picks { display: flex; flex-direction: column; gap: 6px; padding: 4px 16px 10px; }
+  .pick { padding: 8px 10px; border-radius: 10px; border: 1.5px solid #c9c5b8; background: #fff; font-size: 13px; }
+  .pick.sel { border-color: #2f5ea8; background: #eef3fb; }
+  .measure { text-align: center; font-family: "Times New Roman", serif; font-size: 18px; padding: 0 0 4px; direction: ltr; }
+  .nudge { display: flex; justify-content: center; gap: 12px; padding: 4px 0 14px; }
+  .nudge span { width: 52px; height: 44px; border-radius: 12px; border: 1.5px solid #2f5ea8; color: #2f5ea8; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; }
+  .parked { display: inline-block; font-size: 11px; font-weight: 700; color: #7a5b00; background: #fff4cc; border-radius: 6px; padding: 2px 6px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<h1>Packs E2 and F2: what changes on the screen</h1>
+<p class="lead">Plan: <code>docs/content/PACK_E2F2_PLAN.md</code>. Four screens. A and B are the two pilots (1s-trigo-1, 2s-suar-2). C is a telescoping sum (2s-suar-3 4b). D is the finer trigonometric circle, <b>parked by default</b>. Keys outlined in yellow are new on that kind of step. The derja and the French twins are drafts, <code>reviewed: false</code>, for the teacher to read.</p>
+
+<div class="row">
+
+<!-- A: degrees on a figure -->
+<div class="opt">
+  <h2>A. Degrees on a figure (1s-trigo-1, 3a and 3b)</h2>
+  <p class="why">On a 1ère figure step, cos, sin and tan read degrees. He writes the ratio with the sides, then the angle «à la calculatrice». The pad gets cos, sin, tan, cos⁻¹ and °. The rounding must be the asked one; a calculator left in radians is named.</p>
+  <div class="phone">
+    <div class="top"><span>1ère · Rapports trigonométriques</span><span>3 / 5</span></div>
+    <div class="q">3. b) À l'aide de la calculatrice, donner une valeur approchée à 0,01 près de l'angle ABC.</div>
+    <svg width="300" height="130" viewBox="0 0 300 130" aria-label="triangle ABC rectangle en A">
+      <polygon points="30,110 270,110 30,20" fill="none" stroke="#1d2433" stroke-width="1.6"/>
+      <rect x="30" y="98" width="12" height="12" fill="none" stroke="#1d2433" stroke-width="1"/>
+      <path d="M 238 110 A 32 32 0 0 0 243 99" fill="none" stroke="#2f5ea8" stroke-width="2"/>
+      <text x="18" y="124" font-size="14">A</text><text x="274" y="124" font-size="14">B</text><text x="18" y="18" font-size="14">C</text>
+      <text x="145" y="126" font-size="13" fill="#555">9</text><text x="160" y="58" font-size="13" fill="#555">15</text>
+    </svg>
+    <div class="card done"><b>a)</b> cos ABC^ = 0,6 · sin ABC^ = 0,8 · tan ABC^ = 4/3 ✓</div>
+    <div class="tutor">اكتب <span class="fr">cos ABC^</span> بالأضلاع، وبعد الآلة الحاسبة في <span class="fr">mode degré</span>.<small>Écris cos ABC^ avec les côtés, puis la calculatrice en mode degré.</small></div>
+    <div class="line ok"><span class="mark">✓</span>cos ABC^ = AB/BC = 9/15 = 0,6</div>
+    <div class="line no"><span class="mark">✗</span>ABC^ ≈ 53,1</div>
+    <div class="fb no">À 0,01 près : deux chiffres après la virgule.</div>
+    <div class="line typing">ABC^ = cos⁻¹(0,6) ≈ 53,13°</div>
+    <div class="pad">
+      <span class="key new">cos</span><span class="key new">sin</span><span class="key new">tan</span><span class="key new">cos⁻¹</span><span class="key new">°</span><span class="key">∠</span><span class="key">≈</span><span class="key">√</span><span class="key">/</span><span class="key">=</span><span class="key">AB</span><span class="key">BC</span><span class="key">AC</span>
+    </div>
+    <div class="note">Also read: «ABC^ ≈ 53,13» alone, «cos 30° = √3/2», «AD = 9 × tan 30 = 3√3». Named slips: cos 30 in radians (≈ 0,154), BC/AB upside down, sin for cos.</div>
+  </div>
+</div>
+
+<!-- B: the paper's sequence letters -->
+<div class="opt">
+  <h2>B. The paper's letters (2s-suar-2, 1b and 3a)</h2>
+  <p class="why">The sequence keeps its own letter: aₙ, bₙ, Aₙ. The chips are the step's terms; everything else is pack E as it is today (seq_basic). Only the letters the step declares are read as terms, so «a(b + c)» stays a product elsewhere.</p>
+  <div class="phone">
+    <div class="top"><span>2ème · Suites arithmétiques</span><span>1 / 3</span></div>
+    <div class="q">1. b) Exprimer aₙ et bₙ en fonction de n.</div>
+    <div class="card done"><b>a)</b> a₂ = 812 · a₃ = 824 · b₂ = 956 · b₃ = 962 ✓</div>
+    <div class="tutor">الـ <span class="fr">suite</span> <span class="fr">(aₙ)</span> <span class="fr">arithmétique</span>: اكتب الحدّ العام متاعها.<small>(aₙ) est arithmétique : écris son terme général.</small></div>
+    <div class="line ok"><span class="mark">✓</span>aₙ = a₁ + 12(n − 1) = 788 + 12n</div>
+    <div class="line typing">bₙ = 944 + 6n</div>
+    <div class="pad">
+      <span class="key chip new">aₙ</span><span class="key chip new">aₙ₊₁</span><span class="key chip new">bₙ</span><span class="key chip new">bₙ₊₁</span><span class="key chip new">a₁</span><span class="key chip new">b₁</span>
+      <span class="key">n</span><span class="key">+</span><span class="key">−</span><span class="key">×</span><span class="key">/</span><span class="key">=</span><span class="key">7</span><span class="key">8</span><span class="key">9</span>
+    </div>
+    <div class="note">Then 3a: «Aₙ = n(a₁ + aₙ)/2 = n(1588 + 12n)/2 = 6n² + 794n» from the chip Aₙ (the sum from n = 1), checked at n = 1 … 9 against the engine's sum.</div>
+  </div>
+</div>
+
+<!-- C: telescoping sum -->
+<div class="opt">
+  <h2>C. A telescoping sum (2s-suar-3, 4b)</h2>
+  <p class="why">No Σ key and no «+ … +» line. Three cards: the term in k (a line), the cancellation (a pick, checked by the engine), the result (a line checked against the engine's sum at n = 0 … 8).</p>
+  <div class="phone">
+    <div class="top"><span>2ème · Suites arithmétiques</span><span>4 / 4</span></div>
+    <div class="q">4. b) Calculer Tₙ = U₀U₁ + U₁U₂ + … + UₙUₙ₊₁ en fonction de n.</div>
+    <div class="card done"><b>Le terme</b> UₖUₖ₊₁ = ½ (1/(2k + 1) − 1/(2k + 3)) ✓</div>
+    <div class="card now"><b>Pourquoi ça se simplifie ?</b></div>
+    <div class="picks">
+      <div class="pick sel">Chaque −1/(2k + 3) s'annule avec le +1/(2k + 3) du terme suivant : il reste le premier et le dernier.</div>
+      <div class="pick">Tous les termes sont égaux, donc Tₙ = (n + 1) U₀U₁.</div>
+      <div class="pick">(Uₙ) est arithmétique, donc on applique la somme des termes.</div>
+    </div>
+    <div class="card"><b>Le résultat</b> Tₙ = …</div>
+    <div class="tutor">كلّ حدّ يتشطب مع اللي بعدو: يقعد الأوّل والأخير.<small>Chaque terme s'annule avec le suivant : il reste le premier et le dernier.</small></div>
+    <div class="note">The first card offers the chips Uₖ, Uₖ₊₁ and the key k (read as n). The result card: «Tₙ = ½(1 − 1/(2n + 3))».</div>
+  </div>
+</div>
+
+<!-- D: finer circle, parked -->
+<div class="opt">
+  <h2>D. Finer graduations: π/24 <span class="parked">PARKED</span></h2>
+  <p class="why">48 graduations are about 18 px apart: too close for a finger. A tap puts the point on the nearest graduation, the two arrows move it one graduation, and its measure is written under the circle. Fills no empty slot today, so parked by default.</p>
+  <div class="phone">
+    <div class="top"><span>3ème · Trigonométrie</span><span>3 / 4</span></div>
+    <div class="q">Placer sur 𝒞 les points de mesures −11π/24, −5π/24, 13π/24, 19π/24.</div>
+    <svg width="300" height="270" viewBox="-135 -135 270 270" aria-label="cercle trigonométrique gradué en π/24">
+      <circle r="105" fill="none" stroke="#1d2433" stroke-width="1.4"/>
+      <line x1="-125" y1="0" x2="125" y2="0" stroke="#bbb"/><line x1="0" y1="-125" x2="0" y2="125" stroke="#bbb"/>
+      <g id="ticks"></g>
+      <circle cx="-13.7" cy="-104.1" r="7" fill="#2f5ea8"/>
+      <text x="-30" y="-116" font-size="12" fill="#2f5ea8">A</text>
+      <text x="110" y="4" font-size="11" fill="#555">0</text><text x="-4" y="-112" font-size="11" fill="#555">π/2</text><text x="-128" y="4" font-size="11" fill="#555">π</text>
+    </svg>
+    <div class="measure">13π/24</div>
+    <div class="nudge"><span>◀</span><span>▶</span></div>
+    <div class="note">Long graduations stay at π/6 and π/4 and carry their measure; the π/24 ones are short.</div>
+  </div>
+</div>
+
+</div>
+<script>
+  // Draw the 48 graduations of mockup D (π/24), the multiples of π/6 and π/4 longer.
+  const g = document.getElementById('ticks');
+  for (let k = 0; k < 48; k++) {
+    const t = (k * Math.PI) / 24;
+    const long = k % 4 === 0 || k % 6 === 0;
+    const r1 = 105, r2 = long ? 92 : 99;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (r1 * Math.cos(t)).toFixed(1));
+    l.setAttribute('y1', (-r1 * Math.sin(t)).toFixed(1));
+    l.setAttribute('x2', (r2 * Math.cos(t)).toFixed(1));
+    l.setAttribute('y2', (-r2 * Math.sin(t)).toFixed(1));
+    l.setAttribute('stroke', long ? '#1d2433' : '#888');
+    l.setAttribute('stroke-width', long ? '1.6' : '1');
+    g.appendChild(l);
+  }
+</script>
+</body>
+</html>

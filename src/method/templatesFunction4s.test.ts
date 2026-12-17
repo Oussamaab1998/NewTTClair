@@ -244,7 +244,7 @@ describe('fn_tangent: T at the point of abscissa 1, y = 1(x − 1) + 1 = x', () 
     );
   });
 
-  it('on the board: the two values (ln 1 written or not), the line with the numbers, a line with y unreadable', () => {
+  it('on the board: the two values (ln 1 written or not), the line with the numbers, a line with y read as its right side', () => {
     const ev = onBoard(build('fn_tangent', args));
     expect(ev('slope', '(1-0)/1=1')).toMatchObject({ kind: 'credit' });
     expect(ev('slope', '(1^2-ln(1))/1^2=1')).toMatchObject({ kind: 'credit' });
@@ -256,7 +256,13 @@ describe('fn_tangent: T at the point of abscissa 1, y = 1(x − 1) + 1 = x', () 
       kind: 'mutation',
       id: 'tangent_sign',
     });
-    expect(ev('line', 'y=1(x-1)+1')).toMatchObject({ kind: 'unreadable' });
+    // `y = …` is the equation written whole (2026-12-17): read as its right side.
+    expect(ev('line', 'y=1(x-1)+1=x')).toMatchObject({ kind: 'credit' });
+    expect(ev('line', 'y=x')).toMatchObject({ kind: 'skipped', what: 'start' });
+    expect(ev('line', 'T : y=1(x-1)-1=x-2')).toMatchObject({
+      kind: 'mutation',
+      id: 'tangent_sign',
+    });
   });
 });
 

@@ -27,7 +27,7 @@
  * graph is built: a content mistake throws (EngineError) and the exercise
  * does not load.
  */
-import { parseExpression } from '../engine/expression';
+import { evaluateReal, parseExpression } from '../engine/expression';
 import * as Q from '../engine/rational';
 import { EngineError, type Fraction } from '../engine/rational';
 import {
@@ -101,10 +101,40 @@ const FNS: readonly TrigFn[] = ['cos', 'sin', 'tan'];
  * `angle: { letter: "a", fn: "sin", value: "3/5", from: "pi/2", to: "pi" }`:
  * the one angle of the open arc with that ratio, as the lines' constant.
  */
+/** Pack F2 (F2.3): a bound written in degrees («0°», «90°») as radians. */
+const boundOf = (t: string): ReturnType<typeof angleOf> => {
+  const deg = /^\s*(-?\d+(?:[.,]\d+)?)\s*°\s*$/.exec(t);
+  return deg ? angleOf(`${deg[1]!.replace(',', '.')}*pi/180`) : angleOf(t);
+};
+
+/**
+ * Pack F2 (F2.3): the paper's named numbers (`constants: { "s": "sin(pi/10)" }`),
+ * each a letter read as its value in the lines.
+ */
+function namedConstants(args: Args): Record<string, number> {
+  const c = args.constants;
+  if (c === undefined) {
+    return {};
+  }
+  if (c === null || typeof c !== 'object' || Array.isArray(c)) {
+    throw new EngineError('trig_exact: constants must be { letter: number }');
+  }
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(c as Record<string, unknown>)) {
+    const p = typeof v === 'string' ? parseExpression(v, { variables: [] }) : null;
+    if (!/^[a-zα-ω]$/.test(k) || k === 'e' || !p?.ok) {
+      throw new EngineError(`trig_exact: constant ${k} must be a letter and a number`);
+    }
+    out[k] = evaluateReal(p.ast);
+  }
+  return out;
+}
+
 function angleArg(args: Args): Record<string, number> | null {
+  const named = namedConstants(args);
   const v = args.angle;
   if (v === undefined) {
-    return null;
+    return Object.keys(named).length > 0 ? named : null;
   }
   const o = (v ?? {}) as Record<string, unknown>;
   const letter = o.letter ?? 'a';
@@ -112,7 +142,6 @@ function angleArg(args: Args): Record<string, number> | null {
   if (
     typeof letter !== 'string' ||
     !/^[a-zα-ω]$/.test(letter) ||
-    letter === 'x' ||
     letter === 'e' ||
     !FNS.includes(fn as TrigFn) ||
     typeof o.value !== 'string' ||
@@ -124,10 +153,10 @@ function angleArg(args: Args): Record<string, number> | null {
     );
   }
   const a = angleFromRatio(fn as TrigFn, numberOf(o.value), {
-    from: angleOf(o.from),
-    to: angleOf(o.to),
+    from: boundOf(o.from),
+    to: boundOf(o.to),
   });
-  return { [letter]: a };
+  return { ...named, [letter]: a };
 }
 
 /**
@@ -157,8 +186,9 @@ function exactSpec(
   constants: Record<string, number> | null,
 ): ExprSpec {
   const ref = str(args, 'ref');
-  if (/(?<![A-Za-z])x(?![A-Za-z])/.test(ref)) {
-    throw new EngineError(`trig_exact${where}: ${ref} has an x (an identity is fn_rewrite)`);
+  // Pack F2 (F2.3): x is allowed when it is the paper's angle (1ère: «x un angle aigu»).
+  if (/(?<![A-Za-z])x(?![A-Za-z])/.test(ref) && constants?.x === undefined) {
+    throw new EngineError(`trig_exact${where}: ${ref} has an x (an identity is trig_identity)`);
   }
   const goals = unique([
     ...(typeof args.target === 'string' ? [args.target] : []),
@@ -537,9 +567,80 @@ const template = (
   },
 });
 
-export const TRIG_TEMPLATE_IDS = ['trig_exact', 'trig_solve', 'angle_measure', 'trig_circle'] as const;
+export const TRIG_TEMPLATE_IDS = ['trig_exact', 'trig_solve', 'angle_measure', 'trig_circle', 'trig_identity'] as const;
+
+// ---------------------------------------------------------------------------
+// trig_identity (pack F2, F2.3).
+
+/** `reason`: an optional pick (the rule used); `compute`, `compute2`: identities. */
+export const TRIG_IDENTITY_CARDS = ['reason', 'compute', 'compute2'] as const;
+
+/**
+ * An identity in the angle x (or θ) on an interval: «1 + tan²x = 1/cos²x»
+ * for x in ]0°, 90°[. `ref` the side the paper starts from, `goals` its other
+ * side as printed (given: the goal alone is a copy), `on` the interval
+ * (bounds in radians or in degrees, «0°»), `letter` x or θ, `reason: true`
+ * keeps a pick card before the lines, `more` one other identity. The lines
+ * are sampled on the interval, as fn_rewrite's are; the engine refuses an
+ * identity that is not one there.
+ */
+const piOf = (f: Fraction): number => (f[0] / f[1]) * Math.PI;
+
+function buildIdentity(args: Args): Graph {
+  const letter = args.letter ?? 'x';
+  if (letter !== 'x' && letter !== '\u03B8') {
+    throw new EngineError('trig_identity: letter is x or θ');
+  }
+  const on = (args.on ?? {}) as Record<string, unknown>;
+  if (typeof on.from !== 'string' || typeof on.to !== 'string') {
+    throw new EngineError('trig_identity: on is { from, to } (0, pi/2 or 0°, 90°), open');
+  }
+  const interval = {
+    from: piOf(boundOf(on.from)),
+    to: piOf(boundOf(on.to)),
+    fromOpen: on.fromOpen !== false,
+    toOpen: on.toOpen !== false,
+  };
+  const specOf = (a: Args, where: string): ExprSpec => {
+    const ref = str(a, 'ref');
+    const goals = strs(a, 'goals');
+    if (goals.length === 0) {
+      throw new EngineError(`trig_identity${where}: goals are the other side, as printed`);
+    }
+    const spec: ExprSpec = {
+      variable: 'x',
+      ref,
+      goals,
+      knownWrong: slips(a, 'knownWrong'),
+      given: true,
+      ...(letter === 'x' ? { on: interval } : { vars: [{ name: letter, on: interval }] }),
+    };
+    for (const g of goals) {
+      if (!equalsRef(spec, g)) {
+        throw new EngineError(`trig_identity${where}: ${g} is not ${ref} on the interval`);
+      }
+    }
+    for (const w of spec.knownWrong) {
+      if (equalsRef(spec, w.expr)) {
+        throw new EngineError(`trig_identity${where}: the known wrong ${w.expr} is right`);
+      }
+    }
+    return spec;
+  };
+  const labelOf = (a: Args, spec: ExprSpec) => (typeof a.label === 'string' ? a.label : lineLatex(`${spec.ref}=${spec.goals[0]!}`));
+  const first = specOf(args, '');
+  const nodes: GraphNode[] = [{ ...exprNode('identity', 'compute', 'result', first, labelOf(args, first)), nameKey: 'trigNode.value' }];
+  if (args.more !== undefined) {
+    const m = (args.more ?? {}) as Args;
+    const s2 = specOf(m, '.more');
+    nodes.push({ ...exprNode('identity2', 'compute2', 'result', s2, labelOf(m, s2)), nameKey: 'trigNode.value' });
+  }
+  const g = graphOf('trig_identity', TRIG_IDENTITY_CARDS.filter(c => c !== 'reason' || args.reason === true).filter(c => c === 'reason' || nodes.some(n => n.planCard === c)), nodes);
+  return g;
+}
 
 registerTemplate(template('trig_exact', TRIG_EXACT_CARDS, buildExact));
+registerTemplate(template('trig_identity', TRIG_IDENTITY_CARDS, buildIdentity));
 registerTemplate(template('trig_solve', TRIG_SOLVE_CARDS, buildSolve));
 registerTemplate(template('angle_measure', ANGLE_CARDS, buildAngle));
 registerTemplate(template('trig_circle', CIRCLE_CARDS, buildCircle));

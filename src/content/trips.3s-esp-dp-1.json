@@ -1,0 +1,1184 @@
+{
+  "exerciseId": "3s-esp-dp-1",
+  "contentVersion": "3s-esp-dp-1-0.1.0",
+  "reviewed": false,
+  "overview": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نكتبوا الخطّ ونجرّبو النقاط وبعد نحدّدو التقاطع."
+        }
+      ],
+      "simple": "On paramètre la droite puis on teste les points et les intersections."
+    },
+    "questions": [
+      {
+        "id": "dp1Q1a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " في اتجاه "
+            },
+            {
+              "fr": "AB"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On part de A dans la direction de AB."
+        }
+      },
+      {
+        "id": "dp1Q1b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+            }
+          ],
+          "simple": "On teste chaque point dans les trois lignes."
+        }
+      },
+      {
+        "id": "dp1Q2a",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " و "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "P"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste A et B dans P."
+        }
+      },
+      {
+        "id": "dp1Q2b",
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو وحدانيّة نقطة التقاطع."
+            }
+          ],
+          "simple": "On établit l’unicité de l’intersection."
+        }
+      },
+      {
+        "id": "dp1Q3",
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو النقاط الكلّ متاع "
+            },
+            {
+              "fr": "Δ"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "P"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste tous les points de Δ dans P."
+        }
+      },
+      {
+        "id": "dp1Q4",
+        "says": {
+          "ar": [
+            {
+              "ar": "نحافظو على معاملات الاتجاه ونبدّلو الثابت."
+            }
+          ],
+          "simple": "On conserve les coefficients et on adapte la constante."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "dp1Q1a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "A(2;-1;0), B(3;1;-2)"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نعدّيو من "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " في اتجاه "
+            },
+            {
+              "fr": "AB"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On part de A dans la direction de AB."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو اتجاه الخطّ."
+              }
+            ],
+            "simple": "On choisit une direction de la droite."
+          }
+        },
+        {
+          "card": "c_line",
+          "title": {
+            "ar": [
+              {
+                "ar": "الأسطر"
+              }
+            ],
+            "simple": "Équations"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو الأسطر الثلاثة بنفس "
+              },
+              {
+                "fr": "paramètre"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On écrit les trois équations avec le même paramètre."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو وين نوصلو بخطوة."
+              }
+            ],
+            "simple": "On vérifie le point obtenu en un pas."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "ثبّت اللي ما بدّلتش العدد بين سطر وسطر."
+            }
+          ],
+          "simple": "Vérifie que le paramètre reste le même dans les trois lignes."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp1Q1b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x=2+t, y=-1+2t, z=-2t"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّيو من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " في اتجاه "
+              },
+              {
+                "fr": "AB"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On part de A dans la direction de AB.",
+            "math": "A(2;-1;0), B(3;1;-2)"
+          },
+          "carried": {
+            "from": "dp1Q1a",
+            "node": "line"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو كلّ نقطة في الثلاثة أسطر."
+            }
+          ],
+          "simple": "On teste chaque point dans les trois lignes."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نخرجو الحرف من السطر الأوّل."
+              }
+            ],
+            "simple": "On isole le paramètre par l’abscisse."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "العدد"
+              }
+            ],
+            "simple": "Paramètre"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine t."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine t."
+          }
+        },
+        {
+          "card": "c_coords3",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثالث"
+              }
+            ],
+            "simple": "Troisième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في آخر إحداثية متاع "
+              },
+              {
+                "fr": "D"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On contrôle la cote prévue pour D."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو نتيجة التعويض."
+              }
+            ],
+            "simple": "On interprète le test d’appartenance."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تثبّت اللي خذيت معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " المطلوب."
+            }
+          ],
+          "simple": "Vérifie que tu as utilisé le bon plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp1Q2a": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x+y+z-1=0"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو "
+            },
+            {
+              "fr": "A"
+            },
+            {
+              "ar": " و "
+            },
+            {
+              "fr": "B"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "P"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste A et B dans P."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو التعويض في "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On substitue les coordonnées de A."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو في "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On évalue en A."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نحسبو في "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On évalue en B."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نقراو نتيجة التعويض."
+              }
+            ],
+            "simple": "On interprète le test d’appartenance."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "تثبّت اللي خذيت معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " المطلوب."
+            }
+          ],
+          "simple": "Vérifie que tu as utilisé le bon plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp1Q2b": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x=2+t, y=-1+2t, z=-2t"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نعدّيو من "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " في اتجاه "
+              },
+              {
+                "fr": "AB"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On part de A dans la direction de AB.",
+            "math": "A(2;-1;0), B(3;1;-2)"
+          },
+          "carried": {
+            "from": "dp1Q1a",
+            "node": "line"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "P"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On teste A et B dans P.",
+            "math": "x+y+z-1=0"
+          },
+          "carried": {
+            "from": "dp1Q2a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نثبتو وحدانيّة نقطة التقاطع."
+            }
+          ],
+          "simple": "On établit l’unicité de l’intersection."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو الخطّ في "
+              },
+              {
+                "fr": "P"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On substitue la droite dans P."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "العايلة"
+              }
+            ],
+            "simple": "Famille de plans"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلمّو معاملات "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On regroupe les coefficients de t."
+          }
+        },
+        {
+          "card": "c_coords2",
+          "title": {
+            "ar": [
+              {
+                "ar": "الحساب الثاني"
+              }
+            ],
+            "simple": "Deuxième calcul"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نلقاو قيمة "
+              },
+              {
+                "fr": "t"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On détermine t."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفسّرو الحلّ الوحيد."
+              }
+            ],
+            "simple": "On traduit l’unique solution."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في معادلة "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " وتثبّت اللي الطرف الأيسر يوفى."
+            }
+          ],
+          "simple": "Vérifie que le point annule le membre de gauche de l’équation du plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp1Q3": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "F(1;1;2), u=(1;-1;0)"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبتو وحدانيّة نقطة التقاطع."
+              }
+            ],
+            "simple": "On établit l’unicité de l’intersection.",
+            "math": "x=2+t, y=-1+2t, z=-2t"
+          },
+          "carried": {
+            "from": "dp1Q2b",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نجرّبو النقاط الكلّ متاع "
+            },
+            {
+              "fr": "Δ"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "P"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "On teste tous les points de Δ dans P."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نكتبو نقطة عامّة على الخطّ."
+              }
+            ],
+            "simple": "On écrit un point quelconque de la droite."
+          }
+        },
+        {
+          "card": "c_coords",
+          "title": {
+            "ar": [
+              {
+                "ar": "التوازي"
+              }
+            ],
+            "simple": "Parallélisme"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نعوّضو الخطّ ونفسّرو الثابت."
+              }
+            ],
+            "simple": "On substitue la droite et on interprète la constante."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+              }
+            ],
+            "simple": "On distingue inclusion et parallélisme strict."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+            }
+          ],
+          "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    },
+    "dp1Q4": {
+      "have": [
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "المعطيات اللي باش نستعملوها."
+              }
+            ],
+            "simple": "Les données à utiliser.",
+            "math": "x+y+z-1=0"
+          }
+        },
+        {
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": " و "
+              },
+              {
+                "fr": "B"
+              },
+              {
+                "ar": " في "
+              },
+              {
+                "fr": "P"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On teste A et B dans P.",
+            "math": "x+y+z-1=0"
+          },
+          "carried": {
+            "from": "dp1Q2a",
+            "node": "coords2"
+          }
+        }
+      ],
+      "goal": {
+        "says": {
+          "ar": [
+            {
+              "ar": "نحافظو على معاملات الاتجاه ونبدّلو الثابت."
+            }
+          ],
+          "simple": "On conserve les coefficients et on adapte la constante."
+        }
+      },
+      "steps": [
+        {
+          "card": "c_idea",
+          "title": {
+            "ar": [
+              {
+                "ar": "الاختيار"
+              }
+            ],
+            "simple": "Choix de la méthode"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نختارو الشكل العام لـ "
+              },
+              {
+                "fr": "P′"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On choisit une famille de plans parallèles à P."
+          }
+        },
+        {
+          "card": "c_equation",
+          "title": {
+            "ar": [
+              {
+                "fr": "le point"
+              }
+            ],
+            "simple": "Test du point"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نجرّبو نقطة البداية في معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On évalue le membre de gauche au point de départ."
+          }
+        },
+        {
+          "card": "c_conclude",
+          "title": {
+            "ar": [
+              {
+                "ar": "الجواب"
+              }
+            ],
+            "simple": "La conclusion"
+          },
+          "says": {
+            "ar": [
+              {
+                "ar": "نثبّتو في الثابت وفي العلامات."
+              }
+            ],
+            "simple": "On contrôle la constante et les signes."
+          }
+        }
+      ],
+      "finish": {
+        "says": {
+          "ar": [
+            {
+              "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+            }
+          ],
+          "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+        }
+      },
+      "after": [
+        {
+          "kind": "recipe",
+          "says": {
+            "ar": [
+              {
+                "ar": "تكتب طريقتك بالترتيب."
+              }
+            ],
+            "simple": "Tu notes ta méthode dans l’ordre."
+          }
+        },
+        {
+          "kind": "similar",
+          "says": {
+            "ar": [
+              {
+                "ar": "تجرّب وحدك زوز أسئلة جداد."
+              }
+            ],
+            "simple": "Tu essaies seul deux nouvelles questions."
+          }
+        }
+      ]
+    }
+  }
+}

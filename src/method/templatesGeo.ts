@@ -161,7 +161,9 @@ export function checkBoundReasons(fig: Figure, reasons: readonly BoundReason[]):
 
 /** The geometry cards a figure graph bound and checked (on its nodes), or undefined for another graph. */
 export function boundReasonsOf(g: Graph): readonly string[] | undefined {
-  const specs = g.nodes.flatMap(n => (n.geoClaim ? [n.geoClaim] : n.vector ? [n.vector] : n.expr?.geo ? [n.expr.geo] : []));
+  const specs = g.nodes.flatMap<{ reasons?: readonly string[] }>(n =>
+    n.geoClaim ? [n.geoClaim] : n.vector ? [n.vector] : n.expr?.geo ? [n.expr.geo] : n.expr?.space ? [n.expr.space] : [],
+  );
   return specs.length === 0 ? undefined : [...new Set(specs.flatMap(s => s.reasons ?? []))];
 }
 
@@ -176,6 +178,11 @@ interface ValueStep {
   given?: unknown;
   round?: unknown;
   label?: unknown;
+  /**
+   * Pack F2 (F2.1): only the rounded card («ABC^ ≈ 53,13», the calculator's
+   * angle from cos ABC^ = 0,6): no exact form, `target` not needed.
+   */
+  roundOnly?: unknown;
 }
 
 function valueStep(geo: GeoFigureArg, fig: Figure, s: ValueStep, k: number): GraphNode[] {
@@ -196,6 +203,21 @@ function valueStep(geo: GeoFigureArg, fig: Figure, s: ValueStep, k: number): Gra
       throw new EngineError(`value ${k + 1}: «${ref}» changes with the figure (position ${i})`);
     }
   });
+  if (s.roundOnly === true) {
+    const r = roundOf(s.round);
+    if (!r) {
+      throw new EngineError(`value ${k + 1}: roundOnly needs round`);
+    }
+    const quantities = [...side.tokens.values()];
+    const label = typeof s.label === 'string' ? s.label : quantities.length === 1 ? quantityLatex(quantities[0]!) : ref;
+    const { value, text: shown } = roundedValue(v0, r);
+    return [
+      {
+        ...valueNode(`approx${suffix}`, `approx${suffix}`, value, [shown], { bareOk: true, label: `${label} \\approx` }),
+        nameKey: 'valueNode.approx',
+      },
+    ];
+  }
   const goals = [...new Set([text(s.target, `value ${k + 1}: target`), ...texts(s.goals, `value ${k + 1}: goals`)])];
   for (const g of goals) {
     const gs = readGeoSide(g, fig);

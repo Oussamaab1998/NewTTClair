@@ -26,6 +26,10 @@ export const GEO_WORDS = [
   ' centre de gravité de ',
   ' alignés',
   ' cocycliques',
+  // Pack I: a claim about a solid («A, C, G et E sont coplanaires»), its own
+  // family: only a step whose claims use it shows it.
+  ' coplanaires',
+  ' non coplanaires',
 ] as const;
 export type GeoWord = (typeof GEO_WORDS)[number];
 
@@ -35,6 +39,7 @@ const FAMILIES: readonly (readonly GeoWord[])[] = [
   [' isocèle', ' équilatéral', ' rectangle', ' en '],
   [' milieu de ', ' médiatrice de ', ' bissectrice de ', ' centre de gravité de '],
   [' alignés', ' cocycliques'],
+  [' coplanaires', ' non coplanaires'],
 ];
 
 const plain = (s: string) =>

@@ -29,6 +29,10 @@ import { IntervalBuilder } from './algebra/IntervalBuilder';
 import { TrigCircle } from './trig/TrigCircle';
 import { TableBuilder } from './algebra/TableBuilder';
 import { ComplexPlane } from './complex/ComplexPlane';
+import { SolidViewer } from './space/SolidViewer';
+import { StatsDistribution } from './stats/StatsDistribution';
+import { ArithBoards } from './arith/ArithBoards';
+import { LocusTracer } from './geometry/LocusTracer';
 import { ComplementView } from './probability/ComplementView';
 import { EventPicker } from './probability/EventPicker';
 import { LawBuilder } from './probability/LawBuilder';
@@ -89,6 +93,10 @@ export const VIEWS: Partial<Record<ComponentName, AnyView>> = {
   TrigCircle: TrigCircle as AnyView,
   TableBuilder: TableBuilder as AnyView,
   ComplexPlane: ComplexPlane as AnyView,
+  SolidViewer: SolidViewer as AnyView,
+  StatsDistribution: StatsDistribution as AnyView,
+  ArithBoards: ArithBoards as AnyView,
+  LocusTracer: LocusTracer as AnyView,
   PredictReveal: PredictReveal as AnyView,
   CompareTwo: CompareTwo as AnyView,
   ExampleGenerator: ExampleGenerator as AnyView,

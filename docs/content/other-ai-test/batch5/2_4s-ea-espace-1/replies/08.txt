@@ -1,0 +1,3686 @@
+B5-2
+
+Question 6 of 8 — es1Q2c — 2 left.
+
+=== FILE: part.es1Q2c.json ===
+```json
+{
+  "id": "es1Q2c",
+  "goal": {
+    "fr": "Calculer la distance AD, puis le volume du tétraèdre ABCD.",
+    "math": "A(\\val{n1};\\val{n1};\\val{n1}), D(\\val{n3};\\val{n4};\\val{n7})"
+  },
+  "expected": "es1rQ2c",
+  "uses": [
+    "es1rQ1c",
+    "es1rQ2a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es1Q2c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو طول الارتفاع وبعد حجم "
+              },
+              {
+                "fr": "le tétraèdre"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule la hauteur puis le volume de ABCD.",
+            "math": "A(\\val{n1};\\val{n1};\\val{n1}), D(\\val{n3};\\val{n4};\\val{n7})"
+          }
+        },
+        {
+          "id": "mes1Q2c",
+          "blockId": "es1Q2c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعيّنو الارتفاع للقاعدة "
+                  },
+                  {
+                    "fr": "ABC"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit la hauteur relative à ABC."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نضربو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " في الارتفاع ونقسمو على ثلاثة."
+                  }
+                ],
+                "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحجم بوحدات مكعّبة."
+                  }
+                ],
+                "simple": "On choisit le volume en unités cubes."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول الارتفاع وبعد حجم "
+                  },
+                  {
+                    "fr": "le tétraèdre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la hauteur puis le volume de ABCD."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " متاع القاعدة."
+                  }
+                ],
+                "simple": "La hauteur est la distance du sommet au plan de la base."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعيّنو الارتفاع للقاعدة "
+                  },
+                  {
+                    "fr": "ABC"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit la hauteur relative à ABC."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحجم بوحدات مكعّبة."
+                  }
+                ],
+                "simple": "On choisit le volume en unités cubes."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعيّنو الارتفاع للقاعدة "
+                      },
+                      {
+                        "fr": "ABC"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit la hauteur relative à ABC."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " متاع القاعدة."
+                      }
+                    ],
+                    "simple": "La hauteur est la distance du sommet au plan de la base."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعيّنو الارتفاع للقاعدة "
+                    },
+                    {
+                      "fr": "ABC"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit la hauteur relative à ABC.",
+                  "math": "ABCD"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " متاع القاعدة."
+                      }
+                    ],
+                    "simple": "La hauteur est la distance du sommet au plan de la base."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "انطلق من الراس وفتّش على "
+                      },
+                      {
+                        "fr": "le pied de la perpendiculaire"
+                      },
+                      {
+                        "ar": " في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " متاع القاعدة."
+                      }
+                    ],
+                    "simple": "Repère le sommet opposé et le pied de la perpendiculaire au plan de base."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعيّنو الارتفاع للقاعدة "
+                    },
+                    {
+                      "fr": "ABC"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit la hauteur relative à ABC."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الطول"
+                    }
+                  ],
+                  "simple": "Longueur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو الطول من المركّبات."
+                      }
+                    ],
+                    "simple": "On calcule la longueur à partir des composantes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نضربو "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " في الارتفاع ونقسمو على ثلاثة."
+                      }
+                    ],
+                    "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes.",
+                  "math": "AD=(\\val{n2};\\val{n3};\\val{n6})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                      }
+                    ],
+                    "simple": "Le carré de la longueur est la somme des carrés des composantes."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le volume"
+                    }
+                  ],
+                  "simple": "Volume"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نضربو "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " في الارتفاع ونقسمو على ثلاثة."
+                      }
+                    ],
+                    "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "Un tétraèdre"
+                      },
+                      {
+                        "ar": " ياخذ ثلث حجم "
+                      },
+                      {
+                        "fr": "un prisme"
+                      },
+                      {
+                        "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                      }
+                    ],
+                    "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الحجم بوحدات مكعّبة."
+                      }
+                    ],
+                    "simple": "On choisit le volume en unités cubes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نضربو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " في الارتفاع ونقسمو على ثلاثة."
+                    }
+                  ],
+                  "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois.",
+                  "math": "A=\\val{n7}/\\val{n2}, h=\\val{n7}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "Un tétraèdre"
+                      },
+                      {
+                        "ar": " ياخذ ثلث حجم "
+                      },
+                      {
+                        "fr": "un prisme"
+                      },
+                      {
+                        "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                      }
+                    ],
+                    "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع القاعدة والارتفاع متاعها وبعد بسّط الكسر."
+                      }
+                    ],
+                    "simple": "Substitue l’aire et la hauteur correspondante puis simplifie la fraction."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نضربو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " في الارتفاع ونقسمو على ثلاثة."
+                    }
+                  ],
+                  "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الحجم بوحدات مكعّبة."
+                      }
+                    ],
+                    "simple": "On choisit le volume en unités cubes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "Un tétraèdre"
+                      },
+                      {
+                        "ar": " ياخذ ثلث حجم "
+                      },
+                      {
+                        "fr": "un prisme"
+                      },
+                      {
+                        "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                      }
+                    ],
+                    "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحجم بوحدات مكعّبة."
+                    }
+                  ],
+                  "simple": "On choisit le volume en unités cubes.",
+                  "math": "ABCD"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "Un tétraèdre"
+                      },
+                      {
+                        "ar": " ياخذ ثلث حجم "
+                      },
+                      {
+                        "fr": "un prisme"
+                      },
+                      {
+                        "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                      }
+                    ],
+                    "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع القاعدة والارتفاع متاعها وبعد بسّط الكسر."
+                      }
+                    ],
+                    "simple": "Substitue l’aire et la hauteur correspondante puis simplifie la fraction."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحجم بوحدات مكعّبة."
+                    }
+                  ],
+                  "simple": "On choisit le volume en unités cubes."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول الارتفاع وبعد حجم "
+                  },
+                  {
+                    "fr": "le tétraèdre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la hauteur puis le volume de ABCD."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نعيّنو الارتفاع للقاعدة "
+                  },
+                  {
+                    "fr": "ABC"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit la hauteur relative à ABC."
+              }
+            },
+            "sentence": "Calculer la distance AD, puis le volume du tétraèdre ABCD.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول الارتفاع وبعد حجم "
+                  },
+                  {
+                    "fr": "le tétraèdre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la hauteur puis le volume de ABCD."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو طول الارتفاع وبعد حجم "
+                  },
+                  {
+                    "fr": "le tétraèdre"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule la hauteur puis le volume de ABCD."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    4,
+                    -1,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    1,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    3,
+                    4,
+                    7
+                  ]
+                }
+              ],
+              "cross": true,
+              "values": [
+                {
+                  "ref": "AD",
+                  "goal": "7"
+                },
+                {
+                  "ref": "norm(vec(AB)^^vec(AC))*AD/6",
+                  "goal": "49/6",
+                  "nameless": true,
+                  "label": "V"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "(AD) ⊥ (ABC)",
+                  "truth": "true"
+                },
+                {
+                  "text": "(BD) ⊥ (ABC)",
+                  "truth": "false"
+                },
+                {
+                  "text": "(AC) ⊥ (ABC)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نعيّنو الارتفاع للقاعدة "
+                    },
+                    {
+                      "fr": "ABC"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit la hauteur relative à ABC."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " متاع القاعدة."
+                    }
+                  ],
+                  "simple": "La hauteur est la distance du sommet au plan de la base."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نعيّنو الارتفاع للقاعدة "
+                  },
+                  {
+                    "fr": "ABC"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit la hauteur relative à ABC.",
+                "math": "ABCD"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " متاع القاعدة."
+                    }
+                  ],
+                  "simple": "La hauteur est la distance du sommet au plan de la base."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "انطلق من الراس وفتّش على "
+                    },
+                    {
+                      "fr": "le pied de la perpendiculaire"
+                    },
+                    {
+                      "ar": " في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " متاع القاعدة."
+                    }
+                  ],
+                  "simple": "Repère le sommet opposé et le pied de la perpendiculaire au plan de base."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "AC"
+                  },
+                  "truth": "false",
+                  "copy": "AC",
+                  "misconceptionId": "es1_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "AD"
+                  },
+                  "truth": "true",
+                  "copy": "AD"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "BD"
+                  },
+                  "truth": "false",
+                  "copy": "BD",
+                  "misconceptionId": "es1_height",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ البعد العمودي من الراس للقاعدة."
+                      }
+                    ],
+                    "simple": "Prends la distance perpendiculaire du sommet au plan de base."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحجم بوحدات مكعّبة."
+                    }
+                  ],
+                  "simple": "On choisit le volume en unités cubes."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "fr": "Un tétraèdre"
+                    },
+                    {
+                      "ar": " ياخذ ثلث حجم "
+                    },
+                    {
+                      "fr": "un prisme"
+                    },
+                    {
+                      "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                    }
+                  ],
+                  "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الحجم بوحدات مكعّبة."
+                  }
+                ],
+                "simple": "On choisit le volume en unités cubes.",
+                "math": "ABCD"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "fr": "Un tétraèdre"
+                    },
+                    {
+                      "ar": " ياخذ ثلث حجم "
+                    },
+                    {
+                      "fr": "un prisme"
+                    },
+                    {
+                      "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                    }
+                  ],
+                  "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " متاع القاعدة والارتفاع متاعها وبعد بسّط الكسر."
+                    }
+                  ],
+                  "simple": "Substitue l’aire et la hauteur correspondante puis simplifie la fraction."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "V=\\val{n49}/\\val{n3}"
+                  },
+                  "truth": "false",
+                  "copy": "V=\\val{n49}/\\val{n3}",
+                  "misconceptionId": "es1_half",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Le triangle"
+                      },
+                      {
+                        "ar": " ياخذ نصّ "
+                      },
+                      {
+                        "fr": "l’aire du parallélogramme"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le triangle occupe la moitié du parallélogramme."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "V=\\val{n49}/\\val{n6}"
+                  },
+                  "truth": "true",
+                  "copy": "Le volume de ABCD est (\\val{n7}/\\val{n2}) × \\val{n7} / \\val{n3} = \\val{n49}/\\val{n6} unités de volume."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "V=\\val{n49}/\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "V=\\val{n49}/\\val{n2}",
+                  "misconceptionId": "es1_third",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقسم حاصل ضرب "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " في الارتفاع على ثلاثة."
+                      }
+                    ],
+                    "simple": "Divise le produit de l’aire par la hauteur en trois parts égales."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule la longueur à partir des composantes.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On multiplie l’aire de la base par la hauteur puis on divise par trois.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "La base d’un tétraèdre a pour aire \\val{n23}. Sa hauteur vaut \\val{n6}. Calculer le volume."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "23*6/3",
+                      "goal": "46",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Calculer le volume d’un tétraèdre de hauteur \\val{n9} dont la base est un triangle rectangle de côtés perpendiculaires \\val{n36} et \\val{n4}."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "36*4/2*9/3",
+                      "goal": "216",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعيّنو الارتفاع للقاعدة "
+                    },
+                    {
+                      "fr": "ABC"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit la hauteur relative à ABC."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو الطول من المركّبات."
+                    }
+                  ],
+                  "simple": "On calcule la longueur à partir des composantes."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نضربو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " في الارتفاع ونقسمو على ثلاثة."
+                    }
+                  ],
+                  "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الحجم بوحدات مكعّبة."
+                    }
+                  ],
+                  "simple": "On choisit le volume en unités cubes."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "اكتب النتيجة بوحدات مكعّبة."
+                    }
+                  ],
+                  "simple": "Exprime le résultat en unités de volume."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو أيّ ضلع كارتفاع."
+                    }
+                  ],
+                  "simple": "On choisit une arête quelconque pour hauteur."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو طول الارتفاع وبعد حجم "
+                },
+                {
+                  "fr": "le tétraèdre"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On calcule la hauteur puis le volume de ABCD."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نعيّنو الارتفاع للقاعدة "
+                  },
+                  {
+                    "fr": "ABC"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit la hauteur relative à ABC."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الطول من المركّبات."
+                  }
+                ],
+                "simple": "On calcule la longueur à partir des composantes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نضربو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " في الارتفاع ونقسمو على ثلاثة."
+                  }
+                ],
+                "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الحجم بوحدات مكعّبة."
+                  }
+                ],
+                "simple": "On choisit le volume en unités cubes."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "اكتب النتيجة بوحدات مكعّبة."
+                  }
+                ],
+                "simple": "Exprime le résultat en unités de volume."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "La hauteur AD est perpendiculaire à (ABC) et AD = √\\val{n49} = \\val{n7}.",
+      "Le volume de ABCD est (\\val{n7}/\\val{n2}) × \\val{n7} / \\val{n3} = \\val{n49}/\\val{n6} unités de volume."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              4,
+              -1,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              1,
+              3,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "D"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "D",
+              "B"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "D",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es1Q2c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "A(1;1;1), D(3;4;7)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " متاع القاعدة."
+          }
+        ],
+        "simple": "On cherche l’aire de la base ABC.",
+        "math": "AB∧AC=(2;3;6)"
+      },
+      "carried": {
+        "from": "es1Q1c",
+        "node": "coords2"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبتو اللي "
+          },
+          {
+            "fr": "AD"
+          },
+          {
+            "ar": " عمودي على القاعدة."
+          }
+        ],
+        "simple": "On établit que la droite (AD) est normale au plan (ABC).",
+        "math": "AD=(2;3;6), AB=(3;-2;0), AC=(0;2;-1)"
+      },
+      "carried": {
+        "from": "es1Q2a",
+        "node": "coords2"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو طول الارتفاع وبعد حجم "
+        },
+        {
+          "fr": "le tétraèdre"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule la hauteur puis le volume de ABCD."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعيّنو الارتفاع للقاعدة "
+          },
+          {
+            "fr": "ABC"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On choisit la hauteur relative à ABC."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الطول"
+          }
+        ],
+        "simple": "Longueur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو الطول من المركّبات."
+          }
+        ],
+        "simple": "On calcule la longueur à partir des composantes."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le volume"
+          }
+        ],
+        "simple": "Volume"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نضربو "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " في الارتفاع ونقسمو على ثلاثة."
+          }
+        ],
+        "simple": "On multiplie l’aire de la base par la hauteur puis on divise par trois."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الحجم بوحدات مكعّبة."
+          }
+        ],
+        "simple": "On choisit le volume en unités cubes."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "اكتب النتيجة بوحدات مكعّبة."
+        }
+      ],
+      "simple": "Exprime le résultat en unités de volume."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es1Q2c.json ===
+```json
+{
+  "mes1Q2c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " متاع القاعدة."
+            }
+          ],
+          "simple": "La hauteur est la distance du sommet au plan de la base."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو الارتفاع فوق قاعدة أفقية."
+            }
+          ],
+          "simple": "Mesurons la hauteur au-dessus d’une base horizontale."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(4;5;11), z=3"
+        },
+        {
+          "math": "h=11-3=8"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " متاع القاعدة."
+          }
+        ],
+        "simple": "La hauteur est la distance du sommet au plan de la base."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الراس ما يجيش في القاعدة."
+          }
+        ],
+        "simple": "Vérifie que le sommet choisi est opposé à la base."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "انطلق من الراس وفتّش على "
+            },
+            {
+              "fr": "le pied de la perpendiculaire"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " متاع القاعدة."
+            }
+          ],
+          "simple": "Repère le sommet opposé et le pied de la perpendiculaire au plan de base."
+        },
+        {
+          "math": "ABCD"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "19-6=13"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " متاع القاعدة."
+              }
+            ],
+            "simple": "La hauteur est la distance du sommet au plan de la base."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "h=d(T,P)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الارتفاع هو أقصر بعد من الراس لـ "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " متاع القاعدة."
+                  }
+                ],
+                "simple": "La hauteur est la distance du sommet au plan de la base."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الراس ما يجيش في القاعدة."
+              }
+            ],
+            "simple": "Vérifie que le sommet choisi est opposé à la base."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نستعمل أيّ ضلع؟"
+            }
+          ],
+          "simple": "Une arête quelconque peut-elle servir de hauteur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزمها تكون عمودية على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع القاعدة."
+                }
+              ],
+              "simple": "Seulement si elle est perpendiculaire au plan de base."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو طول نستعمل كارتفاع؟"
+            }
+          ],
+          "simple": "Quelle longueur sert de hauteur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ البعد العمودي من الراس للقاعدة."
+                }
+              ],
+              "simple": "Prends la distance perpendiculaire du sommet au plan de base."
+            }
+          ]
+        },
+        "misconception": "es1_height"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "es1_point"
+      }
+    ]
+  },
+  "mes1Q2c.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+            }
+          ],
+          "simple": "Le carré de la longueur est la somme des carrés des composantes."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نحسبو طول من ثلاثة أعداد."
+            }
+          ],
+          "simple": "Calculons une longueur à partir de trois composantes."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(8;-4;8)"
+        },
+        {
+          "math": "8^{2}+(-4)^{2}+8^{2}=144"
+        },
+        {
+          "math": "L=12"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+          }
+        ],
+        "simple": "Le carré de la longueur est la somme des carrés des composantes."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+          }
+        ],
+        "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ربّع كلّ مركّبة بعلامتها، زيد النتايج لبعضها وخذ "
+            },
+            {
+              "fr": "la racine carrée"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Élève chaque composante au carré avec son signe, additionne les résultats et prends la racine carrée."
+        },
+        {
+          "math": "AD=(2;3;6)"
+        }
+      ],
+      "fill": {
+        "template": "AD=sqrt(4+9+36)={}",
+        "chips": [
+          "7"
+        ],
+        "answer": [
+          "7"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8^{2}=64"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+              }
+            ],
+            "simple": "Le carré de la longueur est la somme des carrés des composantes."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TUV"
+                },
+                {
+                  "ar": " يعمل "
+                },
+                {
+                  "fr": "un triangle rectangle"
+                },
+                {
+                  "ar": " في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TUV est un triangle rectangle en U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    4,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    7
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "U"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "L=\\sqrt{a^{2}+b^{2}+c^{2}}",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مربّع الطول هو مجموع مربّعات المركّبات."
+                  }
+                ],
+                "simple": "Le carré de la longueur est la somme des carrés des composantes."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+              }
+            ],
+            "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نخلي العدد السالب من غير "
+            },
+            {
+              "fr": "parenthèses"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Comment élever une composante négative au carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّها بعلامتها بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " وبعد ربّع."
+                }
+              ],
+              "simple": "Place le nombre avec son signe entre parenthèses avant de le mettre au carré."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "TU"
+                },
+                {
+                  "ar": " هو البعد العمودي، و "
+                },
+                {
+                  "fr": "TV"
+                },
+                {
+                  "ar": " يقابل "
+                },
+                {
+                  "fr": "l’angle droit"
+                },
+                {
+                  "ar": ". "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو البعد في "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "TU est la distance perpendiculaire. TV est l’hypoténuse et UV est la distance dans le plan."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ربّع الطول اللي لقيتو وثبّت في المجموع."
+                }
+              ],
+              "simple": "Élève la longueur trouvée au carré pour retrouver la somme."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q2c.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "Un tétraèdre"
+            },
+            {
+              "ar": " ياخذ ثلث حجم "
+            },
+            {
+              "fr": "un prisme"
+            },
+            {
+              "ar": " عندو نفس القاعدة ونفس الارتفاع."
+            }
+          ],
+          "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "قاعدة مساحتها خمستاش والارتفاع ثمانية."
+            }
+          ],
+          "simple": "Prenons une base d’aire quinze et une hauteur de huit."
+        }
+      ],
+      "lines": [
+        {
+          "math": "A=15, h=8"
+        },
+        {
+          "math": "15\\times 8/3=40"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "Un tétraèdre"
+          },
+          {
+            "ar": " ياخذ ثلث حجم "
+          },
+          {
+            "fr": "un prisme"
+          },
+          {
+            "ar": " عندو نفس القاعدة ونفس الارتفاع."
+          }
+        ],
+        "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "اكتب النتيجة بوحدات مكعّبة."
+          }
+        ],
+        "simple": "Exprime le résultat en unités de volume."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض "
+            },
+            {
+              "fr": "l’aire"
+            },
+            {
+              "ar": " متاع القاعدة والارتفاع متاعها وبعد بسّط الكسر."
+            }
+          ],
+          "simple": "Substitue l’aire et la hauteur correspondante puis simplifie la fraction."
+        },
+        {
+          "math": "A=7/2, h=7"
+        }
+      ],
+      "fill": {
+        "template": "(7/2)*7/3={}/6",
+        "chips": [
+          "49"
+        ],
+        "answer": [
+          "49"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "18\\times 5/3=30"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "Un tétraèdre"
+              },
+              {
+                "ar": " ياخذ ثلث حجم "
+              },
+              {
+                "fr": "un prisme"
+              },
+              {
+                "ar": " عندو نفس القاعدة ونفس الارتفاع."
+              }
+            ],
+            "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "V=\\frac{A\\times h}{3}",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "Un tétraèdre"
+                  },
+                  {
+                    "ar": " ياخذ ثلث حجم "
+                  },
+                  {
+                    "fr": "un prisme"
+                  },
+                  {
+                    "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                  }
+                ],
+                "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "اكتب النتيجة بوحدات مكعّبة."
+              }
+            ],
+            "simple": "Exprime le résultat en unités de volume."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش ما نقسمش على زوز؟"
+            }
+          ],
+          "simple": "Pourquoi le diviseur est-il trois ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على زوز تخصّ "
+                },
+                {
+                  "fr": "l’aire du triangle"
+                },
+                {
+                  "ar": ". للحجم نقسمو على ثلاثة."
+                }
+              ],
+              "simple": "Le facteur un demi intervient dans l’aire du triangle. Le volume utilise ensuite le tiers du produit de la base par la hauteur."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب النتيجة بوحدات مكعّبة."
+                }
+              ],
+              "simple": "Exprime le résultat en unités de volume."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q2c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "Un tétraèdre"
+            },
+            {
+              "ar": " ياخذ ثلث حجم "
+            },
+            {
+              "fr": "un prisme"
+            },
+            {
+              "ar": " عندو نفس القاعدة ونفس الارتفاع."
+            }
+          ],
+          "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "قاعدة مساحتها خمستاش والارتفاع ثمانية."
+            }
+          ],
+          "simple": "Prenons une base d’aire quinze et une hauteur de huit."
+        }
+      ],
+      "lines": [
+        {
+          "math": "A=15, h=8"
+        },
+        {
+          "math": "15\\times 8/3=40"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "Un tétraèdre"
+          },
+          {
+            "ar": " ياخذ ثلث حجم "
+          },
+          {
+            "fr": "un prisme"
+          },
+          {
+            "ar": " عندو نفس القاعدة ونفس الارتفاع."
+          }
+        ],
+        "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "اكتب النتيجة بوحدات مكعّبة."
+          }
+        ],
+        "simple": "Exprime le résultat en unités de volume."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض "
+            },
+            {
+              "fr": "l’aire"
+            },
+            {
+              "ar": " متاع القاعدة والارتفاع متاعها وبعد بسّط الكسر."
+            }
+          ],
+          "simple": "Substitue l’aire et la hauteur correspondante puis simplifie la fraction."
+        },
+        {
+          "math": "ABCD"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "18\\times 5/3=30"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "Un tétraèdre"
+              },
+              {
+                "ar": " ياخذ ثلث حجم "
+              },
+              {
+                "fr": "un prisme"
+              },
+              {
+                "ar": " عندو نفس القاعدة ونفس الارتفاع."
+              }
+            ],
+            "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "V=\\frac{A\\times h}{3}",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "Un tétraèdre"
+                  },
+                  {
+                    "ar": " ياخذ ثلث حجم "
+                  },
+                  {
+                    "fr": "un prisme"
+                  },
+                  {
+                    "ar": " عندو نفس القاعدة ونفس الارتفاع."
+                  }
+                ],
+                "simple": "Le tétraèdre occupe le tiers du volume d’un prisme de même base et de même hauteur."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "اكتب النتيجة بوحدات مكعّبة."
+              }
+            ],
+            "simple": "Exprime le résultat en unités de volume."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش ما نقسمش على زوز؟"
+            }
+          ],
+          "simple": "Pourquoi le diviseur est-il trois ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "القسمة على زوز تخصّ "
+                },
+                {
+                  "fr": "l’aire du triangle"
+                },
+                {
+                  "ar": ". للحجم نقسمو على ثلاثة."
+                }
+              ],
+              "simple": "Le facteur un demi intervient dans l’aire du triangle. Le volume utilise ensuite le tiers du produit de la base par la hauteur."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "بقدّاش نقسم للحجم؟"
+            }
+          ],
+          "simple": "Quel diviseur utiliser pour le volume ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقسم حاصل ضرب "
+                },
+                {
+                  "fr": "l’aire"
+                },
+                {
+                  "ar": " في الارتفاع على ثلاثة."
+                }
+              ],
+              "simple": "Divise le produit de l’aire par la hauteur en trois parts égales."
+            }
+          ]
+        },
+        "misconception": "es1_third"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقسم على زوز؟"
+            }
+          ],
+          "simple": "Pourquoi diviser par deux ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le triangle"
+                },
+                {
+                  "ar": " ياخذ نصّ "
+                },
+                {
+                  "fr": "l’aire du parallélogramme"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle occupe la moitié du parallélogramme."
+            }
+          ]
+        },
+        "misconception": "es1_half"
+      }
+    ]
+  }
+}
+```

@@ -24,6 +24,8 @@ import {
   checkGeoClaim,
   figureOf,
   geoPlain,
+  inDegrees,
+  inverseTrig,
   readGeoClaim,
   readGeoSide,
   sameGeoClaim,
@@ -37,6 +39,8 @@ import {
 import type { ExprSpec, ExprVerdict } from './exprLine';
 import type { PsArg } from './psLine';
 import type { RepArg } from './repLine';
+import { judgeTrClaimLine, type TrArg } from './transformLine';
+import { judgeSpaceClaimLine, type SpaceFigArg } from './spaceLine';
 
 /** The figure a line is written about: the method block's own list of points. */
 export interface GeoFigureArg {
@@ -50,6 +54,10 @@ export interface GeoFigureArg {
   ps?: PsArg;
   /** Pack V2 (`tpl.analytic_geometry`): a repère line, coordinates or an equation (repLine.ts). */
   rep?: RepArg;
+  /** Pack H (`tpl.transformations`): the step's maps; a claim line about them is judged by transformLine.ts. */
+  tr?: TrArg;
+  /** Pack I (`tpl.space`): a claim about a solid (spaceLine.ts); `figure` is then empty and `points` lists the solid's letters. */
+  space?: SpaceFigArg;
 }
 
 export const figureFromArg = (g: GeoFigureArg): Figure => figureOf(g.figure, g.circles ?? {});
@@ -102,8 +110,9 @@ function sameValue(fig: Figure, a: GeoSide, b: GeoSide): Same {
 }
 
 const goalAst = (g: string): Node | null => {
-  const p = parseExpression(g, { variables: [] });
-  return p.ok ? p.ast : null;
+  // Pack F2 (F2.1): a final form reads degrees as the lines do (cos 30, tan⁻¹ 2).
+  const p = parseExpression(inverseTrig(g), { variables: [] });
+  return p.ok ? inDegrees(p.ast) : null;
 };
 
 /**
@@ -227,10 +236,21 @@ export function judgeGeoClaimLine(
   accepted: readonly string[],
   raw: string,
 ): GeoClaimVerdict {
+  if (spec.space) {
+    // Pack I: a claim about a solid, checked on its model (spaceLine.ts).
+    return judgeSpaceClaimLine(spec, accepted, raw);
+  }
   const fig = figureFromArg(spec);
   const last = accepted[accepted.length - 1];
   if (last !== undefined && squash(last) === squash(raw)) {
     return { kind: 'unchanged' };
+  }
+  if (spec.tr) {
+    // Pack H: a line about the step's maps; a line that names no map stays G1's.
+    const t = judgeTrClaimLine({ ...spec, tr: spec.tr }, raw);
+    if (t) {
+      return t;
+    }
   }
   const c = readGeoClaim(raw, fig);
   if (!c) {

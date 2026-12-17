@@ -1,0 +1,3445 @@
+B6-2
+
+Question 1 of 14 — ev3Q1a — 13 left.
+
+=== FILE: part.ev3Q1a.json ===
+```json
+{
+  "id": "ev3Q1a",
+  "goal": {
+    "fr": "Montrer que vec(MN) = (\\val{n1} − t)·vec(AB) et que vec(QP) = (\\val{n1} − t)·vec(AB).",
+    "math": "AM=t AC, BN=t BC"
+  },
+  "expected": "ev3rQ1a",
+  "uses": [],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "ev3Q1a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-vec-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نقارن تنقيلتين باستعمال "
+              },
+              {
+                "fr": "Chasles"
+              },
+              {
+                "ar": " من غير إحداثيات."
+              }
+            ],
+            "simple": "On compare deux trajets par Chasles sans coordonnées.",
+            "math": "AM=t AC, BN=t BC"
+          }
+        },
+        {
+          "id": "mev3Q1a",
+          "blockId": "ev3Q1a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-vec-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو طريق من "
+                  },
+                  {
+                    "fr": "M"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit un trajet de M vers N."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                  },
+                  {
+                    "fr": "MN"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On annule la différence pour MN."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                  },
+                  {
+                    "fr": "QP"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On annule la différence pour QP."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن النتيجتين مع الحسّ."
+                  }
+                ],
+                "simple": "On compare les vecteurs orientés."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن تنقيلتين باستعمال "
+                  },
+                  {
+                    "fr": "Chasles"
+                  },
+                  {
+                    "ar": " من غير إحداثيات."
+                  }
+                ],
+                "simple": "On compare deux trajets par Chasles sans coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                  }
+                ],
+                "simple": "La somme des déplacements successifs donne le trajet direct."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو طريق من "
+                  },
+                  {
+                    "fr": "M"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit un trajet de M vers N."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن النتيجتين مع الحسّ."
+                  }
+                ],
+                "simple": "On compare les vecteurs orientés."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو طريق من "
+                      },
+                      {
+                        "fr": "M"
+                      },
+                      {
+                        "ar": " لـ "
+                      },
+                      {
+                        "fr": "N"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On choisit un trajet de M vers N."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                      }
+                    ],
+                    "simple": "La somme des déplacements successifs donne le trajet direct."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                      },
+                      {
+                        "fr": "MN"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On annule la différence pour MN."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو طريق من "
+                    },
+                    {
+                      "fr": "M"
+                    },
+                    {
+                      "ar": " لـ "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit un trajet de M vers N.",
+                  "math": "MN"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                      }
+                    ],
+                    "simple": "La somme des déplacements successifs donne le trajet direct."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ من أوّل حرف واربط نهاية كلّ مرحلة ببداية اللي بعدها."
+                      }
+                    ],
+                    "simple": "Pars du premier point et enchaîne chaque extrémité avec le départ suivant."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو طريق من "
+                    },
+                    {
+                      "fr": "M"
+                    },
+                    {
+                      "ar": " لـ "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit un trajet de M vers N."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "العامل"
+                    }
+                  ],
+                  "simple": "Facteur"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                      },
+                      {
+                        "fr": "MN"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On annule la différence pour MN."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                      },
+                      {
+                        "fr": "QP"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On annule la différence pour QP."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "MN"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour MN.",
+                  "math": "MN=(\\val{n1}-t)*vec(AB)"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+                      }
+                    ],
+                    "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "MN"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour MN."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                      },
+                      {
+                        "fr": "QP"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On annule la différence pour QP."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقارن النتيجتين مع الحسّ."
+                      }
+                    ],
+                    "simple": "On compare les vecteurs orientés."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "QP"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour QP.",
+                  "math": "QP=(\\val{n1}-t)*vec(AB)"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+                      }
+                    ],
+                    "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "QP"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour QP."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقارن النتيجتين مع الحسّ."
+                      }
+                    ],
+                    "simple": "On compare les vecteurs orientés."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقارن النتيجتين مع الحسّ."
+                    }
+                  ],
+                  "simple": "On compare les vecteurs orientés.",
+                  "math": "\\val{n0}<t<\\val{n1}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نلمّو المعاملات متاع نفس "
+                      },
+                      {
+                        "fr": "vecteur"
+                      },
+                      {
+                        "ar": " من غير ما نخلطو الاتجاهات."
+                      }
+                    ],
+                    "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+                      }
+                    ],
+                    "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن النتيجتين مع الحسّ."
+                    }
+                  ],
+                  "simple": "On compare les vecteurs orientés."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن تنقيلتين باستعمال "
+                  },
+                  {
+                    "fr": "Chasles"
+                  },
+                  {
+                    "ar": " من غير إحداثيات."
+                  }
+                ],
+                "simple": "On compare deux trajets par Chasles sans coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو طريق من "
+                  },
+                  {
+                    "fr": "M"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit un trajet de M vers N."
+              }
+            },
+            "sentence": "Montrer que vec(MN) = (\\val{n1} − t)·vec(AB) et que vec(QP) = (\\val{n1} − t)·vec(AB).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن تنقيلتين باستعمال "
+                  },
+                  {
+                    "fr": "Chasles"
+                  },
+                  {
+                    "ar": " من غير إحداثيات."
+                  }
+                ],
+                "simple": "On compare deux trajets par Chasles sans coordonnées."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن تنقيلتين باستعمال "
+                  },
+                  {
+                    "fr": "Chasles"
+                  },
+                  {
+                    "ar": " من غير إحداثيات."
+                  }
+                ],
+                "simple": "On compare deux trajets par Chasles sans coordonnées."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "tetra",
+                "at": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    5
+                  ]
+                ],
+                "free": true
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "id": "G",
+                  "centre": [
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              ],
+              "values": [
+                {
+                  "ref": "-t*vec(AC)+vec(AB)+t*vec(BC)-((1-t)*vec(AB))",
+                  "goal": "(0;0;0)",
+                  "free": [
+                    "t"
+                  ],
+                  "given": true
+                },
+                {
+                  "ref": "-t*vec(AD)+vec(AB)+t*vec(BD)-((1-t)*vec(AB))",
+                  "goal": "(0;0;0)",
+                  "free": [
+                    "t"
+                  ],
+                  "given": true
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو طريق من "
+                    },
+                    {
+                      "fr": "M"
+                    },
+                    {
+                      "ar": " لـ "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit un trajet de M vers N."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                    }
+                  ],
+                  "simple": "La somme des déplacements successifs donne le trajet direct."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "MN"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour MN."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو طريق من "
+                  },
+                  {
+                    "fr": "M"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit un trajet de M vers N.",
+                "math": "MN"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                    }
+                  ],
+                  "simple": "La somme des déplacements successifs donne le trajet direct."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ من أوّل حرف واربط نهاية كلّ مرحلة ببداية اللي بعدها."
+                    }
+                  ],
+                  "simple": "Pars du premier point et enchaîne chaque extrémité avec le départ suivant."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "MA+AB+BN"
+                  },
+                  "truth": "true",
+                  "copy": "MA+AB+BN"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "AM+AB+BN"
+                  },
+                  "truth": "false",
+                  "copy": "AM+AB+BN",
+                  "misconceptionId": "ev3_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "MA+AB+NB"
+                  },
+                  "truth": "false",
+                  "copy": "MA+AB+NB",
+                  "misconceptionId": "ev3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقارن النتيجتين مع الحسّ."
+                    }
+                  ],
+                  "simple": "On compare les vecteurs orientés."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "نلمّو المعاملات متاع نفس "
+                    },
+                    {
+                      "fr": "vecteur"
+                    },
+                    {
+                      "ar": " من غير ما نخلطو الاتجاهات."
+                    }
+                  ],
+                  "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقارن النتيجتين مع الحسّ."
+                  }
+                ],
+                "simple": "On compare les vecteurs orientés.",
+                "math": "\\val{n0}<t<\\val{n1}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "نلمّو المعاملات متاع نفس "
+                    },
+                    {
+                      "fr": "vecteur"
+                    },
+                    {
+                      "ar": " من غير ما نخلطو الاتجاهات."
+                    }
+                  ],
+                  "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+                    }
+                  ],
+                  "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "MN=QP"
+                  },
+                  "truth": "true",
+                  "copy": "De même QP = −t AD + AB + t BD. En remplaçant BD par AD − AB, on obtient QP = (\\val{n1} − t)AB."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "MN=PQ"
+                  },
+                  "truth": "false",
+                  "copy": "MN=PQ",
+                  "misconceptionId": "ev3_reverse",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                      }
+                    ],
+                    "simple": "Calcule arrivée moins départ pour chaque composante."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "MN=AB"
+                  },
+                  "truth": "false",
+                  "copy": "MN=AB",
+                  "misconceptionId": "ev3_scale",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                      }
+                    ],
+                    "simple": "Multiplie toutes les composantes par le même nombre."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On annule la différence pour MN.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On annule la différence pour QP.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour tout t, réduire \\val{n18}(\\val{n1} − t) + \\val{n18}t +\\val{n3} à un nombre."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "18*(1-t)+18*t+3",
+                      "goal": "21",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour tout t, réduire \\val{n31}(\\val{n1} − t) + \\val{n31}t -\\val{n2} à un nombre."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "31*(1-t)+31*t-2",
+                      "goal": "29",
+                      "nameless": true,
+                      "label": "v",
+                      "free": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو طريق من "
+                    },
+                    {
+                      "fr": "M"
+                    },
+                    {
+                      "ar": " لـ "
+                    },
+                    {
+                      "fr": "N"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On choisit un trajet de M vers N."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "MN"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour MN."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                    },
+                    {
+                      "fr": "QP"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On annule la différence pour QP."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن النتيجتين مع الحسّ."
+                    }
+                  ],
+                  "simple": "On compare les vecteurs orientés."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+                    }
+                  ],
+                  "simple": "Vérifie que la différence est identiquement nulle."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نطرح الوصول من البداية."
+                    }
+                  ],
+                  "simple": "On soustrait les coordonnées de l’arrivée de celles du départ."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نقارن تنقيلتين باستعمال "
+                },
+                {
+                  "fr": "Chasles"
+                },
+                {
+                  "ar": " من غير إحداثيات."
+                }
+              ],
+              "simple": "On compare deux trajets par Chasles sans coordonnées."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو طريق من "
+                  },
+                  {
+                    "fr": "M"
+                  },
+                  {
+                    "ar": " لـ "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On choisit un trajet de M vers N."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                  },
+                  {
+                    "fr": "MN"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On annule la différence pour MN."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو اللي الفرق ينعدم لـ "
+                  },
+                  {
+                    "fr": "QP"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On annule la différence pour QP."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن النتيجتين مع الحسّ."
+                  }
+                ],
+                "simple": "On compare les vecteurs orientés."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+                  }
+                ],
+                "simple": "Vérifie que la différence est identiquement nulle."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Par Chasles, MN = −t AC + AB + t BC. Comme BC = AC − AB, les termes en AC se compensent et MN = (\\val{n1} − t)AB.",
+      "De même QP = −t AD + AB + t BD. En remplaçant BD par AD − AB, on obtient QP = (\\val{n1} − t)AB."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "M",
+            "along": [
+              "A",
+              "C"
+            ],
+            "k": 0.4
+          },
+          {
+            "id": "N",
+            "along": [
+              "B",
+              "C"
+            ],
+            "k": 0.4
+          },
+          {
+            "id": "P",
+            "along": [
+              "B",
+              "D"
+            ],
+            "k": 0.4
+          },
+          {
+            "id": "Q",
+            "along": [
+              "A",
+              "D"
+            ],
+            "k": 0.4
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "M",
+              "N"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "N",
+              "P"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "P",
+              "Q"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "Q",
+              "M"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "tetra",
+          "at": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              1,
+              5
+            ]
+          ],
+          "free": true
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.ev3Q1a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "AM=t AC, BN=t BC"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نقارن تنقيلتين باستعمال "
+        },
+        {
+          "fr": "Chasles"
+        },
+        {
+          "ar": " من غير إحداثيات."
+        }
+      ],
+      "simple": "On compare deux trajets par Chasles sans coordonnées."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو طريق من "
+          },
+          {
+            "fr": "M"
+          },
+          {
+            "ar": " لـ "
+          },
+          {
+            "fr": "N"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On choisit un trajet de M vers N."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "العامل"
+          }
+        ],
+        "simple": "Facteur"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو اللي الفرق ينعدم لـ "
+          },
+          {
+            "fr": "MN"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On annule la différence pour MN."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو اللي الفرق ينعدم لـ "
+          },
+          {
+            "fr": "QP"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On annule la différence pour QP."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن النتيجتين مع الحسّ."
+          }
+        ],
+        "simple": "On compare les vecteurs orientés."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+        }
+      ],
+      "simple": "Vérifie que la différence est identiquement nulle."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.ev3Q1a.json ===
+```json
+{
+  "mev3Q1a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+            }
+          ],
+          "simple": "La somme des déplacements successifs donne le trajet direct."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "UV=3u, VW=5u"
+        },
+        {
+          "math": "UW=3u+5u"
+        },
+        {
+          "math": "UW=8u"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+          }
+        ],
+        "simple": "La somme des déplacements successifs donne le trajet direct."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "قارن البداية والنهاية مع المطلوب."
+          }
+        ],
+        "simple": "Contrôle les extrémités du trajet obtenu."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ من أوّل حرف واربط نهاية كلّ مرحلة ببداية اللي بعدها."
+            }
+          ],
+          "simple": "Pars du premier point et enchaîne chaque extrémité avec le départ suivant."
+        },
+        {
+          "math": "MN"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "UV=3u, VW=5u"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+              }
+            ],
+            "simple": "La somme des déplacements successifs donne le trajet direct."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "UV+VW=UW",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي توصل لآخر مرحلة ترجع لنفس التنقيلة المباشرة."
+                  }
+                ],
+                "simple": "La somme des déplacements successifs donne le trajet direct."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "قارن البداية والنهاية مع المطلوب."
+              }
+            ],
+            "simple": "Contrôle les extrémités du trajet obtenu."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كان نبدّل الحسّ؟"
+            }
+          ],
+          "simple": "Que se passe-t-il en sens inverse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تتبدّل العلامة متاع التنقيلة هاذي."
+                }
+              ],
+              "simple": "Le vecteur parcouru en sens inverse change de signe."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "ev3_reverse"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "ev3_sign"
+      }
+    ]
+  },
+  "mev3Q1a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نلمّو المعاملات متاع نفس "
+            },
+            {
+              "fr": "vecteur"
+            },
+            {
+              "ar": " من غير ما نخلطو الاتجاهات."
+            }
+          ],
+          "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=7u-ku+ku"
+        },
+        {
+          "math": "v=7u"
+        },
+        {
+          "math": "v-7u=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نلمّو المعاملات متاع نفس "
+          },
+          {
+            "fr": "vecteur"
+          },
+          {
+            "ar": " من غير ما نخلطو الاتجاهات."
+          }
+        ],
+        "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+          }
+        ],
+        "simple": "Vérifie que la différence est identiquement nulle."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+            }
+          ],
+          "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+        },
+        {
+          "math": "MN=(1-t)*vec(AB)"
+        }
+      ],
+      "fill": {
+        "template": "-t*vec(AC)+vec(AB)+t*vec(BC)-((1-t)*vec(AB))=-t*vec(AC)+{}*vec(AB)+t*vec(BC)=(0;0;0)",
+        "chips": [
+          "t"
+        ],
+        "answer": [
+          "t"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "v=7u-ku+ku"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نلمّو المعاملات متاع نفس "
+              },
+              {
+                "fr": "vecteur"
+              },
+              {
+                "ar": " من غير ما نخلطو الاتجاهات."
+              }
+            ],
+            "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "au+bu=(a+b)u",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نلمّو المعاملات متاع نفس "
+                  },
+                  {
+                    "fr": "vecteur"
+                  },
+                  {
+                    "ar": " من غير ما نخلطو الاتجاهات."
+                  }
+                ],
+                "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+              }
+            ],
+            "simple": "Vérifie que la différence est identiquement nulle."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نختار عدد للحرف؟"
+            }
+          ],
+          "simple": "Un seul essai numérique suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، خلّي الحرف باش الحساب يصلح ديما."
+                }
+              ],
+              "simple": "Garde la lettre pour établir une identité."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+                }
+              ],
+              "simple": "Vérifie que la différence est identiquement nulle."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mev3Q1a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نلمّو المعاملات متاع نفس "
+            },
+            {
+              "fr": "vecteur"
+            },
+            {
+              "ar": " من غير ما نخلطو الاتجاهات."
+            }
+          ],
+          "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=7u-ku+ku"
+        },
+        {
+          "math": "v=7u"
+        },
+        {
+          "math": "v-7u=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نلمّو المعاملات متاع نفس "
+          },
+          {
+            "fr": "vecteur"
+          },
+          {
+            "ar": " من غير ما نخلطو الاتجاهات."
+          }
+        ],
+        "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+          }
+        ],
+        "simple": "Vérifie que la différence est identiquement nulle."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+            }
+          ],
+          "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+        },
+        {
+          "math": "QP=(1-t)*vec(AB)"
+        }
+      ],
+      "fill": {
+        "template": "-t*vec(AD)+vec(AB)+t*vec(BD)-((1-t)*vec(AB))=-t*vec(AD)+{}*vec(AB)+t*vec(BD)=(0;0;0)",
+        "chips": [
+          "t"
+        ],
+        "answer": [
+          "t"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "v=7u-ku+ku"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نلمّو المعاملات متاع نفس "
+              },
+              {
+                "fr": "vecteur"
+              },
+              {
+                "ar": " من غير ما نخلطو الاتجاهات."
+              }
+            ],
+            "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "au+bu=(a+b)u",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نلمّو المعاملات متاع نفس "
+                  },
+                  {
+                    "fr": "vecteur"
+                  },
+                  {
+                    "ar": " من غير ما نخلطو الاتجاهات."
+                  }
+                ],
+                "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+              }
+            ],
+            "simple": "Vérifie que la différence est identiquement nulle."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نختار عدد للحرف؟"
+            }
+          ],
+          "simple": "Un seul essai numérique suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، خلّي الحرف باش الحساب يصلح ديما."
+                }
+              ],
+              "simple": "Garde la lettre pour établir une identité."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+                }
+              ],
+              "simple": "Vérifie que la différence est identiquement nulle."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mev3Q1a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نلمّو المعاملات متاع نفس "
+            },
+            {
+              "fr": "vecteur"
+            },
+            {
+              "ar": " من غير ما نخلطو الاتجاهات."
+            }
+          ],
+          "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=7u-ku+ku"
+        },
+        {
+          "math": "v=7u"
+        },
+        {
+          "math": "v-7u=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نلمّو المعاملات متاع نفس "
+          },
+          {
+            "fr": "vecteur"
+          },
+          {
+            "ar": " من غير ما نخلطو الاتجاهات."
+          }
+        ],
+        "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+          }
+        ],
+        "simple": "Vérifie que la différence est identiquement nulle."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض التنقيلات وبعد فرّق الحدود حسب الاتجاه. اطرح النتيجة المقترحة وثبّت في الفرق."
+            }
+          ],
+          "simple": "Remplace les déplacements et regroupe par direction. Retranche le résultat proposé et vérifie la différence."
+        },
+        {
+          "math": "0<t<1"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "v=7u-ku+ku"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نلمّو المعاملات متاع نفس "
+              },
+              {
+                "fr": "vecteur"
+              },
+              {
+                "ar": " من غير ما نخلطو الاتجاهات."
+              }
+            ],
+            "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "au+bu=(a+b)u",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نلمّو المعاملات متاع نفس "
+                  },
+                  {
+                    "fr": "vecteur"
+                  },
+                  {
+                    "ar": " من غير ما نخلطو الاتجاهات."
+                  }
+                ],
+                "simple": "Les coefficients d’un même vecteur s’additionnent séparément."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الفرق ينعدم مهما كان الحرف."
+              }
+            ],
+            "simple": "Vérifie que la différence est identiquement nulle."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نختار عدد للحرف؟"
+            }
+          ],
+          "simple": "Un seul essai numérique suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، خلّي الحرف باش الحساب يصلح ديما."
+                }
+              ],
+              "simple": "Garde la lettre pour établir une identité."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نطرح من شنوّة؟"
+            }
+          ],
+          "simple": "Dans quel ordre soustraire ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اكتب الوصول ناقص البداية في كلّ مركّبة."
+                }
+              ],
+              "simple": "Calcule arrivée moins départ pour chaque composante."
+            }
+          ]
+        },
+        "misconception": "ev3_reverse"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يلزم نضرب في نفس العدد؟"
+            }
+          ],
+          "simple": "Où appliquer le facteur commun ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                }
+              ],
+              "simple": "Multiplie toutes les composantes par le même nombre."
+            }
+          ]
+        },
+        "misconception": "ev3_scale"
+      }
+    ]
+  }
+}
+```

@@ -23,6 +23,7 @@ import {
   type Carrier,
   type PointDef,
 } from '../engine/geo2d';
+import { judgeCloud } from '../engine/stats';
 
 export interface PlaceObject {
   /** The name in his line (`A`, `T`). */
@@ -55,6 +56,20 @@ export interface PlaceBoard {
   figure?: Record<string, unknown>;
   /** The complex plane (pack J4, `comp.ComplexPlane`): the same grid with Re and Im axes, points only. */
   complex?: true;
+  /** A statistics chart (pack L, `comp.StatsDistribution`): what it shows and what he draws, never the targets. */
+  stats?: StatsPlace;
+}
+
+/** Pack L: a statistics drawing (the cloud, a mean point, the fitted line by two taps). */
+export interface StatsPlace {
+  mode: 'scatter';
+  draw: 'cloud' | 'point' | 'line';
+  /** How many points the cloud has (he sees the count, not the points). */
+  count: number;
+  /** Already drawn: the cloud, mean points (G, G1, G2), the fitted line. */
+  printed: { cloud?: Pt[]; marks: { label: string; x: number; y: number }[]; line?: { label: string; a: number; b: number } };
+  xLabel?: string;
+  yLabel?: string;
 }
 
 export interface PlaceSpec {
@@ -62,6 +77,8 @@ export interface PlaceSpec {
   targets: PlaceTarget[];
   /** On a plane figure: the whole model (with the target points) and what goes where. */
   figure?: { defs: PointDef[]; place: { id: string; label: string; on: Carrier; n: number }[] };
+  /** Pack L: a cloud of points, judged as a set (any order, no names). */
+  stats?: { cloud: Pt[]; grid: Grid };
 }
 
 export type PlaceCode =
@@ -95,6 +112,9 @@ const CODE: Record<PlaceWhy, PlaceCode> = {
 export function judgePlaceLine(spec: PlaceSpec, raw: string): PlaceJudgement {
   if (spec.figure) {
     return judgeFigureLine(spec.figure, raw);
+  }
+  if (spec.stats) {
+    return judgeCloudLine(spec.stats, spec.board.objects[0]?.label ?? '', raw);
   }
   const placed = spec.board.axis ? decodeAxisPlacement(raw) : decodePlacement(raw);
   if (!placed) {
@@ -135,6 +155,40 @@ function judgeFigureLine(f: NonNullable<PlaceSpec['figure']>, raw: string): Plac
   return { kind: 'right' };
 }
 
+/**
+ * Pack L: his cloud (`M1(1;12) M2(2;15) …`, names ignored) against the data's
+ * points: each of his points must be one of them, within half a square, each
+ * used once; then none may be missing.
+ */
+function judgeCloudLine(c: NonNullable<PlaceSpec['stats']>, label: string, raw: string): PlaceJudgement {
+  const placed = decodePlacement(raw);
+  if (!placed || placed.some(p => p.kind !== 'point')) {
+    return { kind: 'unreadable' };
+  }
+  const v = judgeCloud(c.grid, c.cloud, placed);
+  return v === null
+    ? { kind: 'right' }
+    : v.why === 'off'
+      ? { kind: 'wrong', id: v.id ?? 'M', label, code: 'place_off' }
+      : { kind: 'wrong', id: 'M', label, code: 'place_missing' };
+}
+
+/** The component props of a statistics board (task mode: no target in them). */
+export function statsComponentProps(board: PlaceBoard): Record<string, unknown> {
+  const s = board.stats!;
+  const o = board.objects[0]!;
+  return {
+    mode: s.mode,
+    grid: { x: [...board.grid.x], y: [...board.grid.y], stepX: board.grid.stepX, stepY: board.grid.stepY },
+    ...(s.xLabel !== undefined && { xLabel: s.xLabel }),
+    ...(s.yLabel !== undefined && { yLabel: s.yLabel }),
+    ...(s.printed.cloud && { cloud: s.printed.cloud }),
+    marks: s.printed.marks,
+    ...(s.printed.line && { lines: [s.printed.line] }),
+    task: { draw: s.draw, id: o.id, label: o.label, ...(s.draw === 'cloud' && { count: s.count }) },
+  };
+}
+
 /** A printed line through a point with a slope (vertical: `null`). */
 export const boardLine = (label: string, through: Pt, slope: number | 'vertical') => ({
   label,
@@ -148,9 +202,12 @@ export const boardLine = (label: string, through: Pt, slope: number | 'vertical'
  * graduated line (`PointPlacer`, pack G0) with the board's points on it.
  */
 export function placeComponentOf(board: PlaceBoard): {
-  component: 'GridPlacer' | 'PointPlacer' | 'GeometryCanvas' | 'ComplexPlane';
+  component: 'GridPlacer' | 'PointPlacer' | 'GeometryCanvas' | 'ComplexPlane' | 'StatsDistribution';
   props: object;
 } {
+  if (board.stats) {
+    return { component: 'StatsDistribution', props: statsComponentProps(board) };
+  }
   if (board.figure) {
     return { component: 'GeometryCanvas', props: board.figure };
   }

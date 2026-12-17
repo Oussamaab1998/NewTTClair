@@ -1,0 +1,591 @@
+[
+  {
+    "id": "mut.ar_rest_too_big",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "A Euclidean division whose remainder is not smaller than the divisor.",
+    "signature": "2024 = 17 × 118 + 18",
+    "title": "Le reste plus grand que le diviseur",
+    "why": "Dans a = bq + r, le reste est positif ou nul et plus petit que b ; sinon on peut encore retirer b.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قارن "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " مع "
+        },
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": ": شكون الأكبر؟"
+        }
+      ],
+      "simple": "Compare le reste et le diviseur : lequel est le plus grand ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " لازم يكون أصغر من "
+        },
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "0 \\le r < b",
+      "simple": "Le reste doit être plus petit que le diviseur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_rest_negative",
+    "skillId": "euclidean-division",
+    "category": "math",
+    "description": "A Euclidean division written with a negative remainder.",
+    "signature": "2024 = 17 × 120 − 16",
+    "title": "Un reste négatif",
+    "why": "Le reste d'une division euclidienne est positif ou nul, et plus petit que le diviseur.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " متاعك موجب وإلا سالب؟"
+        }
+      ],
+      "simple": "Ton reste est-il positif ou négatif ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " ديما موجب وإلا صفر."
+        }
+      ],
+      "math": "0 \\le r < b",
+      "simple": "Le reste est toujours positif ou nul."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_exponent_mod_n",
+    "skillId": "congruences",
+    "category": "math",
+    "description": "The exponent reduced modulo n instead of modulo the period of the powers.",
+    "signature": "2^2026 ≡ 2^3 [7] (2026 ≡ 3 [7])",
+    "title": "L'exposant réduit modulo n",
+    "why": "On réduit l'exposant modulo la période des restes des puissances, pas modulo n.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "كل قدّاش ترجع "
+        },
+        {
+          "fr": "les restes"
+        },
+        {
+          "ar": " متاع "
+        },
+        {
+          "fr": "les puissances"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Tous les combien les restes des puissances reviennent-ils ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "la période"
+        },
+        {
+          "ar": "، موش على "
+        },
+        {
+          "fr": "le modulo"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "2^{3k+r} \\equiv 2^r\\ [7]",
+      "simple": "On divise l'exposant par la période, pas par le modulo."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_euclid_chain",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "Euclid's ladder broken: the next row divides the wrong pair.",
+    "signature": "1386 = 210 × 6 + 126 after 1386 = 588 × 2 + 210",
+    "title": "L'échelle d'Euclide cassée",
+    "why": "Chaque ligne divise l'ancien diviseur par l'ancien reste : (a, b) puis (b, r).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في السطر الجديد، شنوّة نقسمو على شنوّة؟"
+        }
+      ],
+      "simple": "Dans la nouvelle ligne, que divise-t-on par quoi ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": " يولّي "
+        },
+        {
+          "fr": "le dividende"
+        },
+        {
+          "ar": "، و "
+        },
+        {
+          "fr": "le reste"
+        },
+        {
+          "ar": " يولّي "
+        },
+        {
+          "fr": "le diviseur"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "a = bq + r \\ \\Rightarrow\\ b = r q' + r'",
+      "simple": "Le diviseur devient le dividende, et le reste devient le diviseur."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_gcd_lcm_swap",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "The PGCD and the PPCM swapped.",
+    "signature": "PGCD(1386 ; 588) = 19404",
+    "title": "PGCD et PPCM échangés",
+    "why": "Le PGCD divise les deux nombres (il est plus petit) ; le PPCM est un multiple des deux (il est plus grand).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "النتيجة متاعك "
+        },
+        {
+          "fr": "divise"
+        },
+        {
+          "ar": " الزوز وإلا "
+        },
+        {
+          "fr": "multiple"
+        },
+        {
+          "ar": " متاع الزوز؟"
+        }
+      ],
+      "simple": "Ton résultat divise-t-il les deux, ou est-il un multiple des deux ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " أصغر، و "
+        },
+        {
+          "fr": "le PPCM"
+        },
+        {
+          "ar": " أكبر."
+        }
+      ],
+      "math": "\\mathrm{PGCD}(a\\,;b)\\times\\mathrm{PPCM}(a\\,;b) = ab",
+      "simple": "Le PGCD est le plus petit, le PPCM le plus grand."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_lcm_product",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "The PPCM taken as the product a × b.",
+    "signature": "PPCM(12 ; 18) = 216",
+    "title": "Le PPCM pris pour le produit",
+    "why": "a × b est un multiple commun, mais pas toujours le plus petit : PPCM(a ; b) = ab / PGCD(a ; b).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فمّا "
+        },
+        {
+          "fr": "multiple commun"
+        },
+        {
+          "ar": " أصغر من "
+        },
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Y a-t-il un multiple commun plus petit que le produit ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو "
+        },
+        {
+          "fr": "le produit"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "\\mathrm{PPCM}(a\\,;b) = \\frac{ab}{\\mathrm{PGCD}(a\\,;b)}",
+      "simple": "On divise le produit par le PGCD."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_divisors_count",
+    "skillId": "gcd-lcm",
+    "category": "math",
+    "description": "The number of divisors counted as the sum (or product) of the exponents, not the product of (exponent + 1).",
+    "signature": "360 = 2³ × 3² × 5 has 6 divisors",
+    "title": "Le nombre de diviseurs mal compté",
+    "why": "Chaque exposant e donne e + 1 choix, de l'exposant nul jusqu'à e : on multiplie ces nombres de choix.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "قدّاش من اختيار عندك لكل "
+        },
+        {
+          "fr": "exposant"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Combien de choix as-tu pour chaque exposant ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كل "
+        },
+        {
+          "fr": "exposant"
+        },
+        {
+          "ar": " يعطي اختيار زايد واحد، ونضربو."
+        }
+      ],
+      "math": "(e_1+1)(e_2+1)\\cdots",
+      "simple": "Chaque exposant donne un choix de plus, et on multiplie."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_fermat_p",
+    "skillId": "congruences",
+    "category": "math",
+    "description": "Little Fermat used with a^p ≡ 1 [p] instead of a^(p−1) ≡ 1 [p].",
+    "signature": "3^11 ≡ 1 [11]",
+    "title": "Fermat avec p au lieu de p − 1",
+    "why": "Si p est premier et ne divise pas a : a^(p−1) ≡ 1 [p] (et a^p ≡ a [p]).",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "في "
+        },
+        {
+          "fr": "le petit théorème de Fermat"
+        },
+        {
+          "ar": "، "
+        },
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "p"
+        },
+        {
+          "ar": " وإلا "
+        },
+        {
+          "fr": "p − 1"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Dans le petit théorème de Fermat, l'exposant est p ou p − 1 ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "fr": "l'exposant"
+        },
+        {
+          "ar": " هو "
+        },
+        {
+          "fr": "p − 1"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "a^{p-1} \\equiv 1\\ [p]",
+      "simple": "L'exposant est p − 1."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_divide_congruence",
+    "skillId": "congruences",
+    "category": "math",
+    "description": "Both sides of a congruence divided by a number not prime to the modulus.",
+    "signature": "4x ≡ 2 [6] ⇒ 2x ≡ 1 [6]",
+    "title": "Diviser une congruence sans précaution",
+    "why": "On ne simplifie ax ≡ ay [n] par a que si PGCD(a ; n) = 1 ; sinon on divise aussi le modulo.",
+    "feedback": {
+      "ar": [
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": " متاع العدد و "
+        },
+        {
+          "fr": "le modulo"
+        },
+        {
+          "ar": " قدّاش؟"
+        }
+      ],
+      "simple": "Que vaut le PGCD du nombre et du modulo ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو كان كي يكونو "
+        },
+        {
+          "fr": "premiers entre eux"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "ka \\equiv kb\\ [n],\\ \\mathrm{PGCD}(k\\,;n)=1 \\Rightarrow a \\equiv b\\ [n]",
+      "simple": "On divise seulement s'ils sont premiers entre eux."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_dioph_sign",
+    "skillId": "bezout-diophantine",
+    "category": "math",
+    "description": "The general solution of ax + by = c with the sign of one step wrong.",
+    "signature": "17x − 12y = 3: (3 + 12k ; 4 − 17k)",
+    "title": "Le signe dans la solution générale",
+    "why": "De a(x − x₀) = −b(y − y₀) on tire x = x₀ + (b/d)k et y = y₀ − (a/d)k : les deux pas ont des signes liés.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "عوّض "
+        },
+        {
+          "fr": "le couple"
+        },
+        {
+          "ar": " في "
+        },
+        {
+          "fr": "l'équation"
+        },
+        {
+          "ar": ": يمشي لكل "
+        },
+        {
+          "fr": "k"
+        },
+        {
+          "ar": "؟"
+        }
+      ],
+      "simple": "Remplace le couple dans l'équation : ça marche pour tout k ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "كي "
+        },
+        {
+          "fr": "x"
+        },
+        {
+          "ar": " يزيد، "
+        },
+        {
+          "fr": "y"
+        },
+        {
+          "ar": " يتبدّل باش يبقى "
+        },
+        {
+          "fr": "l'égalité"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "a(x-x_0) = -b(y-y_0)",
+      "simple": "Quand x avance, y change pour garder l'égalité."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  },
+  {
+    "id": "mut.ar_dioph_not_divided",
+    "skillId": "bezout-diophantine",
+    "category": "math",
+    "description": "The step of the general solution not divided by d = PGCD(a ; b): some solutions are missed.",
+    "signature": "6x + 4y = 2: (1 + 4k ; −1 − 6k)",
+    "title": "Le pas pas divisé par le PGCD",
+    "why": "Le pas est b/d et a/d avec d = PGCD(a ; b) ; avec b et a on saute des solutions.",
+    "feedback": {
+      "ar": [
+        {
+          "ar": "فمّا حلول بين زوز "
+        },
+        {
+          "fr": "couples"
+        },
+        {
+          "ar": " متاعك؟"
+        }
+      ],
+      "simple": "Y a-t-il des solutions entre deux de tes couples ?"
+    },
+    "feedbackConfirmed": {
+      "ar": [
+        {
+          "ar": "نقسمو "
+        },
+        {
+          "fr": "le pas"
+        },
+        {
+          "ar": " على "
+        },
+        {
+          "fr": "le PGCD"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "math": "x = x_0 + \\frac{b}{d}k",
+      "simple": "On divise le pas par le PGCD."
+    },
+    "trust": {
+      "reviewed": false,
+      "contentVersion": "mut-arith-0.1.0",
+      "source": "authored",
+      "status": "ok"
+    }
+  }
+]

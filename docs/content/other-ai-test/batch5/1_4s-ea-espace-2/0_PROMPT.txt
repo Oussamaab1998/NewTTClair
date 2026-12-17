@@ -1,0 +1,141 @@
+===== BEGIN =====
+You are building one exercise for MathClair, a mobile app that teaches Tunisian high-school maths. This exercise is NOT built yet: what you write goes into the app after our checks and a teacher's reading. You cannot run commands: you write the files, we run the checks and send you back the lines they refuse.
+
+The uploaded files are repo files merged together. Each starts with «===== FILE: <repo path> =====».
+- 1_RULES.md: how to build an exercise (NEW_EXERCISE.md, read all of it), the project rules (CLAUDE.md), the word choices (DERJA_PASS.md), the decisions you follow, the sharing rules, the help kinds, the warm-up.
+- 2_SOURCE.md: the exercise to build, our corrigé, its check script (exact values), its gap-map rows.
+- 3_CAPABILITIES.md: what the app can do today (templates and their args, line kinds, keys, components), then notes on the pieces this exercise uses.
+- 4_MODEL_PLAN.md: the plan doc of a finished exercise (3s-esp-vec-1): the model for your plan doc.
+- 5_MODEL.json: the four files of that finished exercise, whole. Copy its STRUCTURE, never its sentences or numbers.
+- 6_SCHEMAS.ts.txt: the zod schemas your files must pass (exercise, help, maps, components).
+- 7_TEMPLATES_AND_CHECKS.ts.txt: the templates this exercise uses, the refused words (words.ts, clarity.ts, lexicon.ts) and the help rules (checks.ts). Use them to check your own work before you send it.
+
+## 1. What the app is
+
+- Tunisian students work exam-style exercises step by step. This one is for 4ème année (Bac), Mathématiques, Sciences expérimentales, Sciences techniques.
+- The student works on a «board»: for each question he orders a short plan (3 to 5 cards), then writes lines or picks cards. The ENGINE checks every line. Nothing the student sees as a mathematical fact is typed by hand: values come from the exercise's `values` (engine calls) and are shown as \val{id}; each question's steps come from a template whose args the engine checks when the graph is built.
+- Each line or card step has help in three levels that give and never ask (1 the idea, 2 a small example with its own numbers, 3 the method on our numbers), each level 1 and 2 in three kinds (Dessin, Exemple, Règle), and three prepared questions with prepared answers. Then similar questions he does alone.
+- Languages: the exam paper is in French. The tutor speaks Tunisian Arabic (derja), with French class words kept in French in their own runs. Every derja sentence has a simple-French twin («simple»), shown to students who chose French.
+
+## 2. Hard rules (never break one)
+
+1. Correctness is computed, never generated. Every number shown as a fact in the exercise file is \val{id}, computed by the engine from `values`. You never decide yourself that an answer is right. If the corrigé and the check script disagree, the check script wins: write it down in your plan.
+2. No `eval`, no `new Function`, no code that runs student input.
+3. Components and templates come from the registry only (3_CAPABILITIES.md, 6_SCHEMAS.ts.txt, 7_TEMPLATES_AND_CHECKS.ts.txt). Something new for the whole app (a template, a template argument, an engine function, a component, a schema field) is NOT yours to build: describe it in your plan, mark that question «Bientôt», and go on with the others.
+4. `reviewed: false` everywhere (a Tunisian teacher reads the derja later).
+5. Right-to-left rules: math is never inside an Arabic run. It goes in `math`, on its own line. A French word inside a derja sentence is its own `fr` run. Digits and formulas never share a line with Arabic words. Bidi controls and special spaces are written as \u escapes in the JSON, never as literal characters.
+6. Derja, not standard Arabic, and the class words in French. The words follow «Word choices» (DERJA_PASS.md) and «Clear for a medium student» (NEW_EXERCISE.md, D113). The refused words are in words.ts, clarity.ts and lexicon.ts (file 7).
+7. Never copy text from a série, a devoir or a book. The statement and corrigé we give you are ours. Write your own explanations; do not copy the corrigé's sentences into the help.
+8. No personal data anywhere.
+
+## 3. Your task
+
+Build the exercise in 2_SOURCE.md through stage 3 of NEW_EXERCISE.md.
+
+- App id: `4s-ea-espace-2`; contentVersion `4s-ea-espace-2-0.1.0`; subject `analysis`; number 2.
+- Chapters: 4s-m.geometrie-dans-l-espace, 4s-se.droites-plans-spheres, 4s-st.droites-et-plans-dans-l-espace. It is shared between the chapters 4s-m.geometrie-dans-l-espace, 4s-se.droites-plans-spheres, 4s-st.droites-et-plans-dans-l-espace: the exercise JSON has NO `"section"` field, and it uses only notions every one of these sections has learnt (SHARING.md).
+- Question-id prefix: `es2` (for example `es2Q1a`). Every question id starts with it.
+- French title: «Exercice 2 : droite et plans, positions relatives, sphère et cercle de section».
+- The gap-map rows (in 2_SOURCE.md) say which template each paper question fits. They are a starting point, not a promise.
+- One paper question may become several app questions (one board step each). Decide it in your plan and say why.
+
+The statement:
+
+    ## Exercice 2 — Droite, plans, positions relatives, sphère
+
+    L'espace est rapporté à un repère orthonormé direct (O, i, j, k). On considère le point A(1, −2, 0), le vecteur u(1, 1, 2), la droite Δ passant par A et de vecteur directeur u, et les plans
+
+    P : 2x − y + z − 1 = 0   et   P′ : x + y − z + 4 = 0.
+
+    1. a) Donner une représentation paramétrique de la droite Δ.
+       b) Le point B(3, 0, 4) appartient-il à Δ ?
+    2. a) Montrer que Δ coupe le plan P en un point I dont on donnera les coordonnées.
+       b) Montrer que Δ est strictement parallèle au plan P′.
+       c) Calculer la distance d(A, P′).
+    3. a) Montrer que les plans P et P′ sont perpendiculaires.
+       b) Montrer que P et P′ se coupent suivant la droite D : x = −1, y = s, z = 3 + s (s ∈ ℝ).
+    4. Soit S l'ensemble des points M(x, y, z) tels que x² + y² + z² − 2x + 4y − 4 = 0.
+       a) Montrer que S est une sphère de centre A ; préciser son rayon.
+       b) Le point B est-il à l'intérieur de S ?
+       c) Montrer que S coupe P′ suivant un cercle dont on précisera le rayon et le centre K.
+
+## 4. How to return files (exactly this, or our script cannot read them)
+
+Each file is one block: a line «=== FILE: <name> ===», then a fenced code block holding only the file's content. JSON may be on one line. The plan, which is Markdown, uses a fence of FOUR backticks (````markdown … ````) so the fences inside it do not end it. Names:
+
+- `plan.md`: the plan doc (the model is 4_MODEL_PLAN.md): the exercise as printed, the questions one line each with their template and what he writes or picks, every number as the engine computes it (the `values` call and the check script's result), what is new for the app, for each question the fact that decides it and its picture; at the end a section «Tutor notes» (English, one note per question, each naming the picture and the registry component that draws it).
+- `exercise.head.json`: the exercise JSON WITHOUT its `parts` array (id, contentVersion, reviewed, title, number, subject, warmup, paper, values, results, deepDives, variants…). Its `paper.parts[].questions[]` lists every app question id in order: that order is the order of the parts.
+- `misconceptions.json`: the misconceptions file (a JSON array), with every entry the whole exercise shares. Each has a French `title` and `why` for «Mes erreurs».
+- `trips.overview.json`: the value of the maps file's `overview`.
+- `help.glossary.json`: the help file's `glossary` array (3 or more entries).
+- For EACH app question `<q>`:
+  - `part.<q>.json`: that question's object of the exercise's `parts` array;
+  - `trip.<q>.json`: the value of the maps file's `questions["<q>"]`;
+  - `help.<q>.json`: the value of the help file's `ladders["<q>"]` (keys like `m<q>.<card id>`, as in the model);
+  - `misconceptions.<q>.json` (only if needed): a JSON array of entries added for that question.
+
+We put them together into the four files ourselves. A later block with the same name replaces an earlier one, so to fix a file, send it again whole.
+
+## 5. The order of your replies
+
+1. Reply 1: `plan.md` (stage 0, without the Tutor notes yet), then STOP and wait. We check the plan and answer «go on» or with changes. Do not send anything else in reply 1.
+2. Reply 2: `exercise.head.json`, `misconceptions.json`, `trips.overview.json`, `help.glossary.json`.
+3. Then one reply per app question, in order: its `part`, `trip`, `help` (and `misconceptions.<q>` if any). Say at the start of each reply which question it is and how many are left. You may put two short questions in one reply.
+4. Last reply: `plan.md` again, whole, now with its «Tutor notes», then your report (section 8).
+
+If a reply would be cut off for length, stop at the end of a whole file block and say «continued»: we answer «go on».
+
+When we send you lines our checks refuse (✗), answer with the corrected blocks only, then go on, and apply the same fix to every later question.
+
+## 6. Check your own work before each reply
+
+You cannot run our checks, so read them in file 7 and apply them yourself:
+- the schemas in file 6 (strict objects: no field the schema does not name);
+- every value in the exercise file is \val{id} of a `values` entry; every template arg as 3_CAPABILITIES.md and the template code describe;
+- no refused word (words.ts, clarity.ts, lexicon.ts), a `simple` twin beside every derja sentence (`ar`), math only in `math`;
+- the help rules in checks.ts: 3 levels per line and card step, the kinds, 3 prepared questions, no «؟» except in a prepared question, no level copying a card step's right card, example lines true and with no value of the question or of its similar questions.
+
+## 7. Known pitfalls
+
+From the first test of another AI on our app (each one was refused by our checks):
+- The method words of words.ts are refused in every header, card and recipe: never write جزء، اجزاء، جزءين، نجمعو، نجمع، تجميع, nor «partie» or «combiner». Use نكتبو، نستعملو، نضربو، نحسبو.
+- «القوس» is an unclear word: write « la parenthèse » (or « les parenthèses ») as a `fr` run.
+- The HELP renderer cannot draw \val{…}. In help math (levels, examples, legends), write the plain number. \val is for the exercise file only.
+- Standard Arabic forms are refused by the teacher: write derja (اكتب not أكتب; no «بعين الاعتبار», no dual forms like «عمليّتان»).
+- A prepared question must match its prepared answer: the answer answers that exact question.
+- Send the plan first and wait (reply 1). The first test skipped it.
+
+From our own builds:
+- `=`, `×` or any math symbol inside an Arabic run is refused: say it in words or put it in `math`.
+- «؟» only in a prepared question. A help level or answer never asks, not even rhetorically.
+- A help example must never use a value of the question or of its similar questions (numbers in sevenths, eighths or ninths rarely clash).
+- A level 3 «method» line to fill needs at least 3 characters per template; a card step's level never copies its right card.
+- A picture never draws the step's answer: draw a model with other numbers, and name it (`name`).
+- `{1}` inside a `fr` skeleton is read as a node reference: write a set without braces there.
+- KaTeX refuses \implies, \varnothing, \mathcal, \ell, \| and \%: use ⟹ (\Longrightarrow), ∅ (\emptyset), and write % in text.
+- One idea keeps one word across the whole exercise.
+
+For this exercise:
+- CHAPTER SLOTS (curriculum map): `4s-m.geometrie-dans-l-espace` «Géométrie dans l'espace» (0 exercises there today); `4s-se.droites-plans-spheres` «Équations de droites, de plans et de sphères» (0 exercises there today); `4s-st.droites-et-plans-dans-l-espace` «Droites et plans dans l'espace» (0 exercises there today). Shared: it must work for every section of these slots (no `"section"` field), so it uses only what all of them learn (SHARING.md rows T13 to T16 and B12).
+- SPACE PIECES (pack I, PACK_I_PLAN.md section (j), in 3_CAPABILITIES.md). Templates: `sp_values` (up to 3 value steps, then up to 3 claim steps), `sp_equations` (up to 2 equations of a plane or a sphere, a parametric line, then values and claims), `sp_claims` (claims only, no repère). Read the header of `src/method/templatesSpace.ts` (file 7) first. At most 5 plan cards: `idea` and `conclude` are picks, then one line card per value (`coords`, `coords2`, `coords3`), per equation (`equation`, `equation2`), `line`, per claim (`claim`, `claim2`, `claim3`). A board that needs more cards is cut into two app questions.
+- THE FIGURE (template args). In a repère: `points: [{"id": "A", "at": [1, -2, 0]}]`, `named: {"u": [1, 1, 2], "n": [2, -1, 1], "n'": [1, 1, -1]}` (small letters, primes allowed: a vector the paper calls N is written n on the board; say it in your plan). On a solid: `solid: {"kind": "cube"}` (A(0;0;0), B(1;0;0), C(1;1;0), D(0;1;0), E(0;0;1)… G(1;1;1)), `pave` (a, b, c), `tetra`, `pyramid`, with `names` for other letters; built points `mid`, `along` + `k`, `centre`, `combo`, `foot`, `meet`; `hidden: true` for a point the engine needs and the student must find; `frame` for a repère made of the solid's edges, e.g. (A, →AB, →AD, →AE); `show` = the letters the figure and the pad show.
+- HIS LINES (what the student types). Vectors `vec(AB)`, points `G(1 ; 1 ; 1)`, components `(0 ; 0 ; 1)` on ONE row (never a column: the editor's column has 2 slots), `x_A`, `n.u` or `n·u`, `u^^v` or `u ∧ v` (only with `cross: true` in the args; ∧ is shown to Maths, Sc. techniques and the Bac only), `norm(u)`, `sqrt(…)`, `abs(…)`. A letter he solves for is `known: {"t": "-1"}` (a value or an engine expression, e.g. `"k": "AM/AO"`); a parameter that stays on every line is `free: ["s"]`. A plane or a sphere is judged as a set of points, in any multiple; a parametric line in any letter (t, k, α, λ). A value with `nameless: true` needs a `label`; `given: true` stops a bare copy of a «Montrer que» goal from finishing the step.
+- SLIPS. Use the pack's named slips `mut.sp_order`, `mut.sp_cross_sign`, `mut.sp_cross_order`, `mut.sp_mid_half`, `mut.sp_no_root`, `mut.sp_plane_d` as they are (src/content/methodMutations.space.misconceptions.json, file 7). The exercise's own `knownWrong` slips go in its misconceptions file as `mut.<id>`.
+- PICK CARD IDS. Name the three cards of EVERY pick `k_ok`, `k_w1`, `k_w2` (the right one is `k_ok`), so our play test runs `checkBoards(raw, solutions, ["k_ok", "k_w1", "k_w2"], { namedSlips: true })` as the pilot's does (file 7).
+- THE FIGURE COMPONENT. `{"component": "SolidViewer", "props": {"solid": …, "points": […], "segments": [{"segment": ["A", "G"], "style": "dashed"}], "polygons": [{"polygon": ["A", "C", "G", "E"]}], "frame": …, "pick": true}}` (props in solidViewerSchema.ts, file 6). In a repère with no solid: `points` with `at` only. A plane, a sphere, a section circle or a section polygon is NOT drawn yet: say it in words (and draw the points that matter).
+- «CAR …» STEPS (owner decision, 2026-12-17). Every reason («car …», «donc …», «on en déduit …») is a CLAIM LINE checked by the engine («A, C, G, E coplanaires», «(IJ) // (BD)», «I milieu de [AB]», «AEJK parallélogramme») or a «vrai ou faux» pick whose cards the engine checks (`cards: [{"text": …, "truth": …}]`), exactly as the pilot 3s-esp-vec-1 does. NEVER a reason card: there are no space reason cards. Some gap-map notes in 2_SOURCE.md were written before this decision and still name reasons: follow this rule, not those notes.
+- NOT AVAILABLE (do not plan them): reason cards in space, the keys ⊂ and ∉ and «non» (type them as words in a claim, or make the step a pick), a 3-row column for a triple, cones and cylinders, homotheties of space, a drawn plane, sphere, section circle or section polygon. A step that needs one becomes a pick or waits: mark it «Bientôt» in the plan and go on.
+- THE WORKED EXAMPLE. The model (4_MODEL_PLAN.md, 5_MODEL.json) is the pilot 3s-esp-vec-1 («Ready», played 24/24): study how a «vrai ou faux» becomes `idea` pick → value lines → claim line → `conclude` pick, its picks `k_ok`/`k_w1`/`k_w2`, its similar questions on another solid (a cube MNPQRSTU, a pavé IJKLMNPQ), its help pictures on SolidViewer. Its play test and `src/method/packI.test.ts` (file 7) list lines the board accepts and the slips it names: the safest syntax is the syntax you see there.
+- EVERY LINE OF THIS EXERCISE IS ALREADY CHECKED: `src/method/packI3.test.ts` (file 7) builds each of its 10 questions with the template and the args the board will use, and plays the lines the student types through the board's judge. Copy its args (the figure `R`: points A, B, I, K and the named vectors u, n, n′) and its lines as they are, one board per `build(…)` there; the test's line order is the order of the steps. Your work is the plan, the picks, the cards, the help, the similar questions and the derja.
+- P and P′ are not drawn (SolidViewer draws no plane or sphere yet): the figure shows A, B, I, K and says the planes in words. 4.c (S ∩ P′) gives the centre K and the radius as values; the «it is a circle» step is a claim line or a pick checked by the engine (d(A, P′) < R).
+- Shared by 4ème Maths, Sc. exp. and Sc. techniques: no ∧ (it is not needed here) and nothing only one section learns.
+
+## 8. Your report (in your last reply, plain text)
+
+1. The list of app questions: id, paper number, template, what the student writes or picks at each step.
+2. Anything new the app would need, and every «Bientôt» question with its reason.
+3. Deviations from NEW_EXERCISE.md and why.
+4. Derja words you were unsure of.
+5. What in our docs was unclear, wrong or missing.
+6. Anything you could not check yourself and expect our check to refuse.
+===== END =====

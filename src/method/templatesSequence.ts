@@ -34,6 +34,7 @@ import {
   termText,
   termValue,
   FAR_INDEX,
+  SEQUENCE_NAMES,
   type SequenceSystem,
 } from '../engine/sequences';
 import { interval } from './argInterval';
@@ -84,6 +85,10 @@ export const SEQ_BASIC_CARDS = ['relation', 'first', 'general', 'sum', 'term'] a
 export const SEQ_INDUCTION_CARDS = ['init', 'heredity', 'heredity2'] as const;
 export const SEQ_MONOTONY_CARDS = ['difference', 'sign'] as const;
 export const SEQ_LIMIT_CARDS = ['fixed', 'limit'] as const;
+/** Pack E2 (E2.4): three consecutive terms; `rule` is a pick (2b = a + c, b² = ac). */
+export const SEQ_THREE_CARDS = ['rule', 'equation'] as const;
+/** Pack E2 (E2.2): a telescoping sum; `cancel` is a pick («les termes s'éliminent»). */
+export const SEQ_TELESCOPE_CARDS = ['term', 'cancel', 'closed'] as const;
 
 // ---------------------------------------------------------------------------
 // Arguments.
@@ -179,7 +184,11 @@ function modeFor(sys: SequenceSystem, names: readonly string[], asked: unknown):
 // ---------------------------------------------------------------------------
 // Terms as LaTeX: u(n+1) → u_{n+1} (labels and reveals).
 
-const TERM = /([uvwSIJK])\(([^()]*)\)/g;
+/** Pack E2: every sequence name (the paper's letters too), not after another letter. */
+const NAMES_CLASS = `[${SEQUENCE_NAMES.join('')}]`;
+const TERM = new RegExp(`(?<![A-Za-z])(${NAMES_CLASS})\\(([^()]*)\\)`, 'g');
+/** A term with a whole index: u(3), A(24). */
+const FIXED_TERM = new RegExp(`^(${NAMES_CLASS})\\((\\d+)\\)$`);
 
 /** A line with terms, as LaTeX: the terms held aside, the rest by `lineLatex`. */
 export function termsLatex(text: string): string {
@@ -225,6 +234,8 @@ interface LineStep {
   tiles?: readonly string[];
   label?: string;
   names?: readonly string[];
+  /** Pack E2: a «terms» line written in k (the general term of a sum over k). */
+  index?: 'k';
 }
 
 /** A line step: an expression line with the step's terms. */
@@ -235,11 +246,12 @@ function lineNode(sys: SequenceSystem, card: string, s: LineStep, what: string):
   if (names.length === 0) {
     throw new EngineError(`${what}: ${s.ref} writes no term`);
   }
-  const mode = modeFor(sys, names, s.mode);
+  const mode = s.index === 'k' ? 'terms' : modeFor(sys, names, s.mode);
   const terms: TermSpec = termReading({
     sys,
     mode,
     names,
+    ...(s.index && { index: s.index }),
     ...(s.base !== undefined && { base: s.base }),
     ...(s.on && { on: s.on }),
     ...(s.tiles && { tiles: s.tiles }),
@@ -287,7 +299,7 @@ function valueNode(
   // u₀ … u₈, and a far term the ref writes (U₂₀ of a formula in n).
   const map: Record<string, string> = { ...fixedTerms(sys, all) };
   for (const k of used) {
-    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k);
+    const m = FIXED_TERM.exec(k);
     if (!m || map[k] !== undefined) {
       continue;
     }
@@ -303,7 +315,7 @@ function valueNode(
   // The chips: the terms the ref writes, and the ones before it.
   const tiles = new Set<string>();
   for (const k of used) {
-    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k);
+    const m = FIXED_TERM.exec(k);
     if (!m) {
       throw new EngineError(`${what}: ${ref} is a value: its terms have whole indices`);
     }
@@ -325,7 +337,7 @@ function valueNode(
     throw new EngineError(`${what}: ${ref} does not read as a number`);
   }
   const rational = used.every(k => {
-    const m = /^([uvwSIJK])\((\d+)\)$/.exec(k)!;
+    const m = FIXED_TERM.exec(k)!;
     return termExact(sys, m[1]!, Number(m[2])) !== null;
   });
   const spec: ExprSpec = {
@@ -382,6 +394,8 @@ function claimNodes(
     card2?: string;
     base?: string;
     label?: string;
+    /** Pack E2 (E2.3): n read as a real ≥ the start; the sums' closed forms. */
+    real?: { closed?: Readonly<Record<string, string>> };
   },
   what: string,
 ): GraphNode[] {
@@ -390,13 +404,15 @@ function claimNodes(
   if (names.length === 0) {
     throw new EngineError(`${what}: ${o.claim} writes no term`);
   }
-  const terms = termReading({
-    sys,
-    mode: 'free',
-    names,
-    ...(o.base !== undefined && { base: o.base }),
-    on: o.on,
-  });
+  const terms = o.real
+    ? termReading({ sys, mode: 'real', names, ...(o.real.closed && { closed: o.real.closed }) })
+    : termReading({
+        sys,
+        mode: 'free',
+        names,
+        ...(o.base !== undefined && { base: o.base }),
+        on: o.on,
+      });
   const x = (t: string) => expandContent(t, terms, what);
   // «a < E < b»: E < b on the card, a < E on card2 (fn_relation's lower half).
   const two = rels.length === 2;
@@ -546,6 +562,9 @@ const lineStepOf = (o: Record<string, unknown>, what: string): LineStep => ({
   knownWrong: slipsOf(o, what),
   ...(o.tiles !== undefined && { tiles: strs(o, 'tiles', what) }),
   ...(typeof o.label === 'string' && { label: o.label }),
+  ...(o.index === 'k' && { index: 'k' as const }),
+  // Pack E2: the sequences the step may write besides those of its texts (Uₙ on Vₙ's step).
+  ...(o.names !== undefined && { names: strs(o, 'names', what) }),
 });
 
 // ---------------------------------------------------------------------------
@@ -589,22 +608,55 @@ function buildLines(args: Args, ctx: GraphCtx): Graph {
         );
         break;
       case 'claim': {
-        const base = typeof o.base === 'string' ? o.base : freeBase(sys);
-        const ns = claimNodes(
-          sys,
-          ctx,
-          {
-            claim: str(o, 'claim', what),
-            on: o.on !== undefined ? interval(o as Args, 'on') : hullFor(sys, base),
-            given: o.given === true,
-            card,
-            base,
-            ...(typeof o.label === 'string' && { label: o.label }),
-          },
-          what,
-        );
-        if (ns.length !== 1) {
-          throw new EngineError(`${what}: one relation per claim step (use two steps)`);
+        // Pack E2 (E2.3): a sequence given in n (no recurrence) reads n as a
+        // real ≥ the start; a double claim then takes card2 for its lower half.
+        const real =
+          o.mode === 'real' || (o.mode !== 'free' && !Object.values(sys.defs).some(d => d.kind === 'recurrent'));
+        const card2 = typeof o.card2 === 'string' ? o.card2 : undefined;
+        if (card2 !== undefined && (!cards.includes(card2) || card2 === card)) {
+          throw new EngineError(`${what}: card2 ${card2} is not another card of the step`);
+        }
+        let ns: GraphNode[];
+        if (real) {
+          const names = namesIn(sys, [str(o, 'claim', what)]);
+          const start = Math.max(...names.map(n => startOf(sys, n)));
+          const closed = o.closed as Record<string, string> | undefined;
+          ns = claimNodes(
+            sys,
+            ctx,
+            {
+              claim: str(o, 'claim', what),
+              on: { from: start, to: Infinity, fromOpen: false, toOpen: true },
+              given: o.given === true,
+              card,
+              ...(card2 !== undefined && { card2 }),
+              ...(typeof o.label === 'string' && { label: o.label }),
+              real: { ...(closed && { closed }) },
+            },
+            what,
+          );
+        } else {
+          const base = typeof o.base === 'string' ? o.base : freeBase(sys);
+          ns = claimNodes(
+            sys,
+            ctx,
+            {
+              claim: str(o, 'claim', what),
+              on: o.on !== undefined ? interval(o as Args, 'on') : hullFor(sys, base),
+              given: o.given === true,
+              card,
+              ...(card2 !== undefined && { card2 }),
+              base,
+              ...(typeof o.label === 'string' && { label: o.label }),
+            },
+            what,
+          );
+        }
+        if (ns.length !== (card2 === undefined ? 1 : 2)) {
+          throw new EngineError(`${what}: one relation per claim step (a double claim names card2)`);
+        }
+        if (ns.some(n => nodes.some(m => m.planCard === n.planCard))) {
+          throw new EngineError(`${what}: a card has two steps`);
         }
         nodes.push(...ns);
         break;
@@ -674,6 +726,15 @@ function confirmNumber(text: unknown, value: number, exact: Fraction | null, wha
 
 const evaluate = evaluateReal;
 
+/**
+ * The end of a «terms» step: with no goal, any formula in n alone (pack E);
+ * with the paper's goal («Montrer que Aₙ = 6n² + 794n», pack E2), that goal,
+ * given, so a copied goal is not his work.
+ */
+function goalsOrFormula(goals: string[]): Pick<LineStep, 'goals' | 'finals' | 'given'> {
+  return goals.length > 0 ? { goals, given: true } : { goals, finals: [[]] };
+}
+
 function buildBasic(args: Args): Graph {
   const what = 'seq_basic';
   const sys = systemOf(args, what);
@@ -730,10 +791,10 @@ function buildBasic(args: Args): Graph {
             'general',
             {
               ref: termKey(name, 'n'),
-              finals: [[]],
               mode: 'terms',
-              goals: strs(args, 'generalGoals', w),
               names: [name],
+              // Pack E2: «Montrer que vₙ = …»: the goal is given, the step ends on it.
+              ...goalsOrFormula(strs(args, 'generalGoals', w)),
             },
             w,
           ),
@@ -751,9 +812,8 @@ function buildBasic(args: Args): Graph {
             'sum',
             {
               ref: termKey(sumName, 'n'),
-              finals: [[]],
               mode: 'terms',
-              goals: strs(args, 'sumGoals', w),
+              ...goalsOrFormula(strs(args, 'sumGoals', w)),
               names: [name, sumName],
               tiles: [termKey(sumName, 'n'), termKey(name, String(s)), termKey(name, 'n')],
               ...(Array.isArray(args.sumKnownWrong) && {
@@ -835,6 +895,68 @@ function claimInterval(
   return I;
 }
 
+/**
+ * Pack E2 (E2.5): «uₙ = E(n)» by induction, the recurrence in n or not. The
+ * claim is checked along n = start … 60. The init is a line on u(from) that
+ * ends on a number; the heredity a «terms» line from uₙ₊₁ to `goals` (the
+ * claim at n + 1 as printed, «(n+2)^2»), given: his work must use uₙ.
+ */
+function buildInductionEquality(args: Args, sys: SequenceSystem, name: string, lhs: string, rhs: string): Graph {
+  const what = 'seq_induction';
+  const term = termKey(name, 'n');
+  if (lhs !== term) {
+    throw new EngineError(`${what}: an equality claim is ${term} = an expression in n`);
+  }
+  const p = parseExpression(rhs, { variables: ['n'] });
+  if (!p.ok) {
+    throw new EngineError(`${what}: ${rhs} is not an expression in n`);
+  }
+  const from = typeof args.from === 'number' ? args.from : startOf(sys, name);
+  for (let n = from; n <= 60; n++) {
+    const want = termValue(sys, name, n);
+    const got = evaluateReal(p.ast, { n });
+    if (!(Math.abs(got - want) <= 1e-9 * Math.max(1, Math.abs(want)))) {
+      throw new EngineError(`${what}: ${name}(${n}) = ${want}, not ${got}`);
+    }
+  }
+  const goals = strs(args, 'goals', what);
+  if (goals.length === 0) {
+    throw new EngineError(`${what}: an equality claim needs goals (the claim at n + 1, as printed)`);
+  }
+  const init = lineNode(
+    sys,
+    'init',
+    {
+      ref: termKey(name, String(from)),
+      mode: 'terms',
+      names: [name],
+      goals: [],
+      finals: [[]],
+      knownWrong: [],
+      label: termsLatex(`${termKey(name, String(from))}=${rhs.replace(/(?<![A-Za-z])n(?![A-Za-z])/g, `(${from})`)}`),
+    },
+    `${what} init`,
+  );
+  const heredityNode = lineNode(
+    sys,
+    'heredity',
+    {
+      ref: termKey(name, 'n+1'),
+      mode: 'terms',
+      names: [name],
+      goals,
+      given: true,
+      knownWrong: slipsOf(args, what),
+      ...(typeof args.label === 'string' && { label: args.label }),
+    },
+    `${what} heredity`,
+  );
+  return graphOf(what, SEQ_INDUCTION_CARDS, [
+    { ...init, id: 'seq_init' },
+    { ...heredityNode, id: 'seq_heredity' },
+  ]);
+}
+
 function buildInduction(args: Args, ctx: GraphCtx): Graph {
   const what = 'seq_induction';
   const sys = systemOf(args, what);
@@ -843,10 +965,14 @@ function buildInduction(args: Args, ctx: GraphCtx): Graph {
   if (d.kind !== 'recurrent') {
     throw new EngineError(`${what}: ${name} is not a recurrent sequence`);
   }
-  if (d.usesN) {
-    throw new EngineError(`${what}: uₙ₊₁ = f(uₙ, n): a heredity with n is not read yet`);
-  }
   const claim = str(args, 'claim', what);
+  const eq = /^([^<>≤≥=]+)=([^<>≤≥=]+)$/.exec(claim.replace(/\s+/g, ''));
+  if (eq) {
+    return buildInductionEquality(args, sys, name, eq[1]!, eq[2]!);
+  }
+  if (d.usesN) {
+    throw new EngineError(`${what}: uₙ₊₁ = f(uₙ, n): a heredity with n is read for an equality claim only`);
+  }
   const { parts, rels } = splitClaim(claim, what);
   const term = termKey(name, 'n');
   const I = claimInterval(parts, rels, term, what);
@@ -1029,6 +1155,160 @@ function buildLimit(args: Args, ctx: GraphCtx): Graph {
 }
 
 // ---------------------------------------------------------------------------
+// seq_three (pack E2, E2.4): «a, b et c, dans cet ordre, trois termes
+// consécutifs d'une suite arithmétique (géométrique)».
+
+/**
+ * `terms`: the three expressions in x as printed; `nature`; `goals`: the
+ * solution line of the equation («x=3», or a set «S={6;-2}»). The rule itself is the
+ * `rule` card, a pick the content writes (2b = a + c, b² = ac); the equation
+ * is fn_equiv's chain of ⇔ from the rule written with the terms. The engine
+ * checks that every solution gives three terms of that nature (a ratio that
+ * is a number: no term 0 for a geometric one), and that the goals are the
+ * equation's solutions.
+ */
+function buildThree(args: Args, ctx: GraphCtx): Graph {
+  const what = 'seq_three';
+  const terms = strs(args, 'terms', what);
+  if (terms.length !== 3) {
+    throw new EngineError(`${what}: terms are the three expressions in x, in order`);
+  }
+  const nature = args.nature;
+  if (nature !== 'arithmetic' && nature !== 'geometric') {
+    throw new EngineError(`${what}: nature is arithmetic or geometric`);
+  }
+  const [a, b, c] = terms.map(t => `(${t})`) as [string, string, string];
+  const start = nature === 'arithmetic' ? `2*${b}=${a}+${c}` : `${b}^2=${a}*${c}`;
+  const goals = strs(args, 'goals', what);
+  if (goals.length === 0) {
+    throw new EngineError(`${what}: goals are the solution lines (x=3)`);
+  }
+  const asts = terms.map((t, i) => {
+    const p = parseExpression(t, { variables: ['x'] });
+    if (!p.ok) {
+      throw new EngineError(`${what}: term ${i + 1} ${t} does not read`);
+    }
+    return p.ast;
+  });
+  // Every value of x the goals name gives three terms of that nature.
+  // «x=3», or a set «S={6;-2}» (then fn_equiv reads sets).
+  const set = goals.some(g => /^\s*S\s*=/.test(g));
+  const xs = goals
+    .flatMap(g => {
+      const m = /^\s*S\s*=\s*\{(.*)\}\s*$/.exec(g);
+      return m ? m[1]!.split(';') : [g.replace(/^\s*x\s*=\s*/, '')];
+    })
+    .map(t => {
+      const p = parseExpression(t.trim(), { variables: [] });
+      if (!p.ok) {
+        throw new EngineError(`${what}: goal ${t} is not a number (x=3, S={6;-2})`);
+      }
+      return evaluateReal(p.ast);
+    });
+  for (const x of xs) {
+    const [u, v, w] = asts.map(n => evaluateReal(n, { x })) as [number, number, number];
+    const close = (p: number, q: number) => Math.abs(p - q) <= 1e-9 * Math.max(1, Math.abs(p), Math.abs(q));
+    const ok =
+      nature === 'arithmetic'
+        ? close(v - u, w - v)
+        : u !== 0 && v !== 0 && close(v / u, w / v);
+    if (!ok) {
+      throw new EngineError(`${what}: for x = ${x} the terms ${u}, ${v}, ${w} are not ${nature}`);
+    }
+  }
+  const on = args.on !== undefined ? args.on : { from: '-inf', to: 'inf', fromOpen: true, toOpen: true };
+  let g: Graph;
+  try {
+    g = templateOf('fn_equiv')!.build({ start, goals, on, ...(set && { set: true }) }, ctx);
+  } catch (e) {
+    throw new EngineError(`${what}: ${(e as Error).message}`);
+  }
+  const node = g.nodes.find(n => n.relation);
+  if (!node) {
+    throw new EngineError(`${what}: the equation has no line step`);
+  }
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes: [
+      {
+        ...node,
+        id: 'seq_three_equation',
+        planCard: 'equation',
+        role: 'result',
+        label: typeof args.label === 'string' ? args.label : lineLatex(start),
+      },
+    ],
+    template: what,
+    cards: [...SEQ_THREE_CARDS],
+    mutate: () => [],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// seq_telescope (pack E2, E2.2): Tₙ = sum over k of a summand that is
+// g(k) − g(k + 1), so Tₙ = g(first) − g(last + 1).
+
+/**
+ * `sum`: the name of a sum sequence (`{ "sum": "U(k)*U(k+1)", "from": 0 }`);
+ * `term`: the line in k of the summand as a difference (`ref`, `goals`,
+ * `knownWrong`); `cancel`: g(k), an expression in k. The `cancel` card is a
+ * pick the content writes; the engine checks that the summand is g(k) −
+ * g(k + 1) and that Tₙ = g(first) − g(n + 1) (k = 0 … 40). `closed`: the
+ * closed form of Tₙ as a «terms» line (`goals`, `knownWrong`).
+ */
+function buildTelescope(args: Args): Graph {
+  const what = 'seq_telescope';
+  const sys = systemOf(args, what);
+  const name = typeof args.sum === 'string' ? args.sum : '';
+  const d = sys.defs[name];
+  if (d?.kind !== 'sum') {
+    throw new EngineError(`${what}: ${name} is not a sum`);
+  }
+  const g = typeof args.cancel === 'string' ? parseExpression(args.cancel, { variables: ['k'] }) : null;
+  if (!g?.ok) {
+    throw new EngineError(`${what}: cancel is g(k), an expression in k`);
+  }
+  const gAt = (k: number) => evaluateReal(g.ast, { k });
+  const close = (p: number, q: number) => Math.abs(p - q) <= 1e-9 * Math.max(1, Math.abs(p), Math.abs(q));
+  const start = startOf(sys, name);
+  const first = start + d.upTo;
+  for (let i = 0; i <= 40; i++) {
+    const n = start + i;
+    const k = first + i;
+    const summand = termValue(sys, name, n) - (i === 0 ? 0 : termValue(sys, name, n - 1));
+    if (!close(summand, gAt(k) - gAt(k + 1))) {
+      throw new EngineError(`${what}: the term of index ${k} is not g(${k}) - g(${k + 1})`);
+    }
+    if (!close(termValue(sys, name, n), gAt(first) - gAt(k + 1))) {
+      throw new EngineError(`${what}: ${name}(${n}) is not g(${first}) - g(${k + 1})`);
+    }
+  }
+  const term = (args.term ?? {}) as Record<string, unknown>;
+  const closed = (args.closed ?? {}) as Record<string, unknown>;
+  const termStep = { ...lineStepOf(term, `${what}.term`), index: 'k' as const, mode: 'terms' };
+  const closedStep: LineStep = {
+    ref: termKey(name, 'n'),
+    mode: 'terms',
+    names: [name],
+    knownWrong: slipsOf(closed, `${what}.closed`),
+    ...(typeof closed.label === 'string' && { label: closed.label }),
+    ...goalsOrFormula(strs(closed, 'goals', `${what}.closed`)),
+  };
+  const termNode = lineNode(sys, 'term', termStep, `${what}.term`);
+  const closedNode = lineNode(sys, 'closed', closedStep, `${what}.closed`);
+  closedNode.role = 'result';
+  return {
+    spec: SPEC,
+    order: 'unordered',
+    nodes: [termNode, closedNode],
+    template: what,
+    cards: [...SEQ_TELESCOPE_CARDS],
+    mutate: () => [],
+  };
+}
+
+// ---------------------------------------------------------------------------
 
 const CACHE = new Map<string, Graph>();
 
@@ -1057,6 +1337,8 @@ export const SEQUENCE_TEMPLATE_IDS = [
   'seq_induction',
   'seq_monotony',
   'seq_limit',
+  'seq_three',
+  'seq_telescope',
 ] as const;
 
 registerTemplate(template('seq_lines', SEQ_LINE_CARDS, buildLines));
@@ -1065,3 +1347,5 @@ registerTemplate(template('seq_basic', SEQ_BASIC_CARDS, buildBasic));
 registerTemplate(template('seq_induction', SEQ_INDUCTION_CARDS, buildInduction));
 registerTemplate(template('seq_monotony', SEQ_MONOTONY_CARDS, buildMonotony));
 registerTemplate(template('seq_limit', SEQ_LIMIT_CARDS, buildLimit));
+registerTemplate(template('seq_three', SEQ_THREE_CARDS, buildThree));
+registerTemplate(template('seq_telescope', SEQ_TELESCOPE_CARDS, buildTelescope));

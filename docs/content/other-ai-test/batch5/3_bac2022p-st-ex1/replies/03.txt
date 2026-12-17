@@ -1,0 +1,2802 @@
+B5-3
+
+Question 1 of 11 — bt2Q1a — 10 left.
+
+=== FILE: part.bt2Q1a.json ===
+```json
+{
+  "id": "bt2Q1a",
+  "goal": {
+    "fr": "Vérifier que →AB ∧ →AC=-\\val{n2}→N. En déduire que A, B et C ne sont pas alignés.",
+    "math": "AB=(-\\val{n1};\\val{n0};\\val{n1}), AC=(\\val{n2};\\val{n2};-\\val{n4}), n=(\\val{n1};\\val{n1};\\val{n1})"
+  },
+  "expected": "bt2rQ1a",
+  "uses": [],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "bt2Q1a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "bac2022p-st-ex1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "le produit vectoriel"
+              },
+              {
+                "ar": " ونقارنو مع "
+              },
+              {
+                "fr": "N"
+              },
+              {
+                "ar": " اللي نكتبوه "
+              },
+              {
+                "fr": "n"
+              },
+              {
+                "ar": " على السبّورة."
+              }
+            ],
+            "simple": "On compare le produit vectoriel à N, noté n au tableau.",
+            "math": "AB=(-\\val{n1};\\val{n0};\\val{n1}), AC=(\\val{n2};\\val{n2};-\\val{n4}), n=(\\val{n1};\\val{n1};\\val{n1})"
+          }
+        },
+        {
+          "id": "mbt2Q1a",
+          "blockId": "bt2Q1a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "bac2022p-st-ex1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المركّبة الثانية."
+                  }
+                ],
+                "simple": "On choisit la deuxième composante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                  }
+                ],
+                "simple": "On calcule les trois composantes du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                  }
+                ],
+                "simple": "On détermine si les trois points sont alignés."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit vectoriel"
+                  },
+                  {
+                    "ar": " ونقارنو مع "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": " اللي نكتبوه "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " على السبّورة."
+                  }
+                ],
+                "simple": "On compare le produit vectoriel à N, noté n au tableau."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المركّبة الثانية."
+                  }
+                ],
+                "simple": "On choisit la deuxième composante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                  }
+                ],
+                "simple": "On détermine si les trois points sont alignés."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو المركّبة الثانية."
+                      }
+                    ],
+                    "simple": "On choisit la deuxième composante."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                      }
+                    ],
+                    "simple": "On calcule les trois composantes du produit vectoriel."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المركّبة الثانية."
+                    }
+                  ],
+                  "simple": "On choisit la deuxième composante.",
+                  "math": "AB∧AC"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                      }
+                    ],
+                    "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المركّبة الثانية."
+                    }
+                  ],
+                  "simple": "On choisit la deuxième composante."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le produit vectoriel"
+                    }
+                  ],
+                  "simple": "Produit vectoriel"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                      }
+                    ],
+                    "simple": "On calcule les trois composantes du produit vectoriel."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                      }
+                    ],
+                    "simple": "On détermine si les trois points sont alignés."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel.",
+                  "math": "n=(\\val{n1};\\val{n1};\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                      }
+                    ],
+                    "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                      }
+                    ],
+                    "simple": "On détermine si les trois points sont alignés."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le produit vectoriel"
+                      },
+                      {
+                        "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+                      }
+                    ],
+                    "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                    }
+                  ],
+                  "simple": "On détermine si les trois points sont alignés.",
+                  "math": "AB∧AC\\neq \\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي "
+                      },
+                      {
+                        "fr": "le produit vectoriel"
+                      },
+                      {
+                        "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+                      }
+                    ],
+                    "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "شوف كان فمّا مركّبة ما توفاش. هذا يكفي باش النقاط الثلاثة يحدّدو "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Cherche une composante non nulle. Elle suffit pour établir que les trois points déterminent un plan."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                    }
+                  ],
+                  "simple": "On détermine si les trois points sont alignés."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit vectoriel"
+                  },
+                  {
+                    "ar": " ونقارنو مع "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": " اللي نكتبوه "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " على السبّورة."
+                  }
+                ],
+                "simple": "On compare le produit vectoriel à N, noté n au tableau."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو المركّبة الثانية."
+                  }
+                ],
+                "simple": "On choisit la deuxième composante."
+              }
+            },
+            "sentence": "Vérifier que →AB ∧ →AC=-\\val{n2}→N. En déduire que A, B et C ne sont pas alignés.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Vérifier",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit vectoriel"
+                  },
+                  {
+                    "ar": " ونقارنو مع "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": " اللي نكتبوه "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " على السبّورة."
+                  }
+                ],
+                "simple": "On compare le produit vectoriel à N, noté n au tableau."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Vérifier"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Vérifier »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "le produit vectoriel"
+                  },
+                  {
+                    "ar": " ونقارنو مع "
+                  },
+                  {
+                    "fr": "N"
+                  },
+                  {
+                    "ar": " اللي نكتبوه "
+                  },
+                  {
+                    "fr": "n"
+                  },
+                  {
+                    "ar": " على السبّورة."
+                  }
+                ],
+                "simple": "On compare le produit vectoriel à N, noté n au tableau."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    -1,
+                    -1,
+                    -1
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    -2,
+                    -1,
+                    0
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    1,
+                    1,
+                    -5
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    -1,
+                    -2,
+                    0
+                  ]
+                }
+              ],
+              "named": {
+                "n": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "cross": true,
+              "values": [
+                {
+                  "ref": "vec(AB)^^vec(AC)",
+                  "goal": "-2*n",
+                  "given": true
+                }
+              ],
+              "cards": [
+                {
+                  "text": "A, B, C non alignés",
+                  "truth": "true"
+                },
+                {
+                  "text": "A, B, C alignés",
+                  "truth": "false"
+                },
+                {
+                  "text": "A = B",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المركّبة الثانية."
+                    }
+                  ],
+                  "simple": "On choisit la deuxième composante."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                    }
+                  ],
+                  "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو المركّبة الثانية."
+                  }
+                ],
+                "simple": "On choisit la deuxième composante.",
+                "math": "AB∧AC"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                    }
+                  ],
+                  "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                    }
+                  ],
+                  "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n1}\\times \\val{n2}-(-\\val{n1})\\times (-\\val{n4})"
+                  },
+                  "truth": "true",
+                  "copy": "\\val{n1}×\\val{n2}-(-\\val{n1})×(-\\val{n4})"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(-\\val{n1})\\times (-\\val{n4})-\\val{n1}\\times \\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "(-\\val{n1})×(-\\val{n4})-\\val{n1}×\\val{n2}",
+                  "misconceptionId": "bt2_order",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي تقلب الترتيب، اقلب علامات النتيجة الكلّ."
+                      }
+                    ],
+                    "simple": "Inverser le produit vectoriel change le signe des trois composantes."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n1}\\times \\val{n2}+(-\\val{n1})\\times (-\\val{n4})"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n1}×\\val{n2}+(-\\val{n1})×(-\\val{n4})",
+                  "misconceptionId": "bt2_kind",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Le produit scalaire"
+                      },
+                      {
+                        "ar": " يعطي عدد و "
+                      },
+                      {
+                        "fr": "le produit vectoriel"
+                      },
+                      {
+                        "ar": " يعطي "
+                      },
+                      {
+                        "fr": "un vecteur"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le produit scalaire donne un nombre. Le produit vectoriel donne un vecteur."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                    }
+                  ],
+                  "simple": "On détermine si les trois points sont alignés."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "le produit vectoriel"
+                    },
+                    {
+                      "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+                    }
+                  ],
+                  "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                  }
+                ],
+                "simple": "On détermine si les trois points sont alignés.",
+                "math": "AB∧AC\\neq \\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي "
+                    },
+                    {
+                      "fr": "le produit vectoriel"
+                    },
+                    {
+                      "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+                    }
+                  ],
+                  "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "شوف كان فمّا مركّبة ما توفاش. هذا يكفي باش النقاط الثلاثة يحدّدو "
+                    },
+                    {
+                      "fr": "un plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Cherche une composante non nulle. Elle suffit pour établir que les trois points déterminent un plan."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "A"
+                      },
+                      {
+                        "ar": " و "
+                      },
+                      {
+                        "fr": "B"
+                      },
+                      {
+                        "ar": " نفس البلاصة."
+                      }
+                    ],
+                    "simple": "A et B sont confondus."
+                  },
+                  "truth": "false",
+                  "copy": "A et B sont confondus.",
+                  "misconceptionId": "bt2_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "A, B, C"
+                      },
+                      {
+                        "ar": " يحدّدو "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " واحد."
+                      }
+                    ],
+                    "simple": "A, B et C définissent un plan unique."
+                  },
+                  "truth": "true",
+                  "copy": "Ce vecteur est non nul, donc les points A, B et C ne sont pas alignés."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "النقاط الثلاثة على نفس الخطّ."
+                      }
+                    ],
+                    "simple": "Les trois points sont alignés."
+                  },
+                  "truth": "false",
+                  "copy": "Les trois points sont alignés.",
+                  "misconceptionId": "bt2_zero",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Les trois composantes doivent être nulles à la fois."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule les trois composantes du produit vectoriel.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour u(\\val{n19};\\val{n2};-\\val{n1}) et v(\\val{n1};-\\val{n3};\\val{n2}), calculer u ∧ v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u^^v",
+                      "goal": "(1;-39;-59)"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      19,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      1,
+                      -3,
+                      2
+                    ]
+                  },
+                  "cross": true
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour u(\\val{n32};\\val{n2};-\\val{n1}) et v(-\\val{n2};\\val{n3};\\val{n1}), calculer u ∧ v."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "u^^v",
+                      "goal": "(5;-30;100)"
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      32,
+                      2,
+                      -1
+                    ],
+                    "v": [
+                      -2,
+                      3,
+                      1
+                    ]
+                  },
+                  "cross": true
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو المركّبة الثانية."
+                    }
+                  ],
+                  "simple": "On choisit la deuxième composante."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                    }
+                  ],
+                  "simple": "On détermine si les trois points sont alignés."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي الزوز "
+                    },
+                    {
+                      "fr": "vecteurs"
+                    },
+                    {
+                      "ar": " يخرجو من نفس البلاصة."
+                    }
+                  ],
+                  "simple": "Vérifie que les deux vecteurs partent du même point."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقلب الترتيب ونخلّي نفس النتيجة."
+                    }
+                  ],
+                  "simple": "On inverse les facteurs en conservant le résultat."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نبدّلو نوع الضرب من غير ما نبدّلو المطلوب."
+                    }
+                  ],
+                  "simple": "On échange produit scalaire et produit vectoriel."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو "
+                },
+                {
+                  "fr": "le produit vectoriel"
+                },
+                {
+                  "ar": " ونقارنو مع "
+                },
+                {
+                  "fr": "N"
+                },
+                {
+                  "ar": " اللي نكتبوه "
+                },
+                {
+                  "fr": "n"
+                },
+                {
+                  "ar": " على السبّورة."
+                }
+              ],
+              "simple": "On compare le produit vectoriel à N, noté n au tableau."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو المركّبة الثانية."
+                  }
+                ],
+                "simple": "On choisit la deuxième composante."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                  }
+                ],
+                "simple": "On calcule les trois composantes du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقرّرو كان النقاط على نفس الخطّ."
+                  }
+                ],
+                "simple": "On détermine si les trois points sont alignés."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي الزوز "
+                  },
+                  {
+                    "fr": "vecteurs"
+                  },
+                  {
+                    "ar": " يخرجو من نفس البلاصة."
+                  }
+                ],
+                "simple": "Vérifie que les deux vecteurs partent du même point."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "AB = (−\\val{n1}, \\val{n0}, \\val{n1}) et AC = (\\val{n2}, \\val{n2}, −\\val{n4}). Leur produit vectoriel vaut (\\val{n0} − \\val{n2}, \\val{n2} − \\val{n4}, −\\val{n2} − \\val{n0}) = (−\\val{n2}, −\\val{n2}, −\\val{n2}) = −\\val{n2}N.",
+      "Ce vecteur est non nul, donc les points A, B et C ne sont pas alignés."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              -1,
+              -1,
+              -1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              -2,
+              -1,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              1,
+              1,
+              -5
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.bt2Q1a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "AB=(-1;0;1), AC=(2;2;-4), n=(1;1;1)"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "le produit vectoriel"
+        },
+        {
+          "ar": " ونقارنو مع "
+        },
+        {
+          "fr": "N"
+        },
+        {
+          "ar": " اللي نكتبوه "
+        },
+        {
+          "fr": "n"
+        },
+        {
+          "ar": " على السبّورة."
+        }
+      ],
+      "simple": "On compare le produit vectoriel à N, noté n au tableau."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو المركّبة الثانية."
+          }
+        ],
+        "simple": "On choisit la deuxième composante."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le produit vectoriel"
+          }
+        ],
+        "simple": "Produit vectoriel"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+          }
+        ],
+        "simple": "On calcule les trois composantes du produit vectoriel."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقرّرو كان النقاط على نفس الخطّ."
+          }
+        ],
+        "simple": "On détermine si les trois points sont alignés."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي الزوز "
+        },
+        {
+          "fr": "vecteurs"
+        },
+        {
+          "ar": " يخرجو من نفس البلاصة."
+        }
+      ],
+      "simple": "Vérifie que les deux vecteurs partent du même point."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.bt2Q1a.json ===
+```json
+{
+  "mbt2Q1a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+            }
+          ],
+          "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو زوز اتجاهات في الفضاء."
+            }
+          ],
+          "simple": "Prenons deux directions de l’espace."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(4;5;0), v=(0;0;7)"
+        },
+        {
+          "math": "u∧v=(5\\times 7;-4\\times 7;0)"
+        },
+        {
+          "math": "u∧v=(35;-28;0)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+          }
+        ],
+        "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+          }
+        ],
+        "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+            }
+          ],
+          "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+        },
+        {
+          "math": "AB∧AC"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 7=28"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+              }
+            ],
+            "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v=(br-cq;cp-ar;aq-bp)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+              }
+            ],
+            "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش المركّبة الثانية تنجم تخرج سالبة؟"
+            }
+          ],
+          "simple": "Comment garder le bon signe au milieu ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ بالثالثة مع الأولى وانقص الأولى مع الثالثة."
+                }
+              ],
+              "simple": "Commence par la troisième composante du premier vecteur multipliée par la première du second. Retranche le produit dans l’autre ordre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نقلب الترتيب؟"
+            }
+          ],
+          "simple": "Peut-on inverser les facteurs ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تقلب الترتيب، اقلب علامات النتيجة الكلّ."
+                }
+              ],
+              "simple": "Inverser le produit vectoriel change le signe des trois composantes."
+            }
+          ]
+        },
+        "misconception": "bt2_order"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستناو عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Quel type de résultat faut-il chercher ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le produit scalaire"
+                },
+                {
+                  "ar": " يعطي عدد و "
+                },
+                {
+                  "fr": "le produit vectoriel"
+                },
+                {
+                  "ar": " يعطي "
+                },
+                {
+                  "fr": "un vecteur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le produit scalaire donne un nombre. Le produit vectoriel donne un vecteur."
+            }
+          ]
+        },
+        "misconception": "bt2_kind"
+      }
+    ]
+  },
+  "mbt2Q1a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+            }
+          ],
+          "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو زوز اتجاهات في الفضاء."
+            }
+          ],
+          "simple": "Prenons deux directions de l’espace."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(4;5;0), v=(0;0;7)"
+        },
+        {
+          "math": "u∧v=(5\\times 7;-4\\times 7;0)"
+        },
+        {
+          "math": "u∧v=(35;-28;0)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+          }
+        ],
+        "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+          }
+        ],
+        "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+            }
+          ],
+          "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+        },
+        {
+          "math": "n=(1;1;1)"
+        }
+      ],
+      "fill": {
+        "template": "vec(AB)^^vec(AC)=({};-2;-2)=-2*n",
+        "chips": [
+          "-2"
+        ],
+        "answer": [
+          "-2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 7=28"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+              }
+            ],
+            "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v=(br-cq;cp-ar;aq-bp)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+              }
+            ],
+            "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش المركّبة الثانية تنجم تخرج سالبة؟"
+            }
+          ],
+          "simple": "Comment garder le bon signe au milieu ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ بالثالثة مع الأولى وانقص الأولى مع الثالثة."
+                }
+              ],
+              "simple": "Commence par la troisième composante du premier vecteur multipliée par la première du second. Retranche le produit dans l’autre ordre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+                }
+              ],
+              "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mbt2Q1a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي "
+            },
+            {
+              "fr": "le produit vectoriel"
+            },
+            {
+              "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+            }
+          ],
+          "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو اتجاهين على زوز محاور مختلفين."
+            }
+          ],
+          "simple": "Choisissons deux directions sur deux axes différents."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(4;0;0), v=(0;5;0)"
+        },
+        {
+          "math": "u∧v=(0;0;20)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي "
+          },
+          {
+            "fr": "le produit vectoriel"
+          },
+          {
+            "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+          }
+        ],
+        "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الزوز "
+          },
+          {
+            "fr": "vecteurs"
+          },
+          {
+            "ar": " يخرجو من نفس البلاصة."
+          }
+        ],
+        "simple": "Vérifie que les deux vecteurs partent du même point."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "شوف كان فمّا مركّبة ما توفاش. هذا يكفي باش النقاط الثلاثة يحدّدو "
+            },
+            {
+              "fr": "un plan"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Cherche une composante non nulle. Elle suffit pour établir que les trois points déterminent un plan."
+        },
+        {
+          "math": "AB∧AC\\neq 0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 5=20"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي "
+              },
+              {
+                "fr": "le produit vectoriel"
+              },
+              {
+                "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+              }
+            ],
+            "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v\\neq 0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي "
+                  },
+                  {
+                    "fr": "le produit vectoriel"
+                  },
+                  {
+                    "ar": " ما يوفاش، الزوز اتجاهات مختلفين."
+                  }
+                ],
+                "simple": "Un produit vectoriel non nul garantit deux directions non colinéaires."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الزوز "
+              },
+              {
+                "fr": "vecteurs"
+              },
+              {
+                "ar": " يخرجو من نفس البلاصة."
+              }
+            ],
+            "simple": "Vérifie que les deux vecteurs partent du même point."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كان مركّبة وحدة ما توفاش تكفي؟"
+            }
+          ],
+          "simple": "Une seule composante non nulle suffit-elle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، باش النتيجة توفى يلزم المركّبات الكلّ يوفاو."
+                }
+              ],
+              "simple": "Oui. Un vecteur nul a toutes ses composantes nulles."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نعرف اللي "
+            },
+            {
+              "fr": "le vecteur"
+            },
+            {
+              "ar": " يوفى؟"
+            }
+          ],
+          "simple": "Quand un vecteur est-il nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                }
+              ],
+              "simple": "Les trois composantes doivent être nulles à la fois."
+            }
+          ]
+        },
+        "misconception": "bt2_zero"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "bt2_point"
+      }
+    ]
+  }
+}
+```

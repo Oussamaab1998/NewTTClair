@@ -362,8 +362,9 @@ function buildRelation(args: Args): Graph {
           // In the step's letter (pack B1), sampled on the claim's interval.
           ...(lo.variable !== undefined && { vars: [{ name: lo.variable, on }] }),
           ...(lo.constants && { constants: [lo.constants] }),
-          // f(t) on a line in t; an x step stays as it was.
-          ...(names && lo.variable !== undefined && { names }),
+          // f(t) on a line in t, f(x) on a line in x: the printed name put
+          // in (owner, 2026-12-17: `f(x) - (x - 1) = 4/(x + 1)` read nothing).
+          ...(names && { names }),
           ref,
           goals,
           knownWrong,

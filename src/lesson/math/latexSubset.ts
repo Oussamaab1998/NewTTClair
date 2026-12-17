@@ -115,6 +115,14 @@ const SYMBOLS: Record<string, string> = {
   circ: '\u00b0',
   // Pack F2: 29π/3 \u2261 \u2212π/3 [2π].
   equiv: '\u2261',
+  // Pack H (transformations): t⟨(AB)⟩, the image of a figure.
+  langle: '\u27e8',
+  rangle: '\u27e9',
+  // Pack K (arithmetic): 1386 \u2227 588 = 42, a \u2228 b, 7 \u2223 n, 5 \u2224 n.
+  wedge: '\u2227',
+  vee: '\u2228',
+  mid: '\u2223',
+  nmid: '\u2224',
 };
 
 const FUNCTIONS = new Set(['ln', 'log', 'exp', 'sin', 'cos', 'tan', 'arctan']);
@@ -125,6 +133,13 @@ const LIMIT_OPERATORS: Record<string, string> = {
   sum: '∑',
   // Bounds stacked below / above, as on the exam paper (mockups 05, 06).
   int: '∫',
+};
+/** Pack H: the script letters of circles and figures (\mathcal{C} is 𝒞). */
+const CALLIGRAPHIC: Record<string, string> = {
+  C: '\u{1D49E}',
+  D: '\u{1D49F}',
+  F: '\u2131',
+  E: '\u2130',
 };
 const BLACKBOARD: Record<string, string> = {
   R: 'ℝ',
@@ -334,6 +349,14 @@ class Parser {
         const symbol = BLACKBOARD[letter];
         if (!symbol) {
           throw new LatexSubsetError(`Unsupported \\mathbb{${letter}}`);
+        }
+        return { t: 'text', v: symbol, italic: false };
+      }
+      case 'mathcal': {
+        const letter = this.parseRawText().trim();
+        const symbol = CALLIGRAPHIC[letter];
+        if (!symbol) {
+          throw new LatexSubsetError(`Unsupported \\mathcal{${letter}}`);
         }
         return { t: 'text', v: symbol, italic: false };
       }

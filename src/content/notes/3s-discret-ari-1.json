@@ -1,0 +1,134 @@
+{
+ "questions": {
+  "ar1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): a = b × q + r with 0 ≤ r < b. Confusions: a remainder ≥ the divisor (mut.ar_rest_too_big), 17 divided by 2024 (ari1_ordre_division).",
+    "Step1 (a line, template ar_lines kind division): 2024 = 17 × 119 + 1; the engine refuses 17 × 118 + 18 by name.",
+    "Conclude (a pick): quotient 119, reste 1 (ari1_quotient_reste if swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  },
+  "ar1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): divide the divisor by the remainder until a zero remainder. Confusions: always dividing 1386 (mut.ar_euclid_chain), stopping at the first remainder (ari1_euclide_premier_reste).",
+    "Step1 (lines, one division a line): 1386 = 588 × 2 + 210; 588 = 210 × 2 + 168; 210 = 168 × 1 + 42; 168 = 42 × 4 + 0.",
+    "Step2 (a line, 3ème notation ∧ on the pad): 1386 ∧ 588 = 42, the last non-zero remainder."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "gcd-lcm",
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  },
+  "ar1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): PGCD × PPCM = a × b. Confusions: the product as PPCM (mut.ar_lcm_product), PPCM = PGCD (mut.ar_gcd_lcm_swap).",
+    "Step1 (a line with the PPCM key; ∨ is «ou» on the pad): PPCM(1386 ; 588) = 1386 × 588 / 42 = 19404.",
+    "Conclude (a pick): 19404 = 1386 × 14 = 588 × 33, a common multiple."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "gcd-lcm",
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  },
+  "ar1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): divide both terms by the PGCD 42. Confusions: dividing by 2 only (ari1_fraction_pas_finie), the numerator only (ari1_fraction_un_seul).",
+    "Step1 (a line with the fraction key): 588/1386 = (42 × 14)/(42 × 33) = 14/33; 294/693 is right but does not finish.",
+    "Conclude (a pick): 14 ∧ 33 = 1 (not «33 not prime», not parity)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "gcd-lcm",
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  },
+  "ar1Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): write 42 as a product of two numbers in every way. Confusions: only the primes (ari1_diviseurs_premiers), 1 and 42 forgotten (ari1_diviseurs_oubli).",
+    "Step1 (a set line): D(42) = {1 ; 2 ; 3 ; 6 ; 7 ; 14 ; 21 ; 42}.",
+    "Step2 (a set line): the common divisors of 1386 and 588 are the divisors of their PGCD 42: the same set."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "gcd-lcm",
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  },
+  "ar1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): n = 6q + 5, q ∈ ℕ. Confusions: one example n = 5 (ari1_un_exemple), n = 5q + 6.",
+    "Step1 (a line in q, kind identity): n² = 36q² + 60q + 25 = 6(6q² + 10q + 4) + 1; the engine checks it for every q and the rest 1.",
+    "Conclude (a pick): the rest is 1 (not 25: mut.ar_rest_too_big; not 5: ari1_reste_meme)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "euclidean-division"
+   ],
+   "prerequisites": [
+    "euclidean-division"
+   ],
+   "components": [
+    {
+     "name": "ArithBoards",
+     "when": "read-only ArithBoards with numbers of its own (never 2024, 17, 1386, 588, 42): `ladder` {a, b} for Euclid's divisions row by row (shown: 1 for a single division), `residues` {expr, modulus} for the rests of an expression, `cycle` for powers."
+    }
+   ]
+  }
+ }
+}

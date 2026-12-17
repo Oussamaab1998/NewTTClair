@@ -1,0 +1,3603 @@
+B5-2
+
+Question 7 of 8 — es1Q3a — 1 left.
+
+=== FILE: part.es1Q3a.json ===
+```json
+{
+  "id": "es1Q3a",
+  "goal": {
+    "fr": "Calculer AB∧AD et en déduire l'aire du triangle ABD.",
+    "math": "AB=(\\val{n3};-\\val{n2};\\val{n0}), AD=(\\val{n2};\\val{n3};\\val{n6})"
+  },
+  "expected": "es1rQ3a",
+  "uses": [
+    "es1rQ2b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "es1Q3a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " للوجه اللي فيه "
+              },
+              {
+                "fr": "D"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On calcule l’aire de la face ABD par un produit vectoriel.",
+            "math": "AB=(\\val{n3};-\\val{n2};\\val{n0}), AD=(\\val{n2};\\val{n3};\\val{n6})"
+          }
+        },
+        {
+          "id": "mes1Q3a",
+          "blockId": "es1Q3a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "4s-ea-espace-1-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                  }
+                ],
+                "simple": "On choisit le produit demandé sur la face ABD."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                  }
+                ],
+                "simple": "On calcule les trois composantes du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "ناخذو نصّ "
+                  },
+                  {
+                    "fr": "la norme du produit vectoriel"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On prend la moitié de la norme du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المبسّطة."
+                  }
+                ],
+                "simple": "On donne l’aire simplifiée."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " للوجه اللي فيه "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                  }
+                ],
+                "simple": "On choisit le produit demandé sur la face ABD."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المبسّطة."
+                  }
+                ],
+                "simple": "On donne l’aire simplifiée."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                      }
+                    ],
+                    "simple": "On choisit le produit demandé sur la face ABD."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                      }
+                    ],
+                    "simple": "On calcule les trois composantes du produit vectoriel."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                    }
+                  ],
+                  "simple": "On choisit le produit demandé sur la face ABD.",
+                  "math": "ABD"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                      }
+                    ],
+                    "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                    }
+                  ],
+                  "simple": "On choisit le produit demandé sur la face ABD."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "Le produit vectoriel"
+                    }
+                  ],
+                  "simple": "Produit vectoriel"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                      }
+                    ],
+                    "simple": "On calcule les trois composantes du produit vectoriel."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "ناخذو نصّ "
+                      },
+                      {
+                        "fr": "la norme du produit vectoriel"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On prend la moitié de la norme du produit vectoriel."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel.",
+                  "math": "AB=(\\val{n3};-\\val{n2};\\val{n0}), AD=(\\val{n2};\\val{n3};\\val{n6})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                      }
+                    ],
+                    "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                      }
+                    ],
+                    "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "L’aire"
+                    }
+                  ],
+                  "simple": "Aire"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "ناخذو نصّ "
+                      },
+                      {
+                        "fr": "la norme du produit vectoriel"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On prend la moitié de la norme du produit vectoriel."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "La norme"
+                      },
+                      {
+                        "ar": " تعطينا "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le parallélogramme"
+                      },
+                      {
+                        "ar": "، والمثلّث ياخذ نصّها."
+                      }
+                    ],
+                    "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نختارو "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " المبسّطة."
+                      }
+                    ],
+                    "simple": "On donne l’aire simplifiée."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو نصّ "
+                    },
+                    {
+                      "fr": "la norme du produit vectoriel"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On prend la moitié de la norme du produit vectoriel.",
+                  "math": "N^{\\val{n2}}=\\val{n144}+\\val{n324}+\\val{n169}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "La norme"
+                      },
+                      {
+                        "ar": " تعطينا "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le parallélogramme"
+                      },
+                      {
+                        "ar": "، والمثلّث ياخذ نصّها."
+                      }
+                    ],
+                    "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "احسب "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": " من مجموع مربّعات المركّبات واقسم الكلّ على زوز."
+                      }
+                    ],
+                    "simple": "Prends la racine de la somme des carrés des composantes puis divise le tout par deux."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو نصّ "
+                    },
+                    {
+                      "fr": "la norme du produit vectoriel"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On prend la moitié de la norme du produit vectoriel."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " المبسّطة."
+                      }
+                    ],
+                    "simple": "On donne l’aire simplifiée."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "La norme"
+                      },
+                      {
+                        "ar": " تعطينا "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le parallélogramme"
+                      },
+                      {
+                        "ar": "، والمثلّث ياخذ نصّها."
+                      }
+                    ],
+                    "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " المبسّطة."
+                    }
+                  ],
+                  "simple": "On donne l’aire simplifiée.",
+                  "math": "\\val{n637}=\\val{n49}\\times \\val{n13}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "La norme"
+                      },
+                      {
+                        "ar": " تعطينا "
+                      },
+                      {
+                        "fr": "l’aire"
+                      },
+                      {
+                        "ar": " متاع "
+                      },
+                      {
+                        "fr": "le parallélogramme"
+                      },
+                      {
+                        "ar": "، والمثلّث ياخذ نصّها."
+                      }
+                    ],
+                    "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "احسب "
+                      },
+                      {
+                        "fr": "la racine"
+                      },
+                      {
+                        "ar": " من مجموع مربّعات المركّبات واقسم الكلّ على زوز."
+                      }
+                    ],
+                    "simple": "Prends la racine de la somme des carrés des composantes puis divise le tout par deux."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " المبسّطة."
+                    }
+                  ],
+                  "simple": "On donne l’aire simplifiée."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " للوجه اللي فيه "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                  }
+                ],
+                "simple": "On choisit le produit demandé sur la face ABD."
+              }
+            },
+            "sentence": "Calculer AB∧AD et en déduire l'aire du triangle ABD.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Calculer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " للوجه اللي فيه "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Calculer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Calculer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " للوجه اللي فيه "
+                  },
+                  {
+                    "fr": "D"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    4,
+                    -1,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    1,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "D",
+                  "at": [
+                    3,
+                    4,
+                    7
+                  ]
+                }
+              ],
+              "cross": true,
+              "values": [
+                {
+                  "ref": "vec(AB)^^vec(AD)",
+                  "goal": "(-12;-18;13)"
+                },
+                {
+                  "ref": "norm(vec(AB)^^vec(AD))/2",
+                  "goal": "7*sqrt(13)/2",
+                  "nameless": true,
+                  "label": "A"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                    }
+                  ],
+                  "simple": "On choisit le produit demandé sur la face ABD."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                    }
+                  ],
+                  "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                  }
+                ],
+                "simple": "On choisit le produit demandé sur la face ABD.",
+                "math": "ABD"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                    }
+                  ],
+                  "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+                    }
+                  ],
+                  "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "AB∧AD"
+                  },
+                  "truth": "true",
+                  "copy": "AB∧AD"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "AD∧AB"
+                  },
+                  "truth": "false",
+                  "copy": "AD∧AB",
+                  "misconceptionId": "es1_order",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي تقلب الترتيب، اقلب علامات النتيجة الكلّ."
+                      }
+                    ],
+                    "simple": "Inverser le produit vectoriel change le signe des trois composantes."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "AB∧AC"
+                  },
+                  "truth": "false",
+                  "copy": "AB∧AC",
+                  "misconceptionId": "es1_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " المبسّطة."
+                    }
+                  ],
+                  "simple": "On donne l’aire simplifiée."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "fr": "La norme"
+                    },
+                    {
+                      "ar": " تعطينا "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le parallélogramme"
+                    },
+                    {
+                      "ar": "، والمثلّث ياخذ نصّها."
+                    }
+                  ],
+                  "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المبسّطة."
+                  }
+                ],
+                "simple": "On donne l’aire simplifiée.",
+                "math": "\\val{n637}=\\val{n49}\\times \\val{n13}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "fr": "La norme"
+                    },
+                    {
+                      "ar": " تعطينا "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " متاع "
+                    },
+                    {
+                      "fr": "le parallélogramme"
+                    },
+                    {
+                      "ar": "، والمثلّث ياخذ نصّها."
+                    }
+                  ],
+                  "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "احسب "
+                    },
+                    {
+                      "fr": "la racine"
+                    },
+                    {
+                      "ar": " من مجموع مربّعات المركّبات واقسم الكلّ على زوز."
+                    }
+                  ],
+                  "simple": "Prends la racine de la somme des carrés des composantes puis divise le tout par deux."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n7}\\sqrt{\\val{n13}}/\\val{n2}"
+                  },
+                  "truth": "true",
+                  "copy": "L’aire de ABD vaut √\\val{n637} / \\val{n2} = \\val{n7}√\\val{n13} / \\val{n2}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "\\val{n7}\\sqrt{\\val{n13}}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n7}√\\val{n13}",
+                  "misconceptionId": "es1_half",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Le triangle"
+                      },
+                      {
+                        "ar": " ياخذ نصّ "
+                      },
+                      {
+                        "fr": "l’aire du parallélogramme"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le triangle occupe la moitié du parallélogramme."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n637}/\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n637}/\\val{n2}",
+                  "misconceptionId": "es1_square",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "خُذ "
+                      },
+                      {
+                        "fr": "la racine carrée"
+                      },
+                      {
+                        "ar": " الموجبة ولا صفر."
+                      }
+                    ],
+                    "simple": "Prends la racine carrée positive ou nulle."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On calcule les trois composantes du produit vectoriel.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On prend la moitié de la norme du produit vectoriel.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Calculer l’aire du triangle construit sur les vecteurs u(\\val{n24};\\val{n0};\\val{n0}) et v(\\val{n0};\\val{n4};\\val{n0}) issus du même sommet."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "norm(u^^v)/2",
+                      "goal": "48",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ],
+                  "cross": true,
+                  "named": {
+                    "u": [
+                      24,
+                      0,
+                      0
+                    ],
+                    "v": [
+                      0,
+                      4,
+                      0
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Calculer l’aire du triangle construit sur les vecteurs u(\\val{n37};\\val{n0};\\val{n0}) et v(\\val{n1};\\val{n0};-\\val{n6}) issus du même sommet."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "norm(u^^v)/2",
+                      "goal": "111",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ],
+                  "cross": true,
+                  "named": {
+                    "u": [
+                      37,
+                      0,
+                      0
+                    ],
+                    "v": [
+                      1,
+                      0,
+                      -6
+                    ]
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                    }
+                  ],
+                  "simple": "On choisit le produit demandé sur la face ABD."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                    }
+                  ],
+                  "simple": "On calcule les trois composantes du produit vectoriel."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ناخذو نصّ "
+                    },
+                    {
+                      "fr": "la norme du produit vectoriel"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On prend la moitié de la norme du produit vectoriel."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو "
+                    },
+                    {
+                      "fr": "l’aire"
+                    },
+                    {
+                      "ar": " المبسّطة."
+                    }
+                  ],
+                  "simple": "On donne l’aire simplifiée."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "fr": "L’aire"
+                    },
+                    {
+                      "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+                    }
+                  ],
+                  "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقلب الترتيب ونخلّي نفس النتيجة."
+                    }
+                  ],
+                  "simple": "On inverse les facteurs en conservant le résultat."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو "
+                },
+                {
+                  "fr": "l’aire"
+                },
+                {
+                  "ar": " للوجه اللي فيه "
+                },
+                {
+                  "fr": "D"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+                  }
+                ],
+                "simple": "On choisit le produit demandé sur la face ABD."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+                  }
+                ],
+                "simple": "On calcule les trois composantes du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "ناخذو نصّ "
+                  },
+                  {
+                    "fr": "la norme du produit vectoriel"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On prend la moitié de la norme du produit vectoriel."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " المبسّطة."
+                  }
+                ],
+                "simple": "On donne l’aire simplifiée."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "fr": "L’aire"
+                  },
+                  {
+                    "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+                  }
+                ],
+                "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "AB∧AD a pour composantes (−\\val{n12}, −\\val{n18}, \\val{n13}). Le carré de sa norme vaut \\val{n144} + \\val{n324} + \\val{n169} = \\val{n637} = \\val{n49} × \\val{n13}.",
+      "L’aire de ABD vaut √\\val{n637} / \\val{n2} = \\val{n7}√\\val{n13} / \\val{n2}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              4,
+              -1,
+              1
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "B",
+              "D"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "B",
+              "A"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "D"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.es1Q3a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "AB=(3;-2;0), AD=(2;3;6)"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبتو المساواة بين زوز "
+          },
+          {
+            "fr": "vecteurs"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On vérifie l’égalité de deux vecteurs.",
+        "math": "A(1;1;1), D(3;4;7)"
+      },
+      "carried": {
+        "from": "es1Q2b",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو "
+        },
+        {
+          "fr": "l’aire"
+        },
+        {
+          "ar": " للوجه اللي فيه "
+        },
+        {
+          "fr": "D"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On calcule l’aire de la face ABD par un produit vectoriel."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الزوز عوامل بالترتيب المطلوب."
+          }
+        ],
+        "simple": "On choisit le produit demandé sur la face ABD."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "Le produit vectoriel"
+          }
+        ],
+        "simple": "Produit vectoriel"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحسبو المركّبات الثلاثة بالترتيب."
+          }
+        ],
+        "simple": "On calcule les trois composantes du produit vectoriel."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "fr": "L’aire"
+          }
+        ],
+        "simple": "Aire"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "ناخذو نصّ "
+          },
+          {
+            "fr": "la norme du produit vectoriel"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On prend la moitié de la norme du produit vectoriel."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " المبسّطة."
+          }
+        ],
+        "simple": "On donne l’aire simplifiée."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "fr": "L’aire"
+        },
+        {
+          "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+        }
+      ],
+      "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.es1Q3a.json ===
+```json
+{
+  "mes1Q3a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+            }
+          ],
+          "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو زوز اتجاهات في الفضاء."
+            }
+          ],
+          "simple": "Prenons deux directions de l’espace."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(4;5;0), v=(0;0;7)"
+        },
+        {
+          "math": "u∧v=(5\\times 7;-4\\times 7;0)"
+        },
+        {
+          "math": "u∧v=(35;-28;0)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+          }
+        ],
+        "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+          }
+        ],
+        "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+            }
+          ],
+          "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+        },
+        {
+          "math": "ABD"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 7=28"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+              }
+            ],
+            "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v=(br-cq;cp-ar;aq-bp)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+              }
+            ],
+            "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش المركّبة الثانية تنجم تخرج سالبة؟"
+            }
+          ],
+          "simple": "Comment garder le bon signe au milieu ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ بالثالثة مع الأولى وانقص الأولى مع الثالثة."
+                }
+              ],
+              "simple": "Commence par la troisième composante du premier vecteur multipliée par la première du second. Retranche le produit dans l’autre ordre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نقلب الترتيب؟"
+            }
+          ],
+          "simple": "Peut-on inverser les facteurs ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي تقلب الترتيب، اقلب علامات النتيجة الكلّ."
+                }
+              ],
+              "simple": "Inverser le produit vectoriel change le signe des trois composantes."
+            }
+          ]
+        },
+        "misconception": "es1_order"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "es1_point"
+      }
+    ]
+  },
+  "mes1Q3a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+            }
+          ],
+          "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو زوز اتجاهات في الفضاء."
+            }
+          ],
+          "simple": "Prenons deux directions de l’espace."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(4;5;0), v=(0;0;7)"
+        },
+        {
+          "math": "u∧v=(5\\times 7;-4\\times 7;0)"
+        },
+        {
+          "math": "u∧v=(35;-28;0)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+          }
+        ],
+        "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+          }
+        ],
+        "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ بالثانية والثالثة، بعد الثالثة والأولى، وفي الآخر الأولى والثانية."
+            }
+          ],
+          "simple": "Prends les positions deux et trois, puis trois et un, puis un et deux. Conserve cet ordre pour chaque différence."
+        },
+        {
+          "math": "AB=(3;-2;0), AD=(2;3;6)"
+        },
+        {
+          "math": "((-2)\\times 6;-3\\times 6;3\\times 3+2\\times 2)"
+        }
+      ],
+      "fill": {
+        "template": "vec(AB)^^vec(AD)=({};{};{})",
+        "chips": [
+          "-12",
+          "-18",
+          "13"
+        ],
+        "answer": [
+          "-12",
+          "-18",
+          "13"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "4\\times 7=28"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+              }
+            ],
+            "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v=(br-cq;cp-ar;aq-bp)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ مركّبة فرق بين زوز ضربات. الترتيب يدور بنفس الطريقة."
+                  }
+                ],
+                "simple": "Chaque composante est une différence de deux produits. Les indices se suivent dans un ordre cyclique."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+              }
+            ],
+            "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش المركّبة الثانية تنجم تخرج سالبة؟"
+            }
+          ],
+          "simple": "Comment garder le bon signe au milieu ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ابدأ بالثالثة مع الأولى وانقص الأولى مع الثالثة."
+                }
+              ],
+              "simple": "Commence par la troisième composante du premier vecteur multipliée par la première du second. Retranche le produit dans l’autre ordre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي النتيجة عمودية على الزوز عوامل."
+                }
+              ],
+              "simple": "Vérifie que le résultat est orthogonal à chacun des deux facteurs."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q3a.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "La norme"
+            },
+            {
+              "ar": " تعطينا "
+            },
+            {
+              "fr": "l’aire"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "le parallélogramme"
+            },
+            {
+              "ar": "، والمثلّث ياخذ نصّها."
+            }
+          ],
+          "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نستعملو "
+            },
+            {
+              "fr": "un parallélogramme"
+            },
+            {
+              "ar": " مساحتو ستّة وعشرين."
+            }
+          ],
+          "simple": "Prenons un parallélogramme d’aire vingt-six."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u∧v=(0;0;26)"
+        },
+        {
+          "math": "N=26"
+        },
+        {
+          "math": "26/2=13"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "La norme"
+          },
+          {
+            "ar": " تعطينا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " متاع "
+          },
+          {
+            "fr": "le parallélogramme"
+          },
+          {
+            "ar": "، والمثلّث ياخذ نصّها."
+          }
+        ],
+        "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "fr": "L’aire"
+          },
+          {
+            "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+          }
+        ],
+        "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "احسب "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": " من مجموع مربّعات المركّبات واقسم الكلّ على زوز."
+            }
+          ],
+          "simple": "Prends la racine de la somme des carrés des composantes puis divise le tout par deux."
+        },
+        {
+          "math": "N^{2}=144+324+169"
+        }
+      ],
+      "fill": {
+        "template": "sqrt(637)/2={}*sqrt(13)/2",
+        "chips": [
+          "7"
+        ],
+        "answer": [
+          "7"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "34/2=17"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "La norme"
+              },
+              {
+                "ar": " تعطينا "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "le parallélogramme"
+              },
+              {
+                "ar": "، والمثلّث ياخذ نصّها."
+              }
+            ],
+            "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "A=\\frac{N}{2}",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "La norme"
+                  },
+                  {
+                    "ar": " تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le parallélogramme"
+                  },
+                  {
+                    "ar": "، والمثلّث ياخذ نصّها."
+                  }
+                ],
+                "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "fr": "L’aire"
+              },
+              {
+                "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+              }
+            ],
+            "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم قبل ما ناخذ "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "À quel moment diviser par deux ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كمّل حساب الطول وبعد اقسم على زوز."
+                }
+              ],
+              "simple": "Termine le calcul de la norme puis divise par deux."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "L’aire"
+                },
+                {
+                  "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+                }
+              ],
+              "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mes1Q3a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "La norme"
+            },
+            {
+              "ar": " تعطينا "
+            },
+            {
+              "fr": "l’aire"
+            },
+            {
+              "ar": " متاع "
+            },
+            {
+              "fr": "le parallélogramme"
+            },
+            {
+              "ar": "، والمثلّث ياخذ نصّها."
+            }
+          ],
+          "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نستعملو "
+            },
+            {
+              "fr": "un parallélogramme"
+            },
+            {
+              "ar": " مساحتو ستّة وعشرين."
+            }
+          ],
+          "simple": "Prenons un parallélogramme d’aire vingt-six."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u∧v=(0;0;26)"
+        },
+        {
+          "math": "N=26"
+        },
+        {
+          "math": "26/2=13"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "La norme"
+          },
+          {
+            "ar": " تعطينا "
+          },
+          {
+            "fr": "l’aire"
+          },
+          {
+            "ar": " متاع "
+          },
+          {
+            "fr": "le parallélogramme"
+          },
+          {
+            "ar": "، والمثلّث ياخذ نصّها."
+          }
+        ],
+        "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "fr": "L’aire"
+          },
+          {
+            "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+          }
+        ],
+        "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "احسب "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": " من مجموع مربّعات المركّبات واقسم الكلّ على زوز."
+            }
+          ],
+          "simple": "Prends la racine de la somme des carrés des composantes puis divise le tout par deux."
+        },
+        {
+          "math": "637=49\\times 13"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "34/2=17"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "La norme"
+              },
+              {
+                "ar": " تعطينا "
+              },
+              {
+                "fr": "l’aire"
+              },
+              {
+                "ar": " متاع "
+              },
+              {
+                "fr": "le parallélogramme"
+              },
+              {
+                "ar": "، والمثلّث ياخذ نصّها."
+              }
+            ],
+            "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "VW"
+                },
+                {
+                  "ar": " يقسم "
+                },
+                {
+                  "fr": "le parallélogramme"
+                },
+                {
+                  "ar": " لزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": " عندهم نفس "
+                },
+                {
+                  "fr": "aire"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "VW partage le parallélogramme en deux triangles de même aire."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " ياخذ نصّ البلاصة متاع "
+                },
+                {
+                  "fr": "UVTW"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle UVW occupe la moitié du parallélogramme UVTW."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    1,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    7,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "A=\\frac{N}{2}",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "La norme"
+                  },
+                  {
+                    "ar": " تعطينا "
+                  },
+                  {
+                    "fr": "l’aire"
+                  },
+                  {
+                    "ar": " متاع "
+                  },
+                  {
+                    "fr": "le parallélogramme"
+                  },
+                  {
+                    "ar": "، والمثلّث ياخذ نصّها."
+                  }
+                ],
+                "simple": "La norme donne l’aire du parallélogramme. Le triangle en occupe la moitié."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "fr": "L’aire"
+              },
+              {
+                "ar": " موجبة مهما كان ترتيب الزوز عوامل."
+              }
+            ],
+            "simple": "L’aire reste positive quel que soit l’ordre des deux facteurs."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم قبل ما ناخذ "
+            },
+            {
+              "fr": "la racine"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "À quel moment diviser par deux ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كمّل حساب الطول وبعد اقسم على زوز."
+                }
+              ],
+              "simple": "Termine le calcul de la norme puis divise par deux."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نقسم على زوز؟"
+            }
+          ],
+          "simple": "Pourquoi diviser par deux ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le triangle"
+                },
+                {
+                  "ar": " ياخذ نصّ "
+                },
+                {
+                  "fr": "l’aire du parallélogramme"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le triangle occupe la moitié du parallélogramme."
+            }
+          ]
+        },
+        "misconception": "es1_half"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نرجع للطول؟"
+            }
+          ],
+          "simple": "Comment retrouver une longueur à partir de son carré ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "خُذ "
+                },
+                {
+                  "fr": "la racine carrée"
+                },
+                {
+                  "ar": " الموجبة ولا صفر."
+                }
+              ],
+              "simple": "Prends la racine carrée positive ou nulle."
+            }
+          ]
+        },
+        "misconception": "es1_square"
+      }
+    ]
+  }
+}
+```

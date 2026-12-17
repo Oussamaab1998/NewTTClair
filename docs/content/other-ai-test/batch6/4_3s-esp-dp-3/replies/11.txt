@@ -1,0 +1,3619 @@
+B6-4
+
+Question 9 of 9 — dp3Q4b — 0 left.
+
+=== FILE: part.dp3Q4b.json ===
+```json
+{
+  "id": "dp3Q4b",
+  "goal": {
+    "fr": "Déterminer m pour que P_m passe par E. En déduire une équation cartésienne du plan contenant la droite D et le point E.",
+    "math": "(\\val{n1}+m)x+(\\val{n1}-m)y+mz-\\val{n2}=\\val{n0}"
+  },
+  "expected": "dp3rQ4b",
+  "uses": [
+    "dp3rQ2b",
+    "dp3rQ4a"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp3Q4b-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نختارو من العايلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " اللي يمرّ من "
+              },
+              {
+                "fr": "E"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On sélectionne le plan de la famille qui passe par E.",
+            "math": "(\\val{n1}+m)x+(\\val{n1}-m)y+mz-\\val{n2}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mdp3Q4b",
+          "blockId": "dp3Q4b-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو بـ "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace les coordonnées de E."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine m."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                  }
+                ],
+                "simple": "On sépare les deux paramètres et on regroupe les termes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختارو من العايلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " اللي يمرّ من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On sélectionne le plan de la famille qui passe par E."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يخلّي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو بـ "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace les coordonnées de E."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعوّضو بـ "
+                      },
+                      {
+                        "fr": "E"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On remplace les coordonnées de E."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine m."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بـ "
+                    },
+                    {
+                      "fr": "E"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace les coordonnées de E.",
+                  "math": "E(\\val{n1};\\val{n0};\\val{n3})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                      }
+                    ],
+                    "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بـ "
+                    },
+                    {
+                      "fr": "E"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace les coordonnées de E."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحذف"
+                    }
+                  ],
+                  "simple": "Élimination"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نلقاو قيمة "
+                      },
+                      {
+                        "fr": "m"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On détermine m."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                      }
+                    ],
+                    "simple": "On sépare les deux paramètres et on regroupe les termes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine m.",
+                  "math": "\\val{n4}m-\\val{n1}=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                      }
+                    ],
+                    "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+                      }
+                    ],
+                    "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine m."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_equation",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                      }
+                    ],
+                    "simple": "On sépare les deux paramètres et on regroupe les termes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في الثابت وفي العلامات."
+                      }
+                    ],
+                    "simple": "On contrôle la constante et les signes."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                    }
+                  ],
+                  "simple": "On sépare les deux paramètres et on regroupe les termes.",
+                  "math": "m=\\val{n1}/\\val{n4}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                      }
+                    ],
+                    "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+                      }
+                    ],
+                    "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+                  }
+                ],
+                "key": "equation",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                    }
+                  ],
+                  "simple": "On sépare les deux paramètres et on regroupe les termes."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في الثابت وفي العلامات."
+                      }
+                    ],
+                    "simple": "On contrôle la constante et les signes."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes.",
+                  "math": "E\\in P_m"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "، التنقيلة عمودية على "
+                      },
+                      {
+                        "fr": "la normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+                      }
+                    ],
+                    "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                },
+                "needs": [
+                  "c_equation"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختارو من العايلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " اللي يمرّ من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On sélectionne le plan de la famille qui passe par E."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو بـ "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace les coordonnées de E."
+              }
+            },
+            "sentence": "Déterminer m pour que P_m passe par E. En déduire une équation cartésienne du plan contenant la droite D et le point E.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Déterminer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو من العايلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " اللي يمرّ من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On sélectionne le plan de la famille qui passe par E."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Déterminer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Déterminer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نختارو من العايلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " اللي يمرّ من "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On sélectionne le plan de la famille qui passe par E."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_equations",
+            "args": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "F",
+                  "at": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "H",
+                  "at": [
+                    2,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    1,
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    2,
+                    0
+                  ]
+                },
+                {
+                  "id": "X",
+                  "at": [
+                    0,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "named": {
+                "u": [
+                  1,
+                  -1,
+                  -2
+                ],
+                "v": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "values": [
+                {
+                  "ref": "m",
+                  "goal": "1/4",
+                  "known": {
+                    "m": "1/4"
+                  }
+                }
+              ],
+              "equations": [
+                {
+                  "equation": "5*x+3*y+z-8=0",
+                  "form": "plane",
+                  "given": false,
+                  "label": "P"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_equation"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بـ "
+                    },
+                    {
+                      "fr": "E"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace les coordonnées de E."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يخلّي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine m."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نعوّضو بـ "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace les coordonnées de E.",
+                "math": "E(\\val{n1};\\val{n0};\\val{n3})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " اللي في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يخلّي الطرف الأيسر يوفى."
+                    }
+                  ],
+                  "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                    }
+                  ],
+                  "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "m-\\val{n1}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "m-\\val{n1}=\\val{n0}",
+                  "misconceptionId": "dp3_one",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                      }
+                    ],
+                    "simple": "Contrôle aussi les deux autres coordonnées."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n4}m-\\val{n1}=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "\\val{n4}m-\\val{n1}=\\val{n0}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "\\val{n4}m+\\val{n1}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n4}m+\\val{n1}=\\val{n0}",
+                  "misconceptionId": "dp3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "، التنقيلة عمودية على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes.",
+                "math": "E\\in P_m"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "، التنقيلة عمودية على "
+                    },
+                    {
+                      "fr": "la normale"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+                    }
+                  ],
+                  "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "\\val{n5}x+\\val{n3}y+z-\\val{n2}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n5}x+\\val{n3}y+z-\\val{n2}=\\val{n0}",
+                  "misconceptionId": "dp3_comp",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كلّ مربّع زدتُه، انقصو باش "
+                      },
+                      {
+                        "fr": "l’équation"
+                      },
+                      {
+                        "ar": " تبقى صحيحة."
+                      }
+                    ],
+                    "simple": "Retranche chaque carré ajouté pour garder la même équation."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "\\val{n5}x+\\val{n3}y+z-\\val{n8}=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "Le plan \\val{n5}x + \\val{n3}y + z − \\val{n8} = \\val{n0} contient D et E. Il est unique puisque E est hors de D."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "\\val{n5}x+\\val{n3}y+z+\\val{n8}=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "\\val{n5}x+\\val{n3}y+z+\\val{n8}=\\val{n0}",
+                  "misconceptionId": "dp3_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On détermine m.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On sépare les deux paramètres et on regroupe les termes.",
+              "math": "\\his{equation}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Trouver le plan passant par U(\\val{n28};\\val{n2};-\\val{n1}) et parallèle au plan x +\\val{n1}y + \\val{n2}z = \\val{n0}."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "equations": [
+                    {
+                      "equation": "x+1*y+2*z-28=0",
+                      "form": "plane"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Trouver le plan passant par U(\\val{n41};\\val{n2};-\\val{n1}) et parallèle au plan x -\\val{n1}y + \\val{n2}z = \\val{n0}."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "equations": [
+                    {
+                      "equation": "x-1*y+2*z-37=0",
+                      "form": "plane"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بـ "
+                    },
+                    {
+                      "fr": "E"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On remplace les coordonnées de E."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نلقاو قيمة "
+                    },
+                    {
+                      "fr": "m"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On détermine m."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                    }
+                  ],
+                  "simple": "On sépare les deux paramètres et on regroupe les termes."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في الثابت وفي العلامات."
+                    }
+                  ],
+                  "simple": "On contrôle la constante et les signes."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+                    }
+                  ],
+                  "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو أوّل سطر برك."
+                    }
+                  ],
+                  "simple": "On ne vérifie que la première coordonnée."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نختارو من العايلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يمرّ من "
+                },
+                {
+                  "fr": "E"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On sélectionne le plan de la famille qui passe par E."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نعوّضو بـ "
+                  },
+                  {
+                    "fr": "E"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On remplace les coordonnées de E."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نلقاو قيمة "
+                  },
+                  {
+                    "fr": "m"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On détermine m."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+                  }
+                ],
+                "simple": "On sépare les deux paramètres et on regroupe les termes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في الثابت وفي العلامات."
+                  }
+                ],
+                "simple": "On contrôle la constante et les signes."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+                  }
+                ],
+                "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "equation",
+      "conclude"
+    ],
+    "modelFr": [
+      "En E, l’équation donne \\val{n1} + m + \\val{n3}m − \\val{n2} = \\val{n0}, soit m = \\val{n1}/\\val{n4}. On multiplie toute l’équation par \\val{n4}.",
+      "Le plan \\val{n5}x + \\val{n3}y + z − \\val{n8} = \\val{n0} contient D et E. Il est unique puisque E est hors de D."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "U",
+            "at": [
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "id": "V",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "E",
+            "at": [
+              1,
+              0,
+              3
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "U",
+              "V"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "U",
+              "E"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "V",
+              "E"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp3Q4b.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "(1+m)x+(1-m)y+mz-2=0"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو لكلّ "
+          },
+          {
+            "fr": "a"
+          },
+          {
+            "ar": " ولكلّ "
+          },
+          {
+            "fr": "m"
+          },
+          {
+            "ar": " في نفس الوقت."
+          }
+        ],
+        "simple": "On vérifie l’identité pour tout a et tout m.",
+        "math": "x=a, y=2-a, z=2-2a"
+      },
+      "carried": {
+        "from": "dp3Q2b",
+        "node": "coords"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نختبرو "
+          },
+          {
+            "fr": "E"
+          },
+          {
+            "ar": " على الخطّ المشترك."
+          }
+        ],
+        "simple": "On contrôle si E appartient à la droite commune.",
+        "math": "x=a, y=2-a, z=2-2a"
+      },
+      "carried": {
+        "from": "dp3Q4a",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نختارو من العايلة "
+        },
+        {
+          "fr": "le plan"
+        },
+        {
+          "ar": " اللي يمرّ من "
+        },
+        {
+          "fr": "E"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On sélectionne le plan de la famille qui passe par E."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعوّضو بـ "
+          },
+          {
+            "fr": "E"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On remplace les coordonnées de E."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحذف"
+          }
+        ],
+        "simple": "Élimination"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نلقاو قيمة "
+          },
+          {
+            "fr": "m"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On détermine m."
+      }
+    },
+    {
+      "card": "c_equation",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفرّقو بين الحرفين ونرتّبو الحدود."
+          }
+        ],
+        "simple": "On sépare les deux paramètres et on regroupe les termes."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في الثابت وفي العلامات."
+          }
+        ],
+        "simple": "On contrôle la constante et les signes."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+        }
+      ],
+      "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp3Q4b.json ===
+```json
+{
+  "mdp3Q4b.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يخلّي الطرف الأيسر يوفى."
+            }
+          ],
+          "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة في معادلة أخرى."
+            }
+          ],
+          "simple": "Testons un autre point dans une équation cartésienne."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(8;4;7)"
+        },
+        {
+          "math": "x+y-z+6=0"
+        },
+        {
+          "math": "8+4-7+6=11"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " اللي في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يخلّي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي خذيت معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " المطلوب."
+          }
+        ],
+        "simple": "Vérifie que tu as utilisé le bon plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+            }
+          ],
+          "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+        },
+        {
+          "math": "E(1;0;3)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8+4-7=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " اللي في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يخلّي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F(T)=ax_T+by_T+cz_T+d",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يخلّي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي خذيت معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " المطلوب."
+              }
+            ],
+            "simple": "Vérifie que tu as utilisé le bon plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كي نلقى عدد سالب، "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Un résultat négatif indique-t-il que le point est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، كان الصفر يحقّق "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Seul zéro vérifie cette équation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نكتفي بأوّل سطر؟"
+            }
+          ],
+          "simple": "Le premier test suffit-il ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت في بقيّة الإحداثيات زادة."
+                }
+              ],
+              "simple": "Contrôle aussi les deux autres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp3_one"
+      }
+    ]
+  },
+  "mdp3Q4b.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+            }
+          ],
+          "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "a+b=12, a-b=4"
+        },
+        {
+          "math": "2a=16"
+        },
+        {
+          "math": "a=8, b=4"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+          }
+        ],
+        "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+          }
+        ],
+        "simple": "Reporte les valeurs dans les lignes de départ."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اختار زوز أسطر فيهم نفس المعامل ولا عكسو. احسب المجهول الباقي وارجع لسطر البداية."
+            }
+          ],
+          "simple": "Choisis des coefficients égaux ou opposés. Isole une inconnue puis reviens à une ligne de départ."
+        },
+        {
+          "math": "4m-1=0"
+        }
+      ],
+      "fill": {
+        "template": "m={}",
+        "chips": [
+          "1/4"
+        ],
+        "answer": [
+          "1/4"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "a+b=12, a-b=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+              }
+            ],
+            "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UVW"
+                },
+                {
+                  "ar": " هي القاعدة و "
+                },
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " هو الارتفاع."
+                }
+              ],
+              "simple": "Le triangle UVW est la base. UT est la hauteur."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    2,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "T",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u=v, w=z ⇒ u-w=v-z",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نجم نزيد ولا نطرح زوز أسطر باش نحّي حرف ونخلّي الآخر."
+                  }
+                ],
+                "simple": "Additionner ou soustraire deux lignes peut éliminer une inconnue."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+              }
+            ],
+            "simple": "Reporte les valeurs dans les lignes de départ."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "يكفي نحلّ زوز أسطر؟"
+            }
+          ],
+          "simple": "Deux lignes suffisent-elles ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "جرّب "
+                },
+                {
+                  "fr": "les valeurs"
+                },
+                {
+                  "ar": " في كلّ سطر باقي قبل ما تستنتج."
+                }
+              ],
+              "simple": "Vérifie les valeurs dans chaque ligne restante avant de conclure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": ". من "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " نهبطو للقاعدة في "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW. Le pied de la hauteur issue de T est U."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "رجّع كلّ قيمة في الأسطر الأصليّة."
+                }
+              ],
+              "simple": "Reporte les valeurs dans les lignes de départ."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q4b.c_equation": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+            }
+          ],
+          "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "F=x-6, G=y-7"
+        },
+        {
+          "math": "U(6;7;4)"
+        },
+        {
+          "math": "F(U)+kG(U)=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+          }
+        ],
+        "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "راقب الثابت ومعامل الحرف."
+          }
+        ],
+        "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب الحدود اللي فيها معامل العايلة وحدهم والباقي وحدو."
+            }
+          ],
+          "simple": "Sépare les termes contenant le paramètre de la famille et la partie fixe."
+        },
+        {
+          "math": "m=1/4"
+        }
+      ],
+      "fill": {
+        "template": "5*x+3*y+z-{}=0",
+        "chips": [
+          "8"
+        ],
+        "answer": [
+          "8"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "F=x-6, G=y-7"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+              }
+            ],
+            "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " هو الضلع اللي في الزوز "
+                },
+                {
+                  "fr": "triangles"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "UV est le côté commun aux triangles UVW et UVT."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F+kG=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "نقطة تحقّق زوز علاقات تبقى تحقّق مجموعهم بعد ما نضرب وحدة في عدد."
+                  }
+                ],
+                "simple": "Si deux expressions sont nulles, toute combinaison des deux est nulle."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "راقب الثابت ومعامل الحرف."
+              }
+            ],
+            "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نجرّب قيمة وحدة؟"
+            }
+          ],
+          "simple": "Peut-on essayer une seule valeur ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تجربة وحدة ما تثبتش النتيجة لكلّ العايلة."
+                }
+              ],
+              "simple": "Un essai ne suffit pas pour toute la famille."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " في جهتين مختلفتين حول "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": ". الزوز "
+                },
+                {
+                  "fr": "plans"
+                },
+                {
+                  "ar": " يتلاقاو على "
+                },
+                {
+                  "fr": "la droite"
+                },
+                {
+                  "ar": " هاذي."
+                }
+              ],
+              "simple": "Les deux plans définis par les triangles UVW et UVT se rencontrent le long de la droite passant par U et V."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "راقب الثابت ومعامل الحرف."
+                }
+              ],
+              "simple": "Contrôle la partie fixe et le coefficient du paramètre."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp3Q4b.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "، التنقيلة عمودية على "
+            },
+            {
+              "fr": "la normale"
+            },
+            {
+              "ar": "."
+            }
+          ],
+          "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة واتجاه عمودي."
+            }
+          ],
+          "simple": "Essayons un point et une normale."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(4;3;7), n=(5;0;-1)"
+        },
+        {
+          "math": "5(x-4)-(z-7)=0"
+        },
+        {
+          "math": "5x-z-13=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "، التنقيلة عمودية على "
+          },
+          {
+            "fr": "la normale"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+          }
+        ],
+        "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اطرح إحداثيات البداية من الحروف، اضرب في المعاملات وبعد انشر."
+            }
+          ],
+          "simple": "Retranche les coordonnées du point connu, multiplie par les composantes de la normale puis développe."
+        },
+        {
+          "math": "E\\in P_m"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "5\\times 4-7=13"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": "، التنقيلة عمودية على "
+              },
+              {
+                "fr": "la normale"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "a(x-u)+b(y-v)+c(z-w)=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من نقطة معروفة لأيّ نقطة أخرى في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "، التنقيلة عمودية على "
+                  },
+                  {
+                    "fr": "la normale"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Le déplacement entre deux points du plan est orthogonal à la normale."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض نقطة معروفة في الصيغة اللي لقيتها."
+              }
+            ],
+            "simple": "Remplace les variables par les coordonnées d’un point connu du plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نقلب العلامات الكلّ؟"
+            }
+          ],
+          "simple": "Peut-on changer tous les signes ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، اضرب الطرفين في ناقص واحد."
+                }
+              ],
+              "simple": "Oui, multiplie les deux membres par moins un."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp3_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نعمل بالعدد اللي زدتو؟"
+            }
+          ],
+          "simple": "Comment compenser le terme ajouté ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ مربّع زدتُه، انقصو باش "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": " تبقى صحيحة."
+                }
+              ],
+              "simple": "Retranche chaque carré ajouté pour garder la même équation."
+            }
+          ]
+        },
+        "misconception": "dp3_comp"
+      }
+    ]
+  }
+}
+```

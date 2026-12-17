@@ -1,0 +1,2972 @@
+B5-5
+
+Question 10 of 11 — pv3Q4c — 1 left.
+
+=== FILE: part.pv3Q4c.json ===
+```json
+{
+  "id": "pv3Q4c",
+  "goal": {
+    "fr": "Montrer que M ∈ Γ ⟺ vec(AB) ∧ vec(M₀M) = \\val{n0}. En déduire la nature de Γ et en donner une représentation paramétrique.",
+    "math": "AB∧AM_\\val{n0}=w"
+  },
+  "expected": "pv3rQ4c",
+  "uses": [
+    "pv3rQ4b"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "pv3Q4c-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نطرح العلاقة في "
+              },
+              {
+                "fr": "M₀"
+              },
+              {
+                "ar": " ونحدّدو مجموعة الحلول."
+              }
+            ],
+            "simple": "On soustrait la relation en M₀ et on identifie le lieu.",
+            "math": "AB∧AM_\\val{n0}=w"
+          }
+        },
+        {
+          "id": "mpv3Q4c",
+          "blockId": "pv3Q4c-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-pv-3-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الفرق باستعمال الخطّية."
+                  }
+                ],
+                "simple": "On interprète la différence par linéarité."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعدّيو من "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " في اتجاه "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On passe par M₀ dans la direction de AB."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نرجعو للشرط المكافئ."
+                  }
+                ],
+                "simple": "On retrouve la condition équivalente."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نطرح العلاقة في "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " ونحدّدو مجموعة الحلول."
+                  }
+                ],
+                "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                  },
+                  {
+                    "fr": "un produit vectoriel"
+                  },
+                  {
+                    "ar": " منعدم."
+                  }
+                ],
+                "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الفرق باستعمال الخطّية."
+                  }
+                ],
+                "simple": "On interprète la différence par linéarité."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نرجعو للشرط المكافئ."
+                  }
+                ],
+                "simple": "On retrouve la condition équivalente."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفسّرو الفرق باستعمال الخطّية."
+                      }
+                    ],
+                    "simple": "On interprète la différence par linéarité."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                      },
+                      {
+                        "fr": "un produit vectoriel"
+                      },
+                      {
+                        "ar": " منعدم."
+                      }
+                    ],
+                    "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نعدّيو من "
+                      },
+                      {
+                        "fr": "M₀"
+                      },
+                      {
+                        "ar": " في اتجاه "
+                      },
+                      {
+                        "fr": "AB"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On passe par M₀ dans la direction de AB."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الفرق باستعمال الخطّية."
+                    }
+                  ],
+                  "simple": "On interprète la différence par linéarité.",
+                  "math": "AB∧AM-AB∧AM_\\val{n0}=\\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                      },
+                      {
+                        "fr": "un produit vectoriel"
+                      },
+                      {
+                        "ar": " منعدم."
+                      }
+                    ],
+                    "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "خلّي العامل الأوّل كيف ما هو. اطرح التنقيلتين بالترتيب واربط النتيجة باتجاه الخطّ."
+                      }
+                    ],
+                    "simple": "Garde le premier facteur. Soustrais les deux déplacements dans l’ordre et interprète la colinéarité."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الفرق باستعمال الخطّية."
+                    }
+                  ],
+                  "simple": "On interprète la différence par linéarité."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_line",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الأسطر"
+                    }
+                  ],
+                  "simple": "Équations"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نعدّيو من "
+                      },
+                      {
+                        "fr": "M₀"
+                      },
+                      {
+                        "ar": " في اتجاه "
+                      },
+                      {
+                        "fr": "AB"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On passe par M₀ dans la direction de AB."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نرجعو للشرط المكافئ."
+                      }
+                    ],
+                    "simple": "On retrouve la condition équivalente."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نعدّيو من "
+                    },
+                    {
+                      "fr": "M₀"
+                    },
+                    {
+                      "ar": " في اتجاه "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On passe par M₀ dans la direction de AB.",
+                  "math": "M_\\val{n0}(\\val{n1};\\val{n2};-\\val{n2}), AB=(\\val{n1};-\\val{n1};\\val{n1})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                      }
+                    ],
+                    "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اكتب بالترتيب بداية كلّ "
+                      },
+                      {
+                        "fr": "coordonnée"
+                      },
+                      {
+                        "ar": " وبعد زيد عليها التبديلة متاعها."
+                      }
+                    ],
+                    "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+                  }
+                ],
+                "key": "line",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعدّيو من "
+                    },
+                    {
+                      "fr": "M₀"
+                    },
+                    {
+                      "ar": " في اتجاه "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On passe par M₀ dans la direction de AB."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نرجعو للشرط المكافئ."
+                      }
+                    ],
+                    "simple": "On retrouve la condition équivalente."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+                      }
+                    ],
+                    "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نرجعو للشرط المكافئ."
+                    }
+                  ],
+                  "simple": "On retrouve la condition équivalente.",
+                  "math": "M_\\val{n0}M=t AB"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+                      }
+                    ],
+                    "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ من "
+                      },
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " المعطى واضرب "
+                      },
+                      {
+                        "fr": "le vecteur directeur"
+                      },
+                      {
+                        "ar": " في عدد حقيقي."
+                      }
+                    ],
+                    "simple": "Pars du point donné et multiplie le vecteur directeur par un réel."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نرجعو للشرط المكافئ."
+                    }
+                  ],
+                  "simple": "On retrouve la condition équivalente."
+                },
+                "needs": [
+                  "c_line"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نطرح العلاقة في "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " ونحدّدو مجموعة الحلول."
+                  }
+                ],
+                "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الفرق باستعمال الخطّية."
+                  }
+                ],
+                "simple": "On interprète la différence par linéarité."
+              }
+            },
+            "sentence": "Montrer que M ∈ Γ ⟺ vec(AB) ∧ vec(M₀M) = \\val{n0}. En déduire la nature de Γ et en donner une représentation paramétrique.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نطرح العلاقة في "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " ونحدّدو مجموعة الحلول."
+                  }
+                ],
+                "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نطرح العلاقة في "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " ونحدّدو مجموعة الحلول."
+                  }
+                ],
+                "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_equations",
+            "args": {
+              "points": [
+                {
+                  "id": "A",
+                  "at": [
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "B",
+                  "at": [
+                    2,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "id": "C",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "E",
+                  "at": [
+                    2,
+                    3,
+                    -1
+                  ]
+                },
+                {
+                  "id": "K",
+                  "at": [
+                    0.2857142857142857,
+                    1.8571428571428572,
+                    -0.42857142857142855
+                  ]
+                },
+                {
+                  "id": "M0",
+                  "at": [
+                    1,
+                    2,
+                    -2
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    2,
+                    1,
+                    -1
+                  ],
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  -3,
+                  -2,
+                  1
+                ],
+                "w": [
+                  1,
+                  2,
+                  1
+                ],
+                "u": [
+                  1,
+                  -1,
+                  1
+                ]
+              },
+              "cross": true,
+              "line": {
+                "through": "M0",
+                "dir": "u",
+                "example": "x=1+t ; y=2-t ; z=-2+t",
+                "label": "Γ"
+              }
+            }
+          },
+          "builtFrames": [
+            "c_line"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الفرق باستعمال الخطّية."
+                    }
+                  ],
+                  "simple": "On interprète la différence par linéarité."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                    },
+                    {
+                      "fr": "un produit vectoriel"
+                    },
+                    {
+                      "ar": " منعدم."
+                    }
+                  ],
+                  "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نعدّيو من "
+                    },
+                    {
+                      "fr": "M₀"
+                    },
+                    {
+                      "ar": " في اتجاه "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On passe par M₀ dans la direction de AB."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الفرق باستعمال الخطّية."
+                  }
+                ],
+                "simple": "On interprète la différence par linéarité.",
+                "math": "AB∧AM-AB∧AM_\\val{n0}=\\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                    },
+                    {
+                      "fr": "un produit vectoriel"
+                    },
+                    {
+                      "ar": " منعدم."
+                    }
+                  ],
+                  "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "خلّي العامل الأوّل كيف ما هو. اطرح التنقيلتين بالترتيب واربط النتيجة باتجاه الخطّ."
+                    }
+                  ],
+                  "simple": "Garde le premier facteur. Soustrais les deux déplacements dans l’ordre et interprète la colinéarité."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "خطّ من "
+                      },
+                      {
+                        "fr": "M₀"
+                      },
+                      {
+                        "ar": " في اتجاه "
+                      },
+                      {
+                        "fr": "AB"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une droite par M₀ de direction AB."
+                  },
+                  "truth": "true",
+                  "copy": "Une droite par M₀ de direction AB."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "خطّ من "
+                      },
+                      {
+                        "fr": "M₀"
+                      },
+                      {
+                        "ar": " في اتجاه "
+                      },
+                      {
+                        "fr": "w"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une droite par M₀ de direction w."
+                  },
+                  "truth": "false",
+                  "copy": "Une droite par M₀ de direction w.",
+                  "misconceptionId": "pv3_vectorLine",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "استعمل "
+                      },
+                      {
+                        "fr": "le vecteur"
+                      },
+                      {
+                        "ar": " اللي يجي موازي للتنقيلة من نقطة معلومة."
+                      }
+                    ],
+                    "simple": "Utilise le vecteur colinéaire au déplacement depuis le point fixé."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "M₀"
+                      },
+                      {
+                        "ar": " وحدها."
+                      }
+                    ],
+                    "simple": "Uniquement le point M₀."
+                  },
+                  "truth": "false",
+                  "copy": "Uniquement le point M₀.",
+                  "misconceptionId": "pv3_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نرجعو للشرط المكافئ."
+                    }
+                  ],
+                  "simple": "On retrouve la condition équivalente."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+                    }
+                  ],
+                  "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نرجعو للشرط المكافئ."
+                  }
+                ],
+                "simple": "On retrouve la condition équivalente.",
+                "math": "M_\\val{n0}M=t AB"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+                    }
+                  ],
+                  "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ من "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " المعطى واضرب "
+                    },
+                    {
+                      "fr": "le vecteur directeur"
+                    },
+                    {
+                      "ar": " في عدد حقيقي."
+                    }
+                  ],
+                  "simple": "Pars du point donné et multiplie le vecteur directeur par un réel."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "AB∧M_\\val{n0}M=w"
+                  },
+                  "truth": "false",
+                  "copy": "AB∧M₀M=w",
+                  "misconceptionId": "pv3_zero",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                      }
+                    ],
+                    "simple": "Les trois composantes doivent être nulles à la fois."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "AB∧M_\\val{n0}M=\\val{n0}"
+                  },
+                  "truth": "true",
+                  "copy": "Comme AB est non nul, cela équivaut à M₀M = t AB pour un réel t. Γ est la droite passant par M₀ et parallèle à (AB), donnée par x = \\val{n1} + t, y = \\val{n2} − t, z = −\\val{n2} + t avec t réel."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "AB\\cdot M_\\val{n0}M=\\val{n0}"
+                  },
+                  "truth": "false",
+                  "copy": "AB·M₀M=\\val{n0}",
+                  "misconceptionId": "pv3_kind",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "fr": "Le produit scalaire"
+                      },
+                      {
+                        "ar": " يعطي عدد و "
+                      },
+                      {
+                        "fr": "le produit vectoriel"
+                      },
+                      {
+                        "ar": " يعطي "
+                      },
+                      {
+                        "fr": "un vecteur"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Le produit scalaire donne un nombre. Le produit vectoriel donne un vecteur."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On passe par M₀ dans la direction de AB.",
+              "math": "\\his{line}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Donner la droite passant par A(\\val{n30};\\val{n1};\\val{n0}) de direction u(\\val{n1};-\\val{n2};\\val{n3})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        30,
+                        1,
+                        0
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      1,
+                      -2,
+                      3
+                    ]
+                  },
+                  "line": {
+                    "through": "A",
+                    "dir": "u",
+                    "example": "x=30+t ; y=1-2t ; z=3t"
+                  }
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Donner la droite passant par A(\\val{n43};\\val{n1};\\val{n0}) de direction u(-\\val{n1};\\val{n0};\\val{n2})."
+              },
+              "graph": {
+                "template": "sp_equations",
+                "args": {
+                  "points": [
+                    {
+                      "id": "A",
+                      "at": [
+                        43,
+                        1,
+                        0
+                      ]
+                    }
+                  ],
+                  "named": {
+                    "u": [
+                      -1,
+                      0,
+                      2
+                    ]
+                  },
+                  "line": {
+                    "through": "A",
+                    "dir": "u",
+                    "example": "x=43-t ; y=1 ; z=2t"
+                  }
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفسّرو الفرق باستعمال الخطّية."
+                    }
+                  ],
+                  "simple": "On interprète la différence par linéarité."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعدّيو من "
+                    },
+                    {
+                      "fr": "M₀"
+                    },
+                    {
+                      "ar": " في اتجاه "
+                    },
+                    {
+                      "fr": "AB"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On passe par M₀ dans la direction de AB."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نرجعو للشرط المكافئ."
+                    }
+                  ],
+                  "simple": "On retrouve la condition équivalente."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي البداية هي "
+                    },
+                    {
+                      "fr": "le point"
+                    },
+                    {
+                      "ar": " المعطى."
+                    }
+                  ],
+                  "simple": "Vérifie que le départ est bien le point donné."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نخلطو بين نقطة المرور والاتجاه."
+                    }
+                  ],
+                  "simple": "On confond le point de passage et la direction."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نطرح العلاقة في "
+                },
+                {
+                  "fr": "M₀"
+                },
+                {
+                  "ar": " ونحدّدو مجموعة الحلول."
+                }
+              ],
+              "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نفسّرو الفرق باستعمال الخطّية."
+                  }
+                ],
+                "simple": "On interprète la différence par linéarité."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نعدّيو من "
+                  },
+                  {
+                    "fr": "M₀"
+                  },
+                  {
+                    "ar": " في اتجاه "
+                  },
+                  {
+                    "fr": "AB"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On passe par M₀ dans la direction de AB."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نرجعو للشرط المكافئ."
+                  }
+                ],
+                "simple": "On retrouve la condition équivalente."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي البداية هي "
+                  },
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " المعطى."
+                  }
+                ],
+                "simple": "Vérifie que le départ est bien le point donné."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "line",
+      "conclude"
+    ],
+    "modelFr": [
+      "Par bilinéarité, AB∧AM − AB∧AM₀ = AB∧(AM − AM₀) = AB∧M₀M. Puisque AB∧AM₀ = w, M appartient à Γ si et seulement si AB∧M₀M = \\val{n0}.",
+      "Comme AB est non nul, cela équivaut à M₀M = t AB pour un réel t. Γ est la droite passant par M₀ et parallèle à (AB), donnée par x = \\val{n1} + t, y = \\val{n2} − t, z = −\\val{n2} + t avec t réel."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "M0",
+            "at": [
+              1,
+              2,
+              -2
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "B"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "C"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "A",
+              "M0"
+            ],
+            "style": "thick"
+          }
+        ],
+        "pick": true
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.pv3Q4c.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "AB∧AM_0=w"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " المقترح في العلاقة."
+          }
+        ],
+        "simple": "On vérifie la relation au point proposé.",
+        "math": "M_0(1;2;-2), A(1;1;0)"
+      },
+      "carried": {
+        "from": "pv3Q4b",
+        "node": "coords"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نطرح العلاقة في "
+        },
+        {
+          "fr": "M₀"
+        },
+        {
+          "ar": " ونحدّدو مجموعة الحلول."
+        }
+      ],
+      "simple": "On soustrait la relation en M₀ et on identifie le lieu."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفسّرو الفرق باستعمال الخطّية."
+          }
+        ],
+        "simple": "On interprète la différence par linéarité."
+      }
+    },
+    {
+      "card": "c_line",
+      "title": {
+        "ar": [
+          {
+            "ar": "الأسطر"
+          }
+        ],
+        "simple": "Équations"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نعدّيو من "
+          },
+          {
+            "fr": "M₀"
+          },
+          {
+            "ar": " في اتجاه "
+          },
+          {
+            "fr": "AB"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On passe par M₀ dans la direction de AB."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نرجعو للشرط المكافئ."
+          }
+        ],
+        "simple": "On retrouve la condition équivalente."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي البداية هي "
+        },
+        {
+          "fr": "le point"
+        },
+        {
+          "ar": " المعطى."
+        }
+      ],
+      "simple": "Vérifie que le départ est bien le point donné."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.pv3Q4c.json ===
+```json
+{
+  "mpv3Q4c.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+            },
+            {
+              "fr": "un produit vectoriel"
+            },
+            {
+              "ar": " منعدم."
+            }
+          ],
+          "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نطرح زوز علاقات عندهم نفس النتيجة."
+            }
+          ],
+          "simple": "Soustrayons deux produits égaux."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u∧UV=u∧UT"
+        },
+        {
+          "math": "u∧(UV-UT)=0"
+        },
+        {
+          "math": "u∧TV=0"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+          },
+          {
+            "fr": "un produit vectoriel"
+          },
+          {
+            "ar": " منعدم."
+          }
+        ],
+        "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض بالحلّ المعروف، يلزم تلقى الصفر."
+          }
+        ],
+        "simple": "En reprenant le point connu, la différence doit s’annuler."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "خلّي العامل الأوّل كيف ما هو. اطرح التنقيلتين بالترتيب واربط النتيجة باتجاه الخطّ."
+            }
+          ],
+          "simple": "Garde le premier facteur. Soustrais les deux déplacements dans l’ordre et interprète la colinéarité."
+        },
+        {
+          "math": "AB∧AM-AB∧AM_0=0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "7-3=4"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+              },
+              {
+                "fr": "un produit vectoriel"
+              },
+              {
+                "ar": " منعدم."
+              }
+            ],
+            "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "u∧v-u∧w=u∧(v-w)",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كي نطرح علاقتين عندهم نفس الطرف الثاني، نلقى "
+                  },
+                  {
+                    "fr": "un produit vectoriel"
+                  },
+                  {
+                    "ar": " منعدم."
+                  }
+                ],
+                "simple": "Soustraire deux relations de même second membre donne un produit vectoriel nul."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض بالحلّ المعروف، يلزم تلقى الصفر."
+              }
+            ],
+            "simple": "En reprenant le point connu, la différence doit s’annuler."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نعرف الحسّ بعد الطرح؟"
+            }
+          ],
+          "simple": "Comment orienter le vecteur obtenu ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "انطلق من نهاية التنقيلة المطروحة وامشي لنهاية الأولى."
+                }
+              ],
+              "simple": "Pars de l’extrémité du vecteur retranché vers celle du premier."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "منين ناخذ اتجاه الخطّ؟"
+            }
+          ],
+          "simple": "Comment reconnaître la direction de la droite ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "استعمل "
+                },
+                {
+                  "fr": "le vecteur"
+                },
+                {
+                  "ar": " اللي يجي موازي للتنقيلة من نقطة معلومة."
+                }
+              ],
+              "simple": "Utilise le vecteur colinéaire au déplacement depuis le point fixé."
+            }
+          ]
+        },
+        "misconception": "pv3_vectorLine"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "pv3_point"
+      }
+    ]
+  },
+  "mpv3Q4c.c_line": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+            }
+          ],
+          "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نبدأو من "
+            },
+            {
+              "fr": "U"
+            },
+            {
+              "ar": " ونتبعو اتجاه "
+            },
+            {
+              "fr": "UV"
+            },
+            {
+              "ar": " في الرسم."
+            }
+          ],
+          "simple": "Partons de U dans la direction de UV sur le dessin."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(-4;1;0)"
+        },
+        {
+          "math": "v=(4;2;1)"
+        },
+        {
+          "math": "x=-4+4k"
+        },
+        {
+          "math": "y=1+2k, z=k"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+          }
+        ],
+        "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "عوّض بالصفر وارجع لـ "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " الأوّل."
+          }
+        ],
+        "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اكتب بالترتيب بداية كلّ "
+            },
+            {
+              "fr": "coordonnée"
+            },
+            {
+              "ar": " وبعد زيد عليها التبديلة متاعها."
+            }
+          ],
+          "simple": "Pour chaque coordonnée, ajoute à la valeur de départ la composante de la direction multipliée par le paramètre."
+        },
+        {
+          "math": "M_0(1;2;-2), AB=(1;-1;1)"
+        },
+        {
+          "math": "M=M_0+t AB"
+        }
+      ],
+      "fill": {
+        "template": "x=1+t ; y=2-{}*t ; z=-2+t",
+        "chips": [
+          "1"
+        ],
+        "answer": [
+          "1"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "x=7+4k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+              }
+            ],
+            "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "x=x_U+ka",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "كلّ سطر فيه بداية وتبديلة تتبع نفس العدد."
+                  }
+                ],
+                "simple": "Chaque coordonnée part de sa valeur initiale et varie avec le même réel."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "عوّض بالصفر وارجع لـ "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " الأوّل."
+              }
+            ],
+            "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "علاش نفس الحرف في الأسطر الكلّ؟"
+            }
+          ],
+          "simple": "Pourquoi garder la même lettre dans les trois équations ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كلّ اختيار يعطي نقطة وحدة بإحداثياتها الكلّ."
+                }
+              ],
+              "simple": "Un seul choix du paramètre fixe les trois coordonnées du même point."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عوّض بالصفر وارجع لـ "
+                },
+                {
+                  "fr": "le point"
+                },
+                {
+                  "ar": " الأوّل."
+                }
+              ],
+              "simple": "Remplace le paramètre par zéro pour retrouver le point initial."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mpv3Q4c.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+            }
+          ],
+          "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "من "
+            },
+            {
+              "fr": "U"
+            },
+            {
+              "ar": " نتحرّكو مرّتين بنفس التنقيلة."
+            }
+          ],
+          "simple": "Depuis U on effectue deux déplacements identiques."
+        }
+      ],
+      "lines": [
+        {
+          "math": "v=(4;2;1)"
+        },
+        {
+          "math": "2v=(8;4;2)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+          }
+        ],
+        "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي البداية هي "
+          },
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " المعطى."
+          }
+        ],
+        "simple": "Vérifie que le départ est bien le point donné."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ من "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " المعطى واضرب "
+            },
+            {
+              "fr": "le vecteur directeur"
+            },
+            {
+              "ar": " في عدد حقيقي."
+            }
+          ],
+          "simple": "Pars du point donné et multiplie le vecteur directeur par un réel."
+        },
+        {
+          "math": "M_0M=t AB"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "3v=v+v+v"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+              }
+            ],
+            "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " على نفس "
+                },
+                {
+                  "fr": "droite"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "U, V et W sont alignés."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " ومن "
+                },
+                {
+                  "fr": "V"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "W"
+                },
+                {
+                  "ar": " نعاودو نفس التنقيلة."
+                }
+              ],
+              "simple": "Le déplacement de U à V se répète de V à W."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    -4,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    0,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    4,
+                    5,
+                    2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "\\overrightarrow{UX}=kv",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "من نقطة نعرفوها، نتحرّكو في نفس الاتجاه ولا في عكسو."
+                  }
+                ],
+                "simple": "Depuis un point connu, on avance dans la direction choisie ou dans le sens opposé."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي البداية هي "
+              },
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " المعطى."
+              }
+            ],
+            "simple": "Vérifie que le départ est bien le point donné."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نجم نمشي بالعكس؟"
+            }
+          ],
+          "simple": "Puis-je aller en sens inverse ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، اختار "
+                },
+                {
+                  "fr": "un paramètre négatif"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Oui, prends un paramètre négatif."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نستناو عدد ولا "
+            },
+            {
+              "fr": "un vecteur"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Quel type de résultat faut-il chercher ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "Le produit scalaire"
+                },
+                {
+                  "ar": " يعطي عدد و "
+                },
+                {
+                  "fr": "le produit vectoriel"
+                },
+                {
+                  "ar": " يعطي "
+                },
+                {
+                  "fr": "un vecteur"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Le produit scalaire donne un nombre. Le produit vectoriel donne un vecteur."
+            }
+          ]
+        },
+        "misconception": "pv3_kind"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نعرف اللي "
+            },
+            {
+              "fr": "le vecteur"
+            },
+            {
+              "ar": " يوفى؟"
+            }
+          ],
+          "simple": "Quand un vecteur est-il nul ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "يلزم المركّبات الثلاثة يوفاو مع بعضهم."
+                }
+              ],
+              "simple": "Les trois composantes doivent être nulles à la fois."
+            }
+          ]
+        },
+        "misconception": "pv3_zero"
+      }
+    ]
+  }
+}
+```

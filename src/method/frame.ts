@@ -30,7 +30,12 @@ import { judgeVectorLine } from './vectorLine';
 import type { TableCode } from '../engine/signTable';
 import { judgeIntervalLine, type IntervalCode } from './intervalLine';
 import { judgeCircleLine, type CircleCode } from './circleLine';
-import { evalChain, mismatchLine, type ChainFailure } from './lineChain';
+import {
+  evalChain,
+  mismatchLine,
+  withoutOwnLabel,
+  type ChainFailure,
+} from './lineChain';
 import {
   matchLine,
   type ExtraCandidate,
@@ -280,7 +285,16 @@ export function evaluateLine(input: {
       ),
     };
   }
-  const line = evalChain(input.raw, chainOpts(input.graph));
+  // `f(-1) = 1` on the step labelled f(-1): the name is the step's own.
+  const line = evalChain(
+    withoutOwnLabel(
+      input.raw,
+      input.graph.nodes
+        .filter(n => n.planCard === input.card && n.main)
+        .map(n => n.label),
+    ),
+    chainOpts(input.graph),
+  );
   if (line.kind === 'unreadable') {
     return {
       readback: null,
@@ -365,6 +379,7 @@ export function reviewLine(
   // settles its step (a goal he knew, after its calculation), a known wrong
   // line is its slip.
   let repWork = false;
+  let arithWork = false;
   for (const n of graph.nodes.filter(x => x.main && x.expr)) {
     const before = onTheWay.get(n.id) ?? [];
     const v = judgeExprLine(n.expr!, before, raw);
@@ -374,6 +389,7 @@ export function reviewLine(
     if (v.kind === 'accepted') {
       onTheWay.set(n.id, [...before, raw]);
       repWork ||= n.expr!.geo?.rep !== undefined;
+      arithWork ||= n.expr!.arith !== undefined;
     }
     if (v.kind === 'wrong' && v.slip) {
       return {
@@ -383,6 +399,12 @@ export function reviewLine(
         strength: 'confirmed',
       };
     }
+  }
+  // A right row on the way of a whole-number step (pack K: one division of
+  // Euclid's ladder before the last) counts, with no step settled, as it does
+  // on the board.
+  if (arithWork) {
+    return { outcome: 'credit' };
   }
   // A right line on the way in a repère (pack V2: →AD = (x + 2 ; y − 1) for an
   // unknown D) counts, with no step settled, as it does on the board.
@@ -544,7 +566,13 @@ export function reviewLine(
       return limitSlip;
     }
   }
-  const line = evalChain(raw, chainOpts(graph));
+  const line = evalChain(
+    withoutOwnLabel(
+      raw,
+      graph.nodes.filter(n => n.main && !n.expr).map(n => n.label),
+    ),
+    chainOpts(graph),
+  );
   if (line.kind === 'unreadable') {
     return { outcome: 'other' };
   }

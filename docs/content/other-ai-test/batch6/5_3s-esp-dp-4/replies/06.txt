@@ -1,0 +1,3458 @@
+B6-5
+
+Question 4 of 14 — dp4Q1b3 — 10 left.
+
+=== FILE: part.dp4Q1b3.json ===
+```json
+{
+  "id": "dp4Q1b3",
+  "goal": {
+    "fr": "Donner les coordonnées des milieux I et J.",
+    "math": "I\\in [AB], J\\in [BC]"
+  },
+  "expected": "dp4rQ1b3",
+  "uses": [
+    "dp4rQ1b1",
+    "dp4rQ1b2"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q1b3-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نحسبو الوسط متاع كلّ حرف."
+              }
+            ],
+            "simple": "On calcule les milieux des deux arêtes.",
+            "math": "I\\in [AB], J\\in [BC]"
+          }
+        },
+        {
+          "id": "mdp4Q1b3",
+          "blockId": "dp4Q1b3-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الأطراف الصحيحة."
+                  }
+                ],
+                "simple": "On identifie les extrémités utiles."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو إحداثيات "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère le point I."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو إحداثيات "
+                  },
+                  {
+                    "fr": "J"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère le point J."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في نصّ الطول."
+                  }
+                ],
+                "simple": "On vérifie les demi-longueurs."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الوسط متاع كلّ حرف."
+                  }
+                ],
+                "simple": "On calcule les milieux des deux arêtes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                  }
+                ],
+                "simple": "Le milieu partage le segment en deux longueurs égales."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الأطراف الصحيحة."
+                  }
+                ],
+                "simple": "On identifie les extrémités utiles."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في نصّ الطول."
+                  }
+                ],
+                "simple": "On vérifie les demi-longueurs."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نختارو الأطراف الصحيحة."
+                      }
+                    ],
+                    "simple": "On identifie les extrémités utiles."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو إحداثيات "
+                      },
+                      {
+                        "fr": "I"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère le point I."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الأطراف الصحيحة."
+                    }
+                  ],
+                  "simple": "On identifie les extrémités utiles.",
+                  "math": "I, J"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                      }
+                    ],
+                    "simple": "Fais la moyenne coordonnée par coordonnée."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الأطراف الصحيحة."
+                    }
+                  ],
+                  "simple": "On identifie les extrémités utiles."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الوسط"
+                    }
+                  ],
+                  "simple": "Milieu"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو إحداثيات "
+                      },
+                      {
+                        "fr": "I"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère le point I."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو إحداثيات "
+                      },
+                      {
+                        "fr": "J"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère le point J."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "I"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point I.",
+                  "math": "A(\\val{n0};\\val{n0};\\val{n0}), B(\\val{n2};\\val{n0};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                      }
+                    ],
+                    "simple": "Fais la moyenne coordonnée par coordonnée."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "I"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point I."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_coords2",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الحساب الثاني"
+                    }
+                  ],
+                  "simple": "Deuxième calcul"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نحدّدو إحداثيات "
+                      },
+                      {
+                        "fr": "J"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On repère le point J."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في نصّ الطول."
+                      }
+                    ],
+                    "simple": "On vérifie les demi-longueurs."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "J"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point J.",
+                  "math": "B(\\val{n2};\\val{n0};\\val{n0}), C(\\val{n2};\\val{n2};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                      }
+                    ],
+                    "simple": "Fais la moyenne coordonnée par coordonnée."
+                  }
+                ],
+                "key": "coords2",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "J"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point J."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نثبّتو في نصّ الطول."
+                      }
+                    ],
+                    "simple": "On vérifie les demi-longueurs."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في نصّ الطول."
+                    }
+                  ],
+                  "simple": "On vérifie les demi-longueurs.",
+                  "math": "B(\\val{n2};\\val{n0};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                      }
+                    ],
+                    "simple": "Le milieu partage le segment en deux longueurs égales."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                      }
+                    ],
+                    "simple": "Fais la moyenne coordonnée par coordonnée."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في نصّ الطول."
+                    }
+                  ],
+                  "simple": "On vérifie les demi-longueurs."
+                },
+                "needs": [
+                  "c_coords2"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الوسط متاع كلّ حرف."
+                  }
+                ],
+                "simple": "On calcule les milieux des deux arêtes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نختارو الأطراف الصحيحة."
+                  }
+                ],
+                "simple": "On identifie les extrémités utiles."
+              }
+            },
+            "sentence": "Donner les coordonnées des milieux I et J.",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Donner",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحسبو الوسط متاع كلّ حرف."
+                  }
+                ],
+                "simple": "On calcule les milieux des deux arêtes."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Donner"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Donner »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحسبو الوسط متاع كلّ حرف."
+                  }
+                ],
+                "simple": "On calcule les milieux des deux arêtes."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "I",
+                  "goal": "(1;0;0)"
+                },
+                {
+                  "ref": "J",
+                  "goal": "(2;1;0)"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "I milieu de [AB]",
+                  "truth": "true"
+                },
+                {
+                  "text": "I milieu de [BC]",
+                  "truth": "false"
+                },
+                {
+                  "text": "J milieu de [AB]",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords",
+            "c_coords2"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الأطراف الصحيحة."
+                    }
+                  ],
+                  "simple": "On identifie les extrémités utiles."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                    }
+                  ],
+                  "simple": "Le milieu partage le segment en deux longueurs égales."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "I"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point I."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نختارو الأطراف الصحيحة."
+                  }
+                ],
+                "simple": "On identifie les extrémités utiles.",
+                "math": "I, J"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                    }
+                  ],
+                  "simple": "Le milieu partage le segment en deux longueurs égales."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                    }
+                  ],
+                  "simple": "Fais la moyenne coordonnée par coordonnée."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "(A+B)/\\val{n2}, (B+C)/\\val{n2}"
+                  },
+                  "truth": "true",
+                  "copy": "(A+B)/\\val{n2}, (B+C)/\\val{n2}"
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "(A+B)/\\val{n3}, (B+C)/\\val{n3}"
+                  },
+                  "truth": "false",
+                  "copy": "(A+B)/\\val{n3}, (B+C)/\\val{n3}",
+                  "misconceptionId": "dp4_avg",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+                      }
+                    ],
+                    "simple": "Compte les points de même poids pour choisir le diviseur."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "(A+B)/\\val{n2}, (A+C)/\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "(A+B)/\\val{n2}, (A+C)/\\val{n2}",
+                  "misconceptionId": "dp4_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في نصّ الطول."
+                    }
+                  ],
+                  "simple": "On vérifie les demi-longueurs."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                    }
+                  ],
+                  "simple": "Le milieu partage le segment en deux longueurs égales."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في نصّ الطول."
+                  }
+                ],
+                "simple": "On vérifie les demi-longueurs.",
+                "math": "B(\\val{n2};\\val{n0};\\val{n0})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                    }
+                  ],
+                  "simple": "Le milieu partage le segment en deux longueurs égales."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+                    }
+                  ],
+                  "simple": "Fais la moyenne coordonnée par coordonnée."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "BI=BJ=\\val{n1}"
+                  },
+                  "truth": "true",
+                  "copy": "Ce sont deux milieux et BI = BJ = \\val{n1}."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "BI=BJ=\\val{n2}"
+                  },
+                  "truth": "false",
+                  "copy": "BI=BJ=\\val{n2}",
+                  "misconceptionId": "dp4_scale",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                      }
+                    ],
+                    "simple": "Multiplie toutes les composantes par le même nombre."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "BI=\\val{n2}BJ"
+                  },
+                  "truth": "false",
+                  "copy": "BI=\\val{n2}BJ",
+                  "misconceptionId": "dp4_point",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                      }
+                    ],
+                    "simple": "Repère le point demandé et utilise ses propres coordonnées."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On repère le point I.",
+              "math": "\\his{coords}"
+            },
+            {
+              "id": "k2",
+              "fr": "On repère le point J.",
+              "math": "\\his{coords2}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour U(\\val{n24};\\val{n2};-\\val{n2}), V(\\val{n28};\\val{n4};\\val{n2}), calculer les coordonnées de T, milieu de [UV]."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        24,
+                        2,
+                        -2
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        28,
+                        4,
+                        2
+                      ]
+                    },
+                    {
+                      "id": "T",
+                      "at": [
+                        26,
+                        3,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "T",
+                      "goal": "(26;3;0)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour U(\\val{n37};\\val{n2};-\\val{n2}), V(\\val{n31};-\\val{n4};\\val{n0}), calculer les coordonnées de T, milieu de [UV]."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "U",
+                      "at": [
+                        37,
+                        2,
+                        -2
+                      ]
+                    },
+                    {
+                      "id": "V",
+                      "at": [
+                        31,
+                        -4,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "T",
+                      "at": [
+                        34,
+                        -1,
+                        -1
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "T",
+                      "goal": "(34;-1;-1)"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نختارو الأطراف الصحيحة."
+                    }
+                  ],
+                  "simple": "On identifie les extrémités utiles."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "I"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point I."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نحدّدو إحداثيات "
+                    },
+                    {
+                      "fr": "J"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On repère le point J."
+                }
+              },
+              {
+                "id": "r3",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نثبّتو في نصّ الطول."
+                    }
+                  ],
+                  "simple": "On vérifie les demi-longueurs."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+                    }
+                  ],
+                  "simple": "Vérifie que les deux déplacements successifs sont égaux."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقسم ديما على زوز."
+                    }
+                  ],
+                  "simple": "On divise systématiquement par deux."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نعوّضو بنقطة أخرى."
+                    }
+                  ],
+                  "simple": "On remplace par un autre point."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2",
+              "r3"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نحسبو الوسط متاع كلّ حرف."
+                }
+              ],
+              "simple": "On calcule les milieux des deux arêtes."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نختارو الأطراف الصحيحة."
+                  }
+                ],
+                "simple": "On identifie les extrémités utiles."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو إحداثيات "
+                  },
+                  {
+                    "fr": "I"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère le point I."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نحدّدو إحداثيات "
+                  },
+                  {
+                    "fr": "J"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On repère le point J."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نثبّتو في نصّ الطول."
+                  }
+                ],
+                "simple": "On vérifie les demi-longueurs."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+                  }
+                ],
+                "simple": "Vérifie que les deux déplacements successifs sont égaux."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "coords2",
+      "conclude"
+    ],
+    "modelFr": [
+      "Les moyennes des extrémités de [AB] et [BC] donnent I(\\val{n1}, \\val{n0}, \\val{n0}) et J(\\val{n2}, \\val{n1}, \\val{n0}).",
+      "Ce sont deux milieux et BI = BJ = \\val{n1}."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "B",
+              "I"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "B",
+              "J"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q1b3.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "I\\in [AB], J\\in [BC]"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نقراو النقاط على المحاور."
+          }
+        ],
+        "simple": "On lit les sommets situés sur les axes.",
+        "math": "AB=2i, AD=2j, AE=2k"
+      },
+      "carried": {
+        "from": "dp4Q1b1",
+        "node": "coords3"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نمشيو من رأس لرأس على الحروف."
+          }
+        ],
+        "simple": "On atteint les autres sommets en suivant les arêtes.",
+        "math": "B(2;0;0), D(0;2;0), E(0;0;2)"
+      },
+      "carried": {
+        "from": "dp4Q1b2",
+        "node": "coords3"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نحسبو الوسط متاع كلّ حرف."
+        }
+      ],
+      "simple": "On calcule les milieux des deux arêtes."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نختارو الأطراف الصحيحة."
+          }
+        ],
+        "simple": "On identifie les extrémités utiles."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "ar": "الوسط"
+          }
+        ],
+        "simple": "Milieu"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو إحداثيات "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On repère le point I."
+      }
+    },
+    {
+      "card": "c_coords2",
+      "title": {
+        "ar": [
+          {
+            "ar": "الحساب الثاني"
+          }
+        ],
+        "simple": "Deuxième calcul"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نحدّدو إحداثيات "
+          },
+          {
+            "fr": "J"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On repère le point J."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نثبّتو في نصّ الطول."
+          }
+        ],
+        "simple": "On vérifie les demi-longueurs."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+        }
+      ],
+      "simple": "Vérifie que les deux déplacements successifs sont égaux."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q1b3.json ===
+```json
+{
+  "mdp4Q1b3.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+            }
+          ],
+          "simple": "Le milieu partage le segment en deux longueurs égales."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(6;8;2), V(10;4;8)"
+        },
+        {
+          "math": "J((6+10)/2;(8+4)/2;(2+8)/2)"
+        },
+        {
+          "math": "J(8;6;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+          }
+        ],
+        "simple": "Le milieu partage le segment en deux longueurs égales."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+          }
+        ],
+        "simple": "Vérifie que les deux déplacements successifs sont égaux."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+            }
+          ],
+          "simple": "Fais la moyenne coordonnée par coordonnée."
+        },
+        {
+          "math": "I, J"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(6;8;2), V(10;4;8)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+              }
+            ],
+            "simple": "Le milieu partage le segment en deux longueurs égales."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "2x_J=x_U+x_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                  }
+                ],
+                "simple": "Le milieu partage le segment en deux longueurs égales."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+              }
+            ],
+            "simple": "Vérifie que les deux déplacements successifs sont égaux."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم حتى كي طرف يساوي صفر؟"
+            }
+          ],
+          "simple": "Faut-il diviser si une coordonnée vaut zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، عندك ديما زوز نقاط."
+                }
+              ],
+              "simple": "Oui, on prend toujours deux points."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "على قدّاش نقسم؟"
+            }
+          ],
+          "simple": "Quel diviseur employer pour la moyenne ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "عدّ النقاط اللي عندها نفس الوزن واقسم على عددها."
+                }
+              ],
+              "simple": "Compte les points de même poids pour choisir le diviseur."
+            }
+          ]
+        },
+        "misconception": "dp4_avg"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_point"
+      }
+    ]
+  },
+  "mdp4Q1b3.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+            }
+          ],
+          "simple": "Le milieu partage le segment en deux longueurs égales."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(6;8;2), V(10;4;8)"
+        },
+        {
+          "math": "J((6+10)/2;(8+4)/2;(2+8)/2)"
+        },
+        {
+          "math": "J(8;6;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+          }
+        ],
+        "simple": "Le milieu partage le segment en deux longueurs égales."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+          }
+        ],
+        "simple": "Vérifie que les deux déplacements successifs sont égaux."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+            }
+          ],
+          "simple": "Fais la moyenne coordonnée par coordonnée."
+        },
+        {
+          "math": "A(0;0;0), B(2;0;0)"
+        }
+      ],
+      "fill": {
+        "template": "I({};{};{})",
+        "chips": [
+          "1",
+          "0"
+        ],
+        "answer": [
+          "1",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(6;8;2), V(10;4;8)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+              }
+            ],
+            "simple": "Le milieu partage le segment en deux longueurs égales."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "2x_J=x_U+x_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                  }
+                ],
+                "simple": "Le milieu partage le segment en deux longueurs égales."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+              }
+            ],
+            "simple": "Vérifie que les deux déplacements successifs sont égaux."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم حتى كي طرف يساوي صفر؟"
+            }
+          ],
+          "simple": "Faut-il diviser si une coordonnée vaut zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، عندك ديما زوز نقاط."
+                }
+              ],
+              "simple": "Oui, on prend toujours deux points."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+                }
+              ],
+              "simple": "Vérifie que les deux déplacements successifs sont égaux."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q1b3.c_coords2": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+            }
+          ],
+          "simple": "Le milieu partage le segment en deux longueurs égales."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(6;8;2), V(10;4;8)"
+        },
+        {
+          "math": "J((6+10)/2;(8+4)/2;(2+8)/2)"
+        },
+        {
+          "math": "J(8;6;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+          }
+        ],
+        "simple": "Le milieu partage le segment en deux longueurs égales."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+          }
+        ],
+        "simple": "Vérifie que les deux déplacements successifs sont égaux."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+            }
+          ],
+          "simple": "Fais la moyenne coordonnée par coordonnée."
+        },
+        {
+          "math": "B(2;0;0), C(2;2;0)"
+        }
+      ],
+      "fill": {
+        "template": "J({};{};{})",
+        "chips": [
+          "2",
+          "1",
+          "0"
+        ],
+        "answer": [
+          "2",
+          "1",
+          "0"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(6;8;2), V(10;4;8)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+              }
+            ],
+            "simple": "Le milieu partage le segment en deux longueurs égales."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "2x_J=x_U+x_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                  }
+                ],
+                "simple": "Le milieu partage le segment en deux longueurs égales."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+              }
+            ],
+            "simple": "Vérifie que les deux déplacements successifs sont égaux."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم حتى كي طرف يساوي صفر؟"
+            }
+          ],
+          "simple": "Faut-il diviser si une coordonnée vaut zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، عندك ديما زوز نقاط."
+                }
+              ],
+              "simple": "Oui, on prend toujours deux points."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+                }
+              ],
+              "simple": "Vérifie que les deux déplacements successifs sont égaux."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q1b3.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+            }
+          ],
+          "simple": "Le milieu partage le segment en deux longueurs égales."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "U(6;8;2), V(10;4;8)"
+        },
+        {
+          "math": "J((6+10)/2;(8+4)/2;(2+8)/2)"
+        },
+        {
+          "math": "J(8;6;5)"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+          }
+        ],
+        "simple": "Le milieu partage le segment en deux longueurs égales."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+          }
+        ],
+        "simple": "Vérifie que les deux déplacements successifs sont égaux."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "اجمع كلّ زوز إحداثيات يتقابلو واقسم المجموع على زوز."
+            }
+          ],
+          "simple": "Fais la moyenne coordonnée par coordonnée."
+        },
+        {
+          "math": "B(2;0;0)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "U(6;8;2), V(10;4;8)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+              }
+            ],
+            "simple": "Le milieu partage le segment en deux longueurs égales."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": " وسط الضلع و "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " على "
+                },
+                {
+                  "fr": "la médiane"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "J est le milieu de VW et T est sur la médiane UJ."
+            },
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " ناخذو ثلثين التنقيلة من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " لـ "
+                },
+                {
+                  "fr": "J"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Pour atteindre T depuis U, on parcourt les deux tiers de UJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    6,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    6,
+                    0
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    3,
+                    3,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "U"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "V",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "W",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "2x_J=x_U+x_V",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "الوسط يقسم الضلع لزوز أطوال كيف كيف."
+                  }
+                ],
+                "simple": "Le milieu partage le segment en deux longueurs égales."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت اللي الزوز تنقيلات كيف كيف."
+              }
+            ],
+            "simple": "Vérifie que les deux déplacements successifs sont égaux."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "نقسم حتى كي طرف يساوي صفر؟"
+            }
+          ],
+          "simple": "Faut-il diviser si une coordonnée vaut zéro ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "إي، عندك ديما زوز نقاط."
+                }
+              ],
+              "simple": "Oui, on prend toujours deux points."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يلزم نضرب في نفس العدد؟"
+            }
+          ],
+          "simple": "Où appliquer le facteur commun ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                }
+              ],
+              "simple": "Multiplie toutes les composantes par le même nombre."
+            }
+          ]
+        },
+        "misconception": "dp4_scale"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "أنهو نقطة نعوّض؟"
+            }
+          ],
+          "simple": "Quel point faut-il substituer ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اقرا شكون المطلوب وارجع لإحداثياتو."
+                }
+              ],
+              "simple": "Repère le point demandé et utilise ses propres coordonnées."
+            }
+          ]
+        },
+        "misconception": "dp4_point"
+      }
+    ]
+  }
+}
+```

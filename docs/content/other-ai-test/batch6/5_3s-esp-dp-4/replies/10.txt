@@ -1,0 +1,2996 @@
+B6-5
+
+Question 8 of 14 — dp4Q3a — 6 left.
+
+=== FILE: part.dp4Q3a.json ===
+```json
+{
+  "id": "dp4Q3a",
+  "goal": {
+    "fr": "Montrer que la droite (AC) est strictement parallèle au plan (IJF).",
+    "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+  },
+  "expected": "dp4rQ3a",
+  "uses": [
+    "dp4rQ2c"
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "steps": [
+        {
+          "id": "s1",
+          "blockId": "dp4Q3a-s1",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "skills": [
+            "space-geometry"
+          ],
+          "kind": "text",
+          "text": {
+            "ar": [
+              {
+                "ar": "نقارن الاتجاهات ونجرّبو "
+              },
+              {
+                "fr": "A"
+              },
+              {
+                "ar": "."
+              }
+            ],
+            "simple": "On compare les directions et on teste A.",
+            "math": "\\val{n2}x-\\val{n2}y-z-\\val{n2}=\\val{n0}"
+          }
+        },
+        {
+          "id": "mdp4Q3a",
+          "blockId": "dp4Q3a-method",
+          "trust": {
+            "reviewed": false,
+            "contentVersion": "3s-esp-dp-4-0.1.0",
+            "source": "authored",
+            "status": "ok"
+          },
+          "kind": "method",
+          "skills": [
+            "space-geometry"
+          ],
+          "opening": {
+            "route": [
+              {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن "
+                  },
+                  {
+                    "fr": "AC"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare AC à IJ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نجرّبو نقطة البداية في معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On évalue le membre de gauche au point de départ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                  }
+                ],
+                "simple": "On distingue inclusion et parallélisme strict."
+              }
+            ],
+            "help": {
+              "ar": [
+                {
+                  "ar": "كان تعطّلت، اضغط على "
+                },
+                {
+                  "fr": "Je ne sais pas"
+                },
+                {
+                  "ar": " باش تشوف تفسير."
+                }
+              ],
+              "simple": "Si tu bloques, touche « Je ne sais pas » pour consulter une explication."
+            }
+          },
+          "plan": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الخطّة"
+                }
+              ],
+              "simple": "Le plan"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نرتّبو الخطوات"
+                  }
+                ],
+                "simple": "On ordonne les étapes"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات ونجرّبو "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare les directions et on teste A."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "رتّب الخطوات من البداية للجواب."
+                }
+              ],
+              "simple": "Classe les étapes du début jusqu’à la conclusion."
+            },
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                  }
+                ],
+                "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن "
+                  },
+                  {
+                    "fr": "AC"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare AC à IJ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                  }
+                ],
+                "simple": "On distingue inclusion et parallélisme strict."
+              }
+            ],
+            "cards": [
+              {
+                "id": "c_idea",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الاختيار"
+                    }
+                  ],
+                  "simple": "Choix de la méthode"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نقارن "
+                      },
+                      {
+                        "fr": "AC"
+                      },
+                      {
+                        "ar": " بـ "
+                      },
+                      {
+                        "fr": "IJ"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On compare AC à IJ."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                      }
+                    ],
+                    "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نجرّبو نقطة البداية في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On évalue le membre de gauche au point de départ."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نقارن "
+                    },
+                    {
+                      "fr": "AC"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On compare AC à IJ.",
+                  "math": "AC=(\\val{n2};\\val{n2};\\val{n0}), IJ=(\\val{n1};\\val{n1};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                      }
+                    ],
+                    "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "ابدأ بمركّبة موش صفر، احسب العامل وجرّبو في الباقي."
+                      }
+                    ],
+                    "simple": "Déduis le facteur sur une composante non nulle puis teste les autres."
+                  }
+                ],
+                "key": "idea",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن "
+                    },
+                    {
+                      "fr": "AC"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On compare AC à IJ."
+                },
+                "needs": []
+              },
+              {
+                "id": "c_coords",
+                "short": {
+                  "ar": [
+                    {
+                      "fr": "le point"
+                    }
+                  ],
+                  "simple": "Test du point"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نجرّبو نقطة البداية في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "On évalue le membre de gauche au point de départ."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                      }
+                    ],
+                    "simple": "On distingue inclusion et parallélisme strict."
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو نقطة البداية في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On évalue le membre de gauche au point de départ.",
+                  "math": "A(\\val{n0};\\val{n0};\\val{n0})"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "fr": "le point"
+                      },
+                      {
+                        "ar": " اللي في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يخلّي الطرف الأيسر يوفى."
+                      }
+                    ],
+                    "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+                      }
+                    ],
+                    "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+                  }
+                ],
+                "key": "coords",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو نقطة البداية في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On évalue le membre de gauche au point de départ."
+                },
+                "needs": [
+                  "c_idea"
+                ]
+              },
+              {
+                "id": "c_conclude",
+                "short": {
+                  "ar": [
+                    {
+                      "ar": "الجواب"
+                    }
+                  ],
+                  "simple": "La conclusion"
+                },
+                "header": {
+                  "now": {
+                    "ar": [
+                      {
+                        "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                      }
+                    ],
+                    "simple": "On distingue inclusion et parallélisme strict."
+                  },
+                  "why": {
+                    "ar": [
+                      {
+                        "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يا إمّا ما يتلاقاوش."
+                      }
+                    ],
+                    "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+                  },
+                  "next": {
+                    "ar": [
+                      {
+                        "ar": "الطريقة"
+                      }
+                    ],
+                    "simple": "La méthode"
+                  }
+                },
+                "prompt": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                    }
+                  ],
+                  "simple": "On distingue inclusion et parallélisme strict.",
+                  "math": "-\\val{n2}\\neq \\val{n0}"
+                },
+                "hints": [
+                  {
+                    "ar": [
+                      {
+                        "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": " يا إمّا ما يتلاقاوش."
+                      }
+                    ],
+                    "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+                  },
+                  {
+                    "ar": [
+                      {
+                        "ar": "عوّض الإحداثيات الثلاثة واجمع الحدود اللي فيها نفس الحرف. قارن الثابت بصفر."
+                      }
+                    ],
+                    "simple": "Substitue les trois coordonnées, regroupe les termes en paramètre et compare la constante à zéro."
+                  }
+                ],
+                "key": "conclude",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                    }
+                  ],
+                  "simple": "On distingue inclusion et parallélisme strict."
+                },
+                "needs": [
+                  "c_coords"
+                ]
+              }
+            ]
+          },
+          "read": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "نقراو المطلوب"
+                }
+              ],
+              "simple": "On lit la consigne"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "نقراو المطلوب"
+                  }
+                ],
+                "simple": "On lit la consigne"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات ونجرّبو "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare les directions et on teste A."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "نقارن "
+                  },
+                  {
+                    "fr": "AC"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare AC à IJ."
+              }
+            },
+            "sentence": "Montrer que la droite (AC) est strictement parallèle au plan (IJF).",
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اضغط على الكلمة اللي تبيّن شنوّة مطلوب."
+                }
+              ],
+              "simple": "Touche le mot qui indique ce qu’il faut chercher."
+            },
+            "targets": [
+              {
+                "token": "Montrer",
+                "effect": {}
+              }
+            ],
+            "hints": [
+              {
+                "ar": [
+                  {
+                    "ar": "لوّج على التعليمة في السؤال."
+                  }
+                ],
+                "simple": "Repère la consigne dans la question."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات ونجرّبو "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare les directions et on teste A."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "اضغط على "
+                  },
+                  {
+                    "fr": "Montrer"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "Touche « Montrer »."
+              }
+            ],
+            "notOrderWord": {
+              "ar": [
+                {
+                  "ar": "هاذي معلومة، لوّج على التعليمة."
+                }
+              ],
+              "simple": "Ce mot donne une information. Cherche la consigne."
+            }
+          },
+          "paper": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الورقة"
+                }
+              ],
+              "simple": "La copie"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نقارن الاتجاهات ونجرّبو "
+                  },
+                  {
+                    "fr": "A"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare les directions et on teste A."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "تجرّب وحدك"
+                  }
+                ],
+                "simple": "Tu essaies seul"
+              }
+            }
+          },
+          "graph": {
+            "template": "sp_values",
+            "args": {
+              "solid": {
+                "kind": "cube",
+                "a": 2
+              },
+              "points": [
+                {
+                  "id": "I",
+                  "mid": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "J",
+                  "mid": [
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "id": "K",
+                  "foot": {
+                    "of": "B",
+                    "plane": [
+                      "I",
+                      "J",
+                      "F"
+                    ]
+                  },
+                  "hidden": true
+                }
+              ],
+              "named": {
+                "n": [
+                  2,
+                  -2,
+                  -1
+                ],
+                "u": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "values": [
+                {
+                  "ref": "2*0-2*0-0-2",
+                  "goal": "-2",
+                  "nameless": true,
+                  "label": "r"
+                }
+              ],
+              "cards": [
+                {
+                  "text": "(AC) // (IJF)",
+                  "truth": "true"
+                },
+                {
+                  "text": "A ∈ (IJF)",
+                  "truth": "false"
+                },
+                {
+                  "text": "(AC) ⊂ (IJF)",
+                  "truth": "false"
+                }
+              ]
+            }
+          },
+          "builtFrames": [
+            "c_coords"
+          ],
+          "picks": [
+            {
+              "id": "c_idea",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الاختيار"
+                  }
+                ],
+                "simple": "Choix de la méthode"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نقارن "
+                    },
+                    {
+                      "fr": "AC"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On compare AC à IJ."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                    }
+                  ],
+                  "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو نقطة البداية في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On évalue le membre de gauche au point de départ."
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نقارن "
+                  },
+                  {
+                    "fr": "AC"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare AC à IJ.",
+                "math": "AC=(\\val{n2};\\val{n2};\\val{n0}), IJ=(\\val{n1};\\val{n1};\\val{n0})"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                    }
+                  ],
+                  "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "ابدأ بمركّبة موش صفر، احسب العامل وجرّبو في الباقي."
+                    }
+                  ],
+                  "simple": "Déduis le facteur sur une composante non nulle puis teste les autres."
+                }
+              ],
+              "after": "c_idea",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "math": "AC=-\\val{n2}IJ"
+                  },
+                  "truth": "false",
+                  "copy": "AC=-\\val{n2}IJ",
+                  "misconceptionId": "dp4_sign",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "حطّ العدد السالب بين "
+                      },
+                      {
+                        "fr": "parenthèses"
+                      },
+                      {
+                        "ar": " قبل الحساب."
+                      }
+                    ],
+                    "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "math": "AC=IJ"
+                  },
+                  "truth": "false",
+                  "copy": "AC=IJ",
+                  "misconceptionId": "dp4_scale",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                      }
+                    ],
+                    "simple": "Multiplie toutes les composantes par le même nombre."
+                  }
+                },
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "math": "AC=\\val{n2}IJ"
+                  },
+                  "truth": "true",
+                  "copy": "AC=\\val{n2}IJ"
+                }
+              ],
+              "copy": {
+                "title": "Choix de la méthode"
+              }
+            },
+            {
+              "id": "c_conclude",
+              "short": {
+                "ar": [
+                  {
+                    "ar": "الجواب"
+                  }
+                ],
+                "simple": "La conclusion"
+              },
+              "header": {
+                "now": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                    }
+                  ],
+                  "simple": "On distingue inclusion et parallélisme strict."
+                },
+                "why": {
+                  "ar": [
+                    {
+                      "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يا إمّا ما يتلاقاوش."
+                    }
+                  ],
+                  "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+                },
+                "next": {
+                  "ar": [
+                    {
+                      "ar": "الطريقة"
+                    }
+                  ],
+                  "simple": "La méthode"
+                }
+              },
+              "prompt": {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                  }
+                ],
+                "simple": "On distingue inclusion et parallélisme strict.",
+                "math": "-\\val{n2}\\neq \\val{n0}"
+              },
+              "hints": [
+                {
+                  "ar": [
+                    {
+                      "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": " يا إمّا ما يتلاقاوش."
+                    }
+                  ],
+                  "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+                },
+                {
+                  "ar": [
+                    {
+                      "ar": "عوّض الإحداثيات الثلاثة واجمع الحدود اللي فيها نفس الحرف. قارن الثابت بصفر."
+                    }
+                  ],
+                  "simple": "Substitue les trois coordonnées, regroupe les termes en paramètre et compare la constante à zéro."
+                }
+              ],
+              "after": "c_conclude",
+              "evaluator": "pick",
+              "args": {},
+              "cards": [
+                {
+                  "id": "k_ok",
+                  "text": {
+                    "ar": [
+                      {
+                        "fr": "(AC)"
+                      },
+                      {
+                        "ar": " موازي لـ "
+                      },
+                      {
+                        "fr": "(IJF)"
+                      },
+                      {
+                        "ar": "، من غير تقاطع."
+                      }
+                    ],
+                    "simple": "(AC) est strictement parallèle à (IJF)."
+                  },
+                  "truth": "true",
+                  "copy": "En A le premier membre vaut −\\val{n2}. La droite (AC) est strictement parallèle au plan."
+                },
+                {
+                  "id": "k_w1",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "الخطّ الكلّ في "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "La droite est contenue dans le plan."
+                  },
+                  "truth": "false",
+                  "copy": "La droite est contenue dans le plan.",
+                  "misconceptionId": "dp4_contains",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                      },
+                      {
+                        "fr": "le plan"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+                  }
+                },
+                {
+                  "id": "k_w2",
+                  "text": {
+                    "ar": [
+                      {
+                        "ar": "يتلاقاو في نقطة وحدة."
+                      }
+                    ],
+                    "simple": "Ils ont un seul point commun."
+                  },
+                  "truth": "false",
+                  "copy": "Ils ont un seul point commun.",
+                  "misconceptionId": "dp4_parallel",
+                  "feedback": {
+                    "ar": [
+                      {
+                        "ar": "اتجاه موازي لـ "
+                      },
+                      {
+                        "fr": "un plan"
+                      },
+                      {
+                        "ar": " يكون عمودي على "
+                      },
+                      {
+                        "fr": "sa normale"
+                      },
+                      {
+                        "ar": "."
+                      }
+                    ],
+                    "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+                  }
+                }
+              ],
+              "copy": {
+                "title": "La conclusion"
+              }
+            }
+          ],
+          "extras": [],
+          "findings": [],
+          "skeleton": [
+            {
+              "id": "k1",
+              "fr": "On évalue le membre de gauche au point de départ.",
+              "math": "\\his{coords}"
+            }
+          ],
+          "similar": [
+            {
+              "id": "same",
+              "kind": "same_structure",
+              "statement": {
+                "fr": "Pour tester U(\\val{n28};\\val{n2};-\\val{n1}) dans le plan x + y − z -\\val{n31} = \\val{n0}, calculer son premier membre en U."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "28+2-(-1)-31",
+                      "goal": "0",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            },
+            {
+              "id": "twist",
+              "kind": "twist",
+              "statement": {
+                "fr": "Pour tester U(\\val{n41};\\val{n2};-\\val{n1}) dans le plan x + y − z +\\val{n6} = \\val{n0}, calculer son premier membre en U."
+              },
+              "graph": {
+                "template": "sp_values",
+                "args": {
+                  "points": [
+                    {
+                      "id": "O",
+                      "at": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "values": [
+                    {
+                      "ref": "41+2-(-1)+6",
+                      "goal": "50",
+                      "nameless": true,
+                      "label": "v"
+                    }
+                  ]
+                }
+              },
+              "allow": []
+            }
+          ],
+          "mistakePictures": [],
+          "recipe": {
+            "short": {
+              "ar": [
+                {
+                  "ar": "الطريقة"
+                }
+              ],
+              "simple": "La méthode"
+            },
+            "header": {
+              "now": {
+                "ar": [
+                  {
+                    "ar": "الطريقة"
+                  }
+                ],
+                "simple": "La méthode"
+              },
+              "why": {
+                "ar": [
+                  {
+                    "ar": "نحضّرو رواحنا لأسئلة كيفها."
+                  }
+                ],
+                "simple": "On se prépare à des questions du même type."
+              },
+              "next": {
+                "ar": [
+                  {
+                    "ar": "الورقة"
+                  }
+                ],
+                "simple": "La copie"
+              }
+            },
+            "prompt": {
+              "ar": [
+                {
+                  "ar": "اختار الخطوات اللي تنفع ورتّبهم."
+                }
+              ],
+              "simple": "Choisis les étapes utiles et mets-les dans l’ordre."
+            },
+            "hints": [],
+            "pool": [
+              {
+                "id": "r0",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نقارن "
+                    },
+                    {
+                      "fr": "AC"
+                    },
+                    {
+                      "ar": " بـ "
+                    },
+                    {
+                      "fr": "IJ"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On compare AC à IJ."
+                }
+              },
+              {
+                "id": "r1",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نجرّبو نقطة البداية في معادلة "
+                    },
+                    {
+                      "fr": "le plan"
+                    },
+                    {
+                      "ar": "."
+                    }
+                  ],
+                  "simple": "On évalue le membre de gauche au point de départ."
+                }
+              },
+              {
+                "id": "r2",
+                "kind": "step",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                    }
+                  ],
+                  "simple": "On distingue inclusion et parallélisme strict."
+                }
+              },
+              {
+                "id": "control",
+                "kind": "check",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+                    }
+                  ],
+                  "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+                }
+              },
+              {
+                "id": "err0",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "ننحّيو العلامات السالبة."
+                    }
+                  ],
+                  "simple": "On supprime les signes moins."
+                }
+              },
+              {
+                "id": "err1",
+                "kind": "distractor",
+                "text": {
+                  "ar": [
+                    {
+                      "ar": "نضربو أوّل مركّبة برك."
+                    }
+                  ],
+                  "simple": "On multiplie uniquement la première composante."
+                }
+              }
+            ],
+            "clean": [
+              "r0",
+              "r1",
+              "r2"
+            ]
+          },
+          "methodCard": {
+            "type": {
+              "ar": [
+                {
+                  "ar": "نقارن الاتجاهات ونجرّبو "
+                },
+                {
+                  "fr": "A"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "On compare les directions et on teste A."
+            },
+            "steps": [
+              {
+                "ar": [
+                  {
+                    "ar": "نقارن "
+                  },
+                  {
+                    "fr": "AC"
+                  },
+                  {
+                    "ar": " بـ "
+                  },
+                  {
+                    "fr": "IJ"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On compare AC à IJ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نجرّبو نقطة البداية في معادلة "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": "."
+                  }
+                ],
+                "simple": "On évalue le membre de gauche au point de départ."
+              },
+              {
+                "ar": [
+                  {
+                    "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+                  }
+                ],
+                "simple": "On distingue inclusion et parallélisme strict."
+              }
+            ],
+            "checks": [
+              {
+                "ar": [
+                  {
+                    "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+                  }
+                ],
+                "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "writeup": {
+    "elements": [
+      "idea",
+      "coords",
+      "conclude"
+    ],
+    "modelFr": [
+      "On a AC = (\\val{n2}, \\val{n2}, \\val{n0}) = \\val{n2}IJ. La direction de (AC) est donc parallèle au plan (IJF).",
+      "En A le premier membre vaut −\\val{n2}. La droite (AC) est strictement parallèle au plan."
+    ]
+  },
+  "figure": {
+    "spec": {
+      "component": "SolidViewer",
+      "props": {
+        "points": [
+          {
+            "id": "I",
+            "mid": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "J",
+            "mid": [
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "segment": [
+              "A",
+              "C"
+            ],
+            "style": "thick"
+          },
+          {
+            "segment": [
+              "I",
+              "J"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "I",
+              "F"
+            ],
+            "style": "dashed"
+          },
+          {
+            "segment": [
+              "J",
+              "F"
+            ],
+            "style": "dashed"
+          }
+        ],
+        "pick": true,
+        "solid": {
+          "kind": "cube",
+          "a": 2
+        }
+      }
+    }
+  }
+}
+```
+
+=== FILE: trip.dp4Q3a.json ===
+```json
+{
+  "have": [
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "المعطيات اللي باش نستعملوها."
+          }
+        ],
+        "simple": "Les données à utiliser.",
+        "math": "2x-2y-z-2=0"
+      }
+    },
+    {
+      "says": {
+        "ar": [
+          {
+            "ar": "نستعملو "
+          },
+          {
+            "fr": "I"
+          },
+          {
+            "ar": " باش نحدّدو الثابت."
+          }
+        ],
+        "simple": "On fixe la constante à l’aide de I.",
+        "math": "n=(2;-2;-1)"
+      },
+      "carried": {
+        "from": "dp4Q2c",
+        "node": "equation"
+      }
+    }
+  ],
+  "goal": {
+    "says": {
+      "ar": [
+        {
+          "ar": "نقارن الاتجاهات ونجرّبو "
+        },
+        {
+          "fr": "A"
+        },
+        {
+          "ar": "."
+        }
+      ],
+      "simple": "On compare les directions et on teste A."
+    }
+  },
+  "steps": [
+    {
+      "card": "c_idea",
+      "title": {
+        "ar": [
+          {
+            "ar": "الاختيار"
+          }
+        ],
+        "simple": "Choix de la méthode"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نقارن "
+          },
+          {
+            "fr": "AC"
+          },
+          {
+            "ar": " بـ "
+          },
+          {
+            "fr": "IJ"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On compare AC à IJ."
+      }
+    },
+    {
+      "card": "c_coords",
+      "title": {
+        "ar": [
+          {
+            "fr": "le point"
+          }
+        ],
+        "simple": "Test du point"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نجرّبو نقطة البداية في معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": "."
+          }
+        ],
+        "simple": "On évalue le membre de gauche au point de départ."
+      }
+    },
+    {
+      "card": "c_conclude",
+      "title": {
+        "ar": [
+          {
+            "ar": "الجواب"
+          }
+        ],
+        "simple": "La conclusion"
+      },
+      "says": {
+        "ar": [
+          {
+            "ar": "نفرّقو بين الاحتواء والتوازي بلا تقاطع."
+          }
+        ],
+        "simple": "On distingue inclusion et parallélisme strict."
+      }
+    }
+  ],
+  "finish": {
+    "says": {
+      "ar": [
+        {
+          "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+        }
+      ],
+      "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+    }
+  },
+  "after": [
+    {
+      "kind": "recipe",
+      "says": {
+        "ar": [
+          {
+            "ar": "تكتب طريقتك بالترتيب."
+          }
+        ],
+        "simple": "Tu notes ta méthode dans l’ordre."
+      }
+    },
+    {
+      "kind": "similar",
+      "says": {
+        "ar": [
+          {
+            "ar": "تجرّب وحدك زوز أسئلة جداد."
+          }
+        ],
+        "simple": "Tu essaies seul deux nouvelles questions."
+      }
+    }
+  ]
+}
+```
+
+=== FILE: help.dp4Q3a.json ===
+```json
+{
+  "mdp4Q3a.c_idea": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+            }
+          ],
+          "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "u=(2;4;1), v=(6;9;3)"
+        },
+        {
+          "math": "6/2=3"
+        },
+        {
+          "math": "3\\times 4=12"
+        },
+        {
+          "math": "12\\neq 9"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+          }
+        ],
+        "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "ثبّت في الثلاثة أسطر بنفس العامل."
+          }
+        ],
+        "simple": "Contrôle les trois lignes avec le même facteur."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "ابدأ بمركّبة موش صفر، احسب العامل وجرّبو في الباقي."
+            }
+          ],
+          "simple": "Déduis le facteur sur une composante non nulle puis teste les autres."
+        },
+        {
+          "math": "AC=(2;2;0), IJ=(1;1;0)"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "u=(2;4;1), v=(6;9;3)"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+              }
+            ],
+            "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "ar": "من "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": " يخرجو ثلاثة اتجاهات متعامدين."
+                }
+              ],
+              "simple": "Trois directions perpendiculaires deux à deux partent de U."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "UT"
+                },
+                {
+                  "ar": " عمودي على "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " وعلى "
+                },
+                {
+                  "fr": "UW"
+                },
+                {
+                  "ar": "، يعني عمودي على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " اللي يحدّدوه."
+                }
+              ],
+              "simple": "UT est perpendiculaire à UV et à UW, donc au plan qu’ils déterminent."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "v=k u",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "مركّبة وحدة تخالف تكفي باش ننفيو التناسب."
+                  }
+                ],
+                "simple": "Une seule composante incompatible suffit à exclure la proportionnalité."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "ثبّت في الثلاثة أسطر بنفس العامل."
+              }
+            ],
+            "simple": "Contrôle les trois lignes avec le même facteur."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش مع الصفر؟"
+            }
+          ],
+          "simple": "Que faire avec une composante nulle ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "الصفر يبقى صفر مهما ضربتو في عدد."
+                }
+              ],
+              "simple": "Un multiple de zéro reste nul."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نحافظ على علامة الطرح؟"
+            }
+          ],
+          "simple": "Comment conserver le signe moins ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "حطّ العدد السالب بين "
+                },
+                {
+                  "fr": "parenthèses"
+                },
+                {
+                  "ar": " قبل الحساب."
+                }
+              ],
+              "simple": "Place chaque valeur négative entre parenthèses avant le calcul."
+            }
+          ]
+        },
+        "misconception": "dp4_sign"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة يلزم نضرب في نفس العدد؟"
+            }
+          ],
+          "simple": "Où appliquer le facteur commun ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اضرب المركّبات الكلّ في نفس العدد."
+                }
+              ],
+              "simple": "Multiplie toutes les composantes par le même nombre."
+            }
+          ]
+        },
+        "misconception": "dp4_scale"
+      }
+    ]
+  },
+  "mdp4Q3a.c_coords": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " اللي في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يخلّي الطرف الأيسر يوفى."
+            }
+          ],
+          "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "نجرّبو نقطة في معادلة أخرى."
+            }
+          ],
+          "simple": "Testons un autre point dans une équation cartésienne."
+        }
+      ],
+      "lines": [
+        {
+          "math": "T(8;4;7)"
+        },
+        {
+          "math": "x+y-z+6=0"
+        },
+        {
+          "math": "8+4-7+6=11"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "fr": "le point"
+          },
+          {
+            "ar": " اللي في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يخلّي الطرف الأيسر يوفى."
+          }
+        ],
+        "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "تثبّت اللي خذيت معادلة "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " المطلوب."
+          }
+        ],
+        "simple": "Vérifie que tu as utilisé le bon plan."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض كلّ حرف بالعدد متاعو وخلي الثابت في بلاصتو."
+            }
+          ],
+          "simple": "Substitue les trois coordonnées avec leurs signes et conserve la constante."
+        },
+        {
+          "math": "A(0;0;0)"
+        }
+      ],
+      "fill": {
+        "template": "2*0-2*0-0-2={}",
+        "chips": [
+          "-2"
+        ],
+        "answer": [
+          "-2"
+        ]
+      }
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "8+4-7=5"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "fr": "le point"
+              },
+              {
+                "ar": " اللي في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يخلّي الطرف الأيسر يوفى."
+              }
+            ],
+            "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "F(T)=ax_T+by_T+cz_T+d",
+              "say": {
+                "ar": [
+                  {
+                    "fr": "le point"
+                  },
+                  {
+                    "ar": " اللي في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يخلّي الطرف الأيسر يوفى."
+                  }
+                ],
+                "simple": "Un point du plan annule le membre de gauche dans la forme cartésienne réduite à zéro."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "تثبّت اللي خذيت معادلة "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " المطلوب."
+              }
+            ],
+            "simple": "Vérifie que tu as utilisé le bon plan."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كي نلقى عدد سالب، "
+            },
+            {
+              "fr": "le point"
+            },
+            {
+              "ar": " في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": "؟"
+            }
+          ],
+          "simple": "Un résultat négatif indique-t-il que le point est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "لا، كان الصفر يحقّق "
+                },
+                {
+                  "fr": "l’équation"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Seul zéro vérifie cette équation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "figure",
+        "ask": {
+          "ar": [
+            {
+              "ar": "شنوّة نلاحظ في الرسم؟"
+            }
+          ],
+          "simple": "Que faut-il observer sur le dessin ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نثبّت في خدمتي؟"
+            }
+          ],
+          "simple": "Comment contrôler mon travail ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "تثبّت اللي خذيت معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " المطلوب."
+                }
+              ],
+              "simple": "Vérifie que tu as utilisé le bon plan."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "mdp4Q3a.c_conclude": {
+    "idea": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+            },
+            {
+              "fr": "le plan"
+            },
+            {
+              "ar": " يا إمّا ما يتلاقاوش."
+            }
+          ],
+          "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+        }
+      ]
+    },
+    "example": {
+      "story": [
+        {
+          "ar": [
+            {
+              "ar": "ناخذو مثال آخر باش نفهمو الفكرة."
+            }
+          ],
+          "simple": "Regardons un autre exemple."
+        }
+      ],
+      "lines": [
+        {
+          "math": "x=8+k, y=6-k"
+        },
+        {
+          "math": "x+y-9=8+6-9"
+        },
+        {
+          "math": "14-9=5"
+        }
+      ],
+      "rule": {
+        "ar": [
+          {
+            "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+          },
+          {
+            "fr": "le plan"
+          },
+          {
+            "ar": " يا إمّا ما يتلاقاوش."
+          }
+        ],
+        "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+      },
+      "bridge": {
+        "ar": [
+          {
+            "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+          }
+        ],
+        "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+      }
+    },
+    "method": {
+      "text": [
+        {
+          "ar": [
+            {
+              "ar": "عوّض الإحداثيات الثلاثة واجمع الحدود اللي فيها نفس الحرف. قارن الثابت بصفر."
+            }
+          ],
+          "simple": "Substitue les trois coordonnées, regroupe les termes en paramètre et compare la constante à zéro."
+        },
+        {
+          "math": "-2\\neq 0"
+        }
+      ]
+    },
+    "kinds": {
+      "idea": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "example": {
+          "lines": [
+            {
+              "math": "x=8+k, y=6-k"
+            }
+          ],
+          "after": {
+            "ar": [
+              {
+                "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+              },
+              {
+                "fr": "le plan"
+              },
+              {
+                "ar": " يا إمّا ما يتلاقاوش."
+              }
+            ],
+            "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+          }
+        }
+      },
+      "example": {
+        "picture": {
+          "say": [
+            {
+              "ar": [
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": " و "
+                },
+                {
+                  "fr": "UV"
+                },
+                {
+                  "ar": " عندهم نفس الاتجاه."
+                }
+              ],
+              "simple": "TJ et UV ont la même direction."
+            },
+            {
+              "ar": [
+                {
+                  "fr": "T"
+                },
+                {
+                  "ar": " فوق "
+                },
+                {
+                  "fr": "U"
+                },
+                {
+                  "ar": "، والبعد على "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": " متاع "
+                },
+                {
+                  "fr": "U, V, W"
+                },
+                {
+                  "ar": " يبقى كيف كيف على طول "
+                },
+                {
+                  "fr": "TJ"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "T est au-dessus de U. La distance au plan défini par U, V et W reste constante le long de TJ."
+            }
+          ],
+          "figure": {
+            "component": "SolidViewer",
+            "props": {
+              "points": [
+                {
+                  "id": "U",
+                  "at": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "V",
+                  "at": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "W",
+                  "at": [
+                    0,
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "id": "T",
+                  "at": [
+                    0,
+                    0,
+                    6
+                  ]
+                },
+                {
+                  "id": "J",
+                  "at": [
+                    5,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "segment": [
+                    "T",
+                    "J"
+                  ],
+                  "style": "thick"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "V"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "W"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "segment": [
+                    "U",
+                    "T"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "pick": false
+            }
+          }
+        },
+        "rule": {
+          "lines": [
+            {
+              "math": "0k+c=0",
+              "say": {
+                "ar": [
+                  {
+                    "ar": "إذا الحرف يختفي، يا إمّا الخطّ الكلّ في "
+                  },
+                  {
+                    "fr": "le plan"
+                  },
+                  {
+                    "ar": " يا إمّا ما يتلاقاوش."
+                  }
+                ],
+                "simple": "Si le paramètre disparaît, toute la droite est dans le plan ou aucun point ne convient."
+              }
+            }
+          ],
+          "note": {
+            "ar": [
+              {
+                "ar": "فرّق بين الحرف اللي يختفي والثابت اللي ينعدم."
+              }
+            ],
+            "simple": "Distingue la disparition du paramètre de l’annulation de la constante."
+          }
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "why",
+        "ask": {
+          "ar": [
+            {
+              "ar": "وقتاش الخطّ الكلّ يصلح؟"
+            }
+          ],
+          "simple": "Quand tous les points conviennent-ils ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي يبقى صفر مهما كانت قيمة الحرف."
+                }
+              ],
+              "simple": "Quand il reste zéro pour toute valeur du paramètre."
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip0",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاحتواء؟"
+            }
+          ],
+          "simple": "Comment vérifier que toute la droite est dans le plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "كي الاتجاه موازي، جرّب نقطة في معادلة "
+                },
+                {
+                  "fr": "le plan"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une fois le parallélisme établi, vérifie si un point de la droite appartient au plan."
+            }
+          ]
+        },
+        "misconception": "dp4_contains"
+      },
+      {
+        "id": "slip1",
+        "ask": {
+          "ar": [
+            {
+              "ar": "كيفاش نميّز الاتجاه الموازي؟"
+            }
+          ],
+          "simple": "Comment reconnaître une direction parallèle au plan ?"
+        },
+        "answer": {
+          "text": [
+            {
+              "ar": [
+                {
+                  "ar": "اتجاه موازي لـ "
+                },
+                {
+                  "fr": "un plan"
+                },
+                {
+                  "ar": " يكون عمودي على "
+                },
+                {
+                  "fr": "sa normale"
+                },
+                {
+                  "ar": "."
+                }
+              ],
+              "simple": "Une direction parallèle à un plan est orthogonale à sa normale."
+            }
+          ]
+        },
+        "misconception": "dp4_parallel"
+      }
+    ]
+  }
+}
+```
