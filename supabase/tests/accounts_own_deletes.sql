@@ -1,9 +1,9 @@
 -- SQL tests of claim_device and delete_my_account
 -- (supabase/migrations/20261217230100_accounts_own_deletes.sql).
--- Run in Studio's SQL Editor (the connector refuses SQL naming a delete).
+-- Run in Studio's SQL Editor or with the connector's execute_sql.
 -- Nothing is kept: the block ends with an error that undoes everything, and
--- the error's message is the list of results. Not run yet (2026-12-17: the
--- migration waits for the owner).
+-- the error's message is the list of results (run on 2026-12-18 with the
+-- connector, which accepted it: all 17 as expected).
 do $$
 declare
   a uuid := gen_random_uuid();  -- an account
