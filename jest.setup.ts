@@ -51,3 +51,10 @@ jest.mock('./src/app/appEventStore', () => ({
       require('./src/storage/kv').memoryStore(),
     ),
 }));
+// No test ever talks to Supabase: the app's backend has no client in Jest
+// (src/backend/index.ts then does nothing). Backend logic is tested on fakes.
+jest.mock('./src/backend/client', () => ({
+  makeSupabaseClient: () => {
+    throw new Error('no Supabase client in Jest');
+  },
+}));

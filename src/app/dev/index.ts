@@ -47,6 +47,7 @@ export {
   devSplashOffAtLaunch,
   devContentAtLaunch,
   devContentUrlAtLaunch,
+  devBackendAtLaunch,
   slowMover,
   runDevBench,
 } from './launch';

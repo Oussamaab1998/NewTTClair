@@ -146,6 +146,15 @@ export const devContentAtLaunch = (): 'remote' | null =>
  * instead of the Supabase project (`npm run content:pack` writes them).
  */
 export const devContentUrlAtLaunch = () => stringArg('devContentUrl');
+/**
+ * `-devBackend off|unreachable`: no Supabase client at all (off), or one whose
+ * server never answers (unreachable: the guest's offline path, retries).
+ * docs/BACKEND_PLAN.md §6.12.
+ */
+export const devBackendAtLaunch = (): 'off' | 'unreachable' | null => {
+  const v = stringArg('devBackend');
+  return v === 'off' || v === 'unreachable' ? v : null;
+};
 /** `-devSplash off`: no launch splash (screenshot passes start on the app at once). */
 export const devSplashOffAtLaunch = () => stringArg('devSplash') === 'off';
 /** `-devLesson old`: the scripted lesson instead of the AI tutor (comparison, screenshots). */
@@ -434,6 +443,7 @@ export const devHelpAtLaunch = (): 'canned' | 'slow' | 'off' | null => {
   const v = stringArg('devHelp');
   return v === 'canned' || v === 'slow' || v === 'off' ? v : null;
 };
+
 
 export function runDevBench() {
   if (arg('devBench') !== 'events') {

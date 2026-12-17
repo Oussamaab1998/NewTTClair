@@ -415,6 +415,45 @@ Owner, 2026-12-17: "remove the bundled Bac Maths lessons from the app"; "don't k
 
 **What this means for a student:** the first time he opens any Bac Maths lesson he needs the network (about 50 KB compressed each); after that it opens offline. The cards and the papers show with no network. A student of another class who opens a shared exercise (23 of the 41 are also in other classes) downloads it too.
 
+### 6.12 The backend base (built 2026-12-17)
+
+Three sessions built the base in parallel on 2026-12-17; each adds its own part below. This is step 1 of section 10 (the spike), without the Android pass, the pseudo account and the Edge Function call.
+
+#### Supabase in the app and the invisible guest
+
+**The project:** `erxzwnepinaynqsugwpw`, region **eu-west-1 (Ireland)**, found from the database's address, free plan. Anonymous sign-ins are **on** (turned on by the owner on 2026-12-17; they were off at the first check).
+
+**In the app:**
+- `@supabase/supabase-js` **2.120.1** and `react-native-url-polyfill` **4.0.0** (supabase-js builds its requests with `URL`), both pinned and both plain JavaScript: **no native rebuild, no pods**.
+- `src/config/supabase.ts`: the project URL and its **publishable key** (`sb_publishable_…`, public, meant for apps; not the legacy anon JWT). The secret key is not in the app and was never read.
+- `src/backend/client.ts`: the client. Its session is kept in **its own MMKV instance, `tteclair-auth`**, under the key `mathclair.auth.v1`, with supabase-js's `processLock` and no session read from URLs. It is plain text like every MMKV instance. Section 2's open question (Keychain or encrypted MMKV) is **still open**: settle it with the phone key (step 3).
+- `src/backend/guest.ts`: the invisible guest. `App.tsx` calls `startBackend()` once at launch, next to `appLessons()`. It **never waits and never throws**. With no session on the phone, it signs in anonymously in the background. Each failure (offline, Supabase down, anonymous sign-ins switched off) is tried again after 5 s, 15 s, 1 min, 5 min, then every 15 min, and at once when the app comes back to the front. Tokens refresh only while the app is in front (supabase-js's advice for apps).
+- **Same id across launches:** the id is read from the kept session at once, before any network call. **A second guest is never made while a session is kept.** When an expired session cannot be refreshed because the phone is offline, supabase-js keeps it and the guest only tries again. A new anonymous sign-in happens only when the phone holds no session at all: the first launch, or supabase-js dropped the session because the server refused it for good.
+- `src/backend/remoteConfig.ts` + migration `supabase/migrations/20261217200000_config.sql` (applied with the connector): table **`config`** (`key`, `value` jsonb), row-level security on, **readable by any signed-in user (guests included), by nobody without a session, written by nobody from the app** (no write policy, writes revoked). One row: `min_app_version` = `"0.0.0"`. Nothing in the app uses a value yet. The phone reads it once per launch after sign-in and keeps the last good copy in `tteclair-auth`. Supabase's security advisor warns that guests can read `config`; that is on purpose.
+- Debug builds only: `-devBackend off` (no client) and `-devBackend unreachable` (a server that never answers: the offline path).
+- Jest never talks to Supabase: `jest.setup.ts` replaces `src/backend/client` with one that throws, so `startBackend()` does nothing in tests.
+
+**The API for the other sessions** (`src/backend/index.ts`, the only file to import):
+
+| Call | What |
+|---|---|
+| `startBackend()` | Once at launch (already in `App.tsx`). |
+| `currentUserId(): string \| null` | This phone's Supabase user id, synchronous; null before the first sign-in succeeded. |
+| `accessToken(): Promise<string \| null>` | A fresh access token for an Edge Function (`Authorization: Bearer …`); signs in or refreshes first if needed; null when offline / not signed in / `-devBackend off`. Never throws. |
+| `onUserIdChange(fn)` | Told when the id changes (null: signed out); returns an unsubscribe. |
+| `supabaseClient()` | The client itself (rpc, Storage, `auth.updateUser` for the accounts step), or null. |
+| `remoteConfig()` | The `config` table's last good copy (`{}` before the first read). |
+
+**Checked:**
+- Jest: `src/backend/guest.test.ts`, 16 tests on fakes (first launch, same id, offline first launch and the growing wait, back to the front, anonymous sign-ins off, no second guest while offline with a kept session, a dropped session, shared attempts, a broken library, the session store, the config read and its kept copy). The App, hygiene and launch tests pass. Full typecheck is clean.
+- **iOS simulator** (debug, `-devLlm off -devMover slow`, MathClair-batch):
+  - **First launch** made the anonymous user `685d8618-…` (checked in `auth.users` with the connector) and read `config` under row-level security. Without a session, the same read is refused (401).
+  - **Relaunch** kept the same id, and no new user was made.
+  - **`-devBackend unreachable` with a kept session:** the app works and the id is kept.
+  - **`-devBackend unreachable` on a first launch** (session store moved away): the app opens and works with no id. The session store was put back afterwards.
+- **Not checked:** Android; a token refreshed after an hour; the retry *within one run* on the device (covered by Jest only); the Edge Function call (the AI session's part); an anonymous user turned into a pseudo account (the accounts step).
+- **Supabase now holds 2 anonymous test users:** the one above, and `4a7b3ce5-…` (made 22:13 by another session). They can stay; deleting test users later needs the owner's yes.
+
 ## 7. Progress backup, built so it cannot break the app
 
 **What is backed up:** for each exercise, his record and where he stopped (`hybrid.record.v1.*`, `hybrid.resume.v1.*`, `ai.carried.v1.*`); «Mes erreurs» (`mistakes.v1`); «Formules» (`formulas.v1`, `formulas.feed.v1`); what the AI knows of him (`ai.profile.v1`); his class and onboarding (`student.class.v1`, `onboarding.v1`); his active days (`home.activeDays.v1`). Not the AI ledgers (on the server now, section 4) and not the event log (section 8).

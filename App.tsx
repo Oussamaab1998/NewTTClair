@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AccountProvider } from './src/account/AccountProvider';
 import type { AccountService } from './src/account/service';
+import { startBackend } from './src/backend';
 import { appEventStore } from './src/app/appEventStore';
 import { appLessons } from './src/app/lessons/appLessons';
 import { AnalysisDemoScreen } from './src/app/screens/AnalysisDemoScreen';
@@ -169,6 +170,8 @@ function App() {
     } catch {
       // No store: the app's own lessons.
     }
+    // The invisible guest signs in to Supabase in the background (§6.12).
+    startBackend();
     const devLang = devOnly?.devExplainAtLaunch();
     if (devLang) {
       setExplainLanguage(devLang);
