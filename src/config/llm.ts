@@ -13,7 +13,7 @@ export const ANTHROPIC_BASE_URL = 'https://api.anthropic.com/v1';
 export const ANTHROPIC_ALLOWED_HOSTS: readonly string[] = ['api.anthropic.com'];
 
 /**
- * Our AI server: the Supabase Edge Function `ai` (docs/BACKEND_PLAN.md §6.13).
+ * Our AI server: the Supabase Edge Function `ai` (docs/BACKEND_PLAN.md §6.12).
  * It holds the Anthropic key; the app sends only the student's session token.
  * The project URL is not a secret (src/config/content.ts names it too).
  */

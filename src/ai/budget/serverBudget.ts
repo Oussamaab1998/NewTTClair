@@ -1,6 +1,6 @@
 /**
  * The month's AI budget when the AI goes through our server (docs/BACKEND_PLAN.md
- * §4, §6.13): a view of what the server last said, not a ledger. The server
+ * §4, §6.12): a view of what the server last said, not a ledger. The server
  * counts every call and refuses past the caps; this copy only lets the app
  * say «back tomorrow» or «back on the 1st» without asking, and skip a call it
  * knows would be refused. Same rules as `createBudget` (monthly.ts); `add` does

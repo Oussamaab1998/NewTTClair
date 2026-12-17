@@ -1,6 +1,6 @@
 /**
  * Where the AI server transport gets the student's Supabase access token
- * (docs/BACKEND_PLAN.md §6.13). The backend module (guest login, src/backend)
+ * (docs/BACKEND_PLAN.md §6.12). The backend module (guest login, src/backend)
  * registers its `accessToken()` here at start-up; until it does, the server
  * route has no token and the AI is off on that route (nothing breaks: the
  * prepared help stays).

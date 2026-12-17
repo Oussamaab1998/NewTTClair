@@ -1,7 +1,7 @@
 /**
  * The `ai` Edge Function's rules, with no Deno or network code, so Jest
  * tests them (src/ai/transport/serverLogic.test.ts) and the app's tsc
- * checks them (docs/BACKEND_PLAN.md §5, §6.13).
+ * checks them (docs/BACKEND_PLAN.md §5, §6.12).
  *
  * - What a request may contain: our models, our tool names, a max_tokens
  *   cap, a size cap, known top-level fields only, no streaming, no beta

@@ -1,4 +1,4 @@
--- AI spending counted on the server (docs/BACKEND_PLAN.md §4, §5, §6.13).
+-- AI spending counted on the server (docs/BACKEND_PLAN.md §4, §5, §6.12).
 -- Written only by the `ai` Edge Function (service role). A user reads only
 -- his own rows. Periods are Tunisia's calendar day and month (UTC+1).
 

@@ -2,7 +2,7 @@
  * The `ai` Edge Function's rules (supabase/functions/ai/logic.ts), checked
  * against the app: the same prices, the same caps, every tool name the app
  * sends. If one of these fails after an app change, update logic.ts and
- * deploy the function again (docs/BACKEND_PLAN.md §6.13).
+ * deploy the function again (docs/BACKEND_PLAN.md §6.12).
  */
 import {
   ALLOWED_MODELS,

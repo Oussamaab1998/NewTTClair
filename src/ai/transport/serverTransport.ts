@@ -1,6 +1,6 @@
 /**
  * The AI through our Supabase Edge Function `ai` (docs/BACKEND_PLAN.md §5,
- * §6.13): the same `MessagesTransport` as the direct one (messagesApi.ts), so
+ * §6.12): the same `MessagesTransport` as the direct one (messagesApi.ts), so
  * the help, the teacher, the board's moves and the AI-led tutor do not change.
  * No AI key in the app (CLAUDE.md rule 3): it sends the student's Supabase
  * access token; the server holds the key, checks the request and his caps,

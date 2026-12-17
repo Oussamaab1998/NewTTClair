@@ -74,7 +74,7 @@ export function MainTabs({
       teacher ??
       liveTeacher({
         store: kv,
-        // The local key (debug) or our AI server (docs/BACKEND_PLAN.md §6.13).
+        // The local key (debug) or our AI server (docs/BACKEND_PLAN.md §6.12).
         ...aiConnection(),
         devTeacher: devOnly?.devTeacherAtLaunch() ?? null,
         // The month's AI budget, shared with the lessons (D110).

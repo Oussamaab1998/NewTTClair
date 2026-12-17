@@ -1,6 +1,6 @@
 /**
  * `ai`: the app's only way to the model (CLAUDE.md rule 3; docs/BACKEND_PLAN.md
- * §5, §6.13). The Anthropic key lives in the function's secret
+ * §5, §6.12). The Anthropic key lives in the function's secret
  * `ANTHROPIC_API_KEY` and never leaves the server.
  *
  * POST { body: <Messages API request as the app builds it> }

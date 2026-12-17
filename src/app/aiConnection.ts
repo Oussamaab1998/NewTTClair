@@ -1,5 +1,5 @@
 /**
- * How the app reaches the AI, in one place (docs/BACKEND_PLAN.md §5, §6.13).
+ * How the app reaches the AI, in one place (docs/BACKEND_PLAN.md §5, §6.12).
  * - Release builds: our Supabase function `ai` (no key in the app,
  *   CLAUDE.md rule 3), with the student's access token. The server counts
  *   what he spends; the phone's month budget is a view of its numbers.
