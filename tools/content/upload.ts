@@ -77,7 +77,8 @@ function readKey(): string | null {
 
 /** The bucket's manifest, or an empty one when there is none yet. */
 async function remoteManifest(): Promise<Manifest | null> {
-  const res = await fetch(`${CONTENT_BASE_URL}/manifest.json`, {
+  // Past Supabase's CDN cache (it keeps the manifest about a minute after an upload).
+  const res = await fetch(`${CONTENT_BASE_URL}/manifest.json?t=${Date.now()}`, {
     cache: 'no-store',
   });
   if (res.status === 400 || res.status === 404) {
@@ -232,6 +233,11 @@ async function main(argv: string[]): Promise<number> {
       sent > 0 || dropped.length > 0 ? ', then the manifest' : ', the manifest was already right'
     }. Check: npm run check:release-content`,
   );
+  if (sent > 0 || dropped.length > 0 || remote === null) {
+    console.log(
+      "Phones may keep seeing the old list for about a minute (Supabase's cache).",
+    );
+  }
   return 0;
 }
 

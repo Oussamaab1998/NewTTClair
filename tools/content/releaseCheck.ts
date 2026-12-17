@@ -33,9 +33,11 @@ async function main(): Promise<number> {
   console.log('✓ paper files up to date');
 
   const url = `${CONTENT_BASE_URL}/manifest.json`;
+  // Supabase's CDN keeps the manifest about a minute after an upload: ask past it.
+  const fresh = `${url}?t=${Date.now()}`;
   let remote: Map<string, string>;
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(fresh, { cache: 'no-store' });
     if (!res.ok) {
       console.error(`✗ ${url}: HTTP ${res.status}`);
       return 1;
