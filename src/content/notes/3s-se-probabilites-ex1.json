@@ -1,0 +1,229 @@
+{
+ "questions": {
+  "pr1a1": {
+   "hybridOnly": true,
+   "route": [
+    "A loaded die: faces 1 to 5 have the same probability q, face 6 has the triple of face 1 (3q). Not a fair die: never 1/6.",
+    "Rule (card rule, a pick): the six probabilities add up to 1. Equation (card equation, a pick): q + q + q + q + q + 3q = 1. Confusions: 6q = 1 (law_ignores_weight), 5q + 3 = 1 (law_weight_added_once), q + 3q = 1 (law_one_face_only).",
+    "q (card q, a line): 8q = 1 so q = 1/8. p(6) (card big): 3 × q = 3/8 (big_as_q if he gives q). Table (card table, a pick); check: the sum is 1.",
+    "Never first: q or the equation."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "law-sum-one"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the loaded die as one bar of 8 equal units: faces 1 to 5 one unit each, face 6 three units (source authored, labels probabilities); the picture of «the triple» and of the weights"
+    }
+   ]
+  },
+  "pr1a2a": {
+   "hybridOnly": true,
+   "route": [
+    "Events on the loaded die: A = {2, 4, 6} (even), B = {3, 6} (multiple of 3), A ∩ B = {6}.",
+    "Each probability is the SUM of the probabilities of its faces read in the law (1/8 each, 3/8 for face 6), never «number of faces over 6» (counts_outcomes_not_weights): the die is loaded. p(A ∩ B) is read on the common faces, not p(A) × p(B) (intersection_as_product).",
+    "Never first: the sets or the sums."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "law-sum-one"
+   ],
+   "prerequisites": [
+    "law-sum-one"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the loaded die as one bar of 8 equal units: faces 1 to 5 one unit each, face 6 three units (source authored, labels probabilities); the picture of «the triple» and of the weights; the intersection view for A ∩ B"
+    }
+   ]
+  },
+  "pr1a2b": {
+   "hybridOnly": true,
+   "route": [
+    "Union formula (card formula, a pick): p(A ∪ B) = p(A) + p(B) − p(A ∩ B); face 6 is in A and in B, so p(A) + p(B) counts it twice (union_forgets_intersection, a sum above 1 is the sign).",
+    "Union (card union, a line) with the results of 2.a. Complement (card complement): p(Ā) = 1 − p(A). Confusions: 1 − p(B) (complement_as_other), p(A) itself (forgot_one_minus).",
+    "Never first: the formula or a value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the loaded die as one bar of 8 equal units: faces 1 to 5 one unit each, face 6 three units (source authored, labels probabilities); the picture of «the triple» and of the weights; the union, then the complement view"
+    },
+    {
+     "name": "ComplementView",
+     "when": "p(Ā) as the rest of the bar after p(A)"
+    }
+   ]
+  },
+  "pr1a3": {
+   "hybridOnly": true,
+   "route": [
+    "C: neither even nor multiple of 3. Contrary (card contrary, a pick): C is the contrary of A ∪ B. Confusions: C = Ā (neither_one_event_only), C = contrary of A ∩ B (neither_as_not_both).",
+    "Union (card union): the value of 2.b again. p(C) = 1 − p(A ∪ B) (card neither). Confusion: 1 − p(A) − p(B) (neither_subtracts_each). Check: C = {1, 5}.",
+    "Never first: that C is the contrary of the union."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event"
+   ],
+   "prerequisites": [
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the loaded die as one bar of 8 equal units: faces 1 to 5 one unit each, face 6 three units (source authored, labels probabilities); the picture of «the triple» and of the weights; the complement of A ∪ B"
+    },
+    {
+     "name": "ComplementView",
+     "when": "C as what is left outside A ∪ B"
+    }
+   ]
+  },
+  "pr1a4": {
+   "hybridOnly": true,
+   "route": [
+    "Compare p(even) with the loaded die (p(A) of 2.a, card loaded) and with a fair die (card fair: 3/6, all faces equal; fair_keeps_weights if he keeps the weights).",
+    "Compare (card compare, a pick checked by the engine): same denominator, then the numerators (compares_fractions_badly). Conclude (card conclude): yes, the loaded die favours even numbers, with the reason.",
+    "Never first: which one is bigger."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the loaded die as one bar of 8 equal units: faces 1 to 5 one unit each, face 6 three units (source authored, labels probabilities); the picture of «the triple» and of the weights; and a fair die as 6 equal slices, to compare the two bars"
+    }
+   ]
+  },
+  "pr1b1": {
+   "hybridOnly": true,
+   "route": [
+    "40 students: 22 football (F), 15 swimming (N), 8 both. One student chosen at random, all equally likely: p = card / card(E), card(E) = 40 (pick p_rule).",
+    "p(F) = 22/40, p(N) = 15/40, p(F ∩ N) = 8/40 (three lines). Confusion: dividing by 22 + 15 = 37 or by another group (divides_by_group). The 8 are inside the 22 and inside the 15.",
+    "Never first: a value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "equiprobability",
+    "event-as-set"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the 40 students as one bar of 4 slices: football only 14, both 8, swimming only 7, none 11 (source authored, labels counts); its intersection, union and complement views"
+    }
+   ]
+  },
+  "pr1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Same union formula as in Partie A (card formula, a pick), with p(F), p(N), p(F ∩ N) of B.1 (card union): 29/40. Confusion: 22/40 + 15/40 above the truth (union_forgets_intersection).",
+    "«Aucun des deux sports», named S in the lesson, is the contrary of F ∪ N (card contrary, a pick); p(S) = 1 − p(F ∪ N) (card neither). Check by counting: 40 − 29 = 11 students.",
+    "Never first: the formula or that «aucun» is the contrary."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "equiprobability"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the 40 students as one bar of 4 slices: football only 14, both 8, swimming only 7, none 11 (source authored, labels counts); its intersection, union and complement views; union then complement"
+    }
+   ]
+  },
+  "pr1b3": {
+   "hybridOnly": true,
+   "route": [
+    "«Un seul des deux sports»: football only or swimming only, never the 8 who do both (pick p_one; only_one_as_union, only_one_keeps_both).",
+    "Football only (card only_a): 22 − 8 = 14 (only_keeps_both if he keeps 22). Swimming only (card only_b): 15 − 8 = 7. Probability (card result): (14 + 7)/40. Check: p(F ∪ N) − p(F ∩ N).",
+    "Never first: the two counts."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set"
+   ],
+   "prerequisites": [
+    "equiprobability"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the 40 students as one bar of 4 slices: football only 14, both 8, swimming only 7, none 11 (source authored, labels counts); its intersection, union and complement views; the two «only» slices on each side of «both»"
+    }
+   ]
+  },
+  "pr1b4a": {
+   "hybridOnly": true,
+   "route": [
+    "Two students chosen at once among 40: a draw is a pair, no order: C(40, 2) = 780 draws, all equally likely (pick p_draw: combinations, not arrangements: ordered_instead_of_groups; not 40², repeats_allowed).",
+    "D: both play football: C(22, 2) = 231 (card fav). p(D) = 231/780 = 77/260 (card ratio). Confusion: (22/40)², the first student does not come back.",
+    "Never first: C(40, 2) or C(22, 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "UrnTemplate",
+     "when": "a small urn of its own (students as balls, two drawn at once) to show why a pair is counted once"
+    }
+   ]
+  },
+  "pr1b4b": {
+   "hybridOnly": true,
+   "route": [
+    "H: at least one of the two swims. Through the contrary (pick p_contrary): none of the two swims, both among the 40 − 15 = 25. Confusions: exactly one (exactly_instead_of_at_least), both swim (all_instead_of_at_least).",
+    "All draws (card total): 780, as in 4.a. card(H) = 780 − C(25, 2) = 780 − 300 = 480 (card fav; forgot_to_subtract if he stops at 300). p(H) = 480/780 = 8/13, or 1 − 300/780.",
+    "Never first: the contrary or C(25, 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "ComplementView",
+     "when": "p(H) and p(none) as one bar: the identity p(H) = 1 − p(none)"
+    }
+   ]
+  }
+ }
+}

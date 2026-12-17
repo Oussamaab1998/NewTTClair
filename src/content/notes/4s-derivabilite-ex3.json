@@ -1,0 +1,245 @@
+{
+ "questions": {
+  "dv3Q1a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x/√(1 + x²) on ℝ. Rewrite (one line): for x > 0, √(1 + x²) = x√(1/x² + 1), so f(x) = 1/√(1/x² + 1). Confusion: ∞/∞ = 1 said without the factor.",
+    "Limit (one line): 1/x² → 0, so lim f = 1 in +∞.",
+    "Interpret (a pick): y = 1 is an asymptote horizontale near +∞. Confusion: a vertical asymptote x = 1 (dv3_asym_kind)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with its asymptotes y = 1 and y = −1 (asymptote markers, extras); help: models 3x/√(x² + 7) and |x|, never f"
+    }
+   ]
+  },
+  "dv3Q1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): for x < 0, √(x²) = |x| = −x, so √(1 + x²) = −x√(1/x² + 1) and f(x) = −1/√(1/x² + 1). Confusion: √(x²) = x kept for x < 0 (dv3_root_sign).",
+    "Limit (one line): lim f = −1 in −∞. Confusion: the limit 1 (dv3_limit_sign).",
+    "Interpret (a pick): y = −1 is an asymptote horizontale near −∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with the asymptote y = −1 (extras); help: models 3x/√(x² + 7) and |x|"
+    }
+   ]
+  },
+  "dv3Q1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rule): f = u/v with u = x, v = √(1 + x²), (u/v)′ = (u′v − uv′)/v². Confusions: uv′ − u′v (quotient_sign); u′/v′.",
+    "Inner (one line): v′(x) = 2x/(2√(1 + x²)) = x/√(1 + x²). Confusion: (√w)′ = 1/(2√w) without w′.",
+    "Derive (one line, given result): f′(x) = (√(1 + x²) − x²/√(1 + x²))/(1 + x²) = 1/((1 + x²)√(1 + x²))."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f always going up (extras); help: models √(x² + 5) and x/√(x² + 9)"
+    }
+   ]
+  },
+  "dv3Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card sign): f′(x) > 0 on ℝ (numerator 1, denominator positive).",
+    "Pick (card ends): the limits −1 in −∞ and 1 in +∞ from 1.a, never reached. Confusions: −1 and 1 written as values reached (dv3_bound_reached); the limit signs swapped (dv3_limit_sign).",
+    "Pick (card table): f strictly increasing on ℝ from −1 to 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f between y = −1 and y = 1 (extras); help: models 3x/√(x² + 7) and x/√(x² + 9)"
+    }
+   ]
+  },
+  "dv3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rule): f′ = 1/u with u = (1 + x²)√(1 + x²), (1/u)′ = −u′/u².",
+    "Inner (one line): u′(x) = 2x√(1 + x²) + (1 + x²)·x/√(1 + x²) = 3x√(1 + x²). Confusion: only 2x or x kept, the factor 3 lost.",
+    "Derive (one line, given result): f″(x) = −3x√(1 + x²)/((1 + x²)³) = −3x/((1 + x²)²√(1 + x²)). Confusion: the minus lost (quotient_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f (extras); help: models 9/((x² + 9)√(x² + 9)) and (1 + x²)√(1 + x²)"
+    }
+   ]
+  },
+  "dv3Q2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card sign): f″(x) has the sign of −x, so it changes sign at 0.",
+    "Point (one line): f(0) = 0/√(1 + 0) = 0.",
+    "Conclude (a pick): O(0 ; 0) is a point d’inflexion of 𝒞_f. Confusion: «f″(0) = 0 so inflection» without the change of sign (dv3_inflection_zero_only)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f bending the other way at O (extras); help: model x³ − 3x + 1 with its point A"
+    }
+   ]
+  },
+  "dv3Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (one line): f′(0) = 1/((1 + 0)√(1 + 0)) = 1.",
+    "Value (one line): f(0) = 0.",
+    "Line (one line, written without «y =»): 1(x − 0) + 0 = x, so T : y = x. Confusions: f′(0) taken as f(0); −x (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the curve of f with its tangent at x0 = 0 (extras); help: model √x"
+    }
+   ]
+  },
+  "dv3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rewrite): study the sign of f(x) − x.",
+    "Solve (one line of equivalences): x/√(1 + x²) − x > 0 ⇔ x(1/√(1 + x²) − 1) > 0 ⇔ x < 0, since 1/√(1 + x²) − 1 < 0 for x ≠ 0. Confusion: the sign of x forgotten.",
+    "Conclude (a pick): 𝒞_f above T on ]−∞ ; 0[, below on ]0 ; +∞[, crossing at O. Confusion: 𝒞_f always on one side (dv3_position_one_side)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the curve of f crossing its tangent at O (extras); help: models x³ and x³ + x"
+    }
+   ]
+  },
+  "dv3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = f(tan x) on ]−π/2 ; π/2[. Pick (card rule): (f∘u)′ = u′·f′(u) with u = tan. Confusions: the inner derivative forgotten (dv3_chain_inner); f′ taken at x instead of tan x.",
+    "Inner (one line): tan′(x) = 1 + tan² x.",
+    "Derive (one line, given result): g′(x) = (1 + tan² x)/((1 + tan² x)√(1 + tan² x)) = 1/√(1 + tan² x) = |cos x| = cos x, since cos x > 0 there. Confusion: −cos x or |cos x| kept (dv3_abs_cos)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of cos on ]−π/2 ; π/2[ (extras); help: cos and tan"
+    }
+   ]
+  },
+  "dv3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "h(x) = g(x) − sin x. Proof chain with its «car»: h dérivable (3.a, usual derivatives), h′(x) = cos x − cos x = 0 (3.a, usual derivatives), so h constant on the interval (step 2, sign of the derivative).",
+    "Value (one line): h(0) = tan 0/√(1 + tan² 0) − sin 0 = 0.",
+    "Conclude (a pick): h = 0, so g(x) = sin x on ]−π/2 ; π/2[. Confusion: «h′ = 0 so h = 0» without the value at 0 (dv3_constant_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of g, which is the sine curve (extras); help: sin and the flat model sin² + cos²"
+    }
+   ]
+  },
+  "dv3Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): 1 + tan² x = 1/cos² x and cos x > 0 on the interval.",
+    "Rewrite (one line, given result): g(x) = tan x/√(1/cos² x) = tan x·cos x = sin x. Confusion: √(1/cos² x) = 1/cos x said without cos x > 0, or −sin x (dv3_abs_cos).",
+    "Conclude (a pick): g(x) = sin x for every x in ]−π/2 ; π/2[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of cos, positive on the interval (extras); help: cos and sin"
+    }
+   ]
+  }
+ }
+}

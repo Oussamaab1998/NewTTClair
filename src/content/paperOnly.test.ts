@@ -2,31 +2,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { CATALOG } from '../app/exercises';
-import {
-  paperFiles,
-  PAPERS_DIR,
-  stalePapers,
-} from '../../tools/content/papers';
+import { PAPERS_DIR, stalePapers } from '../../tools/content/papers';
 import { isPaperFile, paperOf, readPaperFile } from './paperOnly';
 
-const RELEASE = path.join(PAPERS_DIR, 'release.json');
-const swaps = (): Record<string, string> =>
-  (
-    JSON.parse(fs.readFileSync(RELEASE, 'utf8')) as {
-      swaps: Record<string, string>;
-    }
-  ).swaps;
-
-describe('paper files (docs/BACKEND_PLAN.md §6.11)', () => {
+describe('paper files (docs/BACKEND_PLAN.md §6.11, §6.12)', () => {
   it('are up to date with the exercises (else: npm run content:papers)', () => {
     expect(stalePapers().map(p => path.relative(PAPERS_DIR, p))).toEqual([]);
   });
 
   it('each reads as the paper of its loaded exercise', () => {
-    const ids = [...paperFiles().keys()]
-      .map(p => path.basename(p, '.json'))
-      .filter(id => !['empty-list', 'none', 'release'].includes(id));
-    expect(ids.length).toBeGreaterThan(0);
+    const ids = fs
+      .readdirSync(PAPERS_DIR)
+      .filter(f => f.endsWith('.json'))
+      .map(f => path.basename(f, '.json'))
+      .filter(id => !['empty-list', 'none'].includes(id));
+    // Every exercise of the catalogue has its paper (release bundles need it).
+    expect(CATALOG.map(e => e.id).filter(id => !ids.includes(id))).toEqual([]);
     for (const id of ids) {
       const raw: unknown = JSON.parse(
         fs.readFileSync(path.join(PAPERS_DIR, `${id}.json`), 'utf8'),
@@ -38,17 +29,6 @@ describe('paper files (docs/BACKEND_PLAN.md §6.11)', () => {
       if (entry?.result.ok) {
         expect(paper).toEqual(paperOf(entry.result.loaded.exercise));
       }
-    }
-  });
-
-  it('swaps only files that exist, for files that exist', () => {
-    const root = path.join(PAPERS_DIR, '..', '..', '..');
-    for (const [from, to] of Object.entries(swaps())) {
-      expect([from, fs.existsSync(path.join(root, from))]).toEqual([
-        from,
-        true,
-      ]);
-      expect([to, fs.existsSync(path.join(root, to))]).toEqual([to, true]);
     }
   });
 

@@ -1,0 +1,174 @@
+{
+ "questions": {
+  "rc11a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute the limit of f(x) = x²/(x² + 1) at +∞ and interpret it. Write (card rewrite, a line): lim f(x) = lim 1/(1 + 1/x²). Write (card limit, a line): that limit is 1. Interpret (card interpret, a pick): y = 1 is a horizontal asymptote to 𝒞 at +∞.",
+    "∞/∞ is a forme indéterminée: factor the denominator by x², then 1/x² → 0. A finite limit L at +∞ gives the horizontal asymptote y = L. Confusions: «+∞ because the numerator grows» (rc1_fi_numerator), «x = 1 vertical asymptote» (rc1_asymptote_axis).",
+    "Never first: the limit 1 itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model q(x) = 5x²/(x² + 3) (name q) with an asymptote marker at 5; never f of the exercise"
+    }
+   ]
+  },
+  "rc11b1": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f′(x) = 2x/(x² + 1)² on [0, +∞[. Pick (card rule): f is a quotient of polynomials and x² + 1 > 0. Write (card inner, a line): (x² + 1)′ = 2x. Write (card derive, a line): f′(x) = [2x(x² + 1) − x²·2x]/(x² + 1)² = 2x/(x² + 1)².",
+    "The quotient rule (u/v)′ = (u′v − uv′)/v². «Montrer que» asks for the calculation, not the result copied. Confusions: the denominator not squared (den_not_squared), the order u′v − uv′ reversed (quotient_sign), «continue donc dérivable» (rc1_continuous_derivable).",
+    "Never first: f′(x) written out."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model k(x) = x²/(x² + 9) (name k) at x0 = 3; never f of the exercise"
+    }
+   ]
+  },
+  "rc11b2": {
+   "hybridOnly": true,
+   "route": [
+    "Draw the variation table of f on [0, +∞[. Pick (card sign): f′ is 0 at 0 and positive after. Write (card top, a line): f(0) = 0. Pick (card ends): f(0) = 0 and the limit 1 at +∞. Pick (card table): f strictly increasing from 0 towards 1.",
+    "The denominator of f′ is a square: the sign is that of 2x. 0 is the closed end: f′ vanishes there without changing sign. 1 is a limit, never reached. Confusions: a sign change at the end (rc1_sign_change_at_end), «maximum 1» (rc1_limit_reached).",
+    "Never first: the whole table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model m(x) = 3x²/(x² + 2) (name m) from its point at 0, with its asymptote marker at 3; never f of the exercise"
+    }
+   ]
+  },
+  "rc12": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f is a bijection from [0, +∞[ onto J. Pick (card monotone): f continue and strictement croissante. Write (card start, a line): f(0) = 0. Write (card end, a line): lim f = 1 at +∞. Pick (card image): J = [0, 1[. Pick (card conclude): the bijection sentence.",
+    "Continue + strictement monotone on an interval gives a bijection onto [f(0), lim[; the bracket at 1 is open because the limit is not an image. Confusions: J = [0, +∞[ (rc1_J_is_I), J = [0, 1] (rc1_limit_reached), «dérivable suffit» (rc1_bij_needs_monotone).",
+    "Never first: J itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model m(x) = 3x²/(x² + 2) (name m) with its start point and asymptote: every horizontal line between them cuts the curve once"
+    }
+   ]
+  },
+  "rc13": {
+   "hybridOnly": true,
+   "route": [
+    "Compute f⁻¹(1/2) and f⁻¹(4/5). Pick (card antecedent): f⁻¹(b) = a ⇔ f(a) = b with a ≥ 0. Pick (card image): f(1) = 1/2, so f⁻¹(1/2) = 1. Write (card value, a line): f⁻¹(4/5) = 2. Pick (card conclude): both values.",
+    "Solve x²/(x² + 1) = 4/5: 5x² = 4x² + 4, x² = 4, and x ≥ 0 keeps 2. Confusions: f⁻¹(b) read as 1/f(b) (rc1_inverse_as_reciprocal), −2 kept (rc1_negative_antecedent).",
+    "Never first: the values 1 and 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model m(x) = 3x²/(x² + 2) (name m) with points at 2 and 4 (m(2) = 2, m(4) = 8/3), read from y back to x"
+    }
+   ]
+  },
+  "rc14": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f⁻¹(x) = √(x/(1 − x)) on J. Pick (card antecedent): f(y) = x ⇔ y²(1 − x) = x. Pick (card image): 1 − x > 0 and y ≥ 0 keep the positive root. Write (card formula, a line): f⁻¹(x) = √(x/(1 − x)). Pick (card conclude): for every x in J = [0, 1[.",
+    "Multiply both sides by y² + 1, put y² in factor, divide by 1 − x (non zero since x < 1), take the root (y ≥ 0). Confusions: the denominator dropped (rc1_den_dropped), the negative root (rc1_minus_root), y² taken for y (rc1_root_forgotten), «for x ≥ 0» instead of J (rc1_J_is_I).",
+    "Never first: the formula of f⁻¹."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: n(x) = √(2x/(3 − x)) (name n), the reciprocal of the model m(x) = 3x²/(x² + 2); never f⁻¹ of the exercise"
+    }
+   ]
+  },
+  "rc15": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f⁻¹ is dérivable at 1/2, compute (f⁻¹)′(1/2) and the tangent to 𝒞′ there. Write (lines): f⁻¹(1/2) = 1 (card antecedent), f′(1) = 1/2 (card slope), (f⁻¹)′(1/2) = 2 (card value), y = 2(x − 1/2) + 1 = 2x (card tangent). Pick (card conclude): f dérivable at 1 with f′(1) ≠ 0.",
+    "(f⁻¹)′(b) = 1/f′(a) when f(a) = b and f′(a) ≠ 0; the point of 𝒞′ is (b ; a) = (1/2 ; 1). Confusions: slope not inverted, y = x/2 + 3/4 (rc1_slope_not_inverted); the point of 𝒞 used, y = 2x − 1 (rc1_point_swapped); f′ taken at 1/2 (rc1_derivative_at_b).",
+    "Never first: (f⁻¹)′(1/2) or the tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: the model m(x) = 3x²/(x² + 2) (name m) at x0 = 2, and its reciprocal n(x) = √(2x/(3 − x)) (name n) at x0 = 2: the slope inverts"
+    }
+   ]
+  },
+  "rc16": {
+   "hybridOnly": true,
+   "route": [
+    "Draw 𝒞, 𝒞′ and their asymptotes. Pick (card symmetry): 𝒞′ is the mirror of 𝒞 in Δ: y = x. Write (card point, a line): f(2) = 4/5, so (4/5 ; 2) is on 𝒞′. Pick (card image): y = 1 becomes the vertical asymptote x = 1. Pick (card conclude): 𝒞′ starts at O with a vertical half-tangent.",
+    "(a ; b) on 𝒞 ⇔ (b ; a) on 𝒞′; a horizontal line or tangent becomes vertical. Confusions: the wrong axis (rc1_mirror_axis), y = 1 kept for 𝒞′ (rc1_asymptote_kept), «tangente horizontale» on 𝒞′ (rc1_vertical_vs_horizontal), the point not swapped (rc1_point_swapped).",
+    "Never first: the description of 𝒞′."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "writing-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: two frames, the model m(x) = 3x²/(x² + 2) (name m) and its reciprocal n(x) = √(2x/(3 − x)) (name n); no component draws both curves with Δ"
+    }
+   ]
+  }
+ }
+}

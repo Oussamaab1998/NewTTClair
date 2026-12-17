@@ -1,0 +1,396 @@
+{
+ "about": [
+  "3ème Maths and Sc. exp., exemples d'étude de fonctions (docs/exercises/3S-ETUDE-EX2.md). Circle Γ, centre Ω(−1, 0), radius 3; M(x, 0); MT the tangent length. f(x) = √(x² + 2x − 8) = MT, D_f = ]−∞, −4] ∪ [2, +∞[, axis x = −1, vertical half-tangents at 2 and −4, asymptotes y = x + 1 (+∞) and y = −x − 1 (−∞), MT = 4 at x = 4 and x = −6. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "et2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Distance (a pick): ΩM = |x + 1|, both points on the x-axis; M on or outside Γ means ΩM ≥ 3.",
+    "Solve (one line): |x + 1| ≥ 3 ⇔ x + 1 ≤ −3 ou x + 1 ≥ 3 ⇔ x ≤ −4 ou x ≥ 2 ⇔ S = ]−∞; −4] ∪ [2; +∞[. Slips: |x − 1| (centre sign), ≤ instead of ≥ (inside/outside), open brackets.",
+    "Conclude (a pick): the union with closed brackets (on Γ is allowed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value",
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model |x − 7| with the line y = 9: the solutions are where the curve is above the line, on both sides; never f"
+    }
+   ]
+  },
+  "et2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): (MT) tangent at T is perpendicular to [ΩT], so ΩTM is right-angled at T; Pythagore ΩM² = ΩT² + MT². Confusions: MT taken as hypotenuse (et2_pyth_hypotenuse), lengths subtracted without squares (et2_pyth_no_square).",
+    "Rewrite (one line): MT = √((x − (−1))² − 3²) = √(x² + 2x + 1 − 9) = √(x² + 2x − 8). Slip: (x + 1)² = x² + 1 (et2_square_of_sum).",
+    "Conclude (a pick): true for every x of 1.a, and for M on Γ too (MT = 0). Confusion: one side only (et2_one_side)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(x² − 10x + 21), the tangent length from N(x, 0) to the circle of centre K(5, 0) and radius 2"
+    }
+   ]
+  },
+  "et2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (a pick): f(x) exists ⇔ x² + 2x − 8 ≥ 0.",
+    "Solve (one line): x² + 2x − 8 ≥ 0 ⇔ (x − 2)(x + 4) ≥ 0 ⇔ x ≤ −4 ou x ≥ 2 ⇔ S = ]−∞; −4] ∪ [2; +∞[. Slips: the sign between the roots, a strict inequality.",
+    "Conclude (a pick): D_f, the same set as in 1.a."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x² − 6x and √(x² − 6x): the root exists only where the parabola is above the axis"
+    }
+   ]
+  },
+  "et2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): x = a is an axis when 2a − x is in D_f and f(2a − x) = f(x); here 2a − x = −2 − x.",
+    "Rewrite (one line): f(−2 − x) = √((−2 − x)² + 2(−2 − x) − 8) = √(4 + 4x + x² − 4 − 2x − 8) = √(x² + 2x − 8). Slip: the minus of 2(−2 − x) lost (et2_minus_bracket).",
+    "Conclude (a pick): Δ is an axis of 𝒞; geometrically, two points M symmetric about Ω give the same MT."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x) with its axis x = 3"
+    }
+   ]
+  },
+  "et2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Rate (one line): lim(x→2⁺) (f(x) − f(2))/(x − 2) = lim (x + 4)/√(x² + 2x − 8) (conjugate, then x − 2 simplified).",
+    "Limit (one line): the same, = +∞.",
+    "Interpret (a pick): f not derivable at 2 on the right; 𝒞 has a vertical half-tangent at (2, 0). Confusions: «f(2) = 0 so derivable», the infinite rate read as an asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x) near the end of its domain: the secant gets steep"
+    }
+   ]
+  },
+  "et2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate (one line): lim(x→−4⁻) (f(x) − f(−4))/(x + 4) = lim (x − 2)/√(x² + 2x − 8).",
+    "Limit (one line): the same, = −∞ (deduced from 3.a by the axis x = −1).",
+    "Interpret (a pick): vertical half-tangent at (−4, 0). Confusion: the side of −4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x) near its left end"
+    }
+   ]
+  },
+  "et2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): (√u)′ = u′/(2√u) where u > 0.",
+    "u′ (one line): 2x + 2.",
+    "Derive (one line): 2(x + 1)/(2√(x² + 2x − 8)) = (x + 1)/√(x² + 2x − 8); the board judges on ]2, +∞[, the same formula holds on ]−∞, −4[. Slips: u′ forgotten (et2_inner_forgotten), the 2 forgotten (et2_half_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on a model √(x² − 6x): the slope of the tangent is f′"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model x² − 6x, its slope gives u′"
+    }
+   ]
+  },
+  "et2Q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "Form (a pick): at +∞, x² + 2x − 8 → +∞, no forme indéterminée.",
+    "Limit (one line): lim(x→+∞) f(x) = +∞.",
+    "Interpret (a pick): MT grows without end; no horizontal asymptote. Confusion: a horizontal line from an infinite limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x + 18) far away: no horizontal line"
+    }
+   ]
+  },
+  "et2Q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim(x→−∞) f(x) = lim √(x²(1 + 2/x − 8/x²)).",
+    "Limit (one line): = +∞ (or by the axis x = −1 from 4.b1).",
+    "Interpret (a pick): MT grows without end on the left too. Confusion: a negative limit for a root."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x + 18) far on the left"
+    }
+   ]
+  },
+  "et2Q4b3": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): f′(x) has the sign of x + 1: negative on ]−∞, −4[, positive on ]2, +∞[.",
+    "Ends (a pick): +∞ at both ends, 0 at −4 and 2, nothing between −4 and 2.",
+    "Table (a pick): decreasing on ]−∞, −4], increasing on [2, +∞[. Confusions: a sign change at −1 inside the gap, the gap filled."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = √(x² − 4) and its derivative x/√(x² − 4): below zero on the left, above on the right, nothing between −2 and 2"
+    }
+   ]
+  },
+  "et2Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): develop the right side and compare.",
+    "Rewrite (one line): (x + 1)² − 9 = x² + 2x + 1 − 9 = x² + 2x − 8. Slip: (x + 1)² = x² + 1 (et2_square_of_sum).",
+    "Conclude (a pick): the identity holds for every real x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [],
+   "components": []
+  },
+  "et2Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): multiply by the conjugate f(x) + x + 1 (positive for x ≥ 2).",
+    "Rewrite (one line): f(x) − (x + 1) = (x² + 2x − 8 − (x + 1)²)/(f(x) + x + 1) = −9/(f(x) + x + 1), with 5.a. Slip: the conjugate written with a plus (et2_conj_plus).",
+    "Conclude (a pick): true for every x ≥ 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 6x + 18) − (x − 3): it shrinks to 0"
+    }
+   ]
+  },
+  "et2Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim(x→+∞) (f(x) − (x + 1)) = lim −9/(√(x² + 2x − 8) + x + 1).",
+    "Limit (one line): = 0.",
+    "Interpret (a pick): D: y = x + 1 is an asymptote at +∞. Position (a pick): f(x) − (x + 1) < 0, so 𝒞 is below D on [2, +∞[. Confusions: the numerator −9 taken for the limit, above/below swapped."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f(x) − (x + 1) on [2, 30]: negative, tending to 0"
+    }
+   ]
+  },
+  "et2Q5d1": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim(x→−∞) (f(x) − (−x − 1)) = lim −9/(√(x²(1 + 2/x − 8/x²)) − x − 1).",
+    "Limit (one line): = 0.",
+    "Interpret (a pick): D′: y = −x − 1 is an asymptote at −∞; (a pick) D′ is the image of D by the symmetry of axis Δ. Confusion: the image by O."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f(x) + x + 1 on [−30, −4]: tending to 0"
+    }
+   ]
+  },
+  "et2Q5d2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): MT − ΩM = √(x² + 2x − 8) − |x + 1|; at +∞ this is −9/(√(x² + 2x − 8) + x + 1).",
+    "Limit (one line): = 0 (−∞ by symmetry, said in words).",
+    "Interpret (a pick): far from Ω, MT and ΩM are almost equal. Confusions: MT tends to the radius 3, MT = ΩM exactly."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "√(x² + 2x − 8) − |x + 1| on [2, 30]: tending to 0"
+    }
+   ]
+  },
+  "et2Q6": {
+   "hybridOnly": true,
+   "route": [
+    "Lines (a pick): the two asymptotes D and D′ and the circle Γ; no vertical asymptote.",
+    "Symmetry (a pick): 𝒞 symmetric about Δ: x = −1.",
+    "Curve (a pick): two branches, vertical half-tangents at (−4, 0) and (2, 0), going up to the asymptotes, nothing between. Confusions: a vertical asymptote x = −1, the branches joined."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [−10, 8] with points at −4, 2, 4, −6 (only 𝒞; Γ, D, D′ said in words); a model g(x) = √(x² − 4) in help"
+    }
+   ]
+  },
+  "et2Q7a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): MT = 4 ⇔ x² + 2x − 8 = 16 on D_f (both sides positive, squared).",
+    "Solve (one line): x² + 2x − 8 = 16 ⇔ x² + 2x − 24 = 0 ⇔ (x − 4)(x + 6) = 0 ⇔ x = 4 ou x = −6 ⇔ S = {−6; 4}. Slips: only one side squared, one point only.",
+    "Conclude (a pick): M₁(4, 0) and M₂(−6, 0), both in D_f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model √(x² − 9) with the line y = 4: two crossing points"
+    }
+   ]
+  },
+  "et2Q7b": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (a pick): ΩM = |x + 1|.",
+    "Value (one line): |4 + 1| = 5.",
+    "Conclude (a pick): ΩM = 5 for both points (|−6 + 1| = 5); check 5² = 3² + 4². Confusions: a negative distance, ΩM = MT + ΩT, ΩM = the radius."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model |x − 5| with N(9, 0) and N(1, 0)"
+    }
+   ]
+  }
+ }
+}

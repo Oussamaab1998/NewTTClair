@@ -1,0 +1,414 @@
+{
+ "questions": {
+  "sf3Q1a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = ax³ + bx + c with letters a, b, c. Idea (a pick): the letters are fixed numbers, derive in x only. Confusion: a letter derived like x (sf4_letter_as_variable).",
+    "Compute (one line): f′(x) = 3ax² + b. Confusions: c kept (mut.sf3_constant_kept), the exponent kept 3ax³ (mut.sf3_power_kept).",
+    "Conclude (a pick): f′ holds a and b only; c is gone."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model cubic g(x) = x³ − 12x: the method of a polynomial, letters or not; never f"
+    }
+   ]
+  },
+  "sf3Q1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): on the y-axis x = 0, so the condition is f(0) = 2. Confusions: axes swapped f(2) = 0 (sf3_axes_swapped), a slope f′(0) = 2 (sf3_value_as_slope).",
+    "Compute (one line): f(0) = a·0³ + b·0 + c = c. Confusion: a + b + c (mut.sf3_zero_as_one).",
+    "Conclude (a pick): c = 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with a marked point on the y-axis (markers point at 0); never f"
+    }
+   ]
+  },
+  "sf3Q1a3": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): B(−1, 4) on 𝒞, so f(−1) = 4. Confusion: coordinates swapped (sf3_coords_swapped).",
+    "Compute (one line): f(−1) = a(−1)³ + b(−1) + c = −a − b + c. Confusion: (−1)³ taken positive (mut.sf3_cube_of_negative).",
+    "Conclude (a pick): −a − b + c = 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with a marked point: the abscissa goes in, the ordinate comes out; never f"
+    }
+   ]
+  },
+  "sf3Q1a4": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): a horizontal tangent at 1 has slope 0, so f′(1) = 0. Confusion: f(1) = 0 (sf3_slope_as_value).",
+    "Compute (one line): f′(1) = 3a·1² + b = 3a + b. Confusion: the 3 dropped (mut.sf3_coef_dropped).",
+    "Conclude (a pick): 3a + b = 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with a flat tangent at a top (markers hline + point); never f"
+    }
+   ]
+  },
+  "sf3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "System c = 2, −a − b + c = 4, 3a + b = 0. Method (a pick): replace c = 2 in the second equation: −a − b = 2. Slips: the 2 moved without its sign (mut.sys_sign_moved), the minus of −a − b dropped (sf3_minus_dropped).",
+    "Solve (his lines, each a consequence of the system): a + b = −2, subtract from 3a + b = 0: 2a = 2, a = 1, b = −3; the set S = {(1 ; −3 ; 2)} finishes.",
+    "Conclude (a pick): f(x) = x³ − 3x + 2. Confusions: b written without its sign (sf3_minus_dropped), c forgotten (sf3_c_forgotten).",
+    "Never first: the triple (1 ; −3 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "no curve needed: write the three equations one under the other; if a picture helps, our own two lines crossing, never this system"
+    }
+   ]
+  },
+  "sf3Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Form (one line): at −∞, x³ and −3x go opposite ways, (−∞) + (+∞): factorise, f(x) = x³(1 − 3/x² + 2/x³).",
+    "Limit (one line): the bracket → 1, x³ → −∞, so −∞. Confusions: the form taken as a value (fi_as_value), the sign of x³ at −∞ (dominant_term_wrong).",
+    "Interpret (a pick): no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model cubic showing both ends; never f"
+    }
+   ]
+  },
+  "sf3Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Form (one line): at +∞, (+∞) + (−∞): factorise by x³.",
+    "Limit (one line): the bracket → 1, x³ → +∞, so +∞.",
+    "Interpret (a pick): no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model cubic showing both ends; never f"
+    }
+   ]
+  },
+  "sf3Q2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): f is a polynomial, derive term by term.",
+    "Inner (one line): (x³)′ = 3x².",
+    "Derive (one line, from the terms derived): 3x² − 3·1 = 3(x − 1)(x + 1). Confusions: the constant 2 kept (mut.sf3_constant_derived), −3x derived as −3x (mut.sf3_linear_kept)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f′ as a model parabola with its two roots; never this f′"
+    }
+   ]
+  },
+  "sf3Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): 3 > 0, f′ has the sign of (x − 1)(x + 1): + 0 − 0 +.",
+    "Tops (two lines): f(−1) = −1 + 3 + 2 = 4, f(1) = 1 − 3 + 2 = 0. Slips: (−1)³ positive (cube_of_negative), −3·(−1) negative (mut.sf3_minus_times_minus).",
+    "Ends (a pick): the limits of 2.a. Table (a pick): up to the max 4, down to the min 0, up again. Confusion: extrema given as abscissas (sf1_extremum_is_abscissa)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model cubic with its two tops (hlines at the tops); never f"
+    }
+   ]
+  },
+  "sf3Q3a1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): f″ is the derivative of f′ = 3x² − 3, a polynomial.",
+    "Inner (one line): (3x²)′ = 6x.",
+    "Derive (one line): f″(x) = 6x. Confusions: f derived again instead of f′, the constant kept 6x − 3 (mut.sf3_constant_derived)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model f′ and its slope; never f"
+    }
+   ]
+  },
+  "sf3Q3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): f″(x) = 6x has the sign of x: negative, then positive.",
+    "Point (one line): f(0) = 2.",
+    "Conclude (a pick): f″ vanishes AND changes sign at 0, so I(0, 2) is an inflection point. Confusions: f″(0) = 0 alone, f′(0) = 0 used."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the extras frame: g(x) = x³ − 12x around 0, its bending changes; never f"
+    }
+   ]
+  },
+  "sf3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): with I(0, 2), show f(2·0 − x) + f(x) = 2·2, i.e. f(−x) = 4 − f(x). Confusion: I being on 𝒞 taken as proof.",
+    "Rewrite (one line, from f(−x)): (−x)³ − 3(−x) + 2 = −x³ + 3x + 2 = 4 − f(x). Slip: a sign of −3(−x) lost (mut.sf3_minus_times_minus).",
+    "Conclude (a pick): I is a centre of symmetry. Confusion: an axis of symmetry announced."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model cubic with its centre (a half-turn about its inflection point); never f"
+    }
+   ]
+  },
+  "sf3Q3c1": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (one line): f′(0) = 3(0 − 1)(0 + 1) = −3.",
+    "Value (one line): f(0) = 2.",
+    "Line (one line): (−3)(x − 0) + 2 = −3x + 2, so T : y = −3x + 2. Confusions: slope and value swapped (sf1_slope_value_swapped), the sign of f(0) (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model with its tangent at its inflection point; never f"
+    }
+   ]
+  },
+  "sf3Q3c2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): f(x) − (−3x + 2) = x³ has the sign of x. Confusions: the minus before the bracket on one term only (sf3_difference_sign), x³ always positive (et3_cube_positive).",
+    "Solve (one chain): x³ − 3x + 2 − (−3x + 2) > 0 ⇔ x³ > 0 ⇔ x > 0.",
+    "Conclude (a pick): 𝒞 below T on ]−∞, 0[, above on ]0, +∞[: it crosses T at I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model crossing its tangent at its inflection point: below then above; never f"
+    }
+   ]
+  },
+  "sf3Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): develop the factored side and compare with f(x), for every x. Confusion: one value of x as proof.",
+    "Rewrite (one line, from x³ − 3x + 2): = (x − 1)²(x + 2), with (x − 1)² = x² − 2x + 1. Slip: the double product forgotten (mut.sf3_square_no_double).",
+    "Conclude (a pick): f(x) = (x − 1)²(x + 2) for every x (no shift)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "no curve needed; if asked, a model cubic touching the x-axis at a double root"
+    }
+   ]
+  },
+  "sf3Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): simplify f(x) − 4, develop (x + 1)²(x − 2), compare.",
+    "Rewrite (one line, from x³ − 3x + 2 − 4): = x³ − 3x − 2 = (x + 1)²(x − 2). Slip: 4 added (mut.sf3_shift_sign).",
+    "Conclude (a pick): it is f(x) − 4, not f(x) (et3_shift_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "no curve needed; if asked, a model cubic touching a horizontal line at its top"
+    }
+   ]
+  },
+  "sf3Q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): count the points of 𝒞 on the horizontal line y = m (the extras frame shows y = 0 and y = 4).",
+    "Counts (three lines): m < 0: 1; m = 0: 2 (touches the min (1, 0), cuts at −2, f(x) = (x − 1)²(x + 2)); 0 < m < 4: 3.",
+    "Conclude (a pick). Confusions: a top counted twice (sf3_double_root_twice), no solution below the min (sf3_no_solution_below)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with hlines y = 0 and y = 4 (the extras frame); help: g(x) = x³ − 12x with a moving y = m"
+    }
+   ]
+  },
+  "sf3Q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): the same line y = m.",
+    "Counts (two lines): m = 4: 2 (touches the max (−1, 4), cuts at 2, f(x) − 4 = (x + 1)²(x − 2)); m > 4: 1.",
+    "Conclude (a pick): m < 0 or m > 4: 1; m = 0 or m = 4: 2; 0 < m < 4: 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with hlines y = 0 and y = 4 (the extras frame); help: a model with a line touching its top"
+    }
+   ]
+  },
+  "sf3Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptotes (a pick): none, f is defined on ℝ with infinite limits. Confusion: y = 4 taken as an asymptote (et3_top_as_asymptote).",
+    "Symmetry (a pick): about I(0, 2), not a vertical axis.",
+    "Curve (a pick): points (−2, 0), (−1, 4), I(0, 2), (1, 0), (2, 4); flat tangents at the tops; crosses T at I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the extras frame: f with its five points; help: a model cubic"
+    }
+   ]
+  }
+ }
+}

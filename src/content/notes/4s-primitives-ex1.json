@@ -1,0 +1,200 @@
+{
+ "questions": {
+  "pr11a": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive F of f(x) = 3x² − 4x + 1 on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "Term by term: xⁿ gives xⁿ⁺¹/(n+1), so F(x) = x³ − 2x² + x. Confusions: the power raised without dividing, 3x³ − 4x² + x (pr1_power_no_divide); the derivative written instead, 6x − 4 (pr1_derive_instead).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model primitive W(x) = x⁴ + 3x² − 2x (name W): the slope read at x is w(x), «a primitive is a function whose slope is f»; never F of the exercise"
+    }
+   ]
+  },
+  "pr11b": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive G of g(x) = (2x + 1)(x² + x + 3)³ on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "u = x² + x + 3, u′ = 2x + 1 in front, so G(x) = (x² + x + 3)⁴/4. Confusions: the 1/4 lost (pr1_lost_quarter); u′ kept in the answer (pr1_kept_uprime). Suggest deriving the answer back.",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model W(x) = (x² + 4)⁵/5: find u inside the power, u′ in front, then u⁴/4; never G of the exercise"
+    }
+   ]
+  },
+  "pr11c": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive H of h(x) = 1/(x − 2)² on ]2 ; +∞[. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "u′/u² with u = x − 2 gives −1/u, so H(x) = −1/(x − 2). The interval comes from the zero of the denominator. Confusions: the minus lost, 1/(x − 2) (pr1_sign_inverse); the power rule pushed the wrong way, −1/(3(x − 2)³) (pr1_power_no_divide).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model W(x) = −1/(3x + 1) on [0 ; 3]: W climbs, so its slope (the function) is positive; never H of the exercise"
+    }
+   ]
+  },
+  "pr11d": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive P of p(x) = x/√(x² + 5) on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "u′/(2√u) gives √u; u′ = 2x and the numerator x is half of it, which the 2 of the rule absorbs: P(x) = √(x² + 5). Confusions: 2√(x² + 5) (pr1_sqrt_double); √(x² + 5)/2 (pr1_sqrt_half).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model W(x) = √(x² + 7): the half of u′ that the rule absorbs; never P of the exercise"
+    }
+   ]
+  },
+  "pr11e": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive Q of q(x) = (x + 1)/(x² + 2x + 3)² on ℝ. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "u = x² + 2x + 3 = (x + 1)² + 2 > 0, u′ = 2(x + 1): the numerator is half of u′, so Q(x) = −1/(2(x² + 2x + 3)). Confusions: the 1/2 lost (pr1_lost_half); the minus lost (pr1_sign_inverse).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model W(x) = −1/(2(x² + 4x + 7)): the numerator is half of u′ and the 1/2 stays; never Q of the exercise"
+    }
+   ]
+  },
+  "pr11f": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive R of r(x) = 1/√x + 2/x³ on ]0 ; +∞[. Letter (card form, a pick): the rule that fits. Write (card primitive, a line): any primitive, + k is right and no k is right too. Conclude (card conclude, a pick): one primitive, since F′ = f on I.",
+    "Term by term: 1/√x gives 2√x; 2/x³ = 2x⁻³ gives 2x⁻²/(−2) = −1/x². R(x) = 2√x − 1/x². Confusions: the sign of the second term (pr1_sign_inverse); √x/2 for the first (pr1_sqrt_half).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model W(x) = 8√x − 2/x³ on [0.8 ; 4], term by term; never R of the exercise"
+    }
+   ]
+  },
+  "pr12": {
+   "hybridOnly": true,
+   "route": [
+    "Find the primitive G of g (from 1.b) with G(−1) = 0. Family (card form, a pick): every primitive is (x² + x + 3)⁴/4 + k. Write (card primitive, a line): G(x) = (x² + x + 3)⁴/4 + k. Confusion: the 1/4 lost, (x² + x + 3)⁴ + k (pr1_lost_quarter).",
+    "Constant (card constant, the value alone): G(−1) = 3⁴/4 + k = 0, so k = −81/4. Result (card result, a line): G(x) = (x² + x + 3)⁴/4 − 81/4. Confusions: k = +81/4 (pr1_constant_sign); the condition written on g instead of G; the first primitive kept as the answer. Conclude (card conclude, a pick): one primitive takes 0 at −1.",
+    "Never first: k or G."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model primitive (x² + 2)⁴/4 with its point at 0 (value 4), then the same curve moved down by 4 (marker point at 0, value 0): the condition picks one curve of the family; never G of the exercise"
+    }
+   ]
+  },
+  "pr13a": {
+   "hybridOnly": true,
+   "route": [
+    "Show that g(x) = (x − 1)√(2x + 1) has g′ = f, f(x) = 3x/√(2x + 1), on ]−1/2 ; +∞[. Rule (card rule, a pick): the product (uv)′ = u′v + uv′.",
+    "Inner (card inner, a line): (√(2x + 1))′ = 1/√(2x + 1). Derive (card derive, a line): g′(x) = √(2x + 1) + (x − 1)/√(2x + 1), then everything over √(2x + 1): 3x/√(2x + 1). «Montrer que» means the calculation, not the result copied. Confusions: (√(2x + 1))′ = 1/(2√(2x + 1)), u′ = 2 lost (pr1_sqrt_inner); (uv)′ = u′v′ (pr1_product_as_product).",
+    "Never first: the final g′."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model (x + 1)√x (name w): the product rule seen as two slopes"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "√(3x + 5), the root and its u′; never g of the exercise"
+    }
+   ]
+  },
+  "pr13b": {
+   "hybridOnly": true,
+   "route": [
+    "Find the primitive F of f with F(0) = 0. Known (card form, a pick): g is a primitive of f (3.a), so F(x) = g(x) + k.",
+    "Constant (card constant, the value alone): g(0) = −1, so k = 1. Result (card result, a line): F(x) = (x − 1)√(2x + 1) + 1. Confusions: k = −1 (pr1_constant_sign); F = g although g(0) is not 0; k added to f. Conclude (card conclude, a pick): one primitive takes 0 at 0.",
+    "Never first: k or F."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model W(x) = (x + 3)√(x + 1) (value 3 at 0) and W − 3 (value 0 at 0), marker point at 0; never F of the exercise"
+    }
+   ]
+  }
+ }
+}

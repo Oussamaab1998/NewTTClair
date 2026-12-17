@@ -3,7 +3,7 @@ import { mutationsFor } from '../../method/mutations';
 import { memoryStore } from '../../storage/kv';
 import { autoCheck } from '../checks/autoCheck';
 import type { QuestionPack } from '../packs/build';
-import { TUTOR_NOTES } from '../packs/notes';
+import { bundledNotes } from '../packs/notes';
 import { newSession } from '../session/state';
 import { BOOKKEEPING } from '../tools/bookkeeping';
 import { prerequisiteClosure, profileDigest } from './digest';
@@ -20,7 +20,7 @@ const graph = buildGraphFor(
   { urn: { reds: 4, blacks: 6, k: 3 }, inputs: {} },
 );
 const main = { id: 'main', graph, table: mutationsFor(graph), extra: [] };
-const notes = TUTOR_NOTES['bac2022c-sc-ex2']!['1']!;
+const notes = bundledNotes('bac2022c-sc-ex2')!['1']!;
 const pack: QuestionPack = {
   questionId: '1',
   label: '1',

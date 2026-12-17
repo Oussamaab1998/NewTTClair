@@ -1,0 +1,197 @@
+{
+ "questions": {
+  "th2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): two lines perpendicular to the same line are parallel. Confusion: «perpendicular to each other» (mut.th2_parallele_perpendiculaire).",
+    "Claim (card claim, a line): (AB) // (DC), judged on the figure by engine.geo2d. Slip: (AB) ⟂ (DC).",
+    "Conclude (card conclude, a pick): both perpendicular to (AD), so parallel. Confusion: one perpendicular is enough (th2_une_perpendiculaire)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two segments standing on a line (E F) with right-angle marks, never the poles A B C D."
+    }
+   ]
+  },
+  "th2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Pythagore in BAD right-angled at A, BD the hypotenuse. Confusion: the hypotenuse taken as a leg (mut.th2_hypotenuse).",
+    "Compute (card compute, a line): BD² = 36 + 81 = 117, BD = √117 = 3√13. Slip: BD = AB + AD (mut.th2_pythagore_sans_carres).",
+    "Approx (card approx, a line): 10,82 (rounding to 0,01, th2_valeur_approchee).",
+    "Compute2: AC = √(81 + 9) = √90 = 3√10 in ADC right-angled at D. Conclude (a pick): the exact values and BD ≈ 10,82."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "pythagore-theorem",
+    "radicals"
+   ],
+   "prerequisites": [
+    "pythagore-theorem",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a right triangle E F G with legs 5 and 7 (never 6 and 9)."
+    }
+   ]
+  },
+  "th2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès with O between the points (crossing figure), (AB) // (DC) from 1.a.",
+    "Compute (card compute, a line): OD/OB = DC/AB = 3/6 = 1/2. Slips: the inverted ratio AB/DC (mut.th2_rapport_inverse), the whole cable BD in the ratio (mut.th2_rapport_tout).",
+    "Compute2: OC/OA = 1/2. Conclude (a pick): both ratios equal 1/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the crossing at I with bars 7 and 3 (ratio 3/7), never 6 and 3."
+    }
+   ]
+  },
+  "th2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): O on [BD] and OB = 2 OD, so BD = 3 OD. Confusion: BD = 2 OD (mut.th2_rapport_tout).",
+    "Compute (lines): OD = BD/3 = √13 ≈ 3,61; OB = 2 OD = 2√13 ≈ 7,21; OC = AC/3 = √10 ≈ 3,16 (and OA = 2√10 ≈ 6,32 in the conclusion). Slips: OD = BD/2 (mut.th2_rapport_tout), OB = BD/3 (mut.th2_rapport_inverse).",
+    "Conclude (a pick): the four lengths, exact and rounded."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem",
+    "radicals"
+   ],
+   "prerequisites": [
+    "thales-theorem",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a crossing at I with FG = 21 split into IG = 7 and IF = 14."
+    }
+   ]
+  },
+  "th2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): (OH) ⟂ (AD) and (AB) ⟂ (AD). Confusion: perpendicular to each other (mut.th2_parallele_perpendiculaire).",
+    "Claim (card claim, a line): (OH) // (AB). Conclude (a pick): both perpendicular to (AD), so parallel; one alone is not enough (th2_une_perpendiculaire)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two segments standing on (E F) with right-angle marks."
+    }
+   ]
+  },
+  "th2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès in DAB from D, (OH) // (AB), whole sides in the denominators. Confusion: pieces over pieces (th2_rapport_morceaux).",
+    "Compute (lines): DH = DA/3 = 3, OH = AB/3 = 2, AH = AD − DH = 6. Slips: the ratio from the wrong vertex (mut.th2_sommet), AH = AD + DH (mut.th2_ah_somme), the old ratio 1/2 (mut.th2_rapport_ancien).",
+    "Conclude (a pick): DH = 3, OH = 2, AH = 6 (m)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle E F G with M N parallel to F G at the ratio 3/7."
+    }
+   ]
+  },
+  "th2Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): A(0, 0), D(9, 0) on the ground; poles [AB] = 6 and [DC] = 3 perpendicular to (AD); cables [BD] and [AC] cross at O; H is the foot of O on (AD). Idea (card idea, a pick): Thalès in ADC from A, (OH) // (DC); AO/AC = 2/3 from 2.b. Confusions: the ratio from C (mut.th2_sommet), pieces over pieces (th2_rapport_morceaux).",
+    "Compute (card compute, a line): OH = (2/3) × DC = 2. Slip: OH = DC/3 (mut.th2_sommet).",
+    "Conclude (a pick): the same OH = 2 as in 3.b; two methods, one length."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle E F G with M N parallel to F G at the ratio 5/8 and F G = 16."
+    }
+   ]
+  },
+  "th2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Its own figure: P on [BD] with BP = BD/3, Q on [BA] with AQ = 4 (so BQ = 2). Idea (card idea, a pick): the converse of Thalès in BAD from B. Confusion: the direct theorem (th2_direct_reciproque).",
+    "Compute (card compute, a line): BQ/BA = (6 − 4)/6 = 1/3 = BP/BD. Slip: AQ/AB (mut.th2_sommet).",
+    "Claim (card claim, a line): (PQ) // (AD). Slip: (PQ) // (DC) (mut.th2_cote_oppose). Conclude (a pick): two equal ratios, same order of points (th2_un_rapport)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle E F G with M, N at 3/7 and 9/21, (M N) dashed until proved."
+    }
+   ]
+  },
+  "th2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Its own figure: as 4.a, plus K the foot of P on (AD), the rectangle AQPK. Idea (card idea, a pick): AQPK has three right angles, so PK = AQ. Confusion: PK = BQ (mut.th2_hauteur_bq).",
+    "Compute (lines): PK = AQ = 4; PQ = AD/3 = 3 by Thalès in BAD (BQ/BA = 1/3). Slips: PK = BQ (mut.th2_hauteur_bq), PQ = 2 AD/3 (mut.th2_sommet).",
+    "Conclude (a pick): the ring is 4 m above the ground and 3 m from the first pole."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a pole E G with Q at height 5, a rectangle E Q N K with the dashed height N K."
+    }
+   ]
+  }
+ }
+}

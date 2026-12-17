@@ -1,0 +1,369 @@
+{
+ "questions": {
+  "as5Q1a1": {
+   "hybridOnly": true,
+   "route": [
+    "f is piecewise: x + 1 + 2/(x − 1) for x ≤ 0, √(x² + 2x + 4) − 3 for x > 0. Every question names which expression it uses; the commonest slip of the exercise is using the other one.",
+    "f(0) (a value line): 0 ≤ 0, so the first expression; the denominator is 0 − 1 = −1, so 2/(0 − 1) = −2 and f(0) = 1 − 2. Confusion: 0 − 1 read as 1, giving 3 (as5_den_sign).",
+    "Never first: the value of f(0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the value: x + 1 + 2/(x − 1) on [−6, 0] with a point at x = 0."
+    }
+   ]
+  },
+  "as5Q1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at 0 from the left: x < 0, so the first expression; it is rational and x − 1 ≠ 0 near 0, so substitute. Confusion: calling it a forme indéterminée (nothing is 0/0 or ∞ − ∞ here).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: x + 1 + 2/(x − 1) on [−6, 0] with a point at x = 0; LimitExplorer from the left if he wants to slide."
+    }
+   ]
+  },
+  "as5Q1a3": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at 0 from the right: x > 0, so the second expression; substitute: √4 − 3. Confusion: the root forgotten or the sign lost, giving −5 (as5_sqrt_minus).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: √(x² + 2x + 4) − 3 on [0, 4] with a point at x = 0."
+    }
+   ]
+  },
+  "as5Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Continuity at 0 (picks): compare the two one-sided limits found in 1.a, they are equal, so f has a limit at 0, and it equals f(0). Confusions: one side is enough; «two expressions, so no limit».",
+    "Never first: «f is continuous at 0»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": []
+  },
+  "as5Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at −∞, first expression: x + 1 → −∞ and 2/(x − 1) → 0; not a forme indéterminée. Confusion: the fraction «goes to infinity» because its denominator does.",
+    "Never first: −∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: x + 1 + 2/(x − 1) on [−30, 0], the curve going down on the left."
+    }
+   ]
+  },
+  "as5Q2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Δ : y = x + 1 at −∞: write f(x) − (x + 1) = 2/(x − 1), then its limit at −∞. Confusion: the numerator 2 taken as the limit (as5_numerator_limit).",
+    "Conclusion: the limit of the difference is 0, so Δ is an asymptote to 𝒞 at −∞.",
+    "Never first: the limit of the difference."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: 2/(x − 1) on [−30, 0] with an hline asymptote marker at y = 0."
+    }
+   ]
+  },
+  "as5Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞 and Δ on ]−∞, 0]: the sign of f(x) − (x + 1) = 2/(x − 1); x − 1 < 0 there, so the difference is negative. Confusion: «negative means above».",
+    "Conclusion (a pick): 𝒞 is below Δ.",
+    "Never first: below."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: 2/(x − 1) on [−30, 0] with colorBySign."
+    }
+   ]
+  },
+  "as5Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at +∞, second expression: x² + 2x + 4 → +∞, so the root → +∞, and minus 3 changes nothing. Not a forme indéterminée.",
+    "Never first: +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: √(x² + 2x + 4) − 3 on [0, 30]."
+    }
+   ]
+  },
+  "as5Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Show f(x) − (x − 2) = 3/(√(x² + 2x + 4) + x + 1) for x > 0. First f(x) − (x − 2) = √(x² + 2x + 4) − (x + 1).",
+    "Multiply and divide by the conjugate √(x² + 2x + 4) + x + 1, which is positive for x > 0; the numerator becomes (x² + 2x + 4) − (x + 1)². Confusions: squaring the difference; (x + 1)² written x² + 1, giving (2x + 3) on top (as5_square_sum).",
+    "If he is stuck, a number helps: (√13 − 3)(√13 + 3) = 13 − 9.",
+    "Never first: the top 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": []
+  },
+  "as5Q3c1": {
+   "hybridOnly": true,
+   "route": [
+    "Δ′ : y = x − 2 at +∞: use 3.b; the denominator is a sum that → +∞, so 3 over it → 0. Confusion: the numerator 3 taken as the limit (as5_numerator_limit).",
+    "Conclusion: Δ′ is an asymptote to 𝒞 at +∞.",
+    "Never first: the limit of the difference."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: 3/(√(x² + 2x + 4) + x + 1) on [0, 30] with an hline asymptote marker at y = 0."
+    }
+   ]
+  },
+  "as5Q3c2": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞 and Δ′ on ]0, +∞[: by 3.b the difference has a positive top and a positive bottom, so it is positive.",
+    "Conclusion (a pick): 𝒞 is above Δ′. Confusion: above and below swapped.",
+    "Never first: above."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: 3/(√(x² + 2x + 4) + x + 1) on [0, 30] with colorBySign."
+    }
+   ]
+  },
+  "as5Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at +∞: ∞/∞, a forme indéterminée. For x > 0, √(x² + 2x + 4) = x√(1 + 2/x + 4/x²), then divide by x. Confusion: «f → +∞ so f(x)/x → +∞» (as5_ratio_inf).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: f(x)/x on [1, 60] with an hline asymptote marker at the limit."
+    }
+   ]
+  },
+  "as5Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) − x at +∞: reuse 3.b: f(x) − x = 3/(√(x² + 2x + 4) + x + 1) − 2. Confusions: the −2 dropped, giving 0 (as5_constant_lost); calling −2 a slope.",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: f(x) − x on [1, 60] with an hline asymptote marker at the limit."
+    }
+   ]
+  },
+  "as5Q4a3": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at −∞, first expression: divide each term by x: 1 + 1/x + 2/(x(x − 1)). Confusion: «f → −∞ so f(x)/x → −∞» (as5_ratio_inf).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: f(x)/x on [−60, −1] with an hline asymptote marker at the limit."
+    }
+   ]
+  },
+  "as5Q4a4": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) − x at −∞: 1 + 2/(x − 1), the fraction → 0. Confusion: the constant lost, giving 0 (as5_constant_lost).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: f(x) − x on [−60, −1] with an hline asymptote marker at the limit."
+    }
+   ]
+  },
+  "as5Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Compare the four limits of 4.a (picks): the same a on both sides, a different b, so two parallel distinct asymptotes, and they are Δ and Δ′ found in 2 and 3. Confusions: the sides swapped; a finite f(x)/x read as a horizontal asymptote.",
+    "Never first: «parallel and distinct»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": []
+  },
+  "as5Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 0 on ]−∞, 0], first expression: x − 1 ≠ 0, multiply by it: (x + 1)(x − 1) + 2 = 0, that is x² + 1 = 0. Confusions: x² = 1 (the sign of the 1 lost); keeping −1 «because it is in the interval» without checking.",
+    "Conclusion (a pick): no solution on ]−∞, 0].",
+    "Never first: «no solution»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: x + 1 + 2/(x − 1) on [−6, 0] with an hline at y = 0; the curve stays below the axis."
+    }
+   ]
+  },
+  "as5Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 0 on ]0, +∞[, second expression: isolate the root, √(x² + 2x + 4) = 3; both sides ≥ 0, so square: x² + 2x − 5 = 0, roots −1 ± √6.",
+    "Conclusion (a pick): keep only the positive root. Confusions: keeping both roots (−1 − √6 is on the other expression side); squaring before isolating the root.",
+    "Never first: the solution."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: √(x² + 2x + 4) − 3 on [0, 4] with an hline at y = 0 and a vline at the root."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "about": [
+  "4ème, probabilités (docs/exercises/4S-PROBABILITES-EX1.md). Two chains A (70 %) and B make pieces; D = «la pièce est défectueuse», p(D/A) = 4 %, p(D/B) = 6 %. Tree, total probability, p(B/D) and p(A/D̄) rounded to 10⁻³, independence of A and D. The board holds the tree as 1000 pieces (700 from A, 28 defective; 18 defective from B): never shown as data. Help examples use a model tree p(A) = 0,62, p(B/A) = 0,02, p(B/Ā) = 0,08 and model roundings 5/7, 5/9; never ours."
+ ],
+ "questions": {
+  "pf1q1": {
+   "hybridOnly": true,
+   "route": [
+    "First (a line): p(B) = 1 − p(A) = 0,3. Then the branch D under B: 6 % of the pieces of B, a conditional probability, 0,06.",
+    "Complements (lines): p(D̄/A) = 1 − 0,04 = 0,96 and p(D̄/B) = 1 − 0,06 = 0,94: the branches leaving one node add up to 1. Confusions: 1 − p(D/A) written under B (complement_across_nodes); the two D branches made to add to 1 (sums_a_column).",
+    "Never first: the whole tree."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree 0,62, 0,02, 0,08, the branches of one node marked"
+    }
+   ]
+  },
+  "pf1q2": {
+   "hybridOnly": true,
+   "route": [
+    "Paths (lines): p(A ∩ D) = 0,7 × 0,04 = 0,028 and p(B ∩ D) = 0,3 × 0,06 = 0,018: a path is the product of its branches. The board prints p(Ā ∩ D) for p(B ∩ D): B is Ā here. Confusion: the branches of a path added (adds_along_path).",
+    "Sum (a line): D is reached by two paths, p(D) = 0,028 + 0,018 = 0,046. «Montrer que»: the calculation counts, not 0,046 alone.",
+    "Never first: 0,046."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "total-probability",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, the two paths to one event marked"
+    }
+   ]
+  },
+  "pf1q3": {
+   "hybridOnly": true,
+   "route": [
+    "Which (a pick): «la pièce est défectueuse» is what we know, so D goes after the slash: p(B/D), not p(D/B) (pf1 wrong pick k_dgb).",
+    "Recipe (a pick, then a line): p(B/D) = p(B ∩ D)/p(D) = 0,018/0,046 = 9/23, with the product written on top. The part over the whole.",
+    "Never first: 9/23."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "conditional-probability",
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "total-probability",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, both paths to one event marked, one highlighted"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "a model event split in two parts: the part over the whole"
+    }
+   ]
+  },
+  "pf1q3r": {
+   "hybridOnly": true,
+   "route": [
+    "Places (a pick): 10⁻³ means three decimals; the fourth decides.",
+    "Round (lines): 9/23 = 0,3913…, so ≈ 0,391, written with ≈, rounded once at the end from the exact fraction. Confusions: two decimals (pf1_round_two_places); rounding early (pf1_rounds_early); = for ≈ (pf1_equals_for_approx).",
+    "Never first: 0,391."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": []
+  },
+  "pf1q4": {
+   "hybridOnly": true,
+   "route": [
+    "Compute (lines): p(A ∩ D) = 0,028 and p(A) × p(D) = 0,7 × 0,046 = 0,0322.",
+    "Compare (a pick): with the same number of digits, 0,0280 < 0,0322 (pf1_decimal_compare). Conclude (a pick): different, so A and D are not independent. Confusions: unequal read as independent (pf1_unequal_read_as_independent); independent confused with incompatible (pf1_incompatible_for_independent): p(A ∩ D) is not 0.",
+    "Never first: «non indépendants»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "conditional-probability",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "total-probability"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, one path marked"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "a model A ∩ B not empty: independent is not incompatible"
+    }
+   ]
+  },
+  "pf1q5": {
+   "hybridOnly": true,
+   "route": [
+    "Not D (a line): p(D̄) = 1 − 0,046 = 0,954.",
+    "Path (a line): p(A ∩ D̄) = 0,7 × 0,96 = 0,672; the branch D̄ under A comes from question 1.",
+    "Quotient (a line): p(A/D̄) = 0,672/0,954 = 112/159. Never first: 112/159."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "conditional-probability",
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "total-probability",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, the two paths to the complement marked, one highlighted"
+    }
+   ]
+  },
+  "pf1q5r": {
+   "hybridOnly": true,
+   "route": [
+    "Places (a pick): three decimals. Round (lines): 112/159 = 0,7044…, so ≈ 0,704: the fourth decimal is small, the third stays. Same confusions as pf1q3r.",
+    "Never first: 0,704."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": []
+  }
+ }
+}

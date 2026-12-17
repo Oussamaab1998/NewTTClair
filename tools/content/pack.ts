@@ -5,8 +5,8 @@
  * the same check the phone runs before keeping it (acceptLesson), so a
  * package that would be refused is never written.
  *
- * With no id: the pilot's exercises (the Bac Mathématiques track). It also
- * brings the app's paper files up to date (`npm run content:papers`).
+ * With no id: every exercise of the catalogue (§6.12). It also brings the
+ * app's paper files up to date (`npm run content:papers`).
  * `--serve`: then serves build/content on http://localhost:8765 for the
  * simulator (`-devContent remote -devContentUrl http://localhost:8765`).
  */
@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-import { TUTOR_NOTES } from '../../src/ai/packs/notes';
+import { bundledNotes } from '../../src/ai/packs/notes';
 import { acceptLesson } from '../../src/app/lessons/accept';
 import { HELP_SOURCES } from '../../src/content/help/help';
 import {
@@ -24,8 +24,7 @@ import {
   type Manifest,
 } from '../../src/content/lessons/pack';
 import { filesOf, readJson, rel, ROOT, tripsFileFor } from '../exercise/files';
-import { writePapers } from './papers';
-import { pilotIds } from './pilot';
+import { lessonIds, writePapers } from './papers';
 
 export const OUT = path.join(ROOT, 'build', 'content');
 
@@ -54,7 +53,7 @@ export function packOf(id: string): LessonPack {
     misconceptions,
     help: HELP_SOURCES[id] ?? null,
     trips: trips ? readJson(trips) : null,
-    notes: (TUTOR_NOTES[id] as LessonPack['notes'] | undefined) ?? null,
+    notes: (bundledNotes(id) as LessonPack['notes'] | undefined) ?? null,
   };
   return { ...body, version: versionOf(body) };
 }
@@ -62,7 +61,7 @@ export function packOf(id: string): LessonPack {
 function main(argv: string[]): number {
   const serve = argv.includes('--serve');
   const asked = argv.filter(a => !a.startsWith('--'));
-  const ids = asked.length > 0 ? asked : pilotIds();
+  const ids = asked.length > 0 ? asked : lessonIds();
   const manifest: Manifest = {
     format: LESSON_PACK_FORMAT,
     createdAt: new Date().toISOString(),

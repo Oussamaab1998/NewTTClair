@@ -1,0 +1,162 @@
+{
+ "questions": {
+  "tr6A1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): the shape sin p cos q − cos p sin q is sin(p − q), with p = 2x and q = 3x.",
+    "Rewrite (card c_rewrite, a line): sin 2x cos 3x − cos 2x sin 3x = sin(2x − 3x) = sin(−x) = −sin x. Slip: sin 5x, the sum formula (mut.tr6_sum_for_difference).",
+    "Conclude (card c_conclude, a pick): answer b), −sin x.",
+    "Never first: b) or −sin x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin on [−π, π] drawn by sign, to show sin(−x) = −sin x."
+    }
+   ]
+  },
+  "tr6A2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): remove one full turn, 7π/2 = 3π/2 + 2π.",
+    "Rewrite (card c_rewrite, a line): cos(x + 3π/2) = cos x cos(3π/2) − sin x sin(3π/2) = sin x. Slip: sin(3π/2) taken as 1, giving −sin x (mut.tr6_sin_bottom).",
+    "Conclude (card c_conclude, a pick): answer a), sin x.",
+    "Never first: a) or sin x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos over several turns, to show the period 2π; never the question's angle."
+    }
+   ]
+  },
+  "tr6A3": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): cos² a − sin² a = cos 2a (not 1, which is the sum of squares).",
+    "Compute (card c_compute, a line): cos²(π/8) − sin²(π/8) = cos(π/4) = √2/2. Slip: 1 (mut.tr6_squares_minus).",
+    "Conclude (card c_conclude, a pick): answer a), √2/2.",
+    "Never first: √2/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos 2x, the same curve as cos²x − sin²x; the model angle is π/6."
+    }
+   ]
+  },
+  "tr6A4": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): (a + b)² = a² + 2ab + b², the double product included.",
+    "Rewrite (card c_rewrite, a line): (sin x + cos x)² = sin²x + 2 sin x cos x + cos²x = 1 + sin 2x. Slip: 1, the double product forgotten (mut.tr6_square_no_double).",
+    "Conclude (card c_conclude, a pick): answer b), 1 + sin 2x.",
+    "Never first: 1 + sin 2x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin²x + cos²x, a flat line at 1."
+    }
+   ]
+  },
+  "tr6B1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): cos² a + sin² a = 1. Sign (card c_sign, a pick): cos a < 0 on ]π/2, π[.",
+    "Compute (card c_compute, a line): cos a = −√(1 − 9/25) = −4/5. Slip: 4/5, the sign forgotten (mut.tr6_sign_from_interval).",
+    "Compute (card c_compute2, a line): tan a = sin a / cos a = −3/4. Slip: cos/sin (mut.tr6_tan_inverted).",
+    "Conclude (card c_conclude, a pick): cos a = −4/5 and tan a = −3/4.",
+    "Never first: −4/5 or −3/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos on [0, π] drawn by sign (below the axis after π/2); tan on ]π/2, π[. Model angle: sin b = 8/17."
+    }
+   ]
+  },
+  "tr6B2": {
+   "hybridOnly": true,
+   "route": [
+    "Uses cos a = −4/5 from B1. Idea (card c_idea, a pick): sin 2a = 2 sin a cos a, cos 2a = cos² a − sin² a.",
+    "Compute (card c_compute, a line): sin 2a = −24/25. Slip: the factor 2 forgotten (mut.tr6_double_forgot_two); sin 2a = 2 sin a (tr6_double_angle_times).",
+    "Compute (card c_compute2, a line): cos 2a = 7/25. Slip: sin² − cos² (mut.tr6_cos_double_order). Compute (card c_compute3, a line): tan 2a = −24/7.",
+    "Conclude (card c_conclude, a pick): the three values.",
+    "Never first: −24/25, 7/25 or −24/7."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos 2x on [0, π] drawn by sign; the model angle b with sin b = 8/17."
+    }
+   ]
+  },
+  "tr6B3": {
+   "hybridOnly": true,
+   "route": [
+    "Uses cos a = −4/5 from B1. Idea (card c_idea, a pick): cos(p + q) = cos p cos q − sin p sin q; sin(p − q) = sin p cos q − cos p sin q.",
+    "Compute (card c_compute, a line): cos(a + π/3) = −(4 + 3√3)/10. Slip: + between the products (mut.tr6_addition_sign); cos a + cos(π/3) (tr6_cos_linear).",
+    "Compute (card c_compute2, a line): sin(a − π/4) = 7√2/10.",
+    "Conclude (card c_conclude, a pick): the two values.",
+    "Never first: either value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos and sin on [0, π]; the model is cos(b − π/6) with sin b = 8/17."
+    }
+   ]
+  }
+ }
+}

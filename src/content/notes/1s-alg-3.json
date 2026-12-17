@@ -1,0 +1,262 @@
+{
+ "questions": {
+  "al3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): (x² − 5)² is a squared difference, three terms: x⁴ − 10x² + 25. Slips: x⁴ − 25 (double product forgotten, al3_square_no_double), −25 (al3_square_sign_b2).",
+    "Develop (card rewrite, a line): start from the given form, (x² − 5)² − 16 = x⁴ − 10x² + 25 − 16 = x⁴ − 10x² + 9. Copying the printed form finishes nothing (given).",
+    "Conclude (card conclude, a pick): equal for every x; one value tried is not a proof (al3_example_proof).",
+    "Never first: the expanded line."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template (x-6)^2 against x^2-12*x+36 (equal), then against x^2-36 (not equal): the double product is needed."
+    }
+   ]
+  },
+  "al3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): 16 = 4², so a² − b² with a = x² − 5 and b = 4 (not b = 16, al3_diff_sq_b2; not a square, al3_diff_sq_as_square).",
+    "Factor (card rewrite, a line): (x² − 9)(x² − 1) is a step on the way, then (x − 3)(x + 3)(x − 1)(x + 1). Slip: (x − 9)(x + 9)… (al3_sqrt_forgotten).",
+    "Conclude (card conclude, a pick): four first-degree factors; stopping at two factors is al3_stop_early.",
+    "Never first: the four factors."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model g = (x² − 1)(x² − 16) crossing the axis at ±1 and ±4: one factor per crossing (never P)."
+    }
+   ]
+  },
+  "al3Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): N = P(2027), use the factored form; no long computation (al3_brute_force), not P(2024) (al3_wrong_x).",
+    "Compute (card compute, a line typed after the label N =): (2027 − 3)(2027 + 3)(2027 − 1)(2027 + 1) = 2024 × 2030 × 2026 × 2028. A line starting «N =» does not read.",
+    "Conclude (card conclude, a pick): N = 2024 × an integer, so divisible by 2024; «even» is not enough (al3_even_not_enough), the direction matters (al3_div_reversed).",
+    "Never first: the product."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template x^2-1 against (x-1)*(x+1) at 11, 21, 101: 101² − 1 = 100 × 102 without a calculator."
+    }
+   ]
+  },
+  "al3Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a³ − b³ = (a − b)(a² + ab + b²), all plus signs in the second factor (al3_cube_middle_sign), not (a − b)³ (al3_cube_as_power).",
+    "Factor (card rewrite, a line): x³ − 8 = x³ − 2³ = (x − 2)(x² + 2x + 4).",
+    "Conclude (card conclude, a pick): b² = 4, not 2 (al3_b2_not_squared); x + 2 in front is the sum of cubes (al3_cube_sum_diff).",
+    "Never first: the factored form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template x^3-64 against (x-4)*(x^2+4*x+16), equal for every x."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model g = x³ − 64 crossing the axis once, at 4."
+    }
+   ]
+  },
+  "al3Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a² − b² = (a − b)(a + b), not a square (al3_diff_sq_as_square).",
+    "Factor (card rewrite, a line): x² − 4 = (x − 2)(x + 2); b = 2, not 4 (al3_diff_sq_b2).",
+    "Conclude (card conclude, a pick): (x − 2)(x + 2); it is the denominator of F in 2.b.",
+    "Never first: the factored form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template x^2-49 against (x-7)*(x+7)."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model g = x² − 49 with ±7 marked."
+    }
+   ]
+  },
+  "al3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): replace numerator and denominator by their factored forms; never split the fraction term by term (al3_split_fraction) or cancel x³ with x² (al3_simplify_sum).",
+    "Rewrite (card rewrite, a line): F(x) = (x − 2)(x² + 2x + 4)/((x − 2)(x + 2)) = (x² + 2x + 4)/(x + 2). Slip: simplified by x + 2 (al3_wrong_factor).",
+    "Conclude (card conclude, a pick): x ≠ 2 so x − 2 ≠ 0, and we simplify; F(2) has no meaning (al3_forbidden_value).",
+    "Never first: the simplified form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template (x^2-9)/(x-3) against x+3: equal everywhere except at 3."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model g = (x² − 9)/(x − 3): a line with a hole at x = 3 (the forbidden value)."
+    }
+   ]
+  },
+  "al3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): multiply top and bottom by the conjugate 2 − √3, since (2 + √3)(2 − √3) = 1. Slips: the same sign (al3_conjugate_same), only the denominator (al3_multiply_one_side).",
+    "Compute (card compute, lines, typed with sqrt(3)): F(√3) = (7 + 2√3)/(2 + √3) on the way, then 8 − 3√3. Slip: 8, the middle products forgotten (al3_product_no_middle).",
+    "Conclude (card conclude, a pick): 8 − 3√3; a root left below is al3_radical_left.",
+    "Never first: the result."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "template (x+1)*(x-1) against x^2-1: why the conjugate removes the root."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model g = √x with √4 and √7 marked: √3 is not a whole number."
+    }
+   ]
+  },
+  "al3Q3a1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a² + b² = (a + b)² − 2ab; a and b are never found (al3_guess_values); not (a + b)² (al3_square_sum).",
+    "Compute (card compute, a line): 5² − 2 × 3 = 19. Slips: 25 (al3_square_sum), 31 (al3_double_sign).",
+    "Conclude (card conclude, a pick): 19.",
+    "Never first: the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "letter a: (a+2)^2 against a^2+4 (gap 4a), then (a+2)^2-4*a against a^2+4 (equal)."
+    }
+   ]
+  },
+  "al3Q3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): (a − b)² = a² + b² − 2ab, with a² + b² from 3.a; not a² − b² (al3_square_diff_as_diff), not + 2ab (al3_double_sign).",
+    "Compute (card compute, a line): 19 − 6 = 13 (or (a + b)² − 4ab = 25 − 12).",
+    "Conclude (card conclude, a pick): (a − b)² = 13, not a − b = 13 (al3_square_dropped).",
+    "Never first: the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "letter a: (a-2)^2 against a^2+4-4*a."
+    }
+   ]
+  },
+  "al3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): (a + b)³ = a³ + 3a²b + 3ab² + b³, coefficients 1, 3, 3, 1 (al3_cube_coeff), not a³ + b³ (al3_cube_sum).",
+    "Compute (card compute, a line): a³ + b³ = (a + b)³ − 3ab(a + b) = 125 − 45 = 80. A line equal to (a + b)³ alone is not on this step. Slips: 125 (al3_cube_sum), 110 (al3_forget_sum_factor).",
+    "Conclude (card conclude, a pick): 80.",
+    "Never first: the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "letter a: (a+1)^3 against a^3+3*a^2+3*a+1 (equal) and against a^3+1 (not equal)."
+    }
+   ]
+  },
+  "al3Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a² − ab + b² = 19 − 3 = 16 from 3.a. Slips: 19 + 3 (al3_sign_ab), 25 − 3 (al3_square_sum).",
+    "Compute (card compute, a line): a³ + b³ = (a + b)(a² − ab + b²) = 5 × 16 = 80. Slips: 110 (al3_sign_ab), 95 (al3_forget_ab).",
+    "Conclude (card conclude, a pick): 80, the same as 3.b: two methods agree.",
+    "Never first: the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "letter a: a^3+8 against (a+2)*(a^2-2*a+4)."
+    }
+   ]
+  }
+ }
+}

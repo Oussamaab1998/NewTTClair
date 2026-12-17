@@ -1,0 +1,339 @@
+{
+ "questions": {
+  "xp2A1a": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = eˣ + x − 1. Rule (card rule, a pick): a sum, each term derived alone. Inner (card inner, a line): (eˣ)′ = eˣ. Derive (card derive, a line): g′(x) = eˣ + 1. Confusions: x kept in the derivative (xp2_x_kept); eˣ derived as a power, x·e^(x−1) (xp2_exp_as_power)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of eˣ next to a model line, name u; never g itself"
+    }
+   ]
+  },
+  "xp2A1b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): eˣ > 0 and 1 > 0, so g′(x) > 0. Ends (card ends, a pick): −∞ at −∞, +∞ at +∞. Table (card table, a pick): g strictly increasing on ℝ. Confusions: eˣ thought negative for x < 0 (xp2_exp_negative); the arrow read the wrong way (xp2_arrow_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of g (extras) to see it always climbing; help: a model u"
+    }
+   ]
+  },
+  "xp2A2": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card replace, a pick): x by 0 everywhere. Value (card value, a line): g(0) = e⁰ + 0 − 1 = 0. Sign (card conclude, a pick): g < 0 on ]−∞ ; 0[, g > 0 on ]0 ; +∞[, because g is increasing. Confusions: e⁰ = 0 (xp2_exp_zero); g positive everywhere because of eˣ (xp2_exp_sum_positive)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of g with a point marker at 0 and colorBySign (extras); help: the curve of eˣ with its point on the y-axis"
+    }
+   ]
+  },
+  "xp2B1a1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at +∞ of f(x) = x(1 − e^(−x)). Rewrite (card rewrite, a pick): x → +∞ and 1 − e^(−x) → 1, no indeterminate form. Limit (card limit, a lim line): +∞. Interpret (card interpret, a pick): no horizontal asymptote, look at f(x) − x. Confusions: e^(−x) → +∞ (xp2_exp_minus_sign); ∞ × 1 called indeterminate (not_indeterminate)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = e^(−x) to see it shrink to 0 at +∞"
+    }
+   ]
+  },
+  "xp2B1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Δ : y = x asymptote. Rewrite (card rewrite, a lim line): lim (f(x) − x) = lim (−x e^(−x)). Limit (card limit, a lim line): 0, because x e^(−x) = x / eˣ and eˣ grows faster. Interpret (card interpret, a pick): Δ is an oblique asymptote at +∞. Confusion: x e^(−x) → +∞ because x grows (xp2_xex_inf)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with the line y = x on [0 ; 6]; a model with its own oblique asymptote in the help"
+    }
+   ]
+  },
+  "xp2B1b": {
+   "hybridOnly": true,
+   "route": [
+    "Position of (C) and Δ. Sign (card rewrite, a pick): f(x) − x = −x e^(−x) has the sign of −x, e^(−x) > 0. Solve (card solve, ⇔ lines): −x e^(−x) > 0 ⇔ −x > 0 ⇔ x < 0. Conclude (card conclude, a pick): above on ]−∞ ; 0[, below on ]0 ; +∞[, they meet at O. Confusions: the difference positive because of the exponential (xp2_sign_from_exp); −x always negative (xp2_minus_negative); position reversed (xp2_position_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a sign picture of a model like 3 − x with colorBySign; then the curve of f with y = x"
+    }
+   ]
+  },
+  "xp2B1c1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at −∞. Rewrite (card rewrite, a pick): x → −∞ and 1 − e^(−x) → −∞ (e^(−x) explodes), product of two negatives. Limit (card limit, a lim line): +∞. Interpret (card interpret, a pick): look at f(x)/x next. Confusions: e^(−x) → 0 at −∞ (xp2_exp_minus_sign); (−∞)(−∞) = −∞ (inf_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = e^(−x) on [−3 ; 1] to see it explode at −∞"
+    }
+   ]
+  },
+  "xp2B1c2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at −∞. Rewrite (card rewrite, a lim line): f(x)/x = 1 − e^(−x). Limit (card limit, a lim line): −∞. Interpret (card interpret, a pick): branche parabolique de direction (O, j⃗). Confusions: the limit read as 1 (xp2_ratio_one); the branch along the x-axis (xp2_branch_axis_swap)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f on [−3 ; 1] (extras), climbing almost vertically at −∞"
+    }
+   ]
+  },
+  "xp2B2a": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) = e^(−x) g(x). Rule (card rule, a pick): the product rule (uv)′ = u′v + uv′ with u = x, v = 1 − e^(−x). Inner (card inner, a line): (e^(−x))′ = −e^(−x). Derive (card derive, a line): f′(x) = 1 − e^(−x) + x e^(−x) = e^(−x)(eˣ + x − 1). Confusions: (uv)′ = u′v′ (xp2_product_as_product); the minus of (e^(−x))′ lost (xp2_inner_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = x e^(3x) to show the two terms of a product's derivative"
+    }
+   ]
+  },
+  "xp2B2b": {
+   "hybridOnly": true,
+   "route": [
+    "Table of f. Sign (card sign, a pick): e^(−x) > 0, so f′ has the sign of g (A.2). Top (card top, a line): f(0) = 0. Ends (card ends, a pick): +∞ at −∞ and +∞ (1.a, 1.c). Table (card table, a pick): decreasing then increasing, minimum f(0) = 0. Confusions: f′ always positive (xp2_exp_sum_positive); e⁰ = 0 (xp2_exp_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with a point marker at 0 (extras); help: a model h(x) = (x − 1)eˣ"
+    }
+   ]
+  },
+  "xp2B3a1": {
+   "hybridOnly": true,
+   "route": [
+    "f″(x). Rule (card rule, a pick): f′(x) = 1 + (x − 1)e^(−x), product rule on (x − 1)e^(−x). Inner (card inner, a line): (e^(−x))′ = −e^(−x). Derive (card derive, a line): f″(x) = e^(−x) − (x − 1)e^(−x) = (2 − x)e^(−x). Confusion: the minus lost, f″ = x e^(−x) (xp2_inner_sign2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model m(x) = (x + 2)e^(−x)"
+    }
+   ]
+  },
+  "xp2B3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Inflection point. Sign (card sign, a pick): e^(−x) > 0, f″ has the sign of 2 − x: positive before 2, negative after. Point (card point, a line): f(2) = 2 − 2e^(−2), exact. Conclude (card conclude, a pick): I(2 ; 2 − 2e^(−2)). Confusions: sign of 2 − x reversed (xp2_sign_reversed); inflection looked for where f′ = 0 (xp2_inflection_fprime); ordinate taken as f″(2) = 0 (xp2_inflection_second_value)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with a marker at 2 (extras); help: a model h(x) = x³ − 3x² and h″ = 6x − 6 with colorBySign"
+    }
+   ]
+  },
+  "xp2B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at I. Slope (card slope, a line): f′(2) = 1 + e^(−2). Value (card value, a line): f(2) = 2 − 2e^(−2). Line (card line, a line): (1 + e^(−2))(x − 2) + 2 − 2e^(−2) = (1 + e^(−2))x − 4e^(−2). Keep e^(−2) exact. Confusion: (x − 2) replaced by x (xp2_point_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "TangentSlope on a model curve, or FunctionPlot of f with the tangent; never decimals before the end"
+    }
+   ]
+  },
+  "xp2B4a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 1 has exactly two solutions, β < 0 < α. Look (card look, a pick): count meeting points of (C) with y = 1. Count (card read1, a line): 2. Conclude (card conclude, a pick): one on each side of 0. Proof chain (on « J'écris seul »): f continuous strictly increasing on ]0 ; +∞[ (q:B.2.b), one α there (bijection), one β on ]−∞ ; 0[, f(0) = 0 ≠ 1. Confusions: solve by calculation (xp2_solve_by_calc); one branch only (xp2_count_one_side); 0 taken as a solution (xp2_zero_is_solution); TVI alone gives uniqueness (xp2_tvi_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f with the horizontal line y = 1; help: a model y = x² cut by y = 9"
+    }
+   ]
+  },
+  "xp2B4b1": {
+   "hybridOnly": true,
+   "route": [
+    "1,3 < α < 1,4. Why (card tvi, a pick): φ = f − 1 continuous, strictly increasing on ]0 ; +∞[, α its unique zero there. Signs (card signs, a line): φ(1,3) < 0 < φ(1,4), with the calculator. Frame (card frame, a line): 1,3 < α < 1,4. Conclude (card conclude, a pick). Confusions: α taken as the midpoint (xp2_alpha_midpoint); f compared to 0 instead of φ (xp2_phi_vs_f)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "FunctionPlot of φ (name φ) on [1 ; 1,6] with markers at 1,3 and 1,4"
+    }
+   ]
+  },
+  "xp2B4b2": {
+   "hybridOnly": true,
+   "route": [
+    "−0,9 < β < −0,8. Why (card tvi, a pick): φ = f − 1 continuous, strictly decreasing on ]−∞ ; 0[, β its unique zero there. Signs (card signs, a line): φ(−0,8) < 0 < φ(−0,9). Frame (card frame, a line): −0,9 < β < −0,8. Conclude (card conclude, a pick). Confusion: α and β mixed up (xp2_alpha_is_beta)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "FunctionPlot of φ on [−1,1 ; −0,6] with markers at −0,9 and −0,8"
+    }
+   ]
+  },
+  "xp2B5": {
+   "hybridOnly": true,
+   "route": [
+    "Sketch. Asymptote (card asym, a pick): Δ : y = x at +∞, branche parabolique (O, j⃗) at −∞. Minimum (card top, a pick): O(0 ; 0) with a horizontal tangent. Curve (card curve, a pick): above Δ before 0, below after, inflection at I where T crosses (C), approaching Δ from below at +∞. Confusions: minimum placed at I (xp2_min_at_inflection); always above Δ (xp2_position_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f on [−1,5 ; 5] with points O and I (extras)"
+    }
+   ]
+  }
+ }
+}

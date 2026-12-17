@@ -25,7 +25,7 @@ import { buildGraphFor } from '../../method/templates';
 import { recordLine, type StudentAct } from '../checks/autoCheck';
 import type { GraphRuntime } from '../checks/lines';
 import { givenNumbers, type QuestionPack } from '../packs/build';
-import { TUTOR_NOTES } from '../packs/notes';
+import { bundledNotes } from '../packs/notes';
 import { bannedSentence } from '../prompt/lexicon';
 import {
   newSession,
@@ -175,7 +175,7 @@ function ctxOf(id: string): QuestionCtx {
     })),
     read: [],
     recipe: null,
-    notes: TUTOR_NOTES['bac2022p-sc-ex2']![id]!,
+    notes: bundledNotes('bac2022p-sc-ex2')![id]!,
     given: [
       ...new Set(
         givenNumbers(main, [`${STATEMENT} $${STATEMENT_MATH}$`, q.wording]),

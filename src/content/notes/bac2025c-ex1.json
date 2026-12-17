@@ -1,0 +1,189 @@
+{
+ "about": [
+  "Bac Maths, contrôle 2025, Ex1 (docs/exercises/BAC2025C-EX1.md). Urn of 5 balls numbered −1, −1, 0, 0, 1; two drawn at once. M = same number on both, X = the sum of the numbers. Part 2: the draw repeated n times with the balls put back. Help examples use model urns and laws (6, 6, 6, 8…; −3, 0, 2, 5; p = 1/4 with 0,98), never these numbers."
+ ],
+ "questions": {
+  "b25c1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Total (card total, a line): C(5,2) = 10 equally likely draws. Confusion: 5 × 2 (n_times_k).",
+    "M (card fav, a line): −1 and 0 are each on two balls, C(2,2) + C(2,2) = 2; the 1 is on one ball only, so it gives nothing.",
+    "Why (card p_why, a pick): the 1 cannot be drawn twice. Confusion: counting the pair {1 ; 1} (ball_drawn_twice).",
+    "Ratio (card ratio, a line): 2/10 = 1/5 = 0,2. The given 0,2 must come out of the calculation, never be copied."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sample-space",
+    "simultaneous-draw",
+    "counting-pairs",
+    "equiprobability",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "combinations-count",
+    "fractions-simplify"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "event all_equal, colorBy event, on a model urn (6, 6, 6, 8, 8, 8, 8, 11), never ours"
+    },
+    {
+     "name": "Urn",
+     "when": "to show that a number on one ball only gives no pair"
+    }
+   ]
+  },
+  "b25c1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): −2, −1, 0, 1; 2 is impossible (one ball carries 1). Confusion: the ball numbers instead of the sums (lists_ball_values_not_sums).",
+    "Each probability (card others, four lines): −2 from {−1 ; −1} (1/10), −1 from −1 with each 0 (4/10), 1 from each 0 with the 1 (2/10).",
+    "Zero (card p_zero, a pick): three draws, {0 ; 0} and each −1 with the 1 (3/10). Confusions: forgetting the opposite pairs (forgets_opposite_pairs); merging the two −1 balls (merges_identical_balls).",
+    "Check (card check, a line): the four probabilities add to 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-values",
+    "random-variable-law",
+    "law-sum-one"
+   ],
+   "prerequisites": [
+    "probability-by-counting",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "valueFn sum, colorBy value, on the model urn −3, 2, 4, 4"
+    },
+    {
+     "name": "LawChart",
+     "when": "a model law, to see the bars add to 1"
+    }
+   ]
+  },
+  "b25c1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "E(X) (card mean, a line): Σ xᵢ pᵢ = −2/5. Confusion: dropping the minus signs (mean_drops_signs).",
+    "E(X²) (card square, a line): Σ xᵢ² pᵢ = 1; the square of a negative value is positive (square_keeps_sign).",
+    "V(X) (card var, a line): E(X²) − (E(X))² = 1 − 4/25 = 21/25. Confusion: E(X)² − E(X²) (variance_reversed).",
+    "Sign (card p_sign, a pick): a variance is never negative, even with E(X) < 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "expectation",
+    "variance"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "a model law (values and heights); for the sign of V, a law with negative values only"
+    }
+   ]
+  },
+  "b25c1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Compare (card compare, a pick): E(X) = −0,4 lies between −1 and 0. Confusion: rounding it to 0 (law_event_extra_value).",
+    "Values (card values, a pick): the event holds −2 and −1 only. Confusions: adding 0 (law_event_extra_value); forgetting −2 (law_event_missing_value); the values above E(X) (confuses_event_and_complement).",
+    "Sum (card sum, a line): 1/10 + 2/5 = 1/2. The opposite side, 3/10 + 1/5, also makes 1/2 by chance: the engine judges the terms, not only the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-law",
+    "expectation"
+   ],
+   "prerequisites": [
+    "inequalities",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "a model law (−3, 0, 2, 5) with the bound placed among the bars"
+    }
+   ]
+  },
+  "b25c1Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Intersection (card inter, a line): a zero sum with two equal numbers is only {0 ; 0}: 1/10. Confusion: dividing by M already (intersection_for_conditional).",
+    "Condition (card given, a line): P(M) = 1/5 from question 1, reused.",
+    "Formula (card p_cond, a pick): P(A/B) = P(A ∩ B)/P(B).",
+    "Quotient (card quotient, a line): (1/10)/(1/5) = 1/2. Confusions: dividing by P(X = 0) (reverses_condition); the fraction upside down. Counting inside M (2 draws, one of sum 0) gives the same 1/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "event-as-set",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "two model events A, B (counts 1, 2, 4, 5) with the intersection, then the conditional overlay"
+    }
+   ]
+  },
+  "b25c1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "p (card p, a line): each repetition is the draw again with the balls put back; the success is M, p = 1/5.",
+    "Opposite (card opposite, a pick): «au moins une fois» is the opposite of «jamais». Confusions: «une seule fois» (exactly_instead_of_at_least); «toujours» (complement_of_all).",
+    "Jamais (card none, a line): (4/5)^n, the failure n times. Confusion: (1/5)^n.",
+    "Result (card result, a line): p_n = 1 − (4/5)^n, n stays a letter. Confusion: stopping at (4/5)^n (forgot_one_minus)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "independent-trials"
+   ],
+   "prerequisites": [
+    "powers-rules",
+    "complement-event"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "«jamais» and its complement «au moins 1» on model counts"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model (3/4)^x falling and 1 − (3/4)^x rising, never (4/5)^x"
+    }
+   ]
+  },
+  "b25c1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Inequation (card inequation, a line): 1 − (4/5)^n ≥ 0,99 ⇔ (4/5)^n ≤ 0,01; the sense turns when moving the minus. Confusion: (4/5)^n ≥ 0,01 (ineq_direction).",
+    "Sign (card flip, a pick): ln 0,8 < 0 because 0,8 < 1, so dividing by it turns the sense.",
+    "Solve (card solve, lines): n ln(4/5) ≤ ln(1/100), then n ≥ ln(1/100)/ln(4/5) ≈ 20,6. Confusion: keeping ≤ after dividing (ineq_direction).",
+    "Smallest (card smallest, a line): n = 21, the integer after the bound. Check: 0,8^20 ≈ 0,0115 > 0,01 and 0,8^21 ≈ 0,0092 ≤ 0,01. Confusion: 20 (smallest_n_rounds_down)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequation-ln",
+    "independent-trials"
+   ],
+   "prerequisites": [
+    "inequalities",
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x for the sign below 1; a model 1 − (3/4)^x crossing its bound 0,98 at n = 14"
+    }
+   ]
+  }
+ }
+}

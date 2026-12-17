@@ -1,0 +1,417 @@
+{
+ "questions": {
+  "la1A1a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of −2x³ + 5x² − 7 at −∞. Terms (card rewrite, a pick): x³ → −∞, times −2 gives +∞; 5x² → +∞; same direction, so no forme indéterminée. Confusions: −2x³ → −∞ (leading_sign); «(+∞) + (+∞) is a forme indéterminée» (not_indeterminate).",
+    "Limit (card limit, a lim line): lim(x→-∞)(-2x^3+5x^2-7)=+∞. The manual rule «limit of the highest term» gets only a note on the board: the line must be the limit of the whole polynomial.",
+    "Meaning (card interpret, a pick): the curve climbs to +∞ on the left; no horizontal asymptote.",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: expr:-2x^3+5x^2-7 on [−3, 3], the left branch climbing."
+    }
+   ]
+  },
+  "la1A1b": {
+   "hybridOnly": true,
+   "route": [
+    "(3x² − x + 4)/(1 − 2x²) at +∞ is ∞/∞. Rewrite (card rewrite, a lim line): factorise x² top and bottom: lim (3 − 1/x + 4/x²)/(1/x² − 2). Confusion: ∞/∞ = 1 (fi_as_one).",
+    "Limit (card limit): 1/x → 0 and 4/x² → 0, so 3/(−2) = −3/2. Confusion: 3/2, the sign of −2 lost (ratio_sign).",
+    "Meaning (card interpret, the paper's question 2 for 1.b): y = −3/2 is a horizontal asymptote at +∞. Confusion: x = −3/2 vertical (interpretation_misplaced).",
+    "Never first: −3/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the meaning: the fraction on [1, 12] with a horizontal guide line (hline) at y = −1.5."
+    },
+    {
+     "name": "LimitExplorer",
+     "when": "if he doubts ∞/∞: numerator and denominator shown apart as x grows."
+    }
+   ]
+  },
+  "la1A1c": {
+   "hybridOnly": true,
+   "route": [
+    "(x² + 1)/(x + 3) at −∞ is ∞/∞. Rewrite (card rewrite, a lim line): factorise by x: x(1 + 1/x²)/(1 + 3/x).",
+    "Limit (card limit): the fraction → 1 and x → −∞, so −∞. Confusion: +∞ because of the square on top (square_sign_kept).",
+    "Meaning (card interpret, a pick): the curve goes down to −∞ on the left; no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: the fraction on [−20, −4]."
+    }
+   ]
+  },
+  "la1A1d1": {
+   "hybridOnly": true,
+   "route": [
+    "(x + 1)/(x − 3) at 3 on the left. Top and bottom (card rewrite, a pick): x + 1 → 4 and x − 3 → 0⁻ (x < 3). Confusions: 0⁺ (inf_sign); replacing x by 3 (value_at_pole).",
+    "Limit (card limit, a lim line): lim(x→3⁻)(x+1)/(x-3)=−∞. Meaning: the curve goes down along the line x = 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: the fraction on [−2, 8] with a vline at 3."
+    }
+   ]
+  },
+  "la1A1d2": {
+   "hybridOnly": true,
+   "route": [
+    "Same fraction at 3 on the right: x − 3 → 0⁺, limit +∞ (card rewrite a pick, card limit a lim line).",
+    "Meaning (card interpret, the paper's question 2 for 1.d): x = 3 is a vertical asymptote, on both sides (−∞ on the left from 1.d, +∞ on the right). Confusions: y = 3 horizontal (interpretation_misplaced); asymptote on one side only (half_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the meaning: the fraction on [−2, 8] with a vline at 3, both branches."
+    }
+   ]
+  },
+  "la1A3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show √(x² + 4x) − x = 4/(√(1 + 4/x) + 1) for x > 0. Idea (a pick): multiply and divide by the conjugate √(x² + 4x) + x. Confusions: √(a + b) = √a + √b (sqrt_split); starting from the result (start_from_target).",
+    "Rewrite (lines in x, the calculation first): sqrt(x^2+4x)-x=(x^2+4x-x^2)/(sqrt(x^2+4x)+x)=4x/(sqrt(x^2+4x)+x). Confusion: x not squared (conj_square_forgotten).",
+    "Conclude (a pick): x > 0 so √(x² + 4x) = x√(1 + 4/x); divide top and bottom by x. Confusions: dividing the top only (one_part_divided); √(x²) = x for every x (sqrt_square_any_x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": []
+  },
+  "la1A3b1": {
+   "hybridOnly": true,
+   "route": [
+    "√(x² + 4x) − x at +∞ is +∞ − ∞. Rewrite (a lim line) with 3.a: lim 4/(√(1 + 4/x) + 1).",
+    "Limit: 4/x → 0, the root → 1, so 4/2 = 2. Confusions: 0 (fi_as_value); 4, the root taken to 0 (sqrt_to_zero).",
+    "Meaning (a pick): the vertical gap between the curve of √(x² + 4x) and y = x tends to 2; not a horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: expr:sqrt(x^2+4x) on [0, 10]."
+    }
+   ]
+  },
+  "la1A3b2": {
+   "hybridOnly": true,
+   "route": [
+    "y = x + 2 asymptote at +∞ («Montrer»: the calculation first). Rewrite (a lim line): √(x² + 4x) − (x + 2) = (√(x² + 4x) − x) − 2, so lim (4/(√(1 + 4/x) + 1) − 2).",
+    "Limit: 2 − 2 = 0. Confusion: 2, the line y = x only (intercept_kept). Meaning (a pick): oblique asymptote y = x + 2 at +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: expr:sqrt(x^2+4x) on [0, 12]; the line is not drawn, describe it."
+    }
+   ]
+  },
+  "la1B1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (2x² − 3x − 1)/(x − 2) = ax + b + c/(x − 2). Idea (a pick): make the bottom appear in the numerator, 2x² − 3x − 1 = (2x + 1)(x − 2) + 1. Confusion: cancelling x in a sum (cancel_terms_in_sum).",
+    "Rewrite (lines in x): (2x^2-3x-1)/(x-2)=((2x+1)(x-2)+1)/(x-2)=2x+1+1/(x-2). Confusion: −1/(x − 2) (remainder_sign).",
+    "Conclude (a pick): a = 2, b = 1, c = 1. Confusion: the numerator's coefficients (coef_copied). Check by recombining."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": []
+  },
+  "la1B2a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −∞ (∞/∞). Rewrite (a lim line) with the form of 1: lim(2x + 1 + 1/(x − 2)). Limit: 1/(x − 2) → 0, 2x + 1 → −∞. Confusion: 2, the ratio of leading coefficients (ratio_as_limit).",
+    "Meaning (a pick): the curve goes down to −∞; it follows an oblique line (question 3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: f on [−6, 10] with a vline at 2."
+    }
+   ]
+  },
+  "la1B2b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞, as at −∞: lim(2x + 1 + 1/(x − 2)) = +∞. Confusions: 2 (ratio_as_limit); −∞ (inf_sign).",
+    "Meaning (a pick): the curve climbs to +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: f on [−6, 10] with a vline at 2."
+    }
+   ]
+  },
+  "la1B2c": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at 2 on the left. Terms (a pick): 2x + 1 → 5 and 1/(x − 2) → −∞ (x − 2 → 0⁻). Confusions: +∞ (inf_sign); f(2) computed (value_at_pole).",
+    "Limit (a lim line): lim(x→2⁻)f(x)=−∞. Meaning: the curve goes down along x = 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: f on [−6, 10] with a vline at 2."
+    }
+   ]
+  },
+  "la1B2d": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at 2 on the right side, where 1/(x − 2) → +∞, so +∞ (a pick, then a lim line).",
+    "«Quelle asymptote ?» (a pick): x = 2 vertical asymptote. Confusions: y = 2 or y = 5 horizontal (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the asymptote: f on [−6, 10] with a vline at 2."
+    }
+   ]
+  },
+  "la1B3a1": {
+   "hybridOnly": true,
+   "route": [
+    "Δ: y = 2x + 1 asymptote at +∞ («Montrer»). Rewrite (a lim line): f(x) − (2x + 1) = 1/(x − 2), so lim 1/(x − 2).",
+    "Limit: 0. Confusion: 1, the top of the fraction (remainder_as_limit). Meaning (a pick): Δ oblique asymptote at +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: f on [−6, 10]; Δ is described, not drawn."
+    }
+   ]
+  },
+  "la1B3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Same at −∞: f(x) − (2x + 1) = 1/(x − 2) → 0, Δ oblique asymptote at −∞ too (a lim line, then a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the meaning pick: f on [−6, 10]."
+    }
+   ]
+  },
+  "la1B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞 and Δ. Difference (a pick): f(x) − (2x + 1) = 1/(x − 2). Confusions: the sign of f (position_sign_of_f); always positive (den_sign_ignored).",
+    "Solve (a ⇔ line): 1/(x − 2) > 0 ⇔ x − 2 > 0 ⇔ x > 2.",
+    "Conclude (a pick): above Δ for x > 2, below for x < 2, no common point. Confusions: swapped (position_reversed); a common point at x = 2 (meet_at_pole)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the conclusion: expr:1/(x-2) with colorBySign and a vline at 2."
+    }
+   ]
+  },
+  "la1B3c": {
+   "hybridOnly": true,
+   "route": [
+    "MP for M on 𝒞, P on Δ, same abscissa. Distance (a pick): MP = |f(x) − (2x + 1)| = 1/|x − 2|. Confusions: no absolute value (distance_sign_dropped); |x − 2| (distance_inverted).",
+    "Solve (a ⇔ line): 1/|x − 2| < 0,01 ⇔ |x − 2| > 100 (both sides positive, inverting flips the sign).",
+    "Conclude (a pick): x < −98 or x > 102. Confusions: −98 < x < 102 (abs_inequality_reversed); one side only (abs_one_side)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the conclusion: expr:1/abs(x-2) on [−10, 14]."
+    }
+   ]
+  },
+  "la1B4a": {
+   "hybridOnly": true,
+   "route": [
+    "I, intersection of the asymptotes x = 2 and Δ. Idea (a pick): I is on both. Line: 2*2+1=5. Conclude (a pick): I(2 ; 5). Confusions: asymptotes taken as the axes (asymptotes_as_axes); I(5 ; 2) (coords_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the conclusion: expr:2x+1 with a vline at 2 and the point at 2."
+    }
+   ]
+  },
+  "la1B4b": {
+   "hybridOnly": true,
+   "route": [
+    "N symmetric of M(x ; f(x)) about I. Idea (a pick): I is the midpoint of [MN]. Line: 2*2-x=4-x. Conclude (a pick): N(4 − x ; 10 − f(x)). Confusions: adding the coordinates (midpoint_added); signs reversed (midpoint_sign).",
+    "A numeric M helps: x = 3, f(3) = 8 gives N(1 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": []
+  },
+  "la1B4c": {
+   "hybridOnly": true,
+   "route": [
+    "N on 𝒞: show f(4 − x) = 10 − f(x) for x ≠ 2. Idea (a pick): compute f at the abscissa of N with the form of 1. Confusions: f(4 − x) = f(4) − f(x) (function_linear); testing N on Δ (on_asymptote).",
+    "Rewrite (lines in x): 2(4-x)+1+1/((4-x)-2)=9-2x-1/(x-2)=10-(2x+1+1/(x-2)). Confusion: +1/(x − 2), the opposite bottom's sign (opposite_bottom_sign).",
+    "Conclude (a pick): I(2 ; 5) is a centre of symmetry of 𝒞 (a half-turn around I). Confusions: axis x = 2 (axis_vs_centre); one point only (one_point_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "with the conclusion: f on [−6, 10] with a vline at 2; say «a half-turn around I»."
+    }
+   ]
+  }
+ }
+}

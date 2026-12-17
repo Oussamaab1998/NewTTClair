@@ -1,0 +1,198 @@
+{
+ "questions": {
+  "su2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute u₁ and u₂ for u₀ = 3, uₙ₊₁ = (uₙ + 4)/(uₙ + 1). Rule (card rule, a pick): the term after is the formula applied to the term before (n = 0 gives u₁ from u₀).",
+    "u₁ (card u1, a line such as u(1) = (3 + 4)/(3 + 1) = 7/4), then u₂ from u₁ (card u2, a line with 7/4 replaced in). Confusions: the +1 of the numerator lost; u₂ computed from u₀ again; the index read as the value (su2_index_for_term).",
+    "Never first: the values u₁ or u₂."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = (4x + 1)/(x + 4) with a point at x = 3, so h(3) reads as the next term; never the f of the exercise"
+    }
+   ]
+  },
+  "su2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ > 0 for every n, by récurrence. Initialisation (card init, a line): u₀ = 3 > 0.",
+    "Hérédité (card hered, a line): if uₙ > 0 then uₙ + 4 > 0 and uₙ + 1 > 0, so uₙ₊₁ = (uₙ + 4)/(uₙ + 1) > 0. Conclusion (card conclude, a pick). Confusions: «u₀ > 0 so all» with no hérédité (su2_init_only); the hypothesis used on uₙ₊₁; the conclusion with no initialisation (su2_heredity_only).",
+    "Never first: the hérédité line."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model h(x) = (4x + 1)/(x + 4) on ]0, 8], staying above the x-axis (positive in, positive out); never the f of the exercise"
+    }
+   ]
+  },
+  "su2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show vₙ = (uₙ − 2)/(uₙ + 2) is geometric and give v₀. Exists (card exists, a pick): uₙ + 2 ≠ 0 because uₙ > 0 (1.b).",
+    "Relation (card relation, a line): write vₙ₊₁ with uₙ₊₁, replace uₙ₊₁ by its formula, simplify the double fraction until (−1/3)vₙ appears. First term (card first, a line): v₀ = (3 − 2)/(3 + 2) = 1/5. Confusions: the sign of the ratio lost, (1/3)vₙ (su2_ratio_sign); checking one n only (su2_check_one_n).",
+    "Never first: the ratio −1/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 5(1/2)ˣ with points at 0, 1, 2, 3 (each term is the one before times the ratio); never vₙ of the exercise"
+    }
+   ]
+  },
+  "su2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Write vₙ in terms of n. Formula (card formula, a pick): vₙ = v₀ qⁿ, n as the exponent.",
+    "General term (card general, a line): vₙ = (1/5)(−1/3)ⁿ. Check (card check, a line): v₁ = (1/5)(−1/3) = −1/15. Confusions: qⁿ⁺¹ (su2_power_shift); (−1/3)ⁿ written −(1/3)ⁿ; the arithmetic formula (su2_arith_for_geo).",
+    "Never first: the general term."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model 5(1/2)ˣ with its points at 0, 1, 2, 3; never vₙ of the exercise"
+    }
+   ]
+  },
+  "su2Q2c1": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ = 2(1 + vₙ)/(1 − vₙ). Plan (card plan, a pick): start from the side with vₙ and replace vₙ by (uₙ − 2)/(uₙ + 2).",
+    "The line (card line): 2(1 + vₙ)/(1 − vₙ) = (2(uₙ + 2) + 2(uₙ − 2))/((uₙ + 2) − (uₙ − 2)) = uₙ. It is credited only when written from the vₙ side. Denominator (card den, a pick): 1 − vₙ ≠ 0. Confusions: the printed identity copied with no work; a lim used here.",
+    "Never first: the simplified numerator 4uₙ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "the help identity on a = 2, 3, 5, 9 (a check by numbers, not a proof); never the identity of the exercise"
+    }
+   ]
+  },
+  "su2Q2c2": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce lim uₙ. Fact (card fact, a pick): |−1/3| < 1 so (−1/3)ⁿ → 0.",
+    "lim vₙ (card limv, a lim line): lim vₙ = 0. lim uₙ (card limu, a lim line written with the 0s: 2(1 + 0)/(1 − 0) = 2). Confusions: a negative ratio read as going to −∞ (su2_negative_ratio_minus_inf); «alternating, so no limit» (su2_alternating_no_limit).",
+    "Never first: the limit 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (1/2)ˣ going down to its asymptote 0, then 10(1 − (1/2)^{x+1}) settling at 10; never uₙ or vₙ of the exercise"
+    }
+   ]
+  },
+  "su2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show Sₙ = v₀ + … + vₙ = (3/20)(1 − (−1/3)ⁿ⁺¹). Count (card count, a pick): n + 1 terms, q ≠ 1. Formula (card formula, a pick): first term × (1 − q^{number of terms})/(1 − q).",
+    "The line (card sum): Sₙ = (1/5)(1 − (−1/3)ⁿ⁺¹)/(4/3) = (3/20)(1 − (−1/3)ⁿ⁺¹). Confusions: qⁿ instead of qⁿ⁺¹ (su2_sum_count); the arithmetic sum (su2_arith_sum_for_geo); a formula for q = 1 (su2_sum_q_one).",
+    "Never first: the closed form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 10(1 − (1/2)^{x+1}) with points at 0, 1, 2 climbing to its asymptote 10 (partial sums of a plain geometric model); never Sₙ of the exercise"
+    }
+   ]
+  },
+  "su2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Find lim Sₙ. Fact (card fact, a pick): |−1/3| < 1.",
+    "Power (card limp, a lim line): lim (−1/3)ⁿ⁺¹ = 0. Sum (card lims, a lim line): (3/20)(1 − 0) = 3/20. Confusion: lim Sₙ = 0, the terms going to 0 read as the sum (su2_sum_limit_zero).",
+    "Never first: the limit 3/20."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (1/2)ˣ going to 0, then 10(1 − (1/2)^{x+1}) settling at 10; never Sₙ of the exercise"
+    }
+   ]
+  },
+  "su2Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Find the first n with |vₙ| < 10⁻⁴, with no ln. Absolute value (card abs, a line): |vₙ| = (1/5)(1/3)ⁿ.",
+    "Solve (card solve, a ⇔ chain on whole n): (1/5)(1/3)ⁿ < 1/10000 ⇔ 3ⁿ > 2000 ⇔ n ≥ 7, since 3⁶ = 729 and 3⁷ = 2187. Rank (card rank, a pick). Confusions: the sign kept inside |vₙ| (su2_abs_kept_sign); the inequality not reversed on inverting; n = 6 (su2_threshold_off_by_one).",
+    "Never first: n = 7."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 3ˣ on [0, 5.5] crossing the line 100 between 4 and 5; never vₙ of the exercise"
+    }
+   ]
+  }
+ }
+}

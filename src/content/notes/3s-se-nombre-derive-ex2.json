@@ -1,0 +1,215 @@
+{
+ "questions": {
+  "nd2q1": {
+   "hybridOnly": true,
+   "route": [
+    "A slide: f(x) = −(4/3)x + 4 on [0, 2], f(x) = (1/3)(x − 4)² on ]2, 4]. Continuity at 2: on the right (x > 2) take the SECOND expression (card rewrite, a pick: no forme indéterminée). Confusions: the first expression on the right (nd2_wrong_piece), «a forme indéterminée» (not_indeterminate).",
+    "Limit (card limit, one lim line): lim(x→2⁺) (1/3)(x − 4)² = 4/3. Slip: the square forgotten, −2/3 (nd2_square_forgotten).",
+    "Conclude (card interpret, a pick): the right limit equals f(2) = 4/3 (first expression), so f is continuous at 2. Confusions: «f(2) exists» (nd2_value_only), «two expressions, so not continuous» (nd2_two_formulas)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the whole slide, fn expr:-4/3*x+4+(1/3)*((x-2+abs(x-2))/2)^2 on [0, 4], a point marker at 2: the segment and the arc meet with no jump"
+    }
+   ]
+  },
+  "nd2q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Left nombre dérivé at 2: on the left f is the straight line, (f(x) − f(2))/(x − 2) is 0/0 at 2 (write it as math). Rewrite (card rewrite, a lim line): f(x) − f(2) = −(4/3)(x − 2), the rate is −4/3.",
+    "Limit (card limit): −4/3. Interpret (card interpret, a pick): f is dérivable à gauche, f′_g(2) = −4/3. Confusions: the nombre dérivé taken as f(2) = 4/3 (nd2_rate_is_value), «one side is enough for dérivable» (nd2_one_side_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "SecantToTangent",
+     "when": "on expr:-4/3*x+4 near 2: every secant of a straight line is the line itself, its slope is the rate"
+    }
+   ]
+  },
+  "nd2q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Right nombre dérivé at 2 with (1/3)(x − 4)²: 0/0, so factor (card rewrite): (1/3)(x − 4)² − 4/3 = (1/3)(x − 2)(x − 6), the rate is (x − 6)/3.",
+    "Limit (card limit): (2 − 6)/3 = −4/3. Slip: the 1/3 lost, −4 (nd2_factor_dropped).",
+    "Interpret (card interpret, a pick): f′_g(2) = f′_d(2) = −4/3, so f is dérivable at 2 (no cassure, no shock for the child). Confusions: one side enough (nd2_one_side_enough), «continuous so dérivable» (nd2_cont_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "SecantToTangent",
+     "when": "the slide (the abs formula of nd2q1), x0 = 2, hSteps [1.5, 1, 0.5, 0.2, 0.05], domain [0, 4]: the secants from the right turn into the line of the segment"
+    }
+   ]
+  },
+  "nd2q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at E(2 ; 4/3): slope f′(2) = −4/3 (from 2.b; also the slope of [DE], (4/3 − 4)/(2 − 0)), value f(2) = 4/3 (first expression), line y = −(4/3)(x − 2) + 4/3 = −(4/3)x + 4. Slip: − f(a) instead of + f(a) (tangent_sign).",
+    "Remark (card conclude, a pick): the tangent is the line of the straight part itself: the arc continues the segment with no cassure. Confusions: «parallel but not the same line», «a cassure»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on the slide (the abs formula of nd2q1) at x0 = 2, domain [0, 4]: the tangent lies on the segment"
+    }
+   ]
+  },
+  "nd2q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Left nombre dérivé at 4 (the end of the slide, only the left side exists): f(4) = 0, the rate is (1/3)(x − 4)²/(x − 4) = (x − 4)/3 (card rewrite), limit 0 (card limit).",
+    "Interpret for the child (card interpret, a pick): a horizontal demi-tangente at B(4 ; 0): the child reaches the ground gliding parallel to it, no shock. Confusions: slope 0 read as vertical (nd2_zero_vertical), «0 because f(4) = 0» (nd2_rate_is_value)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "fractions-simplify"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the slide (the abs formula of nd2q1) on [2, 4], a point marker at 4: the curve flattens at B"
+    }
+   ]
+  },
+  "nd2q4a": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) on ]2, 4[: a constant times (x − 4)² (card rule, a pick: (k u)′ = k u′). Inner (card inner): ((x − 4)²)′ = 2(x − 4); slip 2x (nd2_square_inner). Derive (card derive): f′(x) = (2/3)(x − 4); slip 2(x − 4), the 1/3 lost (nd2_factor_dropped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on expr:(1/3)*(x-4)^2, domain [2, 4]: the slope goes from −4/3 to 0 as he slides"
+    }
+   ]
+  },
+  "nd2q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "The point F where the tangent is parallel to y = −x: parallel means the same coefficient directeur −1 (card rewrite, a pick: f′(x) = −1). Confusions: product of slopes −1, which is perpendicular (nd2_parallel_perp); solving f(x) = −x.",
+    "Solve (card solve, a chain of ⇔): (2/3)(x − 4) = −1 ⇔ x − 4 = −3/2 ⇔ x = 5/2.",
+    "Conclude (card conclude, a pick): 5/2 is in ]2, 4[; on [0, 2] the slope is always −4/3 ≠ −1; F(5/2 ; 3/4). Confusion: another point on the segment (nd2_outside_interval)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on expr:(1/3)*(x-4)^2, domain [2, 4]: he slides to where the tangent slope reads −1"
+    }
+   ]
+  },
+  "nd2q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at F: slope f′(5/2) = (2/3)(5/2 − 4) = −1, value f(5/2) = (1/3)(5/2 − 4)² = 3/4, line y = −(x − 5/2) + 3/4 = −x + 13/4. Slip: − f(a) (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on expr:(1/3)*(x-4)^2, domain [2, 4], x0 = 2.5: the tangent at F, parallel to y = −x"
+    }
+   ]
+  },
+  "nd2q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at 3: f′(3) = −2/3, f(3) = 1/3, T : y = −(2/3)(x − 3) + 1/3 = −(2/3)x + 7/3. Slip: − f(a) (tangent_sign).",
+    "Approximation affine (card conclude, a pick): near 3, f(x) ≈ −(2/3)x + 7/3, only near 3. Confusions: taken as exact or used far from 3 (nd2_approx_exact)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "SecantToTangent",
+     "when": "the slide (the abs formula of nd2q1), x0 = 3, hSteps [0.9, 0.6, 0.3, 0.1, 0.03], domain [2, 4]: curve and tangent cannot be told apart near 3"
+    }
+   ]
+  },
+  "nd2q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (card rewrite): f(x) − (−(2/3)x + 7/3) = (1/3)(x² − 6x + 9) = (1/3)(x − 3)². Sign (card compare): ≥ 0, a square.",
+    "Conclude (card conclude, a pick): the curve is above T; f(3,03) ≈ T(3,03) = 47/150 (by default), the error is (1/3)(0,03)² m = 3/10 mm. Confusions: positive read as below (nd2_position_swap), the approximation taken as exact (nd2_approx_exact)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "expr:(1/3)*(x-3)^2 on [2, 4]: the difference, a parabola touching 0 at 3"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "questions": {
+  "b23c3_1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = e^(−1/(x + 1)) for x > −1 and f(−1) = 0; show f is continuous at −1 from the right. Form (card rewrite, a pick): as x -> −1+, x + 1 -> 0+, so −1/(x + 1) -> −infinity; no forme indéterminée.",
+    "Limit (card limit, a line): e^X -> 0 as X -> −infinity, so the limit is 0. Confusions: the side lost, x + 1 -> 0− giving +infinity (b23c3_side_sign); e^0 = 1 taken as the limit (b23c3_exp_zero_as_limit).",
+    "Meaning (card interpret, a pick): the limit equals f(−1) = 0, so f is continuous at −1 from the right."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of e^x (expr:e^(x), named h) going to 0 at −infinity; never f itself"
+    }
+   ]
+  },
+  "b23c3_2": {
+   "hybridOnly": true,
+   "route": [
+    "Show lim f(x)/(x + 1) = 0 as x -> −1+ (given), then interpret. All picks: the change of variable cannot be written as a line on the board.",
+    "Form (card rewrite, a pick): put X = 1/(x + 1); X -> +infinity and f(x)/(x + 1) = X e^(−X). Confusions: e^(−X)/X (b23c3_change_var_wrong); 0/0 = 0 (b23c3_zero_over_zero).",
+    "Limit (card limit, a pick): X e^(−X) = X/e^X -> 0 (croissances comparées). Confusions: +infinity (b23c3_x_wins); 0 × infinity = 0 (b23c3_fi_product_zero).",
+    "Meaning (card interpret, a pick): f(x)/(x + 1) = (f(x) − f(−1))/(x − (−1)), so f is right-differentiable at −1 with f′d(−1) = 0: a horizontal half-tangent at (−1 ; 0). Confusions: an asymptote y = 0; a vertical half-tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x²e^(−x) going to 0 at +infinity (croissances comparées); never f itself"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "expr:x^2+3x at x0 = 0: the rate of change becomes the slope of the tangent"
+    }
+   ]
+  },
+  "b23c3_3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = f(x)/(x + 1)² on ]−1, +infinity[ (given). Rule (card rule, a pick): (e^u)′ = u′e^u with u = −1/(x + 1).",
+    "Inner (card inner, a line): u′ = 1/(x + 1)², positive. Confusion: −1/(x + 1)², which gives −f(x)/(x + 1)² (b23c3_inner_sign).",
+    "Derive (card derive, a line): 1/(x+1)^2*e^(-1/(x+1)) = e^(-1/(x+1))/(x+1)^2 = f(x)/(x + 1)². Confusion: the factor e^u forgotten (b23c3_eu_factor_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model k(x) = 3e^(−2/x) on ]0, +infinity[: the slope stays positive; never f itself"
+    }
+   ]
+  },
+  "b23c3_3b": {
+   "hybridOnly": true,
+   "route": [
+    "Variation table of f. Sign (card sign, a pick): f(x) > 0 and (x + 1)² > 0, so f′(x) > 0 on ]−1, +infinity[; no sign change.",
+    "Ends (card ends, a pick): f(−1) = 0 and the limit 1 at +infinity (computed in 4.a). Confusion: 1 taken as a maximum reached.",
+    "Table (card table, a pick): f strictly increasing on [−1, +infinity[, from 0 to 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = 3e^(−2/x) increasing under its asymptote marker y = 3; never f itself"
+    }
+   ]
+  },
+  "b23c3_4a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f is a bijection from [−1, +infinity[ onto J = [0, 1[. Form (card rewrite, a pick): −1/(x + 1) -> 0 at +infinity, no forme indéterminée.",
+    "Limit (card limit, a line): f -> e^0 = 1. Confusions: 0 (b23c3_exp_zero_is_zero); +infinity (b23c3_exp_always_inf).",
+    "Proof chain (card interpret): continuous on [−1, +infinity[ (question 1 + usual functions); strictly increasing (question 3.b); f(−1) = 0 and the limit 1; so a bijection onto [0, 1[, closed at 0 (a value), open at 1 (a limit). Confusions: the TVI alone gives uniqueness (b23c3_tvi_gives_unique); J closed at 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = 2 + e^(−x) on [0, +infinity[ with the asymptote marker y = 2 and its point at 0: J = ]2, 3]; never f itself"
+    }
+   ]
+  },
+  "b23c3_4b": {
+   "hybridOnly": true,
+   "route": [
+    "Show f(x) = x has a unique solution α, and 0,4 < α < 0,6. Uniqueness (card tvi, a pick): on [−1, 0[, f(x) ≥ 0 > x, no solution; on [0, +infinity[, g(x) = f(x) − x has g′ = f′ − 1 < 0 (f′ = f/(x + 1)² < 1), so g is strictly decreasing. Confusions: the sign change alone gives uniqueness (b23c3_tvi_gives_unique); g varies like f (b23c3_g_same_variation).",
+    "Signs (card signs, a line): g(0,4) ≈ 0,0895 > 0 and g(0,6) ≈ −0,0647 < 0 (the calculator).",
+    "Frame (card frame, a line): 0,4 < α < 0,6.",
+    "Conclude (card conclude, a pick): one solution α, between 0,4 and 0,6. Confusions: α exact, α = 0,5 (b23c3_alpha_exact); the bounds taken as solutions (b23c3_bounds_as_solutions). α ≈ 0,5173 is the engine value, never given as exact."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = x³ + 2x − 5 with points at 1 and 2: it crosses the x-axis once between them; never g itself"
+    }
+   ]
+  },
+  "b23c3_5": {
+   "hybridOnly": true,
+   "route": [
+    "Draw ζ and ζ′, the curve of f⁻¹. Symmetry (card sym, a pick): ζ′ is the reflection of ζ in the line y = x (orthonormal frame). Confusions: the x-axis (b23c3_reciprocal_axis); f⁻¹ read as 1/f (b23c3_reciprocal_as_inverse).",
+    "Asymptote (card asym, a pick): the horizontal asymptote y = 1 of ζ becomes the vertical asymptote x = 1 of ζ′. Confusions: the same line kept (b23c3_asymptote_not_reflected); no asymptote (b23c3_asymptote_lost).",
+    "Point (card point, a pick): (−1 ; 0) with a horizontal half-tangent becomes (0 ; −1) with a vertical half-tangent. ζ and ζ′ meet on y = x at the point of abscissa α."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x² with its point (2 ; 4), or 3 − e^(−x) under its asymptote marker y = 3: a point (a ; b) goes to (b ; a)"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "expr:(x-1)^2+2 at x0 = 1: a horizontal tangent that the reflection makes vertical"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "questions": {
+  "li2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a rise of 8 % keeps the old price and adds 8/100 of it: f(x) = x + (8/100)x. Slips: 8/100 x alone (li2_part_only), x + 8 (8 D instead of 8 %, li2_rate_as_amount).",
+    "Rewrite (card rewrite, a line): f(x) = x + 8/100 x = x + 0.08x = 1.08x. Copying the printed f(x) = 1.08x finishes nothing (given). Slip: x + 8x (li2_no_hundred).",
+    "Conclude (card conclude, a pick): f is linear of coefficient 1.08, read on the final form ax; «not linear because of the +» is li2_nature_sum, 0.08 is li2_part_only.",
+    "Never first: the coefficient 1.08."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "percentages",
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "percentages"
+   ],
+   "components": [
+    {
+     "name": "PartWholeBar",
+     "when": "mode fraction_of_quantity, whole 60, fraction 2/5: the rise is a part of the price, added to the whole price (never 8 % of the exercise)."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model k(x) = 1.06x through O: a linear function is a line through the origin (never f)."
+    }
+   ]
+  },
+  "li2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card replace, a pick): the old price is known, so multiply: f(850) = 1.08 × 850. Dividing by 1.08 swaps image and antecedent (li2_image_antecedent); 850 + 8 is li2_rate_as_amount.",
+    "Compute (card value, a line): f(850) = 1.08 × 850 = 918 (or 850 + 0.08 × 850 = 850 + 68).",
+    "Conclude (card conclude, a pick): the fridge costs 918 D in January. Not f(918) = 850 (swap), not 68 D (the rise alone, li2_part_only).",
+    "Never first: 918."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "percentages"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k(x) = 1.06x with the point at 150 (k(150) = 159): the new price is the height of the line above the old price."
+    }
+   ]
+  },
+  "li2Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card rewrite, a pick): the old price x is unknown, the new price is f(x): 1.08x = 432. Computing f(432) is li2_image_antecedent; removing 8 % of 432 is li2_reverse_rate (the 8 % were taken on the old price).",
+    "Solve (card solve, a line): 1.08x = 432 ⇔ x = 432/1.08 ⇔ x = 400. Multiplying by 1.08 is li2_multiply_back.",
+    "Conclude (card conclude, a pick): the oven cost 400 D before the rise; check 1.08 × 400 = 432 and 400 < 432.",
+    "Never first: 400."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "percentages"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k(x) = 1.06x with the hline at 212 and the point at 200: from the height back down to the old price."
+    }
+   ]
+  },
+  "li2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): the July discount applies to the January price f(x): h(x) = 0.75 × f(x). 0.75x is li2_forget_f; adding +8 and −25 is li2_add_rates.",
+    "Rewrite (card rewrite, a line): h(x) = 0.75 × 1.08x = 0.81x. Slips: 0.83x (li2_add_rates), 0.75x (li2_forget_f), 0.27x (the discount alone, li2_part_only).",
+    "Conclude (card conclude, a pick): the discount is on the January price; successive percentages multiply their coefficients.",
+    "Never first: 0.81."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "percentages",
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "percentages"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model g(x) = 0.99x (+10 % then −10 %) with the point (100 ; 99): two opposite percentages do not cancel."
+    },
+    {
+     "name": "PartWholeBar",
+     "when": "mode fraction_of_quantity, whole 60, fraction 2/5: what stays after a discount is a part of the price just before it."
+    }
+   ]
+  },
+  "li2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): compare h(x) to x: h(x) = x − (1 − 0.81)x. 25 − 8 = 17 is li2_add_rates; reading 0.81 as the fall is li2_rest_as_drop.",
+    "Compute (card compute, a line with no x): 1 − 0.81 = 0.19. The line x − 0.81x = 0.19x does not read on this card.",
+    "Conclude (card conclude, a pick): the seller is wrong, the July price is 19 % below x, not 17 %. Check with 100 D: 108 D, then 81 D.",
+    "Never first: 19 %."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "percentages"
+   ],
+   "prerequisites": [
+    "percentages"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model g(x) = 0.99x with the point (100 ; 99): the fall is the gap between y = x and the line, 1 D on 100 D."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "questions": {
+  "b22st3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Show 0 < uₙ < 2 for every n, by récurrence, for u₀ = 3/2, uₙ₊₁ = √(3uₙ² + 4)/2. Initialisation (card init, a line): 0 < u₀ = 3/2 < 2.",
+    "Hérédité, upper side (card up, a line): 0 < uₙ < 2 gives uₙ² < 4 (squaring keeps the order on positives), 3uₙ² + 4 < 16, the root is croissante, so uₙ₊₁ < √16/2 = 2. Lower side (card down, a line): 3uₙ² + 4 > 0, so uₙ₊₁ > 0. Confusions: squaring without saying uₙ > 0, the /2 forgotten, «16» not explained (3 × 4 + 4).",
+    "Never first: the hérédité lines."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(7x² + 50)/3 on [0, 7] with the line y = 5 (in under the line, out under the line); never the f of the exercise"
+    }
+   ]
+  },
+  "b22st3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ₊₁² − uₙ² = (4 − uₙ²)/4. Square (card square, a pick): (√A/2)² = A/4, so uₙ₊₁² = (3uₙ² + 4)/4; the 2 below is squared too.",
+    "The line (card line): uₙ₊₁² − uₙ² = (3uₙ² + 4)/4 − uₙ² = (4 − uₙ²)/4; the bare copy of the goal is not credited. Same denominator (card den, a pick): uₙ² = 4uₙ²/4. Confusions: (3uₙ² + 4)/2 (b22st3_square_half), the square put under the root, uₙ² subtracted from the numerator as it is (b22st3_common_denominator).",
+    "Never first: the right side."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "y = x² for the square card (the square of √a is a)"
+    },
+    {
+     "name": "NumericTwin",
+     "when": "comparing (7a² + 50)/9 − a² with (50 − 2a²)/9 for a = 1, 2, 5: a check by numbers, not a proof"
+    }
+   ]
+  },
+  "b22st3Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Show (uₙ) is convergente. Sign (card sign, a pick): 0 < uₙ < 2 (1.a) gives uₙ² < 4, so 4 − uₙ² > 0. Squares (card sq, a line): uₙ₊₁² − uₙ² = (4 − uₙ²)/4 > 0.",
+    "Difference (card diff, a line): uₙ₊₁ − uₙ = (uₙ₊₁² − uₙ²)/(uₙ₊₁ + uₙ) > 0 since the terms are positive. Theorem (card thm, a pick): croissante and majorée by 2, so convergente, 3/2 ≤ ℓ ≤ 2. Confusions: «a minus, so negative» (b22st3_minus_means_negative), «croissante so +∞» (b22st3_increasing_to_infinity), «majorée by 2 so the limit is 2» (b22st3_bound_is_limit).",
+    "Never first: the sign or the verdict."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(7x² + 50)/3 with y = 5 for the sign, y = x² on [−6, 6] (squares keep the order only on positives), or g(x) = 5 − 4(1/2)ˣ climbing under its asymptote 5 for the theorem"
+    }
+   ]
+  },
+  "b22st3Q1d": {
+   "hybridOnly": true,
+   "route": [
+    "Compute lim uₙ. Equation (card eq, a pick): f(x) = √(3x² + 4)/2 is continue and uₙ₊₁ = f(uₙ), so ℓ = f(ℓ).",
+    "Solve (card solve, a chain of ⇔ in x for ℓ): √(3x² + 4)/2 = x ⇔ 3x² + 4 = 4x² ⇔ x² = 4 ⇔ x = 2 on [3/2, 2]. Conclude (card conc, a pick): −2 is out, lim uₙ = 2. Confusions: ℓ = f(u₀) (b22st3_limit_at_start), both roots kept (b22st3_two_limits), −2 kept (b22st3_wrong_root).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(7x² + 50)/3 with its point at 5 and the lines y = 5, x = 5 (the fixed point)"
+    }
+   ]
+  },
+  "b22st3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show (vₙ), vₙ = uₙ² − 4, is géométrique of ratio 3/4. Definition (card start, a pick): vₙ₊₁ = uₙ₊₁² − 4, the square stays.",
+    "Ratio (card relation, a line): vₙ₊₁ = (3uₙ² + 4)/4 − 4 = (3uₙ² − 12)/4 = (3/4)(uₙ² − 4) = (3/4)vₙ; the bare copy is not credited. First term (card first, a line): v₀ = 9/4 − 4 = −7/4. Confusions: vₙ₊₁ = uₙ₊₁ − 4 (b22st3_forgot_square), 1 added to the value (b22st3_index_added), the ratio 4/3 (b22st3_ratio_inverted).",
+    "Never first: v₀ or the ratio line."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the geometric model g(x) = 6(1/2)ˣ with its points at 0, 1, 2, 3 (each point the one before times the same number)"
+    }
+   ]
+  },
+  "b22st3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Write vₙ in n. Formula (card formula, a pick): vₙ = v₀qⁿ from v₀.",
+    "General term (card general, a line): vₙ = −(7/4)(3/4)ⁿ. Check (card check, a line): v₁ = −21/16. Confusions: exponent n + 1 (b22st3_power_shift), v₀ + nq (b22st3_arith_formula), the minus of v₀ put inside the power.",
+    "Never first: the formula with the numbers."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "g(x) = 6(1/2)ˣ with its points (the formula gives each point directly)"
+    }
+   ]
+  },
+  "b22st3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ = √(4 − (7/4)(3/4)ⁿ). Square (card sq, a pick): uₙ² = vₙ + 4.",
+    "The line (card line): uₙ = √(vₙ + 4) = √(4 − (7/4)(3/4)ⁿ); the board also credits the bare formula, so ask for the √(vₙ + 4) step. Sign (card pos, a pick): uₙ > 0 (1.a), so the positive root. Confusions: uₙ² = vₙ − 4 (b22st3_root_sign), √vₙ + 2 (b22st3_root_split), ± kept (b22st3_negative_root).",
+    "Never first: the formula in n."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "y = x² on [−6, 6] with points at −5 and 5 (two numbers, one square; keep the positive one)"
+    }
+   ]
+  },
+  "b22st3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show Sₙ = Σuₖ² = −7(1 − (3/4)ⁿ⁺¹) + 4(n + 1). Split (card split, a pick): uₖ² = 4 + vₖ, so Sₙ = Σ4 + Σvₖ.",
+    "Sums (card sums, a pick): from 0 to n there are n + 1 terms: Σ4 = 4(n + 1), Σvₖ = v₀(1 − qⁿ⁺¹)/(1 − q). The line (card line): Sₙ = 4(n + 1) + v₀(1 − (3/4)ⁿ⁺¹)/(1 − 3/4) = 4(n + 1) − 7(1 − (3/4)ⁿ⁺¹). Confusions: n terms (b22st3_sum_count), the 4 dropped or counted once (b22st3_constant_dropped, b22st3_constant_once), the arithmetic sum (b22st3_arith_sum).",
+    "Never first: the closed form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the sum model s(x) = 10(1 − (1/2)ˣ⁺¹) with its asymptote 10 and points at 0, 1, 2"
+    }
+   ]
+  },
+  "b22st3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Compute lim Sₙ/n. Fact (card fact, a pick): 0 < 3/4 < 1, so (3/4)ⁿ⁺¹ → 0. Power (card limp, a lim line): lim (3/4)ⁿ⁺¹ = 0.",
+    "Sₙ/n (card lims, a lim line): Sₙ/n = −7(1 − (3/4)ⁿ⁺¹)/n + 4 + 4/n, read term by term in a small table (terme | limite): 0, 4, 0, so the limit is 4. Confusions: «∞/∞ = 1» (b22st3_inf_over_inf_one), a power of 3/4 that grows (b22st3_power_grows), lim Sₙ = +∞ given instead of Sₙ/n.",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(1/2)ˣ going to 0 for the power, or (x + 1)/x going to 1 for dividing by n"
+    }
+   ]
+  }
+ }
+}

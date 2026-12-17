@@ -1,0 +1,204 @@
+{
+ "questions": {
+  "tr7Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): the angle is 2x, so double the number before cos and sin (π/6 → π/3, π/4 → π/2).",
+    "Compute (cards c_compute, c_compute2, c_compute3, lines): f(0) = 1 + cos 0 + √3 sin 0 = 2; f(π/6) = 1 + 1/2 + 3/2 = 3; f(π/4) = 1 + 0 + √3 = 1 + √3. Slips: cos 0 read as 0 (mut.tr7_cos_zero), the number not doubled (mut.tr7_not_doubled).",
+    "Conclude (card c_conclude, a pick): the three exact values; 1 + √3 stays exact, never 2,73.",
+    "Never first: 2, 3 or 1 + √3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos with hlines y = 1 and y = −1 (cos 0 = 1 at the top, cos(π/2) = 0 on the axis), or a model k(x) = 2 + cos 2x + sin 2x; never f."
+    }
+   ]
+  },
+  "tr7Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): factor √(1² + (√3)²) = 2 out of cos 2x + √3 sin 2x, then read 1/2 = cos(π/3) and √3/2 = sin(π/3).",
+    "Rewrite (card c_rewrite, a line): f(x) = 1 + 2(cos 2x cos(π/3) + sin 2x sin(π/3)) = 1 + 2cos(2x − π/3). Slips: cos(2x + π/3), the sign (mut.tr7_cos_diff_sign); π/6 for π/3, cos and sin swapped (mut.tr7_pi3_pi6); adding the coefficients.",
+    "Conclude (card c_conclude, a pick): the identity holds for every real x; one value of x checks, it does not prove.",
+    "Never first: 1 + 2cos(2x − π/3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2cos(x + π/6) with hlines ±2: two writings, one curve; never f."
+    }
+   ]
+  },
+  "tr7Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a pick): start from −1 ≤ cos(2x − π/3) ≤ 1, using the form of 2.a.",
+    "Compare (card c_compare, a line): f(x) = 1 + 2cos(2x − π/3) ≤ 1 + 2 × 1 = 3 (multiply by 2, positive, the sense stays; add 1).",
+    "Bound (card c_bound, a line): f(x) = 1 + 2cos(2x − π/3) ≥ 1 + 2 × (−1) = −1.",
+    "Conclude (card c_conclude, a pick): −1 ≤ f(x) ≤ 3 for every real x. Slips: the 1 forgotten (−2 ≤ f ≤ 2), cos taken positive, the angle bounded instead of its cosine.",
+    "Never first: −1 ≤ f(x) ≤ 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model k(x) = 4 + 3cos(2x + π/7) between hlines y = 1 and y = 7, or cos between ±1; never f."
+    }
+   ]
+  },
+  "tr7Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): use the form of 2.a and compute the angle first.",
+    "Compute (cards c_compute, c_compute2, lines): f(π/6) = 1 + 2cos(2π/6 − π/3) = 1 + 2cos 0 = 3; f(2π/3) = 1 + 2cos(4π/3 − π/3) = 1 + 2cos π = −1. Slips: cos 0 read as 0 (mut.tr7_cos_zero), cos π read as 1 (mut.tr7_cos_pi).",
+    "Conclude (card c_conclude, a pick): the bounds of 2.b are reached, so 3 is the maximum and −1 the minimum; f also takes values between (f(0) = 2).",
+    "Never first: 3 or −1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model m(x) = 4 + 3cos(2x − π/2) touching both hlines; never f."
+    }
+   ]
+  },
+  "tr7Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): 1 + cos 2x = 2cos²x and sin 2x = 2 sin x cos x.",
+    "Rewrite (card c_rewrite, a line): f(x) = 2cos²x + 2√3 sin x cos x = 2cos x (cos x + √3 sin x). Slips: the 2 of sin 2x lost (mut.tr7_double_forgot_two), 1 + cos 2x read as 2sin²x (mut.tr7_one_plus_cos_sin; try x = 0).",
+    "Conclude (card c_conclude, a pick): the factored form holds for every real x.",
+    "Never first: 2cos x (cos x + √3 sin x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: 1 + cos 2x + sin 2x drawn once: factorising does not change the curve; never f."
+    }
+   ]
+  },
+  "tr7Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): same method as 2.a with x: factor 2, read cos(π/3) and sin(π/3).",
+    "Rewrite (card c_rewrite, a line): cos x + √3 sin x = 2(cos x cos(π/3) + sin x sin(π/3)) = 2cos(x − π/3).",
+    "Conclude (card c_conclude, a pick): «en déduire»: put it into 3.a, f(x) = 2cos x × 2cos(x − π/3) = 4cos x cos(x − π/3).",
+    "Never first: 2cos(x − π/3) or 4cos x cos(x − π/3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model cos x + sin x = √2 cos(x − π/4) with hlines ±√2; never f."
+    }
+   ]
+  },
+  "tr7Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): compute f(π/12) twice, with the form of 2.a and with the form of 3.b.",
+    "Compute (card c_compute, a line): f(π/12) = 1 + 2cos(π/6 − π/3) = 1 + 2cos(−π/6) = 1 + √3 (cos is even). Slip: cos(−a) = −cos a (mut.tr7_cos_odd).",
+    "Compute (card c_compute2, a line): f(π/12) = 4cos(π/12)cos(−π/4) = 2√2 cos(π/12), keeping cos(π/12) because it is unknown. A line of one form on the other card is only a note.",
+    "Conclude (card c_conclude, a pick): the two values are equal, 2√2 cos(π/12) = 1 + √3. Slips: dropping cos(−π/4), not doubling π/12.",
+    "Never first: 1 + √3 or 2√2 cos(π/12)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos symmetric about the y-axis (cos(−π/4) = cos(π/4)); never f."
+    }
+   ]
+  },
+  "tr7Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): from 2√2 cos(π/12) = 1 + √3, divide by 2√2.",
+    "Compute (card c_compute, a line): cos(π/12) = (1 + √3)/(2√2) = (√2 + √6)/4 (multiply top and bottom by √2). Slips: (√6 − √2)/4 (mut.tr7_conj_sign), multiplying instead of dividing (mut.tr7_multiply_not_divide).",
+    "Conclude (card c_conclude, a pick): cos(π/12) = (√6 + √2)/4; sanity check, positive and close to 1.",
+    "Never first: (√6 + √2)/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos near x = π/12, no value shown."
+    }
+   ]
+  },
+  "tr7Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): π/12 = π/3 − π/4, then cos(a − b) = cos a cos b + sin a sin b.",
+    "Compute (card c_compute, a line): cos(π/3 − π/4) = (1/2)(√2/2) + (√3/2)(√2/2) = (√2 + √6)/4. Slips: a minus in the formula (a negative value), cos split over the difference.",
+    "Conclude (card c_conclude, a pick): same value as 4.b, found another way.",
+    "Never first: (√2 + √6)/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos drawn whole: it is not a line, so cos does not distribute over a difference."
+    }
+   ]
+  }
+ }
+}

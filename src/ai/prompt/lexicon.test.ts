@@ -15,7 +15,10 @@ function darijaFiles(): string[] {
       .readdirSync(path.join(SRC, 'content'))
       .filter(f => f.endsWith('.json'))
       .map(f => path.join(SRC, 'content', f)),
-    path.join(SRC, 'ai', 'packs', 'notes.ts'),
+    ...fs
+      .readdirSync(path.join(SRC, 'content', 'notes'))
+      .filter(f => f.endsWith('.json'))
+      .map(f => path.join(SRC, 'content', 'notes', f)),
     path.join(SRC, 'ai', 'prompt', 'workedExample.ts'),
   ];
 }

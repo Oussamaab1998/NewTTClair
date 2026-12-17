@@ -1,0 +1,156 @@
+{
+ "about": [
+  "3ème, limites et continuité, shared between sections (docs/exercises/3S-LIMITES-EX3.md). 1: four limits at a real point with 0/0 (factorise, sum of cubes, quantité conjuguée, |x − 1| by side); 2: g(x) = (x³ + 8)/(x + 2) for x ≠ −2, g(−2) = a, continuous at −2. No sin, cos or tan. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "lm3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→3) (x^2-2x-3)/(x^2-9). At 3 both vanish: 0/0, so x - 3 divides both. Rewrite (card rewrite, a lim line): x^2 - 2x - 3 = (x - 3)(x + 1), x^2 - 9 = (x - 3)(x + 3), simplify inside the limit to (x+1)/(x+3).",
+    "Limit (card limit, a lim line): substitute 3. Confusions: 0/0 read as 0 (lm3_fi_as_value); x^2 - 2x - 3 = (x - 3)(x - 1) (lm3_factor_wrong).",
+    "Meaning (card interpret, a pick): the curve runs into an empty point; not a vertical asymptote (finite limit).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with a hole, (x^2-25)/(x^2-5x) on [2, 8], vline at the point and hline at its limit (call it g): the curve runs into the empty point"
+    }
+   ]
+  },
+  "lm3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→-2) (x^3+8)/(x+2): 0/0. Rewrite (a lim line): sum of cubes a^3 + b^3 = (a + b)(a^2 - ab + b^2), so x^3 + 8 = (x + 2)(x^2 - 2x + 4); the fraction becomes x^2 - 2x + 4.",
+    "Limit (a lim line): substitute -2, careful with signs. Confusions: the middle sign kept, x^2 + 2x + 4 (lm3_factor_wrong); 0/0 read as 0.",
+    "Meaning (a pick): an empty point on the curve, not an asymptote. Question 2 reuses this limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model polynomial with one empty point, vline at the point and hline at the limit"
+    }
+   ]
+  },
+  "lm3Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→5) (sqrt(x+4)-3)/(x-5): 0/0 with a root on top. Rewrite (a lim line): multiply top and bottom by the quantité conjuguée sqrt(x+4)+3; the top becomes x - 5 and cancels, leaving 1/(sqrt(x+4)+3).",
+    "Limit (a lim line): substitute 5. Confusions: multiplying by sqrt(x+4)-3 (lm3_conjugate_sign); 0/0 read as 0.",
+    "Meaning (a pick): an empty point on the curve, not an asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model such as 1/(sqrt(x+9)+4) near its point, vline and hline markers"
+    }
+   ]
+  },
+  "lm3Q1dr": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→1⁺) (x^2+x-2)/|x-1|. Right of 1, x - 1 > 0 so |x - 1| = x - 1. Rewrite (a lim line): x^2 + x - 2 = (x - 1)(x + 2), simplify to x + 2.",
+    "Limit (a lim line): substitute 1. Confusion: the sides swapped, -(x + 2) or -3 (lm3_side_swapped).",
+    "Meaning (a pick): the curve, from the right, runs into an open end at height 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with |x| such as (x^2+5|x|)/x: two half-lines, hline markers at 5 and -5"
+    }
+   ]
+  },
+  "lm3Q1dl": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→1⁻) (x^2+x-2)/|x-1|. Left of 1, x - 1 < 0 so |x - 1| = -(x - 1). Rewrite (a lim line): simplify to -(x + 2).",
+    "Limit (a lim line): substitute 1. Confusion: the sides swapped, x + 2 or 3 (lm3_side_swapped).",
+    "Meaning (a pick): the curve, from the left, runs into an open end at height -3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with |x| such as (x^2+5|x|)/x: two half-lines, hline markers at 5 and -5"
+    }
+   ]
+  },
+  "lm3Q1dc": {
+   "hybridOnly": true,
+   "route": [
+    "Does the limit at 1 exist? Compare (a pick): the two one-sided limits are 3 and -3, they differ.",
+    "Conclude (a pick): no limit at 1. Confusions: opposite numbers taken as equal, one side is enough, not defined so no limit.",
+    "Picture (a pick): the curve jumps at 1; it is not one empty point and not an asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the question's own fraction with hline markers at 3 and -3, after the picks (or the model (x^2+5|x|)/x)"
+    }
+   ]
+  },
+  "lm3Q2": {
+   "hybridOnly": true,
+   "route": [
+    "Near -2, g(x) is the fraction of 1.b, so lim(x→-2) g(x) = 12: reuse 1.b, do not compute again (a pick).",
+    "Continuity at -2 means lim(x→-2) g(x) = g(-2) = a (a pick).",
+    "So a = 12 (a pick). Confusions: a = 0 (0/0), defined means continuous, replacing x by 2 instead of -2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = (x^2-16)/(x-4), k(4) = b, vline 4 and hline 8: the point (4 ; b) must sit on the line to close the hole"
+    }
+   ]
+  }
+ }
+}

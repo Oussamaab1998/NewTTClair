@@ -1,0 +1,299 @@
+{
+ "questions": {
+  "fr1QA1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = −2x² + 8x − 6. Form (card c_form, a chain of =): −2(x² − 4x) − 6 = −2[(x − 2)² − 4] − 6 = −2(x − 2)² + 2. Help: half the coefficient of x once a is out.",
+    "Vertex (card c_vertex, two value lines): x_S = 2, y_S = 2 (e.g. −8/(2×(−2)) = 2, then f(2) = 2). Slip: x_S = −2, the sign of the bracket (mut.vertex_sign).",
+    "Axis (card c_axis, a value line): x = 2. Conclude (card c_conclude, a pick): S(2 ; 2), axis x = 2; confusion: (0 ; −6), which is f(0).",
+    "Never first: S(2 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 2x² + 4x − 1 = 2(x + 1)² − 3 with its vertex (−1 ; −3), never f."
+    }
+   ]
+  },
+  "fr1QA1b": {
+   "hybridOnly": true,
+   "route": [
+    "P₀: y = x², P₁: y = −2x², homothety h of centre O and ratio −1/2. Formulas (card c_map, a pick): x = −2X, y = −2Y (X, Y stand for x′, y′). Slip: x = −X/2 (mut.curve_ratio_inverted).",
+    "Image (card c_image, a chain of ⇔): y = x² ⇔ −2Y = 4X² ⇔ Y = −2X².",
+    "Conclude (card c_conclude, a pick): h(P₀) = P₁, since every point is the image of exactly one point. Confusion: h(P₁) = P₀ (fr1_image_reversed).",
+    "Never first: Y = −2X²."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model y = 4x², the image of y = x² by the homothety of ratio 1/4."
+    }
+   ]
+  },
+  "fr1QA1c": {
+   "hybridOnly": true,
+   "route": [
+    "Translation of vector OS = 2i + 2j. Formulas (card c_map, a pick): x = X − 2, y = Y − 2. Slip: x = X + 2 (mut.curve_opposite_vector).",
+    "Image (card c_image): y = −2x² ⇔ Y − 2 = −2(X − 2)² ⇔ Y = −2X² + 8X − 6 = f(X).",
+    "Conclude (card c_conclude, a pick): P is the image of P₁; the vertex O goes to S. Confusion: S goes to O, or P₁ image of P (fr1_image_reversed).",
+    "Never first: Y = f(X)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model y = x² − 2x + 4, the image of y = x² by the vector i + 3j, with its vertex (1 ; 3)."
+    }
+   ]
+  },
+  "fr1QA2a": {
+   "hybridOnly": true,
+   "route": [
+    "Before the vertex (card c_sign, relation lines): a ≤ b ≤ 2 ⇒ a − 2 ≤ b − 2 ≤ 0 ⇒ (a − 2)² ≥ (b − 2)² (negatives: squares reverse the order) ⇒ −2(a − 2)² ≤ −2(b − 2)² ⇒ f(a) ≤ f(b).",
+    "After the vertex (card c_sign2): 2 ≤ a ≤ b ⇒ (a − 2)² ≤ (b − 2)² ⇒ f(a) ≥ f(b). Slip: the sense kept when multiplying by −2 (mut.ineq_direction).",
+    "Maximum (card c_top, a value line): f(2) = 2. Conclude (card c_conclude, a pick): max f = 2 at 2. Confusion: a minimum (fr1_max_min).",
+    "Never first: f(a) ≤ f(b)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = −3(x − 1)² + 4 with its top (1 ; 4)."
+    }
+   ]
+  },
+  "fr1QA2b": {
+   "hybridOnly": true,
+   "route": [
+    "Axes: f(0) = −6 for the y-axis; f(x) = 0 for the x-axis. Δ (card c_delta, a value line): Δ = 8² − 4(−2)(−6) = 16.",
+    "Roots (card c_roots): x₁ = (−8 + 4)/(−4) = 1, x₂ = (−8 − 4)/(−4) = 3. Slips: dividing by a not 2a (mut.poly_root_two_a), Δ instead of √Δ (mut.poly_root_no_sqrt).",
+    "Points (card c_conclude, a pick): (0 ; −6), (1 ; 0), (3 ; 0). Confusion: (−6 ; 0), coordinates swapped on an axis (fr1_axis_swap).",
+    "Never first: the roots 1 and 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = −x² + 6x − 8 with its roots 2 and 4."
+    }
+   ]
+  },
+  "fr1QA2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Points (card c_look, a pick): the vertex S(2 ; 2) and the axis points (1 ; 0), (3 ; 0), (0 ; −6). Confusion: one point only; S(−2 ; 2) (mut.vertex_sign).",
+    "Place (card c_place1, the grid, component CurveDraw): S, A, B, C.",
+    "Sign (card c_conclude, a pick): P is turned down, above the x-axis between the roots: f(x) ≥ 0 on [1 ; 3], < 0 outside. Confusion: positive outside (fr1_sign_reversed), the roots excluded. No similar questions (a drawing).",
+    "Never first: the sign of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model parabola −x² + 6x − 8 (vertex (3 ; 1), roots 2 and 4)."
+    }
+   ]
+  },
+  "fr1QA2c": {
+   "hybridOnly": true,
+   "route": [
+    "P′ is the curve of −f. Formulas (card c_map, a pick): symmetry about the x-axis, x = X, y = −Y. Slip: x changed instead (mut.curve_wrong_symmetry).",
+    "Image (card c_image): −Y = f(X) ⇔ Y = 2X² − 8X + 6. Vertex (card c_vertex, two value lines): S′(2 ; −2). Axis (card c_axis): x = 2.",
+    "Conclude (card c_conclude, a pick): S′(2 ; −2), same axis x = 2, P′ turned up.",
+    "Never first: S′(2 ; −2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model −x² + 4x − 1, symmetric of x² − 4x + 1, vertex (2 ; 3)."
+    }
+   ]
+  },
+  "fr1QB1a": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = √(x + 4). Condition (card c_rewrite, a pick): x + 4 ≥ 0. Confusions: > 0 (fr1_sqrt_strict), x ≥ 0 (fr1_domain_x).",
+    "Solve (card c_solve): x + 4 ≥ 0 ⇔ x ≥ −4.",
+    "Domain (card c_conclude, a pick): D_g = [−4 ; +∞[, −4 included since √0 = 0.",
+    "Never first: [−4 ; +∞[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x − 5), which starts at x = 5."
+    }
+   ]
+  },
+  "fr1QB1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Comparison (card c_sign, relation lines): −4 ≤ a ≤ b ⇒ 0 ≤ a + 4 ≤ b + 4 ⇒ √(a + 4) ≤ √(b + 4) (the square root keeps the order on [0 ; +∞[) ⇒ g(a) ≤ g(b).",
+    "Minimum (card c_top, a value line): g(−4) = √0 = 0.",
+    "Conclude (card c_conclude, a pick): g increasing on [−4 ; +∞[. Confusion: from 0 only (fr1_domain_x).",
+    "Never first: g(a) ≤ g(b)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x + 1), rising from (−1 ; 0)."
+    }
+   ]
+  },
+  "fr1QB1b": {
+   "hybridOnly": true,
+   "route": [
+    "Translation of vector −4i. Formulas (card c_map, a pick): x = X + 4, y = Y. Slip: x = X − 4 (mut.curve_opposite_vector).",
+    "Image (card c_image): y = √x ⇔ Y = √(X + 4); X ≥ −4 when x ≥ 0.",
+    "Conclude (card c_conclude, a pick): Γ is the image of Γ₀, it starts at (−4 ; 0). Confusions: (4 ; 0); Γ₀ image of Γ (fr1_image_reversed).",
+    "Never first: Y = √(X + 4)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x + 3), the image of √x by −3i, with (−3 ; 0), (1 ; 2), (6 ; 3)."
+    }
+   ]
+  },
+  "fr1QB1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Shift (card c_look, a pick): (0 ; 0), (4 ; 2), (9 ; 3) of Γ₀ go to (−4 ; 0), (0 ; 2), (5 ; 3). Confusion: shifted right (mut.curve_opposite_vector) or up.",
+    "Place (card c_place1, the grid, component CurveDraw): A(−4 ; 0), B(0 ; 2), C(5 ; 3).",
+    "Reading (card c_conclude, a pick): Γ starts at (−4 ; 0) and rises. No similar questions (a drawing).",
+    "Never first: the placed points."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x + 3) with its three points."
+    }
+   ]
+  },
+  "fr1QB2a": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (card c_rewrite, a pick): a square root is ≥ 0, so x + 2 ≥ 0 first, then square. Confusion: squaring at once (fr1_square_no_condition).",
+    "Solve (card c_solve, a chain of ⇔): for x ≥ −2, x + 4 = (x + 2)² ⇔ x² + 3x = 0 ⇔ x(x + 3) = 0 ⇔ x = 0.",
+    "Conclude (card c_conclude, a pick): S = {0}, −3 rejected (−3 < −2: √1 = 1 but −3 + 2 = −1).",
+    "Never first: x = 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x + 5) meeting y = x − 1 at x = 4."
+    }
+   ]
+  },
+  "fr1QB2b": {
+   "hybridOnly": true,
+   "route": [
+    "Reading (card c_rewrite, a pick): Γ above D for −4 ≤ x < 0. Confusions: below (fr1_read_below), from −2 only (fr1_case_forgotten).",
+    "Solve (card c_solve): for x ≥ −2, √(x + 4) > x + 2 ⇔ x + 4 > (x + 2)² ⇔ x(x + 3) < 0 ⇔ −2 ≤ x < 0. Without the condition: ]−3 ; 0[ (fr1_square_no_condition).",
+    "Conclude (card c_conclude, a pick): for −4 ≤ x < −2, x + 2 < 0 ≤ √(x + 4) is always true; S = [−4 ; −2[ ∪ [−2 ; 0[ = [−4 ; 0[, as read.",
+    "Never first: S = [−4 ; 0[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model √(x + 5) above y = x − 1 on [−5 ; 4[."
+    }
+   ]
+  }
+ }
+}

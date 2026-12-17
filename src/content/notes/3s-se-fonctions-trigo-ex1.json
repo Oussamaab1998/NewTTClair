@@ -1,0 +1,330 @@
+{
+ "about": [
+  "3ème Sc. exp., fonctions trigonométriques (docs/exercises/3S-SE-FONCTIONS-TRIGO-EX1.md). Partie A: f(x) = cos 2x + √3 sin 2x = 2cos(2x − π/3), period π, axis x = π/6, f′(x) = −4 sin(2x − π/3), table on [0, π], f(x) = 1 and f(x) ≥ 1, tangent at 0 y = 2√3 x + 1, the rate limit 2√3, the sketch. Partie B: g(x) = tan x − x on [0, π/2[, g′ = tan² x, lim at π/2⁻ = +∞, tan x ≥ x, tangent y = x at O and the position of tan's curve. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "tr1a1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_formula (cos(a − b) = cos a cos b + sin a sin b), then the line 2cos(2x − π/3) = 2(cos 2x · 1/2 + sin 2x · √3/2) = cos 2x + √3 sin 2x, then pick k_all (for every real x).",
+    "Slips: cutting cos(a − b) into cos a − cos b (cos_diff_split), the minus sign of cos(a + b) (cos_diff_sign), swapping cos and sin of π/3 (trig_value_swap), checking one point only."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "distributivity",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:cos(2x)+sqrt(3)*sin(2x) on [−3.2, 3.2]: the same curve as 2cos(2x − π/3), one on the other"
+    }
+   ]
+  },
+  "tr1a2a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_period (cos repeats every 2π), line 2cos(2(x + π) − π/3) = 2cos(2x − π/3 + 2π) = 2cos(2x − π/3), pick k_pi (period π).",
+    "Slips: shifting by π only once, 2cos(2x + π − π/3) (period_shift_once); thinking cos has period π (period_of_cos_pi); two points as a proof."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x-pi/3) on [−3.2, 6.3]: the same arc every π"
+    }
+   ]
+  },
+  "tr1a2b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_sym (the symmetric point of x about π/6 is π/3 − x), line 2cos(2(π/3 − x) − π/3) = 2cos(π/3 − 2x) = 2cos(2x − π/3) (cos is even), pick k_axis.",
+    "Slips: x + π/6, a translation (axis_point_wrong); believing an axis needs f even (axis_needs_even); cos taken as odd (cos_odd)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x-pi/3) on [−1.5, 2.6], a point marker at 0.5236 (the sommet on the axis x = π/6)"
+    }
+   ]
+  },
+  "tr1a3a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_chain ((cos u)′ = −u′ sin u), line u′(x) = 2, line f′(x) = 2 × (−2 sin(2x − π/3)) = −4 sin(2x − π/3).",
+    "Slips: forgetting u′, −2 sin(2x − π/3) (chain_factor_missing); losing the minus sign (cos_derivative_sign); keeping −π/3 in u′ (inner_derivative_keeps_constant); the product rule."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "fn expr:2cos(2x-pi/3) near 0.5236: the slope is 0 at the sommet"
+    }
+   ]
+  },
+  "tr1a3b": {
+   "hybridOnly": true,
+   "route": [
+    "For x ∈ [0, π], u = 2x − π/3 ∈ [−π/3, 5π/3]; f′ has the sign opposite to sin u: + on [0, π/6[, − on ]π/6, 2π/3[, + on ]2π/3, π] (pick k_sign). Line f(π/6) = 2cos 0 = 2 (top node). Pick k_ends (f(0) = 1, f(2π/3) = −2, f(π) = 1), pick k_table.",
+    "Slips: the sign of sin instead of −sin (sign_same_as_sin), u read on [0, π] (sign_interval_u_wrong), the 2 in front forgotten, cos 0 = 1 (top_value_wrong), arrows reversed."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product",
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:-4*sin(2x-pi/3) on [0, 3.15] with colorBySign: where f′ is positive, then f itself"
+    }
+   ]
+  },
+  "tr1a4a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_cos, line 2cos(2x − π/3) = 1 ⇔ cos(2x − π/3) = 1/2, pick k_sol: x = π/3 + kπ or x = kπ; in [0, π]: 0, π/3, π.",
+    "Slips: dividing badly, cos = 2 (equation_half_lost); one family only (cos_eq_one_family); keeping 2kπ after dividing by 2 (period_not_divided); missing the ends."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x-pi/3) on [0, 3.15], point markers at 0, 1.0472 and 3.1416 (where f = 1)"
+    }
+   ]
+  },
+  "tr1a4b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_u (u ∈ [−π/3, 5π/3]), line 2cos(2x − π/3) ≥ 1 ⇔ cos(2x − π/3) ≥ 1/2, pick k_sol: S = [0, π/3] ∪ {π}.",
+    "Slips: the wrong arc (ineq_circle_wrong_arc), forgetting the isolated solution π (ineq_end_point_lost), u read on [0, π] (ineq_u_interval)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x-pi/3)-1 on [0, 3.15] with colorBySign: f ≥ 1 where the curve is solid"
+    }
+   ]
+  },
+  "tr1a5a": {
+   "hybridOnly": true,
+   "route": [
+    "Line f′(0) = −4 sin(−π/3) = 2√3 (sin is odd), line f(0) = cos 0 + √3 sin 0 = 1, line 2√3(x − 0) + 1 = 2√3 x + 1.",
+    "Slips: slope and value swapped (tangent_slope_wrong), the sign of sin(−π/3) (slope_sign_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "writing-parentheses"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "fn expr:cos(2x)+sqrt(3)*sin(2x) at 0: the tangent y = 2√3 x + 1"
+    }
+   ]
+  },
+  "tr1a5b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_rate (the fraction is (f(x) − f(0))/(x − 0)), line lim(x→0) (f(x) − f(0))/(x − 0) = 2√3, pick k_fp (the limit is f′(0), the slope of T).",
+    "Slips: plugging x = 0, 0/0 (rate_not_seen); giving f(0) = 1 (rate_limit_value_f0); +∞ because the denominator tends to 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "SecantToTangent",
+     "when": "fn expr:cos(2x)+sqrt(3)*sin(2x) at 0: the secant slopes approach 2√3"
+    }
+   ]
+  },
+  "tr1a6": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_pts (points (0;1), (π/6;2), (π/3;1), (5π/12;0), (2π/3;−2), (11π/12;0), (π;1)), pick k_axis (axis x = π/6, horizontal tangents at the sommets), pick k_pi (translations ±π i), then the curve frame.",
+    "Slips: translating by 2π (translation_wrong_vector), the y-axis as axis (sketch_axis_wrong), a plain cosine (sketch_points_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x-pi/3) on [−3.15, 6.29], range [−2.5, 2.5], the sommet marked"
+    }
+   ]
+  },
+  "tr1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_sum (derivative of a difference), line (tan x)′ = 1 + tan² x, line g′(x) = 1 + tan² x − 1 = tan² x.",
+    "Slips: forgetting the −1 of (−x)′ (minus_x_derivative_lost), (tan)′ = tan² (tan_derivative_square), (tan)′ = cos."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:tan(x)^2 on [0, 1.4]: a square, never negative"
+    }
+   ]
+  },
+  "tr1b2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_terms (tan x → +∞, x → π/2: no forme indéterminée), line lim(x→π/2⁻)(tan x − x) = +∞, pick k_vert (vertical asymptote x = π/2).",
+    "Slips: a finite value for tan (tan_limit_value), +∞ − π/2 called a forme indéterminée (tan_limit_fi), a horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "fn expr:tan(x)-x approaching 1.5708 from the left"
+    }
+   ]
+  },
+  "tr1b2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_pos (g′ = tan² x ≥ 0, zero only at 0), line g(0) = tan 0 − 0 = 0 (top node), pick k_ends (g(0) = 0, limit +∞), pick k_up (one arrow up).",
+    "Slips: a square taken as negative (square_sign_doubt), tan 0 = 1 (g_zero_value), a value written at π/2 (g_end_finite)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:tan(x)-x on [0, 1.45]: it starts at 0 and only climbs"
+    }
+   ]
+  },
+  "tr1b2b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_diff (tan x ≥ x ⇔ g(x) ≥ 0), line tan x = tan x − x + x ≥ 0 + x = x, pick k_all (equality only at 0).",
+    "Slips: checking one value (relation_from_one_point), a strict inequality at 0 (min_not_used)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:tan(x)-x on [0, 1.4]: the difference stays above 0"
+    }
+   ]
+  },
+  "tr1b3a": {
+   "hybridOnly": true,
+   "route": [
+    "With h = tan: line h′(0) = 1 + tan² 0 = 1, line h(0) = tan 0 = 0, line 1(x − 0) + 0 = x.",
+    "Slip: the slope taken as tan 0 = 0, giving y = 0 (tan_tangent_slope)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "writing-parentheses"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "fn expr:tan(x) at 0: the tangent y = x"
+    }
+   ]
+  },
+  "tr1b3b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_odd (tan x − x = −g(−x) for x < 0), line tan x − x = −(tan(−x) − (−x)) ≤ 0, pick k_cross (above on ]0, π/2[, below on ]−π/2, 0[, crossing at O), then the curve frame.",
+    "Slips: «above everywhere» (position_one_side), redoing the study on the left (odd_not_used)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "function-parity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:tan(x)-x on [−1.3, 1.3] with colorBySign, O marked"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "questions": {
+  "th3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (card idea, a pick): Thalès in CBA from the vertex C, (KM) // (BA): CK/CB = CM/CA = KM/BA. Confusions: pieces in the denominator (mut.th3_rapport_morceaux), ratios from B (th3_sommet).",
+    "Compute (a line): CK = CL + LK = 8 (two pieces). Slip: CK = BK (mut.th3_mauvais_morceau).",
+    "Compute2, compute3 (lines): CM = 9 × 8/12 = 6, KM = 6 × 8/12 = 4. Slips: AC/3 = 3 (one piece, mut.th3_mauvais_morceau), the ratio upside down 13.5 (mut.th3_rapport_inverse). Conclude (a pick): CM = 6, KM = 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle."
+    }
+   ]
+  },
+  "th3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): M ∈ [AC], so AM = AC − CM. Confusion: adding (mut.th3_somme).",
+    "Compute (a line): AM = 9 − 6 = 3, with CM = 6 from 1.a. Conclude (a pick): AM = 3 (M is not the midpoint)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a segment [UV] = 20 cut at W (13 + 7), never 9 or 6."
+    }
+   ]
+  },
+  "th3Q2": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in BCA from B, (LN) // (CA), BL = 8 so BL/BC = 2/3. Confusions: the ratio upside down, ratios from C.",
+    "Compute, compute2 (lines): BN = 6 × 8/12 = 4, LN = 9 × 8/12 = 6. Slip: one piece (AB/3, AC/3, mut.th3_mauvais_morceau).",
+    "Compute3: AN = AB − BN = 2. Slip: AB + BN (mut.th3_somme). Conclude (a pick): BN = 4, LN = 6, AN = 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle."
+    },
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a segment [UV] = 20 cut at W (13 + 7), never 9 or 6."
+    }
+   ]
+  },
+  "th3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): the converse of Thalès in ABC from A (the parallel is what we prove). Confusion: Thalès itself (th3_direct_reciproque).",
+    "Compute, compute2 (lines): AN/AB = 2/6 = 1/3, AM/AC = 3/9 = 1/3. Slip: AN/NB, AM/MC (mut.th3_rapport_morceaux).",
+    "Claim (a line): (MN) // (BC). Slip: (MN) // (AC) (mut.th3_mauvaise_droite). Conclude (a pick): two equal ratios, same order, converse. Confusion: one ratio alone (th3_un_rapport)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "thales-theorem",
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: R S T with RP/RS = RQ/RT = 7/11 (RP = 7, RS = 11, RQ = 14, RT = 22)."
+    }
+   ]
+  },
+  "th3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): now (MN) // (BC) is known, Thalès from A: NM/BC = AN/AB.",
+    "Compute (a line): MN = 12/3 = 4. Slips: AN/NB gives 6 (mut.th3_rapport_morceaux), inverse gives 36. Conclude (a pick): MN = 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle."
+    }
+   ]
+  },
+  "th3Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): a non-crossed quadrilateral with two opposite sides parallel and of the same length is a parallelogram; (NM) // (KL) because (BC) is (KL). Confusion: parallel alone, a trapezoid (th3_parallelogramme_parallele).",
+    "Compute (a line): KL = BC/3 = 4 = NM. Claim (a line): NMLK parallélogramme; the pad has no word keys, so this line is written with a keyboard or a help fill chip only.",
+    "Conclude (a pick): parallel and equal, so parallelogram (not a losange: four equal sides would be needed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a parallelogram E F G H with arrows and ticks on [EF] and [HG] (EF = HG = 7)."
+    }
+   ]
+  },
+  "th3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): J = B*C so BJ = 6, and BK = 4 < 6 < 8 = BL: J is between K and L.",
+    "Compute, compute2 (lines): JK = BJ − BK = 2, JL = BL − BJ = 2. Claim (a line): J = K*L.",
+    "Conclude (a pick): J ∈ [KL] and JK = JL. Confusion: equal distances alone (th3_milieu_distance)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a segment [UV] = 36 with its midpoint I between P and Q (IP = IQ = 7)."
+    }
+   ]
+  },
+  "th3Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in JBA from J, (KG₁) // (BA): JG₁/JA = JK/JB.",
+    "Compute (a line, given goal): JG1/JA = JK/JB = 2/6 = 1/3 (G₁ is typed G then 1). Slip: JK/KB = 1/2 (mut.th3_rapport_morceaux). Conclude (a pick): JG₁ = (1/3) JA, not 2/3 (ratios from A)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle."
+    }
+   ]
+  },
+  "th3Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): Thalès in JCA from J, (LG₂) // (CA): JG₂/JA = JL/JC.",
+    "Compute (a line, given goal): JG2/JA = JL/JC = 2/6 = 1/3. Slip: JL/LC = 1/2 (mut.th3_rapport_morceaux). Conclude (a pick): JG₂ = (1/3) JA."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with (PQ) // (ST) and RP/RS = 7/11, never the exercise triangle."
+    }
+   ]
+  },
+  "th3Q4d": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 6, AC = 9, BC = 12; K, L cut [BC] in three (BK = KL = LC = 4); M on [AC] with (KM) // (AB); N on [AB] with (LN) // (AC). Idea (a pick): G₁ and G₂ are on [JA] at the same distance from J, so one point; it is on (KM) and (LN), so it is G. Confusion: two different points (th3_deux_points).",
+    "Compute (a line): AG/AJ = 1 − 1/3 = 2/3. Slip: AG/AJ = JG/JA, measured from the wrong end (mut.th3_gravite_tiers).",
+    "Claim (a line): G centre de gravité de ABC (no word keys on the pad). Conclude (a pick): [AJ] is the median from A and AG = (2/3) AJ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "thales-theorem"
+   ],
+   "prerequisites": [
+    "thales-theorem"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle R S T with medians [RI] and [SH] meeting at G (RI = 21, RG = 14, GI = 7)."
+    }
+   ]
+  }
+ }
+}

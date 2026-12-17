@@ -1,0 +1,290 @@
+{
+ "questions": {
+  "lxA1a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute g′(x) for g(x) = x² − 1 + ln x on ]0, +∞[. Rule (card rule, a pick): a sum, derived term by term. Inner (card inner, a line): (ln x)′ = 1/x.",
+    "Derivative (card derive, a line with its step shown, such as 2x − 0 + 1/x = 2x + 1/x). Confusions: 2x + ln x (ln x not derived, ln_not_derived); 2x − 1 + 1/x (the constant kept, constant_derivative_kept).",
+    "Never first: the derivative itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = x³ + 2 ln x (the slope of a sum), or ln x at x0 = 4 for (ln x)′ = 1/x; never g itself"
+    }
+   ]
+  },
+  "lxA1b": {
+   "hybridOnly": true,
+   "route": [
+    "The variation table of g. Sign (a pick): both terms of 2x + 1/x are positive because x > 0, so g′ > 0. Ends (a pick): the table starts at 0 with a double bar; no limits are asked.",
+    "Table (a pick): g is croissante on ]0, +∞[. Confusion: the arrow drawn down for a plus sign (lx_arrow_sign). Then a FunctionPlot of g."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x + 3 ln x (always rising) or ln(x − 2) (the domain starts at the bound); after the table pick, the curve of g (explore)"
+    }
+   ]
+  },
+  "lxA2": {
+   "hybridOnly": true,
+   "route": [
+    "Compute g(1), then the sign of g. Replace (a pick): x by 1 in every term. Value (card value, a line): 1² − 1 + ln 1 = 0. Confusion: ln 1 taken as 1 (ln_one_is_one).",
+    "Sign (a pick): g croissante and g(1) = 0, so g < 0 on ]0, 1[ and g > 0 on ]1, +∞[. Then a FunctionPlot of g."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x³ − 8 with colorBySign (croissante, zero at 2), or ln x where it cuts the axis; never g before the sign pick"
+    }
+   ]
+  },
+  "lxB1a": {
+   "hybridOnly": true,
+   "route": [
+    "The limit of f(x) = x − 1 − ln x / x at 0⁺. Terms (card rewrite, a pick): x − 1 → −1 and ln x / x = ln x × 1/x → −∞, so no forme indéterminée. Confusions: «a forme indéterminée» (not_indeterminate); ln x → 0 near 0 (lx_ln_zero).",
+    "Limit (card limit, one lim line): lim(x→0⁺) f(x) = +∞ (the minus sign turns −∞). Confusion: −∞ (inf_sign).",
+    "Interpret (a pick): x = 0 is a vertical asymptote of the curve. Confusion: a horizontal line (lx_asym_kind)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 2 + ln x / x near 0⁺ (the fraction pulls down), or g(x) = 1/(x − 2) with a vline at 2 for the asymptote; never f near 0"
+    }
+   ]
+  },
+  "lxB1b": {
+   "hybridOnly": true,
+   "route": [
+    "The limit of f at +∞. Terms (card rewrite, a pick): x − 1 → +∞ and ln x / x → 0 (course limit). Confusion: «ln x → +∞, so the fraction → +∞» (lx_growth).",
+    "Limit (card limit, one lim line): lim(x→+∞) f(x) = +∞.",
+    "Interpret (a pick): the curve goes up without limit, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x/2 + 4 ln x / x, or g(x) = 3 + 1/x with an hline at 3 to show when a horizontal asymptote does exist"
+    }
+   ]
+  },
+  "lxB1c": {
+   "hybridOnly": true,
+   "route": [
+    "Show that Δ: y = x − 1 is an asymptote at +∞ («Montrer»: the value alone is a copy). Rewrite (card rewrite, a lim line): lim(x→+∞)(f(x) − (x − 1)) = lim(x→+∞)(−ln x / x).",
+    "Limit (card limit, a lim line): −ln x / x → 0, the course limit.",
+    "Interpret (a pick): Δ is an asymptote oblique to the curve at +∞. Confusion: vertical or horizontal (lx_asym_kind)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 3x − 2 + 5/x approaching its line y = 3x − 2; never the line of f"
+    }
+   ]
+  },
+  "lxB1d": {
+   "hybridOnly": true,
+   "route": [
+    "The position of the curve and Δ. Sign (card rewrite, a pick): f(x) − (x − 1) = −ln x / x, the denominator x is positive, so the sign is that of −ln x. Confusion: the sign of the quotient (quotient_sign).",
+    "Solve (card solve, a chain of ⇔): −ln x / x > 0 ⇔ ln x < 0 ⇔ x < 1 (on ]0, +∞[).",
+    "Conclude (a pick): the curve is above Δ on ]0, 1[, below on ]1, +∞[, and they meet at (1 ; 0). Confusion: above and below swapped (lx_position)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model difference (x − 4)/x² with colorBySign, or ln x with colorBySign for the sign of ln"
+    }
+   ]
+  },
+  "lxB2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = g(x)/x². Rule (card rule, a pick): the quotient rule for ln x / x. Inner (card inner, a line): ((1/x)·x − ln x)/x² = (1 − ln x)/x².",
+    "Derivative (card derive, a line): 1 − (1 − ln x)/x² = (x² − (1 − ln x))/x² = (x² − 1 + ln x)/x², which is g(x)/x². Confusions: 1 − (1 + ln x)/x² (a plus in the rule, quotient_sign); 1 − (1 − ln x)/x (den_not_squared).",
+    "Never first: the statement form (it is printed; the work is the line before it)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = x²/(x + 3) (the quotient rule), or FunctionPlot of k(x) = x − x²/(x + 3) for one denominator"
+    }
+   ]
+  },
+  "lxB2b": {
+   "hybridOnly": true,
+   "route": [
+    "The variation table of f. Sign (a pick): x² > 0, so f′ has the sign of g (question A.2): − on ]0, 1[, + on ]1, +∞[. Top (card top, a number line): f(1) = 1 − 1 − ln 1 / 1 = 0. Confusion: ln 1 taken as 1 (ln_one_is_one).",
+    "Ends (a pick): +∞ at 0⁺ and at +∞ (questions B.1.a and B.1.b). Table (a pick): decreasing, minimum f(1) = 0, then increasing. Then a FunctionPlot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning",
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x + 4/x (minimum 4 at 2, +∞ at both ends); after the table pick, the curve of f (explore)"
+    }
+   ]
+  },
+  "lxB2c": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce ln x ≤ x² − x for x > 0. Minimum (card rewrite, a pick): f(x) ≥ f(1) = 0.",
+    "Compare (card compare, a line): ln x = (ln x − x² + x) + x² − x ≤ 0 + x² − x, because ln x − x² + x = −x f(x) ≤ 0. Confusions: the sense changed when multiplying by x > 0 (ineq_false_somewhere); a strict inequality (ineq_strict).",
+    "Conclude (a pick): true for every x > 0, equality only at x = 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x + 4/x with an hline at its minimum 4 (the curve never goes below)"
+    }
+   ]
+  },
+  "lxB3a": {
+   "hybridOnly": true,
+   "route": [
+    "Find where the tangent is parallel to Δ. Equation (card rewrite, a pick): parallel means f′(x) = 1, the slope of Δ. Confusion: the intercept or the wrong line (lx_parallel_slope).",
+    "Solve (card solve, a chain of ⇔): 1 − (1 − ln x)/x² = 1 ⇔ 1 − ln x = 0 ⇔ ln x = 1 ⇔ x = e. Confusion: ln x = 1 read as x = 1 (ln_one_is_one).",
+    "Conclude (a pick): one solution, so one tangent, at x = e."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = x² − 3x at x0 = 2 (slope 1), or FunctionPlot of ln x with an hline at 1 (one solution)"
+    }
+   ]
+  },
+  "lxB3b": {
+   "hybridOnly": true,
+   "route": [
+    "The tangent T at e and its place with Δ. Slope (card slope, a line): f′(e) = 1 − (1 − ln e)/e² = 1. Parallel (a pick): f′(e) = 1 is the slope of Δ.",
+    "Value (card value, a line): f(e) = e − 1 − ln e / e = e − 1 − 1/e, exact (a decimal such as 1,35 is not the exact value). Confusion: f(e) taken from f′ (x_not_replaced).",
+    "Line (card line): y = 1(x − e) + e − 1 − 1/e = x − 1 − 1/e. Confusion: y = f′(e)(x + e) + … (tangent_sign).",
+    "Conclude (a pick): T is parallel to Δ and below it, at a constant gap 1/e. Confusion: above (lx_position)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = x² − 3x at x0 = 2 (T: y = x − 4, next to a parallel line y = x + 5); never f at e"
+    }
+   ]
+  },
+  "lxB4": {
+   "hybridOnly": true,
+   "route": [
+    "Sketch Δ and the curve. Asymptotes (a pick): x = 0 (the y-axis) and Δ: y = x − 1 (questions B.1). Point (a pick): the minimum (1 ; 0), which lies on Δ.",
+    "Curve (a pick): above Δ before 1, below after, the tangent at e parallel to Δ. Then a FunctionPlot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "variation-table",
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x + 1 + 4/(x − 1) (asymptotes x = 1 and y = x + 1, minimum at 3 marked with a point); after the last pick, the curve of f (explore)"
+    }
+   ]
+  }
+ }
+}

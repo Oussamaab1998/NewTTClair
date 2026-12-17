@@ -1,0 +1,347 @@
+{
+ "about": [
+  "Bac Sc. informatique 2025 principale, exercise 4 (docs/exercises/BAC2025P-SI-EX4.md). g(x) = 1 + 1/x − x − ln x on ]0, +∞[, decreasing, g(α) = 0 with 1,3 < α < 1,4; f(x) = (x + ln x)e^(−x), f′(x) = e^(−x)g(x), maximum f(α) ≈ 0,43; f(β) = 0 with β ≈ 0,567, so ln β = −β and f′(β) = 1 + β. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "b25si41a1": {
+   "hybridOnly": true,
+   "route": [
+    "Form (card rewrite, a pick): at 0⁺, 1/x → +∞ and −ln x → +∞, so it is (+∞) + (+∞), no forme indéterminée. Confusions: a forme indéterminée seen (not_indeterminate), ln x read as 0 at 0 (ln_domain_forgotten).",
+    "Limit (card limit, a lim line): lim g(x) = +∞ at 0⁺. Slip: the sign of the infinity (inf_sign).",
+    "Meaning (card interpret, a pick): the line x = 0 is a vertical asymptote of the curve of g. Confusion: a horizontal asymptote (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model k(x) = 5 − ln x near 0⁺, the curve climbing along x = 0; never g itself"
+    }
+   ]
+  },
+  "b25si41a2": {
+   "hybridOnly": true,
+   "route": [
+    "Form (card rewrite, a pick): at +∞, 1/x → 0, −x → −∞ and −ln x → −∞: (−∞) + (−∞), no forme indéterminée. Confusions: a forme indéterminée seen (not_indeterminate), 1/x taken to +∞ (b25si4_inverse_limit).",
+    "Limit (card limit, a lim line): lim g(x) = −∞ at +∞. Slip: the sign of the infinity (inf_sign).",
+    "Meaning (card interpret, a pick): an infinite limit at +∞ gives no asymptote. Confusion: an asymptote announced (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model k(x) = 5 − 3x − ln x going down without bound; never g itself"
+    }
+   ]
+  },
+  "b25si41b": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (card rule, a pick): g is a sum, derive term by term.",
+    "Inner (card inner, a line): (ln x)′ = 1/x.",
+    "Derivative (card derive, a line from 0 − …): g′(x) = −1/x² − 1 − 1/x. Slips: (1/x)′ written +1/x² (b25si4_inverse_derivative), the minus before ln x lost (b25si4_ln_sign_lost).",
+    "Proof chain (C1): each term is negative for x > 0, so g′(x) < 0; g′ < 0 on the interval, so g is strictly decreasing."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model m(x) = 2 − 3x − ln x, decreasing everywhere; never g itself"
+    }
+   ]
+  },
+  "b25si41c": {
+   "hybridOnly": true,
+   "route": [
+    "Signs (card signs, a line, g written out at the bounds): g(1,4) < 0 < g(1,3), because g decreases.",
+    "Frame (card frame, a line): 1,3 < α < 1,4.",
+    "Proof chain (C1): g is continuous (usual functions), strictly decreasing (1.b), so it is a bijection of ]0, +∞[ onto ℝ (limits of 1.a) and g(x) = 0 has exactly one solution α. Confusion: TVI alone gives existence, not uniqueness (proof.tvi_for_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model decreasing function changing sign, with points at 1,3 and 1,4"
+    }
+   ]
+  },
+  "b25si41d": {
+   "hybridOnly": true,
+   "route": [
+    "Table (card table, a pick): g decreases from +∞ to −∞.",
+    "Zero (card ends, a pick): g passes through 0 at α only. Confusion: a sign given without α (b25si4_sign_without_alpha).",
+    "Sign (card sign, a pick): g > 0 on ]0, α[, g < 0 on ]α, +∞[. Confusion: the signs swapped with the arrows (sign_arrow_mismatch)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model with colorBySign, positive then negative around its zero"
+    }
+   ]
+  },
+  "b25si42a": {
+   "hybridOnly": true,
+   "route": [
+    "Form (card rewrite, a pick): f is a product; at 0⁺, x + ln x → −∞ and e^(−x) → 1, no forme indéterminée. Confusions: e^(−x) taken to 0 at 0 (b25si4_exp_at_zero), a forme indéterminée seen (not_indeterminate).",
+    "Limit (card limit, a lim line): lim f(x) = −∞ at 0⁺. Slip: the sign of the infinity (inf_sign).",
+    "Meaning (card interpret, a pick): x = 0 is a vertical asymptote. Confusion: a horizontal one (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model (3 − ln x)e^(2x) near 0⁺; never f itself"
+    }
+   ]
+  },
+  "b25si42b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): start from the given form and split: dividing by eˣ/x is multiplying by x/eˣ.",
+    "Rewrite (card rewrite, a line): (1 + ln x/x)/(eˣ/x) = ((x + ln x)/x)·(x/eˣ) = (x + ln x)/eˣ = (x + ln x)e^(−x). Slip: x cancelled across a sum (b25si4_fraction_cancel).",
+    "Conclusion (card conclude, a pick): true for every x > 0. Confusions: checked on one value only (b25si4_one_value_proof), the domain of ln forgotten (b25si4_domain_ln), a smaller domain (claim_domain_shrunk)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": []
+  },
+  "b25si42c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a lim line): lim f(x) = lim (1 + ln x/x)/(eˣ/x), the form of 2.b.",
+    "Limit (card limit, a lim line): ln x/x → 0 and eˣ/x → +∞, so the limit is 0. Slip: the numerator taken for the limit (b25si4_numerator_as_limit).",
+    "Meaning (card interpret, a pick): y = 0 is a horizontal asymptote at +∞. Confusion: a zero limit read as no asymptote (b25si4_zero_no_asymptote). Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2 + 1/x and its horizontal asymptote; the plot of f only after the last card"
+    }
+   ]
+  },
+  "b25si43a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (card rule, a pick): f = u·e^(−x) with u = x + ln x, so (uv)′ = u′v + uv′.",
+    "Inner (card inner, a line): u′(x) = 1 + 1/x.",
+    "Derivative (card derive, a line): (1 + 1/x)e^(−x) − (x + ln x)e^(−x) = e^(−x)g(x). Slips: one term of the product only (b25si4_product_one_term), (e^(−x))′ written +e^(−x) (b25si4_exp_derivative_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": []
+  },
+  "b25si43b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): e^(−x) > 0, so f′ has the sign of g (1.d). Confusion: the sign of e^(−x) alone (b25si4_exp_sign_only).",
+    "Ends (card ends, a pick): −∞ at 0⁺ (2.a) and 0 at +∞ (2.c). Confusions: e^(−x) → 0 at 0 (b25si4_exp_at_zero), the limit 0 forgotten (b25si4_zero_no_asymptote).",
+    "Table (card table, a pick): f increases on ]0, α], decreases on [α, +∞[, maximum f(α). Confusion: arrows against the sign (sign_arrow_mismatch)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model (3 − x)eˣ rising then falling; never f itself"
+    }
+   ]
+  },
+  "b25si44a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): only the sign of f(α) is asked. Confusions: an exact value of α wanted (b25si4_alpha_exact), g(α) = 0 used for f (b25si4_f_is_g).",
+    "Compare (card compare, a line): α > 1 so ln α > 0, and e^(−α) > 0: (α + ln α)e^(−α) > α·e^(−α) > 0.",
+    "Conclusion (card conclude, a pick): f(α) > 0. Confusion: e^(−α) read as negative (b25si4_exp_neg)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve of ln, positive after 1"
+    }
+   ]
+  },
+  "b25si44b": {
+   "hybridOnly": true,
+   "route": [
+    "Two parts (card sign, a pick): on ]0, α] f is strictly increasing, on [α, +∞[ f stays positive.",
+    "Ends (card ends, a pick): f(]0, α]) = ]−∞, f(α)] contains 0; on [α, +∞[, f > 0 (it decreases to the limit 0). Confusions: e^(−x) → 0 at 0, the limit 0 read as a zero.",
+    "Proof chain (C1): f continuous and strictly increasing on ]0, α], so a bijection onto ]−∞, f(α)] (2.a, 4.a) and exactly one β there; no zero on [α, +∞[ because f decreases (3.b) towards 0 (2.c). Confusion: TVI alone (proof.tvi_for_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model (1 + ln x)/x, one zero then positive"
+    }
+   ]
+  },
+  "b25si44c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): f(β) = 0 and e^(−β) ≠ 0, so β + ln β = 0. Confusions: ln β turned into an exponential (b25si4_ln_to_exp), g used for f (b25si4_f_is_g).",
+    "Compute (card compute, a letter line): ln β = −β. Slip: the sign of β lost (b25si4_ln_beta_sign).",
+    "Conclusion (card conclude, a pick): the equality asked. Confusion: e^(−β) read as negative (b25si4_exp_neg)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve of e^(−x), never 0"
+    }
+   ]
+  },
+  "b25si44d": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): substitute ln β = −β in f′(β) = e^(−β)g(β). Confusion: f(β) = 0 taken to give f′(β) = 0 (b25si4_f_zero_fp_zero).",
+    "Compute (card compute, a letter line): e^(−β)(1 + 1/β − β + β) = β(1 + 1/β) = 1 + β, with e^(−β) = β. Confusion: e^(−β) forgotten (b25si4_exp_forgot).",
+    "Conclusion (card conclude, a pick): f′(β) = 1 + β exactly, no calculator value (b25si4_alpha_exact)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": []
+  },
+  "b25si45a": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card look, a pick): T passes through B(β ; 0) with slope f′(β) = 1 + β ≈ 1,6. Confusions: a tangent through the origin (b25si4_tangent_origin), a flat tangent.",
+    "Place (card place1, a line on the 0,5 grid): B near (0,5 ; 0), then advance 0,5 and rise about 0,8; «(T):(0,5;0)(1;1)» is credited.",
+    "Equation (card conclude, a pick): T : y = (1 + β)(x − β). Confusions: e^(−β) forgotten (b25si4_exp_forgot), f′(β) = 0 (b25si4_f_zero_fp_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "the exercise grid, where he places B and the line T"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "help: the tangent of x² at 1, the slope as advance and rise"
+    }
+   ]
+  },
+  "b25si45b": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptotes (card asym, a pick): x = 0 (2.a) and y = 0 at +∞ (2.c). Confusions: one only, the zero limit read as none (b25si4_zero_no_asymptote).",
+    "Top (card top, a pick): the maximum A(α ; f(α)) ≈ (1,4 ; 0,43). Confusion: the top placed at β.",
+    "Curve (card curve, a pick): rises from −∞ along x = 0, crosses Ox at B touching T, top at A, then decreases above Ox towards 0. Confusions: below Ox after A (b25si4_exp_sign_only), arrows against the sign (sign_arrow_mismatch). Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2 + ln(x − 1)/(x − 1) with its two asymptotes; the plot of f only after the last card"
+    }
+   ]
+  }
+ }
+}

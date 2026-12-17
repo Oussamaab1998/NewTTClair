@@ -1,0 +1,247 @@
+{
+ "questions": {
+  "ps3A1": {
+   "hybridOnly": true,
+   "route": [
+    "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): the definition u·v = ‖u‖‖v‖cos θ, so cos θ = u·v / (‖u‖‖v‖). Confusion: the sine (ps3_sinus).",
+    "Compute (card compute, a line): cos θ = −3/(2×3) = −1/2. Slips: the sign dropped, cos θ = 1/2 (ps3_signe_cos); ‖u‖+‖v‖ in the denominator.",
+    "Compute2 (card compute2, a line): θ = arccos(−1/2) = 2π/3 (the pad's cos⁻¹ key, shown cos⁻¹). A copied «θ = 2π/3» alone finishes nothing. Slip: 5π/6 or 3π/4 (ps3_angle_voisin).",
+    "Conclude (card conclude, a pick): answer b) θ = 2π/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a drawn angle between two arrows from one point, with its cosine, never the values of u and v"
+    }
+   ]
+  },
+  "ps3A2": {
+   "hybridOnly": true,
+   "route": [
+    "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): square the norm, ‖u + v‖² = ‖u‖² + 2u·v + ‖v‖², then take the root. Confusions: ‖u + v‖ = ‖u‖ + ‖v‖ (ps3_somme_normes), the double product forgotten (ps3_double_produit).",
+    "Compute (card compute, a line): ‖u + v‖² = 4 − 6 + 9 = 7, then ‖u + v‖ = √7 (a line on the way, then the root). Slips: ‖u + v‖ = 7 (mut.ps_square_root), ‖u‖ − ‖v‖ (ps3_difference_normes).",
+    "Conclude (card conclude, a pick): answer b) √7."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a triangle of two arrows and their sum, with the square of the sum's length developed"
+    }
+   ]
+  },
+  "ps3A3": {
+   "hybridOnly": true,
+   "route": [
+    "Picture: three points of an orthonormal repère, A(1 ; 2), B(3 ; −1), C(4 ; 4), drawn on their own grid (not the figure of part B). Idea (card idea, a pick): in an orthonormal repère, u·v = xx′ + yy′. Confusions: xy′ + yx′ (ps3_coord_croise); xx′ − yy′ (ps3_coord_moins).",
+    "Compute (card compute, a line): →AB(2 ; −3), →AC(3 ; 2), AB·AC = 2 × 3 + (−3) × 2 = 0.",
+    "Conclude (card conclude, a pick): answer a) rectangle en A. Confusions: b) rectangle en B (ps3_rectangle_sommet); c) équilatéral, though BC = √26 and AB = AC = √13 (ps3_equilateral)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "three points on a grid, two arrows from one of them at a right angle, their coordinates read on the grid"
+    }
+   ]
+  },
+  "ps3A4": {
+   "hybridOnly": true,
+   "route": [
+    "Partie A (QCM, no figure): ‖u‖ = 2, ‖v‖ = 3, u·v = −3, θ the angle of u and v; the lines are judged with u, v (and w in A.4) as named vectors on a hidden figure. A.3 (coordinates) is «Bientôt» until slice V2. Idea (card idea, a pick): move everything to one side, u·v − u·w = u·(v − w) = 0. Confusion: «simplify by u», so v = w (ps3_simplifier_u).",
+    "Compute (card compute, a line): u·(v − w) = u·v − u·w = 0.",
+    "Conclude (card conclude, a pick): answer b) u ⊥ (v − w). Confusion: v ⊥ w (ps3_orthogonal_vw)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "three arrows from one point and the arrow of a difference, at a right angle to the first"
+    }
+   ]
+  },
+  "ps3B1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): AB·AC = AB × AC × cos(BAC) with the lengths and the angle given.",
+    "Compute (card compute, a line): →AB·→AC = 4 × 3 × cos(π/3) = 6. Slips: 4 × 3 = 12, the cosine left out (mut.ps_lengths_product); «AB·AC = 6» typed without arrows is read as a product of lengths and named the same slip.",
+    "Conclude (card conclude, a pick): →AB·→AC = 6."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two arrows from one point with the angle between them, its own lengths, never 4, 3 or π/3"
+    }
+   ]
+  },
+  "ps3B1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): Al-Kashi, BC² = AB² + AC² − 2→AB·→AC (reason card gl.al-kashi). Confusion: Pythagoras in a triangle that is not right (ps3_pythagore).",
+    "Compute (card compute, a line): BC² = 16 + 9 − 12 = 13, then BC = √13. Slips: + 2→AB·→AC (mut.ps_dot_sign), BC = 13 (mut.ps_square_root).",
+    "Conclude (card conclude, a pick): BC = √13."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a triangle with two sides and the angle between them, its own numbers"
+    }
+   ]
+  },
+  "ps3B2a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): C ∈ Δ₁ means →AB·→AC = 6, which 1.a gave. Confusion: a length condition, AC = 6 (ps3_condition_longueur).",
+    "Compute (card compute, a line): →AB·→AC = 6 (carried from 1.a).",
+    "Conclude (card conclude, a pick): C ∈ Δ₁."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps3B2b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): Chasles through C in →AM, →AM = →AC + →CM, for every M.",
+    "Compute (card compute, a line): →AB·→AM = →AB·(→AC + →CM) = →AB·→AC + →AB·→CM = 6 + →AB·→CM, judged for the free M on 6 positions (a line true for one M only is refused). Slips: Chasles reversed or unchained (mut.vec_chasles_reversed, mut.vec_chasles_unchained).",
+    "Set (card set, a pick of set cards, each tested by sampling points): M ∈ Δ₁ ⟺ →AB·→CM = 0 ⟺ M on the line through C perpendicular to (AB), the height from C. Wrong cards: the médiatrice of [AB] (ps3_hauteur_mediatrice), the median from C (ps3_hauteur_mediane), a circle.",
+    "Conclude (card conclude, a pick): Δ₁ is the height from C. Reason card gl.projete-produit-scalaire."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a segment with a moving point, its height line in bold and the right angle, never A B C"
+    }
+   ]
+  },
+  "ps3B2c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): K is the projection of C on (AB), so →AB·→AK = →AB·→AC; →AB and →AK go the same way.",
+    "Compute (card compute, a line): →AB·→AK = →AB·→AC = 6.",
+    "Compute2 (card compute2, a line): AB × AK = 6, AK = 6/4 = 3/2. Slips: AK = AC = 3 (ps3_projete_longueur), a negative length (ps3_projete_sens).",
+    "Conclude (card conclude, a pick): AK = 3/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a projection: a segment, a point above it and its foot, the two products equal"
+    }
+   ]
+  },
+  "ps3B3": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): the same as 2.b with →AC, Chasles through B, →AM = →AB + →BM.",
+    "Compute (card compute, a line): →AC·→AM = →AC·(→AB + →BM) = 6 + →AC·→BM, judged for the free M.",
+    "Set (card set, a pick of set cards): Δ₂ is the line through B perpendicular to (AC), the height from B. Wrong cards: the height from C (ps3_hauteur_b_c), the médiatrice, a median.",
+    "Conclude (card conclude, a pick): Δ₂ is the height from B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps3B4a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): H is on Δ₁ and on Δ₂, so both conditions hold for M = H.",
+    "Compute (card compute, a line): →AB·→AH = 6 (either order of the factors; a lone value line is credited, H fixed on the figure).",
+    "Compute2 (card compute2, a line): →AC·→AH = 6.",
+    "Conclude (card conclude, a pick): both products equal 6."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps3B4b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 3, angle BAC = π/3 (A(0,0), B(4,0), C(3/2, 3√3/2)); every scalar-product line is judged on it by src/engine/scalarProduct.ts, a line with the free point M on its 6 positions. Δ₁ = {M : →AB·→AM = 6} is the height from C, K its foot on (AB); Δ₂ = {M : →AC·→AM = 6} the height from B; H = Δ₁ ∩ Δ₂ the orthocentre. Idea (card idea, a pick): →BC = →AC − →AB, so →AH·→BC is the difference of the two products of 4.a.",
+    "Compute (card compute, a line): →AH·→BC = →AH·(→AC − →AB) = →AH·→AC − →AH·→AB = 6 − 6 = 0.",
+    "Claim (card claim, a line): (AH) ⊥ (BC), judged by engine.geo2d. Confusion: the heights are parallel (ps3_concourantes_paralleles).",
+    "Conclude (card conclude, a pick): (AH) is the third height, so the three heights meet at H."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "three heights of its own triangle meeting at one point, never A B C H"
+    }
+   ]
+  }
+ }
+}

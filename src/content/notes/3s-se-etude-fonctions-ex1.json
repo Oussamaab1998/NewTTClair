@@ -1,0 +1,384 @@
+{
+ "questions": {
+  "ef1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (x² + 2x + 5)/(x + 1). Domain: pick «f(x) exists ⟺ x + 1 ≠ 0» (card rewrite). Confusions: the numerator ≠ 0 (domain_numerator), x + 1 > 0 (domain_sqrt_rule).",
+    "Solve (card solve, one ⇔ line): x + 1 = 0 ⇔ x = −1.",
+    "Conclude (a pick): D_f = ]−∞, −1[ ∪ ]−1, +∞[. Confusion: D_f = {−1} (domain_inverted). Never first: the value −1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [−6, 4]: the curve has a gap at x = −1, nothing is drawn there"
+    }
+   ]
+  },
+  "ef1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Find a, b, c with f(x) = ax + b + c/(x + 1). Idea (a pick): same denominator, compare numerators. Confusions: one value of x only (one_equation_three_unknowns), a, b, c read off x² + 2x + 5 (coefficients_read_off).",
+    "Rewrite (lines, the form is printed so the calculation comes first): x² + 2x + 5 = (x + 1)² + 4, so f(x) = x + 1 + 4/(x + 1).",
+    "Conclude (a pick): a = 1, b = 1, c = 4. Confusion: c = −4 (remainder_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with the line y = x + 1: «a line plus a small fraction»"
+    }
+   ]
+  },
+  "ef1Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −∞: ∞/∞ in the fraction, a forme indéterminée. Rewrite (lim lines) with 1.b: lim f(x) = lim (x + 1 + 4/(x + 1)).",
+    "Limit: x + 1 → −∞ and 4/(x + 1) → 0, so −∞. Confusions: 1 (fi_as_one), +∞ (dominant_sign).",
+    "Interpret (a pick): the curve goes down on the left, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f as x → −∞, after a wrong value: the values go down without end"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "f on [−10, 8], both ends"
+    }
+   ]
+  },
+  "ef1Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞: ∞/∞, rewrite with 1.b: lim (x + 1 + 4/(x + 1)).",
+    "Limit: x + 1 → +∞, 4/(x + 1) → 0, so +∞. Confusions: 1 (fi_as_one), −∞ (dominant_sign).",
+    "Interpret (a pick): the curve goes up on the right, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f as x → +∞, after a wrong value"
+    }
+   ]
+  },
+  "ef1Q2a3": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −1 on the left. Pick (card rewrite): numerator → 4, denominator → 0⁻. Confusions: 0/0 (not_indeterminate), 0⁺ (side_sign).",
+    "Limit (one lim line): lim(x→−1⁻) f(x) = −∞. Confusion: +∞ (pole_side).",
+    "Interpret (a pick): the curve goes down along x = −1. Confusion: the curve crosses x = −1 (curve_crosses_pole)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f near −1 from the left: x = −1.1, −1.01, −1.001 give large negative values"
+    }
+   ]
+  },
+  "ef1Q2a4": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −1 on the right. Pick: numerator → 4, denominator → 0⁺. Confusions: 0/0 (not_indeterminate), 0⁻ (side_sign).",
+    "Limit: lim(x→−1⁺) f(x) = +∞. Confusion: −∞ (pole_side).",
+    "Interpret (a pick): the curve goes up along x = −1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f near −1 from the right: large positive values"
+    }
+   ]
+  },
+  "ef1Q2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptotes. Difference (lim lines): lim(x→+∞)(f(x) − (x + 1)) = lim 4/(x + 1).",
+    "Limit: 0.",
+    "Interpret (a pick): x = −1 is a vertical asymptote (the infinite limits at −1 from 2.a) and D : y = x + 1 an oblique asymptote at +∞. Confusions: y = 0 horizontal (interpretation_misplaced), y = x (oblique_constant_dropped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with y = x + 1 and x = −1: the curve hugs both"
+    }
+   ]
+  },
+  "ef1Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "The same difference at −∞: lim(x→−∞)(f(x) − (x + 1)) = lim 4/(x + 1) = 0.",
+    "Interpret (a pick): D is also an oblique asymptote at −∞. Confusion: the curve meets D (curve_meets_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with y = x + 1 on the left branch"
+    }
+   ]
+  },
+  "ef1Q2c1": {
+   "hybridOnly": true,
+   "route": [
+    "Position on ]−1, +∞[. Rewrite (lines): f(x) − (x + 1) = 4/(x + 1).",
+    "Compare (a line): 4/(x + 1) > 0, since x + 1 > 0 there.",
+    "Conclude (a pick): 𝒞 above D. Confusions: below (position_reversed), a crossing point (curve_meets_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f and D: the right branch above D"
+    }
+   ]
+  },
+  "ef1Q2c2": {
+   "hybridOnly": true,
+   "route": [
+    "Position on ]−∞, −1[: f(x) − (x + 1) = 4/(x + 1) < 0, since x + 1 < 0 there.",
+    "Conclude (a pick): 𝒞 below D. Confusion: above (position_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f and D: the left branch below D"
+    }
+   ]
+  },
+  "ef1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = (x − 1)(x + 3)/(x + 1)². Rule (a pick): the quotient rule, u = x² + 2x + 5, v = x + 1. Confusions: u′/v′ (derivative_apart_card), the product rule.",
+    "Inner (a line): v′(x) = 1.",
+    "Derive (lines): ((2x + 2)(x + 1) − (x² + 2x + 5))/(x + 1)² = (x² + 2x − 3)/(x + 1)² = the printed form (also 1 − 4/(x + 1)² from 1.b). Confusions: no square (den_not_squared), uv′ − u′v (quotient_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on f at a point of the right branch, to show what f′ measures"
+    }
+   ]
+  },
+  "ef1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): (x + 1)² > 0, so f′ has the sign of (x − 1)(x + 3): + outside −3 and 1, − between (and ≠ −1). Confusions: always positive (sign_from_denominator), inverted (trinomial_sign_inverted).",
+    "Top (a line): f(1) = 1 + 1 + 4/2 = 4.",
+    "Ends (a pick): the four limits of 2.a. Confusion: f(−1) has a value (value_at_pole).",
+    "Table (a pick): up to the max f(−3) = −4, down to −1 (double bar), down to the min f(1) = 4, up. The max is smaller than the min: two branches (local_extrema_compare)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "VariationTableBuilder",
+     "when": "after a wrong table: he places the signs and arrows himself"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "f with the points (−3, −4) and (1, 4)"
+    }
+   ]
+  },
+  "ef1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Centre I(−1, 0). Idea (a pick): 2a − x = −2 − x is in D_f; compare f(−2 − x) with 2 × 0 − f(x). Confusions: «f is odd» (center_as_origin), f(−1) (value_at_pole).",
+    "Rewrite (lines): f(−2 − x) = (−2 − x) + 1 + 4/(−1 − x) = −(x + 1) − 4/(x + 1).",
+    "Conclude (a pick): = −f(x), so I is a centre of symmetry. Confusion: an axis x = −1 (center_axis_confused)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FoldSymmetry",
+     "when": "point symmetry about I(−1, 0), after a centre/axis confusion"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "f with I marked where the asymptotes meet"
+    }
+   ]
+  },
+  "ef1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangents parallel to Δ : y = −3x. Pick: parallel ⟺ f′(x) = −3. Confusions: f(x) = −3x (parallel_as_intersection), f′(x) = 1/3 (parallel_as_perpendicular).",
+    "Solve (a ⇔ chain): (x − 1)(x + 3) = −3(x + 1)² ⟺ 4x² + 8x = 0 ⟺ x(x + 2) = 0.",
+    "Points (a pick): A(0, 5) and B(−2, −5). Confusions: only x = 0 (product_zero_one_root), ordinates 0 (point_ordinate_missing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on f with Δ : y = −3x, sliding until the tangent is parallel (x = 0 and x = −2)"
+    }
+   ]
+  },
+  "ef1Q5b1": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at A(0, 5). Slope (a line): f′(0) = −3. Parallel (a pick): same coefficient as Δ. Confusion: T_A = Δ (parallel_as_same_line).",
+    "Value (a line): f(0) = 5. Line: y = −3(x − 0) + 5 = −3x + 5. Confusion: −3x − 5 (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "PointOnCurve",
+     "when": "A on f with its tangent"
+    }
+   ]
+  },
+  "ef1Q5b2": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at B(−2, −5): f′(−2) = −3, f(−2) = −5, y = −3(x + 2) − 5 = −3x − 11. Confusion: the sign in x − a (tangent_sign).",
+    "Symmetry (a pick): the midpoint of [AB] is I and T_B is the image of T_A. Confusion: equal slopes alone (symmetry_by_slope_only)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with T_A, T_B and I"
+    }
+   ]
+  },
+  "ef1Q6": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptotes (a pick): x = −1 and D : y = x + 1. Confusion: only D (vertical_asymptote_forgotten).",
+    "Symmetry (a pick): about I(−1, 0). Confusions: an axis, the origin.",
+    "Curve (a pick): right branch down from +∞ to (1, 4), then up above D; left branch by symmetry. Confusions: crossing the x-axis (curve_cuts_x_axis: x² + 2x + 5 has no root), one stroke (curve_crosses_pole). Then a FunctionPlot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f with D, x = −1, T_A and T_B, points A, B, (1, 4), (−3, −4)"
+    }
+   ]
+  }
+ }
+}

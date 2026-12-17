@@ -1,0 +1,308 @@
+{
+ "about": [
+  "2nde Sciences, généralités sur les fonctions (docs/exercises/2S-GEN-1.md). f(x) = (x² − 1)/(x² + 1): domain, images, antecedents, parity, the form 1 − 2/(x² + 1), variations by f(a) − f(b), minimum −1, no maximum (a proof by contradiction), extremums on [−2, 3], f(x) ≤ 3/5 and its reading. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "ge1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (x² − 1)/(x² + 1). Rewrite (card rewrite, a pick): only the denominator must not be 0. Confusion: the numerator x² − 1 (−1 and 1 removed).",
+    "Compare (card compare, a line): x² + 1 ≥ 1 > 0 for every real x.",
+    "Conclude (a pick): D_f = ℝ.",
+    "Never first: x² + 1 > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: the model parabola y = x² + 6 staying above the x-axis, lowest point at x = 0 (never f)."
+    }
+   ]
+  },
+  "ge1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card replace, a pick): x is replaced in both places, (√3)² = 3.",
+    "Value (card value, a line): (3 − 1)/(3 + 1) = 2/4 = 1/2. Slip: (√3)² read as √3.",
+    "Conclude (a pick): f(√3) = 1/2. f(0) = −1 and f(2) = 3/5 are in the wording only; ask them aloud if he is quick."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals",
+    "fractions-operations"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model quotient h(x) = 5/(x² + 6) with its point above √a (never f)."
+    }
+   ]
+  },
+  "ge1Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card replace, a pick): the abscissa 3 goes into f, the ordinate 9/10 is compared.",
+    "Value (card value, a line): (9 − 1)/(9 + 1) = 8/10 = 4/5.",
+    "Conclude (a pick): 4/5 = 8/10 ≠ 9/10, C is not on the curve; close is not equal. A and B are on it by the same method."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve, a point and an hline at its ordinate passing beside the curve (never f)."
+    }
+   ]
+  },
+  "ge1Q2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): multiply by x² + 1, which is > 0.",
+    "Solve (card solve, an ⇔ chain): 2(x² − 1) = x² + 1 ⇔ x² = 3 ⇔ x = −√3 ou x = √3. Slip: the negative root forgotten.",
+    "Conclude (a pick): the antecedents of 1/2 are −√3 and √3. k = 0 works the same (x² = 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "radicals"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve with an hline at the value; the intersections are the antecedents (never f)."
+    }
+   ]
+  },
+  "ge1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): multiply by x² + 1 > 0.",
+    "Solve (card solve, an ⇔ chain): x² − 1 = x² + 1 ⇔ −1 = 1, always false.",
+    "Conclude (a pick): 1 has no antecedent (not x = 0, not ℝ). k = −1 gives 2x² = 0, one antecedent 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "radicals"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve and an hline at the value it never reaches (never f)."
+    }
+   ]
+  },
+  "ge1Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Domain (card domain, a pick): ℝ is symmetric about 0.",
+    "f(−x) (card rewrite, a line from the formula): ((−x)² − 1)/((−x)² + 1) = (x² − 1)/(x² + 1). Write the expression, not f(x).",
+    "Conclude (a pick): f is even, its curve is symmetric about the y-axis (not about O)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "function-parity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: an even model with two points at −a and a at the same height (never f)."
+    }
+   ]
+  },
+  "ge1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): x² − 1 = (x² + 1) − 2, then split the fraction.",
+    "Rewrite (card rewrite, a chain from f(x)): (x² − 1)/(x² + 1) = (x² + 1 − 2)/(x² + 1) = 1 − 2/(x² + 1). Slip: x² cancelled across a sum.",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve under the hline y = 1, the gap is the fraction (never f)."
+    }
+   ]
+  },
+  "ge1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 4.a. Idea (card idea, a pick): the 1s cancel and the order flips: 2/(b² + 1) − 2/(a² + 1).",
+    "Compute (card compute, a line): common denominator, a² − b² = (a − b)(a + b): 2(a − b)(a + b)/((a² + 1)(b² + 1)).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve with two points at two abscissas a and b (never f)."
+    }
+   ]
+  },
+  "ge1Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 4.b; the denominator is positive, so f(a) − f(b) has the sign of (a − b)(a + b).",
+    "Sign on [0, +∞[ (card sign, a line): 0 ≤ a ≤ b gives f(a) − f(b) ≤ 0, increasing. Sign on ]−∞, 0] (card sign2): f(a) − f(b) ≥ 0, decreasing.",
+    "Conclude (a pick): the table ↘ −1 ↗ with minimum −1 at 0. Confusion: the directions swapped."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve with its lowest point at x = 0 (never f)."
+    }
+   ]
+  },
+  "ge1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a chain from the formula): (x² − 1)/(x² + 1) + 1 = 2x²/(x² + 1). Write the quotient, not f(x) + 1.",
+    "Compare (card compare, a line): 2x²/(x² + 1) ≥ 0.",
+    "Conclude (a pick): f(x) ≥ −1 and f(0) = −1, so −1 is the minimum; a minimum needs the bound and a point where it is reached."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve touching an hline at its minimum once (never f)."
+    }
+   ]
+  },
+  "ge1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 4.a. Rewrite (card rewrite, a line): 1 − (1 − 2/(x² + 1)) = 2/(x² + 1).",
+    "Compare (card compare, a line): 2/(x² + 1) > 0, strict.",
+    "Conclude (a pick): f(x) < 1 for every x; 1 is never reached (question 2), so it is a bound, not a maximum."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve approaching an hline from below (never f)."
+    }
+   ]
+  },
+  "ge1Q5b2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): b = |a| + 1, to the right of |a| where f increases.",
+    "Compute (card compute, a line with a): f(|a| + 1) − f(|a|) = 2(2|a| + 1)/(((|a| + 1)² + 1)(a² + 1)) by 4.b.",
+    "The proof by contradiction (card conclude, proof shape contradiction): suppose f has a maximum at a; f(|a|) = f(a) because f is even (q 3); the difference is > 0 (q 4.b); so f(|a| + 1) > f(a): absurd with the maximum. Confusions: the wrong supposition (no maximum supposed), f(|a|) = −f(a) (centre taken for the axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: an increasing bounded model (e.g. 1 − 1/(x² + 1) on [0, +∞[) with a point always higher to the right (never f)."
+    }
+   ]
+  },
+  "ge1Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Uses the table of 4.c. Replace (card replace, a pick): compare f(−2), f(0) and f(3).",
+    "Value (card value, a line): f(3) = (9 − 1)/(9 + 1) = 4/5 (f(−2) = 3/5, f(0) = −1).",
+    "Conclude (a pick): max 4/5 at 3, min −1 at 0, not at an end."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "fractions-operations"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a parabola model on an interval with its two ends and its vertex marked (never f)."
+    }
+   ]
+  },
+  "ge1Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): multiply by 5(x² + 1) > 0, the sense is kept.",
+    "Solve (card solve, an ⇔ chain): 5(x² − 1) ≤ 3(x² + 1) ⇔ 2x² ≤ 8 ⇔ x² ≤ 4 ⇔ −2 ≤ x ≤ 2. Slip: x ≤ 2 only.",
+    "Conclude (a pick): S = [−2 ; 2], closed brackets."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "radicals"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: a model curve with an hline at the bound and its two intersection points (never f)."
+    }
+   ]
+  },
+  "ge1Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card look, a pick), then the board shows the curve of f with the hline y = 3/5 (x_plot, FunctionPlot).",
+    "Read the value at 2 (card read1): 3/5. Read the solutions (card read2): S = [−2 ; 2], where the curve is on or under the line; A(−2, 3/5) and A′(2, 3/5) by parity.",
+    "Conclude (a pick). Confusions: reading above the line, or outside [−2, 2]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "already on the board: f with the hline y = 3/5 and the points at −2 and 2."
+    }
+   ]
+  }
+ }
+}

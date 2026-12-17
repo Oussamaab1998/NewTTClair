@@ -1,0 +1,181 @@
+{
+ "questions": {
+  "b24p3A1a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x − (x − 1) ln(x + 1) on ]−1, +∞[, limit at +∞ (given). Rewrite (card rewrite, a lim line): (+∞) − (+∞) is a forme indéterminée, so factor x out: f(x) = x(1 − (1 − 1/x) ln(x + 1)). Confusion: «(+∞) − (+∞) = 0» (fi_as_value).",
+    "Limit (card limit, a line): 1 − 1/x → 1 and ln(x + 1) → +∞, so the bracket → −∞ and x × (−∞) = −∞. Confusion: the sign of the infinity (inf_sign).",
+    "Meaning (card interpret, a pick): too early to interpret; an infinite limit at +∞ alone gives no shape, the limit of f(x)/x is needed (next question). Confusion: a horizontal or vertical asymptote (interpretation_misplaced).",
+    "Never first: the value of the limit (it is written in the question; the calculation is what counts)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = 2x − x ln x (rises a little, then falls without bound), never f itself"
+    }
+   ]
+  },
+  "b24p3A1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f(x)/x at +∞. Rewrite (card rewrite, a lim line): divide each term by x: f(x)/x = 1 − (1 − 1/x) ln(x + 1); the ln is not divided. Confusion: «f(x)/x = 1 because x/x» (b24p3_ratio_one).",
+    "Limit (card limit, a line): 1 − (+∞) = −∞.",
+    "Meaning (card interpret, a pick): f → −∞ and f(x)/x → −∞, so (C) has a branche parabolique de direction (O, j⃗), the y-axis. Confusions: the x-axis (b24p3_parabolic_axis_swap); an oblique asymptote (interpretation_misplaced). Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x − x²/4: a parabola whose slope grows without bound (y-axis direction), never f before the last card"
+    }
+   ]
+  },
+  "b24p3A1b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at −1⁺ and the asymptote. Form (card rewrite, a pick): x + 1 → 0⁺ so ln(x + 1) → −∞, and x − 1 → −2: the product (x − 1) ln(x + 1) → +∞; no forme indéterminée. Confusion: «0 × ∞» (not_indeterminate).",
+    "Limit (card limit, a lim line): lim(x→−1⁺) f(x) = −1 − (+∞) = −∞. Confusion: +∞, the minus before the product forgotten (inf_sign).",
+    "Meaning (card interpret, a pick): the line x = −1 is a vertical asymptote of (C). Confusion: horizontal (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x near 0⁺ with an hline at y = 0, or a model g(x) = 1 + (x − 2) ln x near 0⁺ (vertical asymptote x = 0)"
+    }
+   ]
+  },
+  "b24p3A2": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) = 2/(x + 1) − ln(x + 1) (given). Rule (card rule, a pick): the second term (x − 1) ln(x + 1) is a product: (uv)′ = u′v + uv′. Confusion: derivative of each factor, multiplied (b24p3_product_rule_apart).",
+    "Product (card inner, a line): v′(x) = ln(x + 1) + (x − 1)/(x + 1).",
+    "Derivative (card derive, a line from 1 − v′(x) to the given form): the minus applies to both terms; 1 − (x − 1)/(x + 1) = 2/(x + 1). Confusion: 1 − ln(x + 1) + (x − 1)/(x + 1) (b24p3_minus_bracket)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = x ln x at x = 2 (slope ln x + 1, the two terms of the product rule)"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x − x ln x, top at 1 where h′(x) = −ln x is 0"
+    }
+   ]
+  },
+  "b24p3A3a": {
+   "hybridOnly": true,
+   "route": [
+    "Unique α with f′(α) = 0 and 1,3 < α < 1,4; f′ is strictly decreasing from +∞ to −∞ (given table). Signs (card signs, a line written out, f′(1,3) is not readable): 2/(1,4+1)−ln(1,4+1) < 0 < 2/(1,3+1)−ln(1,3+1) (≈ −0,042 and ≈ 0,037).",
+    "Encadrement (card frame, a line): 1,3 < α < 1,4.",
+    "Proof chain (card tvi, after the frame): f′ continuous on ]−1, +∞[; strictly decreasing (the given table); so a bijection onto ℝ and a unique solution; signs; so the encadrement. Confusion: the TVI alone for uniqueness (proof.tvi_for_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = 2 − x − ln x with an hline at y = 0 and points at 1,5 and 1,6 (the sign changes between them)"
+    }
+   ]
+  },
+  "b24p3A3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f′(x), read with no calculation. Table (card table, a pick): f′ strictly decreasing on ]−1, +∞[.",
+    "Zero (card ends, a pick): f′(α) = 0 (question 3.a), and only there.",
+    "Sign (card sign, a pick): f′ > 0 on ]−1, α[, f′ < 0 on ]α, +∞[. Confusions: «decreasing, so negative» (b24p3_sign_without_alpha); signs swapped (sign_arrow_mismatch)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model m(x) = 1 − x − ln x with colorBySign and a point at its zero x = 1"
+    }
+   ]
+  },
+  "b24p3A3c": {
+   "hybridOnly": true,
+   "route": [
+    "Table of f, with f(0) and f(1). Arrows (card sign, a pick): f increases on ]−1, α], decreases on [α, +∞[. Confusion: the arrow of f′ copied (sign_arrow_mismatch).",
+    "Value (card top, a line): f(1) = 1 − (1 − 1) ln 2 = 1; the factor 1 − 1 = 0 kills the ln.",
+    "Ends (card ends, a pick): −∞ at −1⁺ and at +∞ (question 1), f(0) = 0.",
+    "Table (card table, a pick): −∞ ↗ f(α) ↘ −∞, with 0 and 1 on the rising arrow (1 < 1,3 < α). Confusion: an extremum without a sign change (extremum_without_sign_change)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 2x − x ln x with a point at its top e (rises, maximum, falls)"
+    }
+   ]
+  },
+  "b24p3A4": {
+   "hybridOnly": true,
+   "route": [
+    "Sketch of (C) with α = 1,35. Lines (card asym, a pick): asymptote x = −1, branche parabolique (O, j⃗) at +∞.",
+    "Points (card points, a pick): (0 ; 0), (1 ; 1) and the top (α ; f(α)), f(α) ≈ 1,05.",
+    "Curve (card curve, a pick): up from −∞ near x = −1, through O and (1 ; 1), top at α, then down steeply. Confusion: a curve that misses O (b24p3_curve_misses_point). Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = 1 + (x − 2) ln x (vertical asymptote x = 0, point (1 ; 1)); f itself only after the last card"
+    }
+   ]
+  }
+ }
+}

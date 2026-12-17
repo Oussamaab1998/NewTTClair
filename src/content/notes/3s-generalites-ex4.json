@@ -1,0 +1,74 @@
+{
+ "questions": {
+  "gn4Q1": {
+   "hybridOnly": true,
+   "route": [
+    "QCM, f(x) = √(4 − x)/(x + 1). Conditions (a pick): radicand ≥ 0 and denominator ≠ 0. Confusions: only the root (gn4_den_forgotten), 4 − x > 0 (gn4_sqrt_strict).",
+    "Solve (card solve, one ⇔ line): 4 − x ≥ 0 ⇔ x ≤ 4.",
+    "Conclude (a pick): remove −1 from ]−∞, 4], D_f = ]−∞, −1[ ∪ ]−1, 4], answer b). Confusions: answer a) (denominator forgotten), answer c) (inequality reversed, gn4_sqrt_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(9 − x) that stops at its bound, then say the quotient adds a hole where the denominator is zero; never f"
+    }
+   ]
+  },
+  "gn4Q2": {
+   "hybridOnly": true,
+   "route": [
+    "QCM, g(x) = (x² − 1)/|x| on ℝ*. Domain (a pick): ℝ* is symmetric (0 is its own opposite). Confusion: «ℝ* is not symmetric» (gn4_domain_not_symmetric).",
+    "Rewrite (one line): g(−x) = ((−x)² − 1)/|−x| = (x² − 1)/|x|, because (−x)² = x² and |−x| = |x|. Slips: (−x)² = −x² (gn4_square_sign), the odd form (odd_for_even).",
+    "Conclude (a pick): g(−x) = g(x), g is paire, answer a). Confusions: answer b) from |−x| = −|x| (gn4_abs_negative), answer c) (gn4_one_point_parity)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an even model k(x) = |x| − 2: the curve folds on the y-axis; never g"
+    },
+    {
+     "name": "FoldSymmetry",
+     "when": "to show the fold on the y-axis of an even model"
+    }
+   ]
+  },
+  "gn4Q3": {
+   "hybridOnly": true,
+   "route": [
+    "QCM, q(x) = x² − 4x + 7. Rewrite (one line on x² − 4x + 7, the letter q is not a line letter): complete the square, (x − 2)² + 3. Slips: (x + 2)² + 3 (gn4_vertex_sign), (x − 2)² + 7 (gn4_completion_constant).",
+    "Compare (one line): (x − 2)² + 3 ≥ 3, a square is positive or zero.",
+    "Conclude (a pick): q(x) ≥ 3 and q(2) = 3, so the minimum is 3, reached at 2, answer b). Confusions: answer a) q(0) = 7 (gn4_min_at_zero), answer c) the coefficient −4 (gn4_min_is_coefficient)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model parabola h(x) = (x − 8)² + 9 with its lowest point: a minimum needs a lower bound and a point where it is reached; never q"
+    }
+   ]
+  }
+ }
+}

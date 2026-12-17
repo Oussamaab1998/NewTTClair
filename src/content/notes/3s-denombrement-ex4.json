@@ -1,0 +1,285 @@
+{
+ "about": [
+  "3ème, dénombrement (docs/exercises/3S-DENOMBREMENT-EX4.md). Counting only, no probability. Partie A: U1 = 4 red + 3 white, U2 = 2 red + 4 white. A1: 2 balls drawn together from each urn (a result = a group from U1 and a group from U2). A2: 3 balls from U1 one after the other, no ball back (ordered). Partie B: a class of n girls and n boys, groups of n pupils, then C(n,0)² + … + C(n,n)² = C(2n,n) by double counting."
+ ],
+ "questions": {
+  "dn4a1a": {
+   "hybridOnly": true,
+   "route": [
+    "Each urn gives a group drawn together (« simultanément »): a combination per urn.",
+    "First (card first): C(7,2) = 21. Second (card second): C(6,2) = 15.",
+    "Product (card product): every U1 group goes with every U2 group, 21 × 15 = 315 (« Montrer que »: the number is printed, he must show the product). Confusions: 21 + 15 (add_instead_of_multiply), one combination over the 13 balls together (dn4_among_class), ordered draws 7 × 6 (ordered_instead_of_groups).",
+    "Never first: the combination, or the product."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sample-space",
+    "combinations-count",
+    "multiplication-principle"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "one urn as groups drawn together: a small urn, k = 2."
+    },
+    {
+     "name": "ChoiceProduct",
+     "when": "each group of the first urn with each group of the second."
+    }
+   ]
+  },
+  "dn4a1b": {
+   "hybridOnly": true,
+   "route": [
+    "4 reds in all, with 2 balls from each urn: 2 reds from U1 AND 2 reds from U2.",
+    "First and second (cards first, second, picks): 2 reds among the 4 of U1, 2 reds among the 2 of U2.",
+    "Cases (card cases): C(4,2) × C(2,2) = 6 × 1 = 6. Confusions: counting one urn only (dn4_one_side_only), choosing the reds among all the balls of the urn (dn4_among_class).",
+    "Never first: the two combinations, or 6."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "sample-space"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the slice « tout rouge » inside all the results of a small model (E = 2 red + 3 white, F = 1 red + 2 white)."
+    }
+   ]
+  },
+  "dn4a1c": {
+   "hybridOnly": true,
+   "route": [
+    "Exactly 2 reds out of 4 balls: sort by the reds from U1: 2 + 0, 1 + 1, 0 + 2.",
+    "Split (card split, a pick): the three cases. Cases (card cases): C(4,2) × C(4,2) = 36; C(4,1) × C(3,1) × C(2,1) × C(4,1) = 96; C(3,2) × C(2,2) = 3.",
+    "Sum (card sum): the cases do not meet, 36 + 96 + 3 = 135. Confusions: a case forgotten (often 0 + 2), multiplying the cases instead of adding.",
+    "Never first: the list of cases, or a case value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "listing-systematically",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "one slice per case on the small model, the slices side by side."
+    }
+   ]
+  },
+  "dn4a1d": {
+   "hybridOnly": true,
+   "route": [
+    "« au moins une rouge »: through the contrary « aucune rouge » (whites only from both urns).",
+    "Split (card split, a pick): the contrary. None (card none): C(3,2) × C(4,2) = 3 × 6 = 18.",
+    "Result (card result): 315 − 18 = 297 (315 from 1.a). Confusions: stopping at 18 (forgot_to_subtract), counting exactly one red only (complement_partial_event).",
+    "Never first: the contrary, or 18."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "sample-space"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the slice « aucune rouge » cut out of all the results."
+    }
+   ]
+  },
+  "dn4a1e": {
+   "hybridOnly": true,
+   "route": [
+    "« autant de rouges de U1 que de U2 »: cases 0 = 0, 1 = 1, 2 = 2.",
+    "Split (card split, a pick): the three cases. Cases (card cases): 0 = 0 is « aucune rouge » of 1.d (18), 1 = 1 is 96 (as in 1.c), 2 = 2 is the four reds of 1.b (6).",
+    "Sum (card sum): 18 + 96 + 6 = 120. Confusions: forgetting 0 = 0, adding inside a case instead of multiplying.",
+    "Never first: the cases, or which earlier question gives each one."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "listing-systematically"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the three equal-count slices on the small model."
+    }
+   ]
+  },
+  "dn4a2a": {
+   "hybridOnly": true,
+   "route": [
+    "« successivement et sans remise »: order counts, a ball does not come back.",
+    "Kind (card kind, a pick): ordered, no repeat. Stages (card stages, a pick): 7, then 6, then 5.",
+    "Product (card product): 7 × 6 × 5 = 210 = A(7,3). Confusions: 7^3 (repeats_allowed), C(7,3) = 35 (order_ignored).",
+    "Never first: the dropping choices, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ordering-vs-choosing",
+    "multiplication-principle"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "without repeat: a pool of 4, 3 stages, 4 × 3 × 2."
+    }
+   ]
+  },
+  "dn4a2b": {
+   "hybridOnly": true,
+   "route": [
+    "Red, then white, then white, in this order: each place has its own pool.",
+    "Kind (card kind, a pick): ordered, no repeat. First (card first): 4 reds, then 3 whites, then 2 whites left.",
+    "Product (card product): 4 × 3 × 2 = 24. Confusions: multiplying by 3 for the place of the red (that is 2.c), 4 × 3 × 3 (a white coming back, repeats_allowed).",
+    "Never first: the choices at each place."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing"
+   ],
+   "prerequisites": [
+    "ordering-vs-choosing"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "two pool groups (R, W): the stages take R, then W, then W."
+    }
+   ]
+  },
+  "dn4a2c": {
+   "hybridOnly": true,
+   "route": [
+    "Exactly one red, in any place: the red has 3 possible places.",
+    "Kind (card kind, a pick): ordered. Reds (card reds): 4. Blacks (card blacks, the whites): 3 × 2 = 6.",
+    "Fav (card fav): 3 × 4 × 6 = 72, three times 2.b. Confusions: stopping at 24 (the places forgotten), groups C(4,1) × C(3,2) = 12 in an ordered draw (order_ignored).",
+    "Never first: the 3 places, or 72."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "listing-systematically",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "ordering-vs-choosing"
+   ],
+   "components": [
+    {
+     "name": "SlotsPattern",
+     "when": "3 places, 1 marked: where the red can be."
+    },
+    {
+     "name": "ChoiceProduct",
+     "when": "then one order R W W counted place by place."
+    }
+   ]
+  },
+  "dn4b1": {
+   "hybridOnly": true,
+   "route": [
+    "A group has no roles and no pupil twice, and it takes from the 2n pupils together (girls and boys mixed).",
+    "Kind (card kind, a pick): no order, no repeat. Pool (card pool, a pick): n + n = 2n pupils.",
+    "Count (card count, a line in n): C(2n,n). Confusions: A(2n,n) (ordered_instead_of_groups, named by the board), C(n,n) from one side only (dn4_one_side_only, named by the board), n × n.",
+    "Never first: the pool 2n, or the combination."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count",
+    "ordering-vs-choosing"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "5 pupils A to E, k = 2: 10 groups; then F1 F2 F3 G1 G2 for girls and boys."
+    }
+   ]
+  },
+  "dn4b2": {
+   "hybridOnly": true,
+   "route": [
+    "k girls among the n girls, n − k boys among the n boys: two choices, multiplied.",
+    "Split (card split, a pick): girls then boys, multiply. Girls (card girls): C(n,k). Boys (card boys): C(n,n−k).",
+    "Product (card product, « Montrer que »): C(n,k) × C(n,n−k) = C(n,k)², by symmetry C(n,n−k) = C(n,k). Confusions: C(2n,k) (dn4_among_class), C(n,k) + C(n,n−k) (add_instead_of_multiply), both named by the board.",
+    "Never first: the two combinations, or the symmetry."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "3 girls and 2 boys, groups of 2: the mixed groups, 3 × 2 = 6."
+    }
+   ]
+  },
+  "dn4b3": {
+   "hybridOnly": true,
+   "route": [
+    "Double counting: the same groups counted two ways give the same number. A proof for every n: three picks, no line, no similar question.",
+    "All (card all, a pick): all groups at once, C(2n,n) from 1. By k (card byk, a pick): sorted by the number k of girls, C(n,k)² each from 2.",
+    "Add (card add, a pick): each group has one k only, from 0 to n, so the cases do not meet and cover all: add them. Confusions: k starting at 1 (the group with no girl forgotten), multiplying the cases.",
+    "Never first: the two ways, or why the cases are added."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "counting-principle",
+    "listing-systematically"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "a class of 2 girls + 2 boys, groups of 2, slices by girls: 1 + 4 + 1 = 6 = C(4,2)."
+    }
+   ]
+  },
+  "dn4b4": {
+   "hybridOnly": true,
+   "route": [
+    "Check n = 4: compute each side alone, then compare (never use the identity to check it).",
+    "Recall (card recall, a pick): both sides computed. Central (card central): C(8,4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70.",
+    "Terms (card terms): 1² + 4² + 6² + 4² + 1² = 1 + 16 + 36 + 16 + 1 = 70, equal. Confusions: squaring the sum (1 + 4 + 6 + 4 + 1)² = 256, rewriting the right side without the terms (terms_not_computed).",
+    "Never first: the row 1, 4, 6, 4, 1, or 70."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the n = 2 example: 1 + 4 + 1 = 6."
+    }
+   ]
+  }
+ }
+}

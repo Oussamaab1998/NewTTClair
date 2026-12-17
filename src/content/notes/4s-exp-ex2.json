@@ -1,0 +1,295 @@
+{
+ "questions": {
+  "xp11a": {
+   "hybridOnly": true,
+   "route": [
+    "Solve e^(2x) − 3eˣ + 2 = 0 in ℝ. Letter (card cond, a pick): put X = eˣ > 0, it becomes X² − 3X + 2 = 0. Confusions: ln taken term by term (xp1_ln_of_sum); e^(2x) read as 2eˣ (xp1_e2x_double).",
+    "Solve (card solve, a chain of ⇔ lines: eˣ = 1 ou eˣ = 2 ⇔ x = 0 ou x = ln 2). Set (card conclude, a pick): S = {0 ; ln 2}. Confusions: S = {1 ; 2}, the values of X kept (xp1_letter_values); S = {ln 2}, eˣ = 1 forgotten (xp1_root_lost).",
+    "Never first: the set of solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "eˣ with horizontal lines y = 4 and y = 6 (hline markers): each positive level meets the curve once; never the equation of the exercise"
+    }
+   ]
+  },
+  "xp11b": {
+   "hybridOnly": true,
+   "route": [
+    "Solve eˣ ≤ 3e^(−x) in ℝ. Multiply (card cond, a pick): eˣ > 0, so e^(2x) ≤ 3 and the sense stays. Confusions: the sense flipped because of the minus (xp1_sense_flipped); ln(3e^(−x)) = 3 − x (xp1_ln_product).",
+    "Solve (card solve, ⇔ lines to x ≤ ln(3)/2). Set (card conclude, a pick): S = ]−∞ ; ln(3)/2]. Confusion: the division by 2 forgotten, ]−∞ ; ln 3] (xp1_half_lost)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model e^(2x) − 6 coloured by sign: negative on the left, so «inférieur» gives an interval from −∞"
+    }
+   ]
+  },
+  "xp12a1": {
+   "hybridOnly": true,
+   "route": [
+    "lim f at +∞ for f(x) = x − 1 + 2e^(−x). Terms (card rewrite, a pick): x − 1 → +∞, 2e^(−x) → 0, no forme indéterminée. Confusion: e^(−x) read like eˣ (xp1_exp_minus_sign).",
+    "Limit (card limit, a lim line): +∞; the slip −∞ is inf_sign. Interpret (a pick): no horizontal asymptote (xp1_asym_kind if he says there is one)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = x + 2 + 4e^(−x) climbing, or 3 + e^(−x) with hline y = 3 for what a horizontal asymptote needs; never f"
+    }
+   ]
+  },
+  "xp12a2": {
+   "hybridOnly": true,
+   "route": [
+    "Show Δ: y = x − 1 is an asymptote at +∞. Difference (card rewrite, a lim line): f(x) − (x − 1) = 2e^(−x). Confusion: −2e^(−x) (xp1_diff_sign).",
+    "Limit (card limit, a lim line): 0. Confusion: the limit taken as 2, the coefficient (xp1_remainder_as_limit). Interpret (a pick): Δ asymptote oblique at +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with its line y = x + 2, or the difference 4e^(−x) going to 0"
+    }
+   ]
+  },
+  "xp12a3": {
+   "hybridOnly": true,
+   "route": [
+    "Position of (C) and Δ. Difference (card rewrite, a line): f(x) − (x − 1) = 2e^(−x). Compare (card compare, a line): 2e^(−x) > 0 on ℝ.",
+    "Conclude (a pick): (C) above Δ on ℝ, never meeting it. Confusions: position_reversed, curve_meets_asymptote. Then a FunctionPlot of 3e^(−x/2) by sign (explore)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a difference that never touches the axis (3e^(−x/2) or 4e^(−x), colorBySign); after the pick, the board plot"
+    }
+   ]
+  },
+  "xp12b1": {
+   "hybridOnly": true,
+   "route": [
+    "Verify f(x) = e^(−x)(2 + (x − 1)eˣ) for all real x. Idea (a pick): e^(−x)·eˣ = 1, put the exponential in factor. Rewrite (a line, f to the printed form). Confusion: e^(−x)(2 + x − 1), eˣ lost (xp1_factor_lost).",
+    "Conclude (a pick): true for every real x. Confusions: «only for x > 0» (claim_domain_shrunk); one value tested as a proof (xp1_one_value_proof)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k on the left side: the new writing draws the same curve"
+    }
+   ]
+  },
+  "xp12b2": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce lim f at −∞. Rewrite (a lim line): the form e^(−x)(2 + xeˣ − eˣ), the forme indéterminée (−∞) + (+∞) removed; xeˣ → 0 from the course (xp1_xex_inf if he says −∞).",
+    "Limit (a lim line): +∞. Confusions: 0 (fi_as_value), −∞ (xp1_dominant_x). Interpret (a pick): the exponential in front grows, the bracket goes to 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "xeˣ on [−6 ; 1] flattening to 0, then the model k climbing on the left"
+    }
+   ]
+  },
+  "xp12c": {
+   "hybridOnly": true,
+   "route": [
+    "lim f(x)/x at −∞ and interpret. Rewrite (a lim line): 1 − 1/x + 2e^(−x)/x. Limit (a lim line): −∞. Confusions: 1 (xp1_ratio_one), +∞ (xp1_ratio_sign).",
+    "Interpret (a pick): branche parabolique de direction (Oy). Confusion: direction (Ox) (xp1_branch_axis_swap). Then a FunctionPlot of g(x) = x + 3e^(−x) (explore)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the quotient 4e^(−x)/x diving to −∞, or the model k getting vertical on the left; after the pick, the board plot"
+    }
+   ]
+  },
+  "xp12d1": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x). Rule (a pick): a sum, term by term. Inner (a line): (e^(−x))′ = −e^(−x). Derive (a line with its step, 1 − 0 + 2(−e^(−x)) = 1 − 2e^(−x)).",
+    "Confusions: 1 + 2e^(−x), u′ forgotten (xp1_inner_sign); 1 − 2xe^(−x−1), derived like a power (xp1_exp_as_power)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "e^(−x) decreasing (its derivative is negative), or k′ = 1 − 4e^(−x) by sign; never f′"
+    }
+   ]
+  },
+  "xp12d2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f′(x) = 1 − 2e^(−x). Method (a pick): solve f′(x) > 0. Confusion: «always positive because the exponential is positive» (xp1_exp_sign_whole).",
+    "Solve (⇔ lines to x > ln 2). Sign (a pick): negative before ln 2, zero at ln 2, positive after. Confusion: the sign reversed (xp1_sign_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "k′ = 1 − 4e^(−x) coloured by sign, crossing at ln 4"
+    }
+   ]
+  },
+  "xp12d3": {
+   "hybridOnly": true,
+   "route": [
+    "The variation table. Sign (a pick) from 2.d. Top (a line): f(ln 2) = ln 2 − 1 + 2e^(−ln 2) = ln 2. Confusion: e^(−ln 2) read as 2, ln 2 − 1 + 4 (xp1_exp_ln_sign).",
+    "Ends (a pick): +∞ on both sides, from 2.a and 2.b. Table (a pick): decreasing then increasing, minimum ln 2. Confusion: arrows against the sign (xp1_arrow_sign). Then a FunctionPlot of x + 4e^(−x) with its minimum (explore)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with its minimum point at ln 4 marked; after the table, the board plot"
+    }
+   ]
+  },
+  "xp12e": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce x − 1 + 2e^(−x) ≥ ln 2 for every real x. Minimum (a pick): the table gives f(x) ≥ f(ln 2). Compare (a line, x − 1 + 2e^(−x) = f(x) ≥ f(ln 2) = ln 2).",
+    "Conclude (a pick): true for all real x, equality only at ln 2. Confusion: false somewhere (ineq_false_somewhere)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with the horizontal line of its minimum (hline), touched at one point only"
+    }
+   ]
+  },
+  "xp12f": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at 0. Slope (a line): f′(0) = 1 − 2e⁰ = −1. Value (a line): f(0) = 1. Line (a line): y = −x + 1.",
+    "Confusion: y = −x − 1, the sign of f(0) lost (xp1_tangent_sign). Never first: the equation of T."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model k with its tangent at x0 = 0 (slope −3); never f"
+    }
+   ]
+  },
+  "xp12g": {
+   "hybridOnly": true,
+   "route": [
+    "Draw Δ, T and (C). Asymptote (a pick): Δ at +∞ and a branche parabolique at −∞ (xp1_asym_kind). Top (a pick): the minimum (ln 2 ; ln 2), not at 0 (xp1_min_at_zero).",
+    "Curve (a pick): from high on the left down to the minimum, then up above Δ, touching T at (0 ; 1). Confusions: position_reversed, curve_meets_asymptote, xp1_arrow_sign. Then the FunctionPlot of f (explore)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with its minimum; f itself only after he has picked the curve (the board plot)"
+    }
+   ]
+  }
+ }
+}

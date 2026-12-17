@@ -1,0 +1,194 @@
+{
+ "questions": {
+  "cx1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): (a + b)² = a² + 2ab + b², then i² = −1. Confusions: the double product forgotten (cpx1_square_no_double), i² = 1 (cpx1_i_squared).",
+    "Line (card step1): (1 + 5i)² = 1 + 10i + 25i² = 1 + 10i − 25 = −24 + 10i, judged by complexLine (cx_lines). Slip: 26 + 10i (i² = 1).",
+    "Conclude (a pick): the calculation reaches −24 + 10i, so the equality holds."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: read-only points i and −1 (i² lands on −1); the model (2 + 7i)² = −45 + 28i, never (1 + 5i)²."
+    }
+   ]
+  },
+  "cx1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): Δ, then δ with δ² = Δ, then z = (−b ± δ)/2a; never √ of a complex (cpx1_sqrt_of_complex).",
+    "Delta (a line): Δ = (3 + i)² − 4(8 − i) = −24 + 10i. Slip: +4ac (cpx1_delta_plus).",
+    "Sqrt (a line): δ = 1 + 5i, from 1.a (carried r_Q1a). −δ is accepted too.",
+    "Roots (lines): z₁ = (3 + i + 1 + 5i)/2 = 2 + 3i and z₂ = (3 + i − 1 − 5i)/2 = 1 − 2i; the step waits for both. Slip: not divided by 2 (cpx1_roots_no_half). Conclude (a pick): S = {2 + 3i ; 1 − 2i}."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: the roots of the model z² − (1 + 3i)z − 8 + 4i = 0 (3 + i and −2 + 2i) as points."
+    }
+   ]
+  },
+  "cx1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): the affix a + ib is the point (a ; b). Confusions: coordinates swapped (cpx1_affix_swap), the sign of −2i dropped (cpx1_im_sign).",
+    "Place (card place): the ComplexPlane replaces the pad; he places A(2 ; 3), B(1 ; −2), C(−4 ; −1), each point checked with its affix written under the plane.",
+    "Conclude (a pick): the coordinates as placed."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "the place step (interactive); help: read-only model P(4 + 3i), Q(2i), R(−1 + 6i)."
+    }
+   ]
+  },
+  "cx1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): BA = |z_A − z_B|, the module of the difference. Confusion: |z_A| − |z_B| (cpx1_modulus_difference).",
+    "Lines: BA = |1 + 5i| = √26, BC = |−5 + i| = √26 (z_A chips type the affixes). Slip: the root forgotten, 26 (cpx1_modulus_no_root).",
+    "Conclude (a pick): BA = BC = √26, used in 2.c."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: read-only segments QP and QR of the model (both √17)."
+    }
+   ]
+  },
+  "cx1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): Re(z × conj(w)) is the scalar product, so imaginary pure non-zero means perpendicular. Confusion: real means right angle (cpx1_real_for_right).",
+    "Line: (z_C − z_B) conj(z_A − z_B) = (−5 + i)(1 − 5i) = 26i. Slip: 26 (i² = 1).",
+    "Claim (a line, judged on the figure by the G1 engine): ABC rectangle isocèle en B, with BA = BC from 2.b. Conclude (a pick): rectangle and isocèle, not only rectangle."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: the read-only right triangle PQR of the model, right angle at Q."
+    }
+   ]
+  },
+  "cx1Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): ABCD is a square when AB⃗ = DC⃗ (ABC is rectangle isocèle in B). Confusion: AB⃗ = CD⃗ (cpx1_square_order).",
+    "Lines: z_D = z_A + z_C − z_B = −3 + 4i, then OD = |−3 + 4i| = 5. Slips: z_A + z_B − z_C = 7 + 2i, OD = 25.",
+    "Conclude (a pick): z_D = −3 + 4i and OD = 5."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: the read-only square PQRS of the model (S = 3 + 7i)."
+    }
+   ]
+  },
+  "cx1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): |z − 2 − 3i| = AM and |z − 1 + 2i| = BM. Confusion: OM − OA.",
+    "Set (a pick, its cards checked by sampling): AM = BM is the médiatrice of [AB]. Confusions: a circle (cpx1_set_circle), the line (AB) (cpx1_set_line).",
+    "Conclude (a pick): the ⟺ chain, not only ⇒. No similar questions: the question is only picks."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: read-only [PQ], its médiatrice and a circle of centre P for contrast."
+    }
+   ]
+  },
+  "cx1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): with z = x + iy, |a + ib|² = a² + b². Confusion: |x + iy| = x + y (cpx1_xy_no_squares).",
+    "Line (a ⟺ chain in x and y, judged link by link by the plane mode of complexLine): (x − 2)² + (y − 3)² = (x − 1)² + (y + 2)² ⟺ … ⟺ x + 5y − 4 = 0.",
+    "Conclude (a pick): Γ : x + 5y − 4 = 0, a line (no x²)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: the read-only médiatrice of the model, 8x + 2y − 21 = 0."
+    }
+   ]
+  },
+  "cx1Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): Ω is the midpoint of the diagonal [AC]. Confusion: the midpoint of a side (cpx1_centre_side).",
+    "Lines: z_Ω = (z_A + z_C)/2 = −1 + i, then −1 + 5 × 1 − 4 = 0 (carried Γ from 4.b).",
+    "Conclude (a pick): Ω ∈ Γ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complex-numbers"
+   ],
+   "prerequisites": [
+    "complex-numbers"
+   ],
+   "components": [
+    {
+     "name": "ComplexPlane",
+     "when": "help: the read-only square PQRS with its diagonals and centre K."
+    }
+   ]
+  }
+ }
+}

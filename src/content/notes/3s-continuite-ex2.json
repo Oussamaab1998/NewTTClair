@@ -1,0 +1,221 @@
+{
+ "about": [
+  "3ème Sc. exp. / Maths, continuité (docs/exercises/3S-CONTINUITE-EX2.md). f(x) = x³ + x − 1 on ℝ; α ≈ 0,68 with f(α) = 0, β ≈ 1,52 with f(β) = 4. Hybrid lesson only; the engine computes and judges every value. Never show f's own values as a model: draw another polynomial."
+ ],
+ "questions": {
+  "ct2Q1": {
+   "hybridOnly": true,
+   "route": [
+    "f is continuous on ℝ. Three picks: f is a polynomial (k_poly; ct2_poly_as_quotient if he takes it for a quotient), a polynomial is continuous on ℝ (k_all; ct2_cont_where_positive for «only where f ≥ 0»), conclusion (k_ok; «compute every limit» is the wrong card).",
+    "No limits and no values here: the kind of function is the whole reason."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own polynomial drawn without lifting the pen, e.g. fn expr:x^3-3x on [−2.5, 2.5]"
+    }
+   ]
+  },
+  "ct2Q2": {
+   "hybridOnly": true,
+   "route": [
+    "f is strictly increasing on ℝ. Three picks: x ↦ x³ strictly increasing on ℝ (k_ok; ct2_cube_positive «x³ > 0», ct2_cube_like_square), x ↦ x − 1 strictly increasing, its coefficient 1 > 0 (k_ok; ct2_affine_constant_sign reads the −1 as the slope), the sum of two strictly increasing functions is strictly increasing (k_ok; ct2_sum_monotony «nothing can be said», comparing two values is not a proof).",
+    "No derivative here: this chapter comes before «Dérivabilité»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "own curves one after the other: fn expr:x^3, then the line fn expr:6x-11, then their kind of sum fn expr:x^3+2x, each rising from left to right"
+    }
+   ]
+  },
+  "ct2Q3a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(0). Pick k_all: replace x by 0 everywhere (mut.x_not_replaced if in one term only; ct2_power_as_product reads x³ as 3x).",
+    "Line: the value node, f(0) = −1 (ct2_value_at_zero_is_zero «f(0) = 0», ct2_forgot_term drops the −1). Pick k_neg: f(0) is negative."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own curve and the height of one point, e.g. fn expr:x^3-2x+8 on [−3, 3]"
+    }
+   ]
+  },
+  "ct2Q3a2": {
+   "hybridOnly": true,
+   "route": [
+    "f(1). Pick k_all, line: the value node, f(1) = 1 (same slips as f(0): x replaced in one term only, x³ read as 3x, a term forgotten). Pick k_pos: f(1) is positive.",
+    "Sets up 3.b: f(0) and f(1) of opposite signs."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the same own curve fn expr:x^3-2x+8, another point"
+    }
+   ]
+  },
+  "ct2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 0 has one solution α in ℝ, and 0 < α < 1. Pick k_ok (card tvi): continuous + change of sign gives a solution, strictly increasing gives only one, on all ℝ. Confusions: change of sign alone for uniqueness (k_signs, ct2_tvi_gives_unique), monotony alone for existence (k_incr, ct2_increasing_gives_root).",
+    "Lines (card signs, then frame): f(0) < 0, f(1) > 0 (the signs node), then 0 < α < 1 (the alpha node). Pick k_one: one solution, between 0 and 1. Confusions: α = 0,5 (ct2_alpha_midpoint), α a bound (ct2_bounds_as_solutions).",
+    "Never first: the interval [0, 1]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own curve crossing the axis once, fn expr:x^3+3x-20 on [1.5, 3.5] with colorBySign"
+    }
+   ]
+  },
+  "ct2Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f(x). Three picks: f strictly increasing and f(α) = 0 (k_ok; a value is not a reason, continuity alone does not give the sign), f(x) < 0 for x < α and f(x) > 0 for x > α (k_ok; ct2_sign_reversed, ct2_sign_from_0_1 changes the sign at 0 or 1), the sign table − 0 + (k_ok).",
+    "Then the board shows f itself with colorBySign (the extras frame after the table)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "in help, an own curve with colorBySign, fn expr:x^3+3x-20 on [1.5, 3.5]; f itself only on the board after the table"
+    }
+   ]
+  },
+  "ct2Q5a1": {
+   "hybridOnly": true,
+   "route": [
+    "f([0, 1]). Three picks: continuous and strictly increasing gives f([0, 1]) = [f(0), f(1)] (k_ok; ct2_image_reversed), f(0) and f(1) from 3.a (k_ok), f([0, 1]) = [−1, 1] (k_ok; ct2_image_open with open brackets, ct2_image_is_interval)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own increasing curve, fn expr:x^3+3x on [1.5, 3.5], the image read on the vertical axis"
+    }
+   ]
+  },
+  "ct2Q5a2": {
+   "hybridOnly": true,
+   "route": [
+    "f(−1). Pick k_all, line: the value node, f(−1) = −3. Known wrong: (−1)³ = 1 gives −1 (mut.ct2_odd_power_sign, named at once). Pick k_ok."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own curve with a point under the axis, fn expr:x^3+3x on [−2, 2]"
+    }
+   ]
+  },
+  "ct2Q5a3": {
+   "hybridOnly": true,
+   "route": [
+    "f(2), then f([−1, 2]). Pick k_all, line: the value node, f(2) = 9. Pick k_ok: f([−1, 2]) = [f(−1), f(2)] = [−3, 9] (k_rev reversed, k_same the interval itself)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the own increasing curve fn expr:x^3+3x, its image on the vertical axis"
+    }
+   ]
+  },
+  "ct2Q5b1": {
+   "hybridOnly": true,
+   "route": [
+    "x³ + x = 5 ⇔ f(x) = 4. Pick k_ok: subtract 1 on both sides (k_one, ct2_one_side: on one side only, giving f(x) = 5). Line: the equiv node, x³ + x = 5 ⇔ x³ + x − 1 = 4. Pick k_ok: it is f(x) = 4 (k_zero: not f(x) = 0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own curve and a horizontal level, fn expr:x^3+2x-3 on [−2, 2.5]"
+    }
+   ]
+  },
+  "ct2Q5b2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 4 has one solution β, and 1 < β < 2. The board works on g(x) = x³ + x − 5 = f(x) − 4. Pick k_ok (card tvi): f(1) = 1 < 4 < 9 = f(2), continuous, strictly increasing, so one solution. Confusions: change of sign alone (k_signs), the old interval [0, 1] (k_old, ct2_wrong_interval).",
+    "Lines: g(1) < 0, g(2) > 0, then 1 < β < 2. Pick k_one. Confusions: β = α (k_alpha, ct2_beta_is_alpha), β = 1,5 (ct2_alpha_midpoint)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own curve crossing the axis once, fn expr:x^3+3x-20 on [1.5, 3.5] with colorBySign"
+    }
+   ]
+  }
+ }
+}

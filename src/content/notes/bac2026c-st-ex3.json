@@ -1,0 +1,113 @@
+{
+ "about": [
+  "Bac Sciences techniques 2026, contrôle, exercice 3 (docs/exercises/BAC2026C-ST-EX3.md). X, the life of a TV in years, is exponential with λ = 0,15. Y counts the TVs of a lot of five with no failure in the first three years: Y ~ B(5 ; e^(−0,45)). Help examples use their own numbers (T exponential with λ = 0,04, e^(−0,28) ≈ 0,756; four lamps); never ours."
+ ],
+ "questions": {
+  "b26st3q1": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(X ≥ t) = e^(−λt), the survival. Confusions: 1 − e^(−λt), which is p(X ≤ t) (mut.exponential_side_swapped); e^(λt) without the minus (b26st3_exp_no_minus).",
+    "Value (card value, a line): p(X ≥ 3) = e^(−0,15 × 3) = e^(−0,45). Confusion: 1 − e^(−0,45) (exponential_side_swapped).",
+    "Approx (card approx, a line): 0,638.",
+    "Never first: 0,638."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model survival curve e^(−0,04x) named g, its height read at one point"
+    },
+    {
+     "name": "ComplementView",
+     "when": "after the slip 1 − e^(−λt): survival and failure side by side"
+    }
+   ]
+  },
+  "b26st3q2": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(X ≤ t) = 1 − e^(−λt), the failure before t.",
+    "Equation (card equation, a line): 1 − e^(−0,15t) = 0,5 ⇔ e^(−0,15t) = 0,5 ⇔ t = ln 2/0,15.",
+    "Approx (card approx, a line): t ≈ 4,621 years.",
+    "Months (card months, a line): 4,621… × 12 ≈ 55,5, so 55 (4 years and 7 months). Confusions: rounding down (mut.rounds_down); months from a rounded t (mut.uses_rounded_value).",
+    "Never first: 55."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model survival curve crossing one half"
+    }
+   ]
+  },
+  "b26st3q3": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(A / B) = p(A ∩ B)/p(B), the known event in the denominator. Confusions: the quotient upside down (b26st3_cond_upside_down); the condition ignored (mut.conditional_ignored).",
+    "Meet (card meet, a pick): (X ≥ 6) ⊂ (X ≥ 3), so (X ≥ 6) ∩ (X ≥ 3) = (X ≥ 6). Confusion: the larger event (b26st3_meet_larger).",
+    "Quotient (card quotient, a line): e^(−0,9)/e^(−0,45) = e^(−0,45), subtracting the exponents: the same value as question 1 (no ageing).",
+    "Approx (card approx, a line): 0,638.",
+    "Never first: 0,638."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "conditional-probability",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "two model slices, «vit 12 ans» inside «vit 5 a 12», for the nested events"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model survival curve, to show that the curve from a later start looks the same (no ageing)"
+    }
+   ]
+  },
+  "b26st3q4": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): five independent TVs, success «no failure in three years» with p(X ≥ 3) = e^(−0,45) from question 1, so Y ~ B(5 ; e^(−0,45)). Confusions: B(5 ; 1 − e^(−0,45)) (b26st3_success_swapped); parameters swapped (b26st3_params_order).",
+    "Compute (card compute, a line): p(Y ≥ 1) = 1 − p(Y = 0) = 1 − (1 − e^(−0,45))⁵. Confusions: (1 − e^(−0,45))⁵ without the contrary (mut.b26st3_no_complement); 1 − (e^(−0,45))⁵ (mut.b26st3_success_power); 1 − 0,362⁵ from the rounded value (mut.uses_rounded_value).",
+    "Approx (card approx, a line): 0,994.",
+    "Conclude (card conclude, a pick): «au moins un» is Y ≥ 1. Confusions: Y = 1, Y = 5.",
+    "Never first: 0,994."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "complement-event",
+    "au-moins-un"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "a model rectangle for four lamps, the tiny slice «aucune» and the rest «au moins une»"
+    },
+    {
+     "name": "ComplementView",
+     "when": "after a slip on the contrary of «au moins un»"
+    }
+   ]
+  }
+ }
+}

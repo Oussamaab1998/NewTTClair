@@ -1,0 +1,181 @@
+{
+ "questions": {
+  "s1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ1): 3x − y = 7 and 5x + 2y = 8. Method (card c_method, a pick): substitution, isolate y from the first equation (no number in front of y). Confusion: isolating a letter with a coefficient (fractions for nothing).",
+    "Solve (card c_solve, his lines, each judged as a consequence of the system): y = 3x − 7, then 5x + 2(3x − 7) = 8, 11x = 22, x = 2, y = −1. Slips: y = 3x + 7 (mut.sys_sign_moved), −y = 7 − 3x then y = 7 − 3x (s1_minus_y). The set line S = {(2 ; −1)} finishes; (−1 ; 2) is mut.sys_couple_swapped.",
+    "Conclude (card c_conclude, a pick): check the couple in BOTH equations. Confusion: checking only the equation used to isolate (s1_check_one), no check at all (s1_no_check).",
+    "Never first: the couple (2 ; −1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of two lines crossing at one point (our own example (3 ; 6) or (7 ; −2)), never the point (2 ; −1)."
+    }
+   ]
+  },
+  "s1Q2": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ2): 4x + 3y = 1 and 6x − 5y = 30. Method (card c_method, a pick): elimination, multiply so that one letter gets opposite coefficients (×5 and ×3 for y, or ×3 and ×−2 for x). Confusion: same-sign coefficients then adding (s1_same_sign_coeffs).",
+    "Solve (card c_solve): 20x + 15y = 5 and 18x − 15y = 90, add: 38x = 95, x = 5/2, then y = −3. Slips: only one side multiplied (mut.sys_rhs_not_multiplied), a sign lost when adding (mut.sys_combination_sign), only one equation multiplied (s1_one_multiplied). The set S = {(5/2 ; −3)} finishes.",
+    "Conclude (card c_conclude, a pick): check in the ORIGINAL equations, not in the multiplied ones (s1_check_derived).",
+    "Never first: x = 5/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of two lines and their crossing, on our own numbers (never (5/2 ; −3))."
+    }
+   ]
+  },
+  "s1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ3): x/2 + y/3 = 2 and (x + 1)/3 − (y − 1)/2 = 0. Method (card c_method, a pick): multiply each equation by the lcd of its denominators (6 and 6). Confusion: the sum of the denominators (s1_lcd_sum), multiplying by 0 (s1_multiply_zero).",
+    "Rewrite (card c_solve): 6(x/2 + y/3) = 12, 3x + 2y = 12; 2(x + 1) − 3(y − 1) = 0, 2x − 3y = −5. The printed system 3x + 2y = 12 and 2x − 3y = −5 finishes only after his work; copied first it finishes nothing. Slip: the right side not multiplied (mut.sys_rhs_not_multiplied).",
+    "Conclude (card c_conclude, a pick): multiplying by a non-zero number gives the same solutions (equivalent systems). Confusion: «a new writing gives new solutions» (s1_new_writing_new_solutions).",
+    "Never first: the printed system."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": []
+  },
+  "s1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The system of 3.a: 3x + 2y = 12 and 2x − 3y = −5. Method (card c_method, a pick): elimination, ×3 and ×2 so that y gets 6y and −6y.",
+    "Solve (card c_solve): 9x + 6y = 36 and 4x − 6y = −10, add: 13x = 26, x = 2, y = 3. Slips as in question 2. The set S = {(2 ; 3)} finishes; it is also the set of (Σ3) by 3.a.",
+    "Conclude (card c_conclude, a pick): check in both equations of (Σ3) or of the system.",
+    "Never first: (2 ; 3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of two lines crossing, our own example (3 ; 2)."
+    }
+   ]
+  },
+  "s1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ4): 2x − y = 3 and −4x + 2y = 1. Method (card c_method, a pick): reach a false equality. Confusion: one couple that fails is not a proof (s1_one_couple_proof), a drawing is not a proof (s1_drawing_proof).",
+    "Prove (card c_solve): 2 × (first) + second gives 0 = 7, false, so S = ∅. A couple as a set is not credited; S = ∅ finishes.",
+    "Interpret (card c_conclude, a pick): two parallel distinct lines (same coefficient directeur 2, different ordonnées à l'origine −3 and 1/2). Confusions: parallel means equal (s1_parallel_same), slope sign read wrong (s1_slope_sign).",
+    "Never first: S = ∅."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of two parallel lines (our own x − y = 1 and −2x + 2y = 6), never the lines of (Σ4)."
+    }
+   ]
+  },
+  "s1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ5): x + 2y = 4 and 3x + 6y = 12. Method (card c_method, a pick): compare: the second is 3 times the first. Confusion: «× 3» read as «+ 3» (s1_times_vs_plus).",
+    "Describe (card c_solve): the system is the single equation x + 2y = 4, y = −x/2 + 2; the set line S = {(x ; −x/2 + 2), x ∈ ℝ} finishes (his «show me» gives this one). Confusions: one couple as the answer (s1_one_solution), S = ∅ is not a family.",
+    "Interpret (card c_conclude, a pick): the two lines are the same line (confondues).",
+    "Never first: the family set."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of one line drawn twice (our own x − y = 3 and 4x − 4y = 12)."
+    }
+   ]
+  },
+  "s1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "D1: y = −x + 4 and D2: y = 0,5x + 1. Read (card c_look, a pick): coefficient directeur and ordonnée à l'origine of each line. Confusions: the two swapped (s1_slope_intercept_swap), −x read as slope 1 (s1_minus_x_slope).",
+    "Draw (cards c_place1, c_place2, on the grid): D1 through (0 ; 4) and (4 ; 0); D2 through (0 ; 1) and (2 ; 2); then K at the crossing, K(2 ; 2). A K off one of the lines is refused (s1_point_one_line).",
+    "Conclude (card c_conclude, a pick): K is on both lines, so its coordinates satisfy both equations. No similar question: a drawing is not reviewed in a similar.",
+    "Never first: K(2 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "the step itself (placing the lines and K); help: read-only pictures on our own lines y = x + 2 and y = −x + 6, crossing at (2 ; 4)."
+    }
+   ]
+  },
+  "s1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "The system of K: y = −x + 4 and y = 0,5x + 1. Method (card c_method, a pick): y is isolated in both, so set them equal (substitution).",
+    "Solve (card c_solve): −x + 4 = 0,5x + 1, 1,5x = 3, x = 2, y = 2. The set S = {(2 ; 2)} finishes.",
+    "Conclude (card c_conclude, a pick): the computation confirms the reading of 5.a (a reading alone is not a proof).",
+    "Never first: (2 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of y = 3x − 1 and y = −x + 7 crossing at (2 ; 5)."
+    }
+   ]
+  }
+ }
+}

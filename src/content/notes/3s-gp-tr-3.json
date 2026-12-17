@@ -1,0 +1,232 @@
+{
+ "questions": {
+  "tr3Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Measure (card c_measure, a line with the ≡ [ ] keys): 47π/6 = 8π − π/6, so 47π/6 ≡ −π/6 [2π]. Slip: a half turn too many, 5π/6 (mut.tr3_odd_turns).",
+    "Measure (card c_measure2): −22π/3 = −8π + 2π/3, so 2π/3.",
+    "Measure (card c_measure3): 1001π/4 = 250π + π/4 = 125 × 2π + π/4, so π/4.",
+    "Place (card c_place, the TrigCircle graduated by π/12): he touches A at −π/6, B at 2π/3, C at π/4; the engine judges the points.",
+    "Conclude (card c_conclude, a pick): the three principal measures.",
+    "Never first: a principal measure, or a point placed for him."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "the card place itself (task mode, names A, B, C; never with the points placed)."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q2A": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): the angles associés, each term ± cos x or ± sin x; 3π and 5π/2 lose whole turns first.",
+    "Rewrite (card c_rewrite, a line in x): A(x) = −cos x + cos x − cos x − cos x = −2cos x. Slip: 0, cos(3π + x) taken as cos x (mut.tr3_three_pi).",
+    "Conclude (card c_conclude, a pick): A(x) = −2cos x.",
+    "Never first: −2cos x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q2B": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): sin is odd, sin(π − x) = sin x, tan has period π, tan x × cos x = sin x (cos x ≠ 0).",
+    "Rewrite (card c_rewrite, a line in x): B(x) = −sin x + sin x + sin x = sin x. Slips: −sin x (mut.tr3_tan_period), 3 sin x (mut.tr3_sin_odd).",
+    "Conclude (card c_conclude, a pick): B(x) = sin x.",
+    "Never first: sin x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): 7π/12 = π − 5π/12 and cos(π − a) = −cos a.",
+    "Compute (card c_compute, a line): cos(7π/12) = cos(π − 5π/12) = −cos(5π/12). Slip: cos(5π/12), the sign kept (mut.tr3_supplement_cos).",
+    "Compute (card c_compute2, a line): cos(11π/12) = cos(π − π/12) = −cos(π/12).",
+    "Conclude (card c_conclude, a pick): the two equalities.",
+    "The equalities are printed: the line must show the angle written π − a, not the result alone."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): 5π/12 = π/2 − π/12 and cos(π/2 − a) = sin a.",
+    "Compute (card c_compute, a line): cos(5π/12) = cos(π/2 − π/12) = sin(π/12). Slip: cos(π/12) (mut.tr3_complement).",
+    "Conclude (card c_conclude, a pick): the equality.",
+    "The equality is printed: the line must show π/2 − a."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): by 3.a the squares go in equal pairs, by 3.b cos²(5π/12) = sin²(π/12).",
+    "Compute (card c_compute, a line): S = 2(cos²(π/12) + sin²(π/12)) = 2. Slips: 0, opposite squares cancelled (mut.tr3_squares_cancel); 1, one pair counted (mut.tr3_one_pair).",
+    "Conclude (card c_conclude, a pick): S = 2.",
+    "Never first: 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin or cos over a few turns, own example angles; never the question's numbers."
+    }
+   ]
+  },
+  "tr3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (card c_reduce, a pick): cos x = −1/2 = cos(2π/3).",
+    "Interval (card c_interval, a set line): x = ±2π/3 + 2kπ, so on [0, 2π[ S = {2π/3 ; 4π/3}. Slip: a point outside the interval (mut.trig_points_interval).",
+    "Conclude (card c_conclude, a pick): S = {2π/3 ; 4π/3}.",
+    "Never first: the solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's."
+    }
+   ]
+  },
+  "tr3Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (card c_reduce, a pick): sin x = √3/2 = sin(π/3).",
+    "Interval (card c_interval, a set line): x = π/3 + 2kπ or π − π/3 + 2kπ, so on ]−π, π] S = {π/3 ; 2π/3}. Slip: π − θ forgotten (mut.trig_sin_supplement).",
+    "Conclude (card c_conclude, a pick): S = {π/3 ; 2π/3}.",
+    "Never first: the solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's."
+    }
+   ]
+  },
+  "tr3Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (card c_reduce, a pick): tan x = −1 = tan(−π/4).",
+    "Interval (card c_interval, a set line): x = −π/4 + kπ, so on ]−π, π] S = {−π/4 ; 3π/4}. Slip: one solution only.",
+    "Conclude (card c_conclude, a pick): S = {−π/4 ; 3π/4}.",
+    "Never first: the solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's."
+    }
+   ]
+  },
+  "tr3Q4d": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (card c_reduce, a pick): cos 2x = √2/2 = cos(π/4); never divide inside the cosine (tr3_divide_first).",
+    "Solve (card c_solve, a line with the ℤ key): 2x = ±π/4 + 2kπ, so x = π/8 + kπ or x = −π/8 + kπ, k ∈ ℤ. Slip: 2kπ not divided (mut.trig_period_not_divided).",
+    "Interval (card c_interval, a set line): on [0, π], S = {π/8 ; 7π/8}.",
+    "Conclude (card c_conclude, a pick): the families and S.",
+    "Never first: the families or the solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve with a horizontal line at the value and its solutions marked, own equation; never the question's."
+    }
+   ]
+  }
+ }
+}

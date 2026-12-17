@@ -1,0 +1,221 @@
+{
+ "questions": {
+  "dq3A1": {
+   "hybridOnly": true,
+   "route": [
+    "Solve q′ = −kq with q(0) = 15 (k > 0, t in hours). Pick (card form): the form y′ = ay with a = −k. Write (card general, a line): y(t) = c e^{−kt}. Write (card initial, a line): t = 0 gives c = 15 (the bare value). Write (card solution, a line): q(t) = 15e^{−kt}. Pick (card conclude): the only solution with q(0) = 15.",
+    "e⁰ = 1, so the condition reads c = 15. Confusions: a = k, giving c e^{kt} (dq3_exp_sign); the condition put into the equation (dq3_condition_in_equation); stopping at the general solution (dq3_no_condition); a linear decrease (dq3_linear).",
+    "Never first: q(t) = 15e^{−kt} written out."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model decay 10e^(−x/2) with a point marker at 0 (its value at the start); never q of the exercise"
+    }
+   ]
+  },
+  "dq3A2": {
+   "hybridOnly": true,
+   "route": [
+    "Find k from «loses 40 % in one hour»: q(1) = 9. Pick (card rewrite): 60 % is left, so q(1) = 9. Write (card solve, a line): 15e^{−k} = 9 ⇔ e^{−k} = 3/5 ⇔ −k = ln(3/5) ⇔ k = ln(5/3). Pick (card conclude): k = ln(5/3) ≈ 0,51.",
+    "Losing 40 % leaves 60 %. Confusions: 40 % taken as what is left (dq3_percent_left); k = ln(3/5), a negative k (dq3_ln_inverse).",
+    "Never first: k = ln(5/3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 20e^(−kx) with an hline marker at its value after one hour; never q of the exercise"
+    }
+   ]
+  },
+  "dq3A3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show q(t) = 15 × 0,6^t. Pick (card idea): e^{−kt} = (e^{−k})^t. Write (card compute, a line): 15e^{−kt} = 15(e^{−k})^t = 15 × 0,6^t. Pick (card conclude): the same function, written with a power.",
+    "e^{−k} = 3/5 = 0,6 from the previous question. Confusion: e^{−kt} split into a product or sum of separate pieces (dq3_exp_product_as_sum).",
+    "Never first: the line 15 × 0,6^t."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2 × 0,5^x, the same curve as 2e^(−x ln 2); never q of the exercise"
+    }
+   ]
+  },
+  "dq3A3b": {
+   "hybridOnly": true,
+   "route": [
+    "When does q(t) < 2? Pick (card rewrite): the inequation 15 × 0,6^t < 2. Write (card solve, a line): 0,6^t < 2/15 ⇔ t ln(0,6) < ln(2/15) ⇔ t > ln(2/15)/ln(0,6). Pick (card conclude): t ≈ 3,94 h, about 3 h 57 min.",
+    "ln(0,6) < 0, so dividing flips the sense. 0,94 h × 60 ≈ 57 min. Confusions: the sense kept (dq3_sense_flip, slip ineq_direction); 0,94 h read as 94 min (dq3_decimal_minutes).",
+    "Never first: the threshold t ≈ 3,94."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model decay with an hline marker at the threshold and a vline at the crossing; never q of the exercise"
+    }
+   ]
+  },
+  "dq3B1": {
+   "hybridOnly": true,
+   "route": [
+    "Solve p′ = −kp + 3 with p(0) = 0. Pick (card form): y′ = ay + b with a = −k, b = 3. Write (card general, a line): y(t) = c e^{−kt} + 3/k. Write (card initial, a line): c = −3/k (the bare value). Write (card solution, a line): p(t) = (3/k)(1 − e^{−kt}). Pick (card conclude): the only solution with p(0) = 0.",
+    "The constant solution is −b/a = 3/k (two minus signs). Confusions: −3/k (dq3_particular_sign); b forgotten, solving as in part A (dq3_forgot_b); no condition (dq3_no_condition).",
+    "Never first: p(t) = (3/k)(1 − e^{−kt})."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model h(x) = 1,5(1 − e^(−4x)), solution of y′ = −4y + 6, y(0) = 0, with an asymptote marker at 1,5; never p of the exercise"
+    }
+   ]
+  },
+  "dq3B2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Show p′(t) = 3e^{−kt} and the variation of p. Pick (card idea): (e^{u})′ = u′e^{u} with u = −kt. Write (card compute, a line): p′(t) = (3/k)(k e^{−kt}) = 3e^{−kt}. Pick (card conclude): p′ > 0, p strictly increasing.",
+    "Two minus signs give plus; 3/k × k = 3. Confusions: (e^{−kt})′ = e^{−kt} (dq3_chain_forgot); −3e^{−kt} (dq3_chain_sign); e^{−kt} negative because of its exponent (dq3_sign_from_exponent).",
+    "Never first: p′(t) = 3e^{−kt}."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model g(x) = 2(1 − e^(−x)), always rising; never p of the exercise"
+    }
+   ]
+  },
+  "dq3B2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of p at +∞ and its meaning. Pick (card rewrite): −kt → −∞, e^{−kt} → 0. Write (card limit, a line): lim (3/k)(1 − e^{−kt}) = (3/k)(1 − 0) = 3/k. Pick (card interpret): about 5,87 mg after a long time, never reached.",
+    "No forme indéterminée. p increases toward 3/k and stays below it. Confusions: e^{−kt} → +∞ (dq3_exp_limit_sign); increasing means unbounded (dq3_increasing_unbounded).",
+    "Never first: the limit 3/k."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model e^(−x) with an asymptote marker at 0, then 2(1 − e^(−x)) with an asymptote marker at 2; never p of the exercise"
+    }
+   ]
+  },
+  "dq3B2b": {
+   "hybridOnly": true,
+   "route": [
+    "When does p(t) ≥ 5 (efficace)? Pick (card rewrite): «dépasse» is ≥. Write (card solve, a line): (3/k)(1 − e^{−kt}) ≥ 5 ⇔ e^{−kt} ≤ 1 − 5k/3 ⇔ −kt ≤ ln(1 − 5k/3) ⇔ t ≥ −ln(1 − 5k/3)/k. Pick (card conclude): t ≈ 3,73 h, about 3 h 44 min.",
+    "Dividing by −k < 0 flips the sense; 1 − 5k/3 > 0 because the limit 5,87 is above 5. Confusions: the sense kept (dq3_sense_flip); 0,73 h read as 73 min (dq3_decimal_minutes).",
+    "Never first: the threshold t ≈ 3,73."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2(1 − e^(−x)) with an hline marker at 1 and a point marker at ln 2; never p of the exercise"
+    }
+   ]
+  },
+  "dq3B3a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute ∫₀¹⁰ p(t) dt. Pick (card form): F(10) − F(0) with a primitive F. Write (card primitive, a line): F(t) = (3/k)(t + e^{−kt}/k). Write (card value, a line): F(10) − F(0) = (3/k)(10 − (1 − e^{−10k})/k). Pick (card conclude): a number, ≈ 47,30.",
+    "A primitive of e^{−kt} is −e^{−kt}/k; F(0) = 3/k² is not zero. Confusions: F(0) taken as zero (dq3_forgot_lower); substituting into p, not F (dq3_integral_of_f).",
+    "Never first: the value of the integral."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model 2 − 2e^(−x) on [0, 1] with a point marker at 1 (its integral is 2/e); never p of the exercise"
+    }
+   ]
+  },
+  "dq3B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce the mean quantity on [0, 10]. Pick (card integrate1): the integral just computed, on the same interval. Write (card mean, a line): (1/10) × (3/k)(10 − (1 − e^{−10k})/k) = (3/k)(1 − (1 − e^{−10k})/(10k)). Pick (card conclude): ≈ 4,73 mg.",
+    "Divide by the length b − a = 10. A mean above the limit 3/k shows the division was forgotten (dq3_mean_no_divide).",
+    "Never first: the mean ≈ 4,73."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model g(x) = 6x on [0, 2] with an hline marker at its mean 6; never p of the exercise"
+    }
+   ]
+  }
+ }
+}

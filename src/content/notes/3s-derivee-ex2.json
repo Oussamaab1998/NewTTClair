@@ -1,0 +1,234 @@
+{
+ "questions": {
+  "fd2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Arch y = 12 − x², door KHMN of half-width x in ]0, 2√3[. Rewrite (a pick): the curve cuts the x-axis where y = 0, so 12 − x² = 0. Confusions: x = 0 (fd2_axis_swap), 12 − x² > 0 (fd2_above_not_cut).",
+    "Solve (card solve, one ⇔ line): 12 − x² = 0 ⇔ x² = 12 ⇔ S = {−2√3 ; 2√3}.",
+    "Conclude (a pick): the points (−2√3, 0) and (2√3, 0). Confusions: only 2√3 (fd2_one_root), ±6 from √12 = 6 (fd2_sqrt_half). Never first: 2√3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model arch h(x) = 7 − x² with its two cut points ±√7; never 12 − x²"
+    }
+   ]
+  },
+  "fd2Q1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): KH = 2x, HM = 12 − x², so f(x) = 2x(12 − x²). Confusions: KH = x (fd2_half_width), KH + HM (fd2_area_sum).",
+    "Rewrite (one line): 2x(12 − x²) = 24x − 2x³. Slips: 24x − 2x² (fd2_power_lost), 12x − x³ (fd2_half_width).",
+    "Conclude (a pick): for every x in ]0, 2√3[, in m². Confusions: for every real x (fd2_domain_forgotten), in m (fd2_area_unit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model arch h(x) = 7 − x² with a door drawn by two vlines at ±1,5 and an hline at 4,75; never 12 − x²"
+    }
+   ]
+  },
+  "fd2Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): g(x) = 2(KH + HM) = 2(2x + 12 − x²). Confusions: KH + HM (fd2_half_perimeter), 4 × KH (fd2_square_door).",
+    "Rewrite (one line): 2(2x + 12 − x²) = −2x² + 4x + 24. Slips: −x² + 2x + 12 (fd2_half_perimeter), −2x² + 2x + 24 (fd2_width_once).",
+    "Conclude (a pick): for every x in ]0, 2√3[, in m. Confusions: for every real x (fd2_domain_forgotten), in m² (fd2_area_unit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model arch h(x) = 7 − x² with a door drawn by two vlines at ±1,5 and an hline at 4,75; never 12 − x²"
+    }
+   ]
+  },
+  "fd2Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): f is a polynomial, derive term by term. Confusions: the quotient rule (fd2_rule_quotient), (xⁿ)′ = xⁿ⁻¹ (fd2_power_rule_half).",
+    "Inner (one line): (x³)′ = 3x².",
+    "Derive (one line): f′(x) = 24 − 6x² = 6(4 − x²) = 6(2 − x)(2 + x). Slips: 24 − 6x³ (fd2_power_keeps), 24x − 6x² (fd2_linear_kept). Never first: the factorised form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 48x − x³ on [0, 6,9] with its derivative u(x) = 48 − 3x² in colorBySign; never f"
+    }
+   ]
+  },
+  "fd2Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): on ]0, 2√3[, 6 > 0 and 2 + x > 0, so f′ has the sign of 2 − x. Confusions: f′ < 0 everywhere (fd2_sign_minus), the sign on ℝ (fd2_interval_ignored).",
+    "Top (one line): f(2) = 24 × 2 − 2 × 2³ = 32. Slip: 48 − 12 (fd2_cube_as_square).",
+    "Ends (a pick): f → 0 at 0 and at 2√3. Confusions: limits at ±∞ (fd2_ends_infinity), f(2√3) = 48√3 (fd2_end_one_term).",
+    "Table (a pick): increasing on ]0, 2], decreasing on [2, 2√3[, maximum f(2) = 32. Confusions: arrows swapped (fd2_arrow_swap), always increasing (fd2_max_at_end). Then the board draws f (FunctionPlot extra)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model u(x) = 48 − 3x² in colorBySign, then h(x) = 48x − x³ with its top at 4; never f"
+    }
+   ]
+  },
+  "fd2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (a pick): f(2) = 24 × 2 − 2 × 2³. Confusions: 2² for 2³ (fd2_cube_as_square), f′(2) (fd2_value_of_derivative).",
+    "Value (one line): 48 − 16 = 32. Slip: 36 (fd2_cube_as_square).",
+    "Conclude (a pick): x = 2, the door is 4 m wide and 8 m high, area 32 m². Confusions: width 2 (fd2_half_width), height 12 (fd2_height_constant). Never first: 4 m × 8 m."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model arch h(x) = 7 − x² with a door drawn by two vlines at ±1,5 and an hline at 4,75; never 12 − x²"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 150x − 2x³ on [0, 8,6] with its top at 5 shown"
+    }
+   ]
+  },
+  "fd2Q3a1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): g is a polynomial, derive term by term. Confusions: fd2_rule_quotient, fd2_power_rule_half.",
+    "Inner (one line): (x²)′ = 2x.",
+    "Derive (one line): g′(x) = −4x + 4 = 4(1 − x). Slips: −4x + 28 (fd2_constant_kept), −2x + 4 (fd2_square_derivative)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = −x² + 6x + 5 on [0, 6] with v(x) = −2x + 6 in colorBySign; never g"
+    }
+   ]
+  },
+  "fd2Q3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): 4 > 0, so g′ has the sign of 1 − x. Confusions: sign swapped (fd2_affine_sign_swap), always positive (fd2_factor_sign_only).",
+    "Top (one line): g(1) = −2 + 4 + 24 = 26. Slip: 2 + 4 + 24 (fd2_square_of_negative).",
+    "Ends (a pick): g → 24 at 0 and 8√3 at 2√3. Confusions: 0 and 0 copied from f (fd2_ends_copied), 48 + 8√3 (fd2_square_of_negative).",
+    "Table (a pick): increasing on ]0, 1], decreasing on [1, 2√3[, maximum g(1) = 26. Confusions: fd2_arrow_swap, maximum 24 at the end (fd2_max_at_end). Then the board draws g (FunctionPlot extra)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model v(x) = −2x + 6 in colorBySign, then k(x) = −x² + 6x + 5 with its top at 3; never g"
+    }
+   ]
+  },
+  "fd2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (a pick): g(1) = −2 × 1² + 4 × 1 + 24. Confusions: (−2 × 1)² (fd2_square_of_negative), g′(1) (fd2_value_of_derivative).",
+    "Value (one line): −2 + 4 + 24 = 26. Slip: 30 (fd2_square_of_negative).",
+    "Conclude (a pick): x = 1, the door is 2 m wide and 11 m high, perimeter 26 m. Confusions: width 1 (fd2_half_width), height 12 (fd2_height_constant). Never first: 2 m × 11 m."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model arch h(x) = 7 − x² with a door drawn by two vlines at ±1,5 and an hline at 4,75; never 12 − x²"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = −x²/2 + 4x + 42 on [0, 9,1] with its top at 4 shown"
+    }
+   ]
+  },
+  "fd2Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (a pick): the door of 2.b has x = 2, so its perimeter is g(2). Confusions: f(2) (fd2_area_perimeter_mixed), g(1) (fd2_same_door).",
+    "Value (one line): g(2) = −8 + 8 + 24 = 24. Slip: 40 (fd2_square_of_negative).",
+    "Conclude (a pick): 24 < 26, not the same door: the biggest area is not the biggest perimeter. Confusions: same door (fd2_same_door), the area door has the biggest perimeter (fd2_compare_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the two models h(x) = 48x − x³ and k(x) = −x² + 6x + 5 with their tops at different x; never f and g"
+    }
+   ]
+  }
+ }
+}

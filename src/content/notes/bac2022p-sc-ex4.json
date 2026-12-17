@@ -1,0 +1,451 @@
+{
+ "about": [
+  "Bac Sc. exp. 2022 principale, exercise 4 (docs/exercises/BAC2022P-SC-EX4.md). u(x) = 1 + xeˣ > 0; f(x) = −x + ln(1 + xeˣ) = ln(x + e⁻ˣ), Δ : y = −x at −∞, minimum f(0) = 0, inflection points at α ≈ −1,84 and β ≈ 1,15 (zeros of x + 2 − eˣ); area 𝒜_λ between ln-based bounds. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "b22se4A1": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): u′(x) = eˣ + xeˣ = (1 + x)eˣ by the product rule, and eˣ > 0, so u′ has the sign of 1 + x. Slip: the term eˣ·1 forgotten (mut.b22se4_product_rule).",
+    "Top (card top, a line): u(−1) = 1 − e⁻¹, the minimum (1 − 1/e is support only). Slip: the sign of the top value (mut.b22se4_top_sign).",
+    "Ends and table (picks): u decreases on ]−∞, −1], increases on [−1, +∞[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model v(x) = (x − 2)eˣ with its minimum marked; never u itself"
+    }
+   ]
+  },
+  "b22se4A2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): use the minimum of 1.",
+    "Compare (a line): 1 + xeˣ ≥ 1 − e⁻¹ > 0 for every x. Confusion: a minimum that is only ≥ 0 is not enough (b22se4_min_not_positive).",
+    "Conclude (a pick): 1 + xeˣ > 0 on ℝ, so f is defined on ℝ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model w(x) = 2 + (x − 1)eˣ, its minimum above the axis"
+    }
+   ]
+  },
+  "b22se4B1a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): xeˣ → 0 at −∞ (cours), so ln(1 + xeˣ) → ln 1 = 0; no forme indéterminée.",
+    "Limit (a lim line): lim f(x) = +∞ at −∞. Slip: −x taken to −∞ (b22se4_b1_minus_x_sign).",
+    "Interpret (a pick): no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model eˣ close to y = 0 on the left, then g(x) = 2x + eˣ"
+    }
+   ]
+  },
+  "b22se4B1b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a lim line): f(x) − (−x) = ln(1 + xeˣ).",
+    "Limit (a lim line): ln(1 + xeˣ) → 0 at −∞. Slip: ln 1 = 1 (mut.b22se4_b1_ln_one).",
+    "Interpret (a pick): Δ : y = −x is an asymptote of (ζ) at −∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k(x) = 2x + 3 + eˣ with its oblique asymptote; ln x model for ln 1 = 0"
+    }
+   ]
+  },
+  "b22se4B1c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): f(x) − (−x) = ln(1 + xeˣ).",
+    "Solve (an ⇔ line): ln(1 + xeˣ) > 0 ⇔ 1 + xeˣ > 1 ⇔ xeˣ > 0 ⇔ x > 0.",
+    "Conclude (a pick): (ζ) above Δ for x > 0, below for x < 0, common point O."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model d(x) = ln(x + 2) with colorBySign; ln is positive after 1"
+    }
+   ]
+  },
+  "b22se4B2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): −x = ln(e⁻ˣ).",
+    "Rewrite (a line from −x + ln(1 + xeˣ) or f(x)): ln(e⁻ˣ) + ln(1 + xeˣ) = ln(e⁻ˣ(1 + xeˣ)) = ln(x + e⁻ˣ). Confusion: the factor forgotten (b22se4_b2_factor_forgotten).",
+    "Conclude (a pick): f(x) = ln(x + e⁻ˣ) for every x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model p(x) = −2x + ln(3 + e²ˣ)"
+    }
+   ]
+  },
+  "b22se4B2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): x + e⁻ˣ → +∞ at +∞.",
+    "Limit (a lim line): lim f(x) = +∞ at +∞.",
+    "Interpret (a pick): no horizontal asymptote, so f(x)/x comes next."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model q(x) = ln(x + 1 + e⁻ˣ)"
+    }
+   ]
+  },
+  "b22se4B2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): factorise x inside ln: x + e⁻ˣ = x(1 + e⁻ˣ/x).",
+    "Rewrite (a line): f(x)/x = ln x/x + (1/x) ln(1 + e⁻ˣ/x).",
+    "Conclude (a pick): ln x/x → 0 (cours), the second term → 0, so f(x)/x → 0: branche parabolique de direction (O, i⃗)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model m(x) = ln(x + 1), then m(x)/x"
+    }
+   ]
+  },
+  "b22se4B3a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): (ln v)′ = v′/v, v = 1 + xeˣ.",
+    "Inner (a line): v′(x) = (1 + x)eˣ.",
+    "Derive (a line): f′(x) = −1 + (1 + x)eˣ/(1 + xeˣ) = (eˣ − 1)/(1 + xeˣ). Slip: v′ forgotten (b22se4_b3_inner_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: model p(x) = −x + ln(2 + eˣ)"
+    }
+   ]
+  },
+  "b22se4B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): 1 + xeˣ > 0 (2), so f′ has the sign of eˣ − 1: negative before 0, positive after.",
+    "Top (a line): f(0) = 0, the minimum.",
+    "Ends and table (picks): +∞ at both ends."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model r(x) = eˣ − x with its minimum, and eˣ − 1 coloured by sign"
+    }
+   ]
+  },
+  "b22se4B4a": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): read on the given table of h: increasing then decreasing.",
+    "Top (a line): h(0) = 0 + 2 − e⁰ = 1 (the value alone, no h(0) = on the line).",
+    "Ends (a pick), then a proof chain: on ]−∞, 0] h is continuous and strictly increasing, a bijection onto ]−∞, 1] ∋ 0, one solution α; same on [0, +∞[ for β; so α < 0 < β. Confusion: one solution only (b22se4_b4_one_solution)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model v(x) = 3 − x², a hump crossing the axis once on each side"
+    }
+   ]
+  },
+  "b22se4B4b": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): the quotient rule on f′ = (eˣ − 1)/(1 + xeˣ).",
+    "Inner (a line): (1 + xeˣ)′ = (1 + x)eˣ.",
+    "Derive (a line ending on the stated f″): f″(x) = (x + 2 − eˣ)eˣ/(1 + xeˣ)². Slips: the denominator not squared (mut.b22se4_b4_den_not_squared), the sign in u′v − uv′ (mut.b22se4_b4_quotient_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model w(x) = x/(1 + x²) and its derivative, coloured by sign"
+    }
+   ]
+  },
+  "b22se4B4c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): eˣ > 0 and the square > 0.",
+    "Solve (an ⇔ line, the whole fraction on the left): f″(x) > 0 ⇔ x + 2 − eˣ > 0.",
+    "Proof chain: f″ has the sign of h (4.b); h vanishes and changes sign at α and β (4.a); so f″ does, and (ζ) has two inflection points A(α, f(α)) and B(β, f(β)). Confusion: f″ = 0 is enough (b22se4_b4_zero_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model 1 − x² coloured by sign with points at ±1, and x³ for an inflection point"
+    }
+   ]
+  },
+  "b22se4B5a": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): Δ, T_A, T_B and α, β are drawn.",
+    "Place (on the grid): A at (−2 ; 1,5) and B at (1 ; 0,5), as the grid snaps.",
+    "Conclude (a pick): at A and B, (ζ) crosses its tangent. No similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model x²/2 − 1 with a point and a vertical line at 2, and x³ for a curve crossing its tangent"
+    },
+    {
+     "name": "GridPlacer",
+     "when": "the board: place A and B"
+    }
+   ]
+  },
+  "b22se4B5b": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptote (a pick): Δ at −∞ only, branche parabolique at +∞.",
+    "Top (a line): f(0) = 0, the minimum (the value alone). Confusion: the minimum misplaced (b22se4_b5_min_misplaced).",
+    "Shape (a pick): down to O, then up, below Δ for x < 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model e⁻ˣ + x − 2 (oblique asymptote, lowest point marked), and ln"
+    }
+   ]
+  },
+  "b22se4B6a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): f(x) = ln(x + e⁻ˣ), ln increasing: compare what is inside.",
+    "Compare (a line): x ≥ 1 gives e⁻ˣ ≤ e⁻¹ ≤ xe⁻¹, so f(x) ≤ ln(x(1 + e⁻¹)) = ln x + ln(1 + e⁻¹). Slip: ln of a sum split (b22se4_b6_ln_sum).",
+    "Bound (a line): f(x) ≥ ln x since e⁻ˣ > 0. Conclude (a pick): the encadrement on [1, +∞[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k(x) = ln(x + 3), between ln x and ln x + ln 4 on [1, +∞["
+    }
+   ]
+  },
+  "b22se4B6b1": {
+   "hybridOnly": true,
+   "route": [
+    "Form (a pick): integration by parts with u = ln x, v′ = 1 (the board says «IPP»).",
+    "Primitive (a line): F(x) = x ln x − x. Slip: 1/x, the derivative (b22se4_b6_primitive_ln).",
+    "Value (a line): F(λ) − F(1) = λ ln λ − λ + 1 (F(1) = −1). Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model q(x) = xeˣ and its primitive p(x) = (x − 1)eˣ"
+    }
+   ]
+  },
+  "b22se4B6b2": {
+   "hybridOnly": true,
+   "route": [
+    "Lower and upper (picks): f ≥ ln x ≥ 0 on [1, λ], so 𝒜_λ = ∫₁^λ f (b22se4_b6_area_sign); integrate the encadrement, 1 < λ keeps the order.",
+    "Integrate (two lines): F(λ) − F(1) = λ ln λ − λ + 1, then the same + (λ − 1) ln(1 + e⁻¹).",
+    "Conclude (a pick): the encadrement of 𝒜_λ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model g(x) = 2 + e⁻ˣ between y = 1 and y = 3 (rectangles)"
+    }
+   ]
+  },
+  "b22se4B6b3": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a lim line): λ ln λ − λ + 1 = λ(ln λ − 1) + 1 (forme indéterminée otherwise; the direct line is not explained).",
+    "Limit (a lim line): → +∞.",
+    "Interpret (a pick): 𝒜_λ is above it, so 𝒜_λ → +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model r(x) = x ln x − 2x"
+    }
+   ]
+  },
+  "b22se4B6b4": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (a pick): divide the encadrement by λ ln λ > 0.",
+    "Limit (a lim line): 1 − 1/ln λ + 1/(λ ln λ) → 1.",
+    "Interpret (a pick): the upper bound → 1 too, so 𝒜_λ/(λ ln λ) → 1 (gendarmes; b22se4_b6_squeeze)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model s(x) = 1 − 2/ln x approaching y = 1"
+    }
+   ]
+  }
+ }
+}

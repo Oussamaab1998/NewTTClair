@@ -1,0 +1,244 @@
+{
+ "about": [
+  "3ème Sc. exp. (shared M, ST, SI), limites et asymptotes (docs/exercises/3S-ASYMPTOTES-EX3.md). Pack C curve_read: everything is read on the annex curve (the exercise figure, a read-only GridPlacer), whose formula is hidden and never told. 𝒞 has D₁: x = 1, D₂: y = 2 (at −∞), D₃: y = x + 2 (at +∞), A(0 ; 1), B(1/2 ; 0), C(2 ; 5) its minimum on ]1, +∞[. Hybrid lesson only; the engine reads every value."
+ ],
+ "questions": {
+  "as31ai": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of f at −∞ and +∞, read on 𝒞. Look (a pick): the two ends of the curve, where it goes when x moves far away. Confusions: the curve near 0 (as3_limit_is_value), the x-axis.",
+    "Two limit lines: the left end flattens onto D₂, the right end climbs with D₃. Conclusion (a pick). Confusions: the sides swapped, −∞ is the left (as3_sides_swapped); f(0) read as a limit.",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = 4 + 1/(x + 2) with an asymptote marker at 4, flattening onto its line; never the annex formula"
+    }
+   ]
+  },
+  "as31aii": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of f at 1 on the left and on the right. Look (a pick): the curve close to D₁, each side alone. Confusions: f(1) (it does not exist), one side read for both (as3_one_side).",
+    "Two limit lines, one per side: one branch goes down along D₁, the other goes up. Conclusion (a pick). Confusion: the same limit on both sides.",
+    "Never first: the sign of either infinity."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model v(x) = 4/(x − 6) with a vertical line at 6, the two sides going opposite ways"
+    }
+   ]
+  },
+  "as31b": {
+   "hybridOnly": true,
+   "route": [
+    "Equations of the asymptotes. Look (a pick): an infinite limit at a number gives a vertical asymptote x = a; a finite limit at ±∞ gives a horizontal one y = b. Confusion: x = and y = swapped (as3_vertical_horizontal).",
+    "Two limit lines (at 1 on the right, at −∞), then the conclusion (a pick) names D₁, D₂ and the oblique D₃ that the curve hugs at +∞. Confusion: the oblique asymptote forgotten (as3_oblique_missed).",
+    "Never first: an equation."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "read-only: the model k(x) = 4 + 1/(x + 2) with its lines x = −2 and y = 4; for the oblique one, m(x) = 2x − 4 + 2/x with the line y = 2x − 4"
+    }
+   ]
+  },
+  "as31c": {
+   "hybridOnly": true,
+   "route": [
+    "At +∞: the gap f(x) − (x + 2) and f(x)/x. Look (a pick): D₃ asymptote means the vertical gap between 𝒞 and D₃ shrinks to 0. Confusion: the gap read as growing.",
+    "Two limit lines: the gap tends to 0; dividing by x leaves the slope of D₃. Conclusion (a pick). Confusions: f(x)/x taken as the intercept (as3_ratio_is_b), or as +∞; the gap not 0 (as3_gap_not_zero).",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the gap model e(x) = 2/x flattening onto 0 (asymptote marker at 0)"
+    },
+    {
+     "name": "GridPlacer",
+     "when": "read-only: m(x) = 2x − 4 + 2/x hugging the line y = 2x − 4"
+    }
+   ]
+  },
+  "as32a": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of 1/f at +∞ and at 1 on the left. Look (a pick): one over something huge, of either sign, tends to 0. Confusion: 1/(+∞) = +∞ (as3_inverse_infinity).",
+    "Two limit lines, both read from the limits of 1.a, then the conclusion (a pick). Confusion: the sign of the huge number changes the answer.",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "the model 1/x as x grows (and towards −∞): the values get small"
+    }
+   ]
+  },
+  "as32b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of 1/(f(x) − 2) at −∞. Look (a pick): f(x) − 2 tends to 0, and its sign is read on the curve: on the left 𝒞 is under D₂.",
+    "One limit line, then the conclusion (a pick). Confusion: the sign of the zero ignored, +∞ given (as3_zero_sign, the slip inf_sign).",
+    "Never first: the sign of the result."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model u(x) = 1/x across 0: the left branch goes down, the right one up"
+    }
+   ]
+  },
+  "as32c": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of f(x)/x and x·f(x) at −∞. Look (a pick): f(x) tends to a number and x to −∞.",
+    "Two limit lines: a number over a huge number tends to 0; a huge negative times a positive number tends to −∞. Conclusion (a pick). Confusions: the sign of the product (as3_product_sign, the slip inf_sign); «xf(x)» typed without a dot is not read, say x·f(x).",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "the model 4/x towards −∞"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model p(x) = 4x, going down to −∞ on the left"
+    }
+   ]
+  },
+  "as33": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞 against D₂ on ]−∞, 1[ and against D₃ on ]1, +∞[. Look (a pick): at the same x, compare the point of 𝒞 with the point of the line.",
+    "Two values read as bare numbers, f(0) at A and f(2) at C, compared with the lines; conclusion (a pick): under D₂ on the left, above D₃ on the right. Confusion: above and below swapped (as3_position_swapped).",
+    "Never first: the position."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the difference model d(x) = 1/(x − 6) coloured by sign (dashed where negative)"
+    }
+   ]
+  },
+  "as34i": {
+   "hybridOnly": true,
+   "route": [
+    "Number of solutions of f(x) = m for m < 5: m below 2, m = 2, m between 2 and 5. Look (a pick): slide a horizontal line y = m and count where it meets 𝒞.",
+    "Three counts typed as bare numbers, then the conclusion (a pick). Confusions: m = 2 counted as a solution, the limit taken as reached (as3_limit_reached); a branch forgotten (as3_count_missed_branch).",
+    "Never first: a count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "read-only: the model q(x) = x²/2 − x + 4 with a horizontal line y = 6"
+    }
+   ]
+  },
+  "as34ii": {
+   "hybridOnly": true,
+   "route": [
+    "Number of solutions of f(x) = m for m = 5 and m > 5. Look (a pick): the horizontal line y = m against the right branch, whose minimum is C.",
+    "Two counts typed as bare numbers: at m = 5 the line only touches 𝒞 at C; above it cuts the right branch twice. Conclusion (a pick). Confusion: one branch counted only (as3_count_missed_branch).",
+    "Never first: a count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "read-only: the model q(x) = x²/2 − x + 4 with a horizontal line y = 6"
+    }
+   ]
+  },
+  "as35": {
+   "hybridOnly": true,
+   "route": [
+    "Domain of g = 1/f. Look (a pick): 1/f(x) exists when x is in the domain of f and f(x) is not 0.",
+    "A count (bare number): f(x) = 0 is the count for m = 0, one solution; a value: f(1/2) at B. Conclusion (a pick): the two forbidden values, 1/2 and 1. Confusion: one of them forgotten (as3_domain_forgot).",
+    "Never first: the domain."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model w(x) = (x − 4)/(x + 2) with a point at its zero and a vertical line at its pole"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "about": [
+  "4ème (bac) Sc. exp. / Maths / Tech / Info, continuité et limites (docs/exercises/4S-LIMITES-EX2.md). f(x) = x + 1 + √(x² + 1) if x ≤ 0, f(x) = (x³ + 2)/(x² + 1) if x > 0. Hybrid lesson only; the engine computes and judges every value. Never show f's own values as a model: draw another function with its own letter (g, h, v)."
+ ],
+ "questions": {
+  "lc2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "x + √(x² + 1) = 1/(√(x² + 1) − x) for x ≤ 0. Pick the conjugate (k_conj), write one line through (x² + 1 − x²)/(√(x² + 1) − x), pick the conclusion (k_ok).",
+    "Slips: the root of a sum split (lc2_sqrt_split), a plus kept in the conjugate (mut.lc2_conj_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model g(x) = √(x² + 4) + x on [−6, 2]: far left, x and the root almost cancel"
+    }
+   ]
+  },
+  "lc2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→−∞) f(x) = 1 through the 1.a form: 1/(√(x² + 1) − x) → 0. Two lines (rewrite, limit), then pick the horizontal asymptote y = 1 at −∞ (k_hor).",
+    "Slips: −∞ + ∞ kept as a value (mut.lc2_fi_kept), the asymptote written x = 1 (lc2_asymptote_axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model 3 + 4/(x² + 4) with an hline marker at 3, to show a horizontal asymptote"
+    }
+   ]
+  },
+  "lc2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x + (2 − x)/(x² + 1) on ]0, +∞[. Pick «same denominator» (k_same); his line starts from x + (2 − x)/(x² + 1) and ends at (x³ + 2)/(x² + 1); pick the conclusion (k_ok).",
+    "Slip: x not multiplied by x² + 1 (mut.lc2_x_not_multiplied); the equality claimed on all ℝ (lc2_formula_everywhere)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model h(x) = x + 5/(x² + 4) on [0, 4]"
+    }
+   ]
+  },
+  "lc2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Δ : y = x is an asymptote at +∞: f(x) − x = (2 − x)/(x² + 1), divide by x², limit 0. Two lines, then pick k_asym.",
+    "Slips: −x/x² read as −1 (mut.lc2_degree_ratio), «limit 0» read as y = 0 (lc2_zero_as_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model h(x) = x + 3/(x² + 3) on [0, 5], the curve hugging y = x"
+    }
+   ]
+  },
+  "lc2Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞_f and Δ on ]0, +∞[: the sign of f(x) − x is the sign of 2 − x (x² + 1 > 0). Pick k_diff, write the ⇔ chain to x < 2, pick the position (above on ]0, 2[, cut at x = 2, below after).",
+    "Slips: the sign of f(x) instead of the gap (lc2_position_sign_f), above/below swapped (lc2_position_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own gap model (3 − x)/(x² + 3) with an hline at 0"
+    }
+   ]
+  },
+  "lc2Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Continuity at 0: lim 0⁻ (root formula) = 2, lim 0⁺ (fraction) = 2, f(0) = 2 by the root formula (bare line 0 + 1 + √(0² + 1) = 2). The conclude card is a proof chain: continuous at 0; each formula continuous on its open interval; so continuous on ℝ.",
+    "Slips: one formula used on both sides (lc2_formula_everywhere); two equal limits believed enough without f(0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "two stages (FunctionPlot has no piecewise function): an own model √(x² + 9) with a point marker at 0"
+    }
+   ]
+  },
+  "lc2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "f strictly increasing on ]−∞, 0]: pick f′(x) = 1 + x/√(x² + 1) (k_ok), write (√(x² + 1) + x)/√(x² + 1) > 0 since √(x² + 1) > |x|, pick the conclusion (continuous at 0, so the interval is closed at 0).",
+    "Slips: u′ forgotten in (√u)′ (lc2_sqrt_inner), the 2 of 2√u forgotten (lc2_sqrt_half)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "inequalities"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model g(x) = x + √(x² + 3) on [−6, 2], always increasing"
+    }
+   ]
+  },
+  "lc2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) = x(x − 1)(x² + x + 4)/(x² + 1)² on ]0, +∞[: pick the quotient rule (k_quot), write v′(x) = 2x, then the line from (3x²(x² + 1) − (x³ + 2)·2x)/(x² + 1)² to the factored form.",
+    "Slips: u′/v′ (lc2_quotient_apart), a plus in the numerator (mut.lc2_quotient_minus), v not squared (mut.den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "distributivity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model h(x) = (x³ + 6)/(x² + 2) on [0, 4], and v(x) = x² + 2 for v′"
+    }
+   ]
+  },
+  "lc2Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Table: 1 ↗ 2 (at 0) ↘ 3/2 (at 1) ↗ +∞. Pick the signs of f′, write f(1) by the fraction ((1³ + 2)/(1² + 1) = 3/2, a bare line) and f(0) by the root formula (0 + 1 + √(0² + 1) = 2), pick the ends (1 at −∞ from 1.b, +∞ at +∞), pick the table.",
+    "Slips: the sign of x − 1 on ]0, 1[ (lc2_sign_factor), the denominator dropped in f(1) (mut.lc2_den_dropped), the wrong formula at 0 (mut.lc2_wrong_piece)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model g(x) = x³ − 12x on [−4, 4]: up, down, up"
+    }
+   ]
+  },
+  "lc2Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 5/2 has a unique solution α in ℝ. Pick «on ]−∞, 1], f(x) ≤ f(0) = 2 < 5/2» (k_none), write f(1) = 3/2, pick f([1, +∞[) = [3/2, +∞[ (k_ok); the table card is a proof chain: no solution on ]−∞, 1]; bijection of [1, +∞[ onto [3/2, +∞[; 5/2 inside, so one α there; so one α in ℝ.",
+    "Slips: «increasing so a solution» (lc2_increasing_gives_root), the image confused with the interval (lc2_image_is_domain)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "variation-table"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "two stages of f with an hline at 5/2; as a model, g(x) = x³ − 12x with the line y = 20"
+    }
+   ]
+  },
+  "lc2Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "2,5 < α < 2,75: g = f − 5/2 is continuous and strictly increasing on [2,5 ; 2,75]; g(2,5) < 0 < g(2,75). Pick the theorem (k_ok), write g(2,5) < 0, g(2,75) > 0, then 2,5 < α < 2,75, pick the conclusion (k_one).",
+    "Slips: f(2,5) compared with 0 instead of 5/2, α taken equal to a bound."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "an own model h(x) = x³ + 2x − 5 on [1, 2] with an hline at 0"
+    }
+   ]
+  },
+  "lc2Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 3/2 has exactly two solutions: on ]0, +∞[ 3/2 is the minimum, reached only at 1 (pick k_min); on ]−∞, 0] the ⇔ chain √(x² + 1) = 1/2 − x (1/2 − x > 0), x² + 1 = 1/4 − x + x², x = −3/4; pick S = {−3/4 ; 1}.",
+    "Slips: two solutions counted at the minimum (lc2_min_twice), 3/4 instead of −3/4 (lc2_root_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "variation-table"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "two stages of f with an hline at 3/2; as models, x² − 4x + 7 and x + √(x² + 9) with y = 5"
+    }
+   ]
+  },
+  "lc2Q6b1": {
+   "hybridOnly": true,
+   "route": [
+    "Number of solutions of f(x) = m for m < 3/2: intersections of y = m with 𝒞_f, counted on each monotone interval of the table. m < 1: 0; m = 1: 0 (the limit at −∞ is not reached); 1 < m < 3/2: 1 (on ]−∞, 0[).",
+    "Slips: the line x = m (lc2_vertical_line), the limit 1 counted as reached (lc2_limit_reached)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "two stages of f with hlines at 1, 3/2 and 2; as a model, x² − 4x + 7 (minimum 3) with y = 5"
+    }
+   ]
+  },
+  "lc2Q6b2": {
+   "hybridOnly": true,
+   "route": [
+    "Number of solutions for m > 3/2 (m = 3/2 gives 2, from 6.a): 3/2 < m < 2: 3; m = 2: 2 (0 and a number after 1); m > 2: 1 (after 1).",
+    "Slips: the left piece forgotten (2 instead of 3), m = 2 counted once."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the same two-stage plot of f with hlines at 3/2 and 2"
+    }
+   ]
+  }
+ }
+}

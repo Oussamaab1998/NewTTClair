@@ -1,0 +1,257 @@
+{
+ "questions": {
+  "pb4a1": {
+   "hybridOnly": true,
+   "route": [
+    "Urn of 7 balls: 3 red (R1, R1, R2) and 4 white (B1, B2, B2, B2), two drawn SIMULTANEOUSLY: a draw is a group, order does not count.",
+    "Kind (card kind, a pick): a set, no order, no repeat. Stages (card stages, a pick): the ordered choices 7 × 6, then divide by the 2 orders of one pair.",
+    "Product (card product): card(Ω) = C(7,2) = 7 × 6 / 2. Confusions: 7 × 6 kept (drop_division), 7 × 7 (repeats_allowed), ordered pairs (ordered_instead_of_groups).",
+    "Never first: the division by 2, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "simultaneous-draw",
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "4 balls, 2 drawn, show_all: each pair appears once, whatever the order."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "a small urn drawn simultaneously, to count the cells and see card(Ω)."
+    }
+   ]
+  },
+  "pb4a2A": {
+   "hybridOnly": true,
+   "route": [
+    "A: the two balls have the same colour. Total (card total): card(Ω) from question 1, he may write it again.",
+    "Fav (card fav): two red OR two white, disjoint cases added: C(3,2) + C(4,2). Confusions: the cases multiplied (multiplies_paths), balls counted instead of draws (counts_balls_not_draws).",
+    "Ratio (card ratio): p(A) = card(A)/card(Ω), simplified. Confusions: the fraction upside down (swap_numerator_denominator), left unsimplified (pb4_not_simplified).",
+    "Never first: the sum or the probability."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "simultaneous-draw",
+    "equiprobability"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, coloured by the all_equal event: the coloured cells are of two sorts, count each and add."
+    }
+   ]
+  },
+  "pb4a2B": {
+   "hybridOnly": true,
+   "route": [
+    "B: the two balls carry the same number. Total (card total): as for A.",
+    "Count (pick p_count): the numbers are read across BOTH colours: three balls carry 1 (R1, R1, B1), four carry 2 (R2, B2, B2, B2). Confusions: one colour only (pb4_one_colour_only), the colour taken for the number (pb4_colour_for_number).",
+    "Fav (card fav): C(3,2) + C(4,2), the same count as A only because the groups have the same sizes; they are not the same draws. Ratio (card ratio): p(B) = p(A).",
+    "Never first: the group sizes."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "simultaneous-draw",
+    "equiprobability"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "two boxes «porte 1 / porte 2», each holding balls of both colours."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, all_equal on the number: the coloured cells."
+    }
+   ]
+  },
+  "pb4a2b": {
+   "hybridOnly": true,
+   "route": [
+    "A ∩ B: same colour AND same number (pick c_describe). Confusion: ∩ read as «or» (pb4_inter_as_union).",
+    "Fav (card fav): group the balls by colour and number: R1 R1 gives C(2,2), B2 B2 B2 gives C(3,2), R2 and B1 alone give nothing. Confusion: all reds counted (event_for_intersection).",
+    "Ratio (card ratio): p(A ∩ B) = card(A ∩ B)/card(Ω). Confusion: p(A) × p(B) (independence_assumed).",
+    "Union (card union): p(A ∪ B) = p(A) + p(B) − p(A ∩ B), simplified. Confusions: the intersection not removed (intersection_not_removed), added (adds_instead_of_subtracts).",
+    "Never first: the groups or the formula with numbers."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "equiprobability",
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "A and B overlapping: the middle is counted twice in p(A) + p(B)."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, coloured groups of same colour and same number."
+    }
+   ]
+  },
+  "pb4a3a": {
+   "hybridOnly": true,
+   "route": [
+    "C: the sum of the two numbers is 3. Values (pick c_values): the sums are 2, 3 or 4 (two balls with 1 can come out together). Confusion: a sum missing (pb4_sum_lists_wrong).",
+    "Compare (pick c_compare): the sum is 3 exactly when the numbers differ, so C is the contrary of B. Confusions: the contrary of A (pb4_contrary_wrong_event), C = B (confuses_event_and_complement).",
+    "Conclude (pick c_conclude): p(C) = 1 − p(B), with p(B) from 2.a; no count needed.",
+    "Never first: «C is the contrary of B»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "event-as-set"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the draws split in «même numéro / différents»: B and C fill everything, without overlap."
+    }
+   ]
+  },
+  "pb4a3b": {
+   "hybridOnly": true,
+   "route": [
+    "C counted directly. Total (card total): card(Ω) again.",
+    "Fav (card fav): one ball carrying 1 (3 choices) AND one carrying 2 (4 choices): 3 × 4. Confusions: added (add_instead_of_multiply), divided by 2 (ordered_instead_of_groups).",
+    "Ratio (card ratio), then the pick p_same: simplified, it is the same probability as 1 − p(B). Confusion: two different results because one fraction is not simplified (pb4_not_simplified).",
+    "Never first: the product or the comparison."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-by-counting",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "combinations-count",
+    "complement-event"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous: the cells with one ball of each group form a table."
+    }
+   ]
+  },
+  "pb4a4": {
+   "hybridOnly": true,
+   "route": [
+    "D: at most one white ball. Total (card total) first, then the pick p_meaning: at most one = zero or one white, so at least one red. Confusions: «exactly one» (pb4_at_most_as_exactly), «at least one white» (complement_of_wrong_event).",
+    "Fav (card fav): by the contrary «two whites» = C(4,2), removed from the total. Confusion: the contrary given as the answer (forgot_to_subtract).",
+    "Ratio (card ratio): p(D) simplified.",
+    "Never first: the contrary event."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "au-moins-un"
+   ],
+   "prerequisites": [
+    "combinations-count",
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "three boxes «zéro / une / deux» blanches: D takes the first two."
+    },
+    {
+     "name": "ComplementView",
+     "when": "the few «two whites» cells removed from all the cells."
+    }
+   ]
+  },
+  "pb4b1": {
+   "hybridOnly": true,
+   "route": [
+    "Second urn: the same 3 reds and n white balls (n ≥ 1), two drawn simultaneously. pₙ = probability of same colour.",
+    "Step 1: card(Ω) = C(n + 3, 2). Confusions: (n + 3)²/2 (pb4_total_squares), whites only (pb4_one_colour_only).",
+    "Step 2: same colour = C(3,2) + C(n,2). Confusions: whites forgotten (pb4_whites_forgotten), n(n − 1) without the half (pb4_whites_ordered).",
+    "Step 3: the division, the halves cancel, down to the printed form (n² − n + 6)/((n + 2)(n + 3)). Step 4: n = 4 gives back p(A) of Partie A.",
+    "Never first: the printed form is given; let him find where 6 comes from (the reds)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-by-counting",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "a small instance (one green, three yellow) to show that the formula is a count."
+    }
+   ]
+  },
+  "pb4b2": {
+   "hybridOnly": true,
+   "route": [
+    "pₙ = 1/2. Denominator (pick c_step1): (n + 2)(n + 3) > 0 for n ≥ 1, so both sides can be multiplied. Confusion: worrying it may be zero or negative (pb4_cross_multiply_sign).",
+    "Equation (card step2, lines with ⇔): 2(n² − n + 6) = (n + 2)(n + 3) ⇔ n² − 7n + 6 = 0 ⇔ (n − 1)(n − 6) = 0 (obvious root 1).",
+    "Values (pick c_step3): both roots are natural numbers ≥ 1, both answer. Confusions: one root only (pb4_one_root_only), signs swapped (sign_forgotten).",
+    "Never first: the factorisation."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "boxes «racine 1 / racine 2 / ailleurs»: the product is zero only on the roots."
+    }
+   ]
+  },
+  "pb4b3": {
+   "hybridOnly": true,
+   "route": [
+    "pₙ ≥ 1/2 (at least one chance in two). Inequation (card step1, lines with ⇔): the same work as B.2, the positive denominator keeps the sense: ⇔ (n − 1)(n − 6) ≥ 0.",
+    "Sign (pick c_step2): the product is ≥ 0 outside the roots or on them. Confusions: between the roots (pb4_sign_between_roots), only after the big root (pb4_one_root_only).",
+    "Values (pick c_step3): with n ≥ 1: n = 1 or n ≥ 6. Confusion: n natural forgotten (pb4_forgets_n_natural).",
+    "Never first: the sign table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "zones «avant / entre / après» the roots: the product is positive outside."
+    }
+   ]
+  }
+ }
+}

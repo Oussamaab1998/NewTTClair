@@ -1,0 +1,367 @@
+{
+ "questions": {
+  "an3Q0": {
+   "hybridOnly": true,
+   "route": [
+    "Faire une figure (a placement on the GeometryCanvas): idea (card look, a pick): C is a point of the circle (C). Place (card place1): he taps the circle where ABC = 60° (C above (AB), nearer B, BC = the radius); the point snaps every 15°. Conclude (a pick): the vertex of ABC is B. Confusion: reading the angle at O or at A (an3_sommet_angle)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "geometric-construction",
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "geometric-construction",
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the circle of centre K with E F a diameter and G on it with EFG = 25° (never 60° or the letters A B C)."
+    }
+   ]
+  },
+  "an3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): a triangle inscribed in a circle with a diameter as a side is right-angled at the third vertex.",
+    "Claim (a line): ABC rectangle en C. Slip: «rectangle en B» (mut.an3_angle_droit_sommet).",
+    "Conclude (a pick). Paper 1.a is split: this part is the claim, an3Q1a2 the angle."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the circle of centre K with the diameter [EF] and G on it, right angle at G."
+    }
+   ]
+  },
+  "an3Q1a2": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): the angle sum of ABC. Confusion: BAC + ABC = 180 (mut.an3_somme_oubli).",
+    "Compute (a line): ∠BAC = 180 − 90 − 60 = 30. Slip: 120 (the right angle left out).",
+    "Conclude (a pick): BAC = 30°."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "angles-and-parallels"
+   ],
+   "prerequisites": [
+    "angles-and-parallels"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle right-angled at F with 40° at E (so 50° at G)."
+    }
+   ]
+  },
+  "an3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): OB = OC (radii) and OBC = ABC = 60°: isosceles with 60°, so equilateral. Confusion: isosceles alone is enough.",
+    "Claim (a line): OBC équilatéral. Slip: «OBC rectangle en O» (mut.an3_equilateral_rectangle).",
+    "Conclude (a pick). Paper 1.b is split: this part is the claim, an3Q1b2 the values."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: an isosceles triangle K E F with 60° at K."
+    }
+   ]
+  },
+  "an3Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): BC = the radius; AOC and BOC are supplementary (A, O, B aligned).",
+    "Compute (lines): BC = OB = 4; ∠AOC = 180 − 60 = 120. Slips: BC = 8 (mut.an3_diametre_rayon), AOC = 60 (mut.an3_supplementaire_oubli).",
+    "Conclude (a pick): BC = 4 cm, AOC = 120°."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles",
+    "angles-and-parallels"
+   ],
+   "prerequisites": [
+    "inscribed-angles",
+    "angles-and-parallels"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a line E K F with 50° and 130° on either side of [KG)."
+    }
+   ]
+  },
+  "an3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): O and I are each at equal distance from A and C (OA = OC radii, IA = IC midpoint), so (OI) is the médiatrice. Confusion: I alone is enough.",
+    "Claim (a line): (OI) médiatrice de [AC]. Slip: «médiatrice de [AB]» (mut.an3_mediatrice_segment).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: M and N on the médiatrice of [EF], with tick marks."
+    }
+   ]
+  },
+  "an3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): (OI) ⟂ (AC) (médiatrice) and (BC) ⟂ (AC) (1.a): two perpendiculars to one line are parallel.",
+    "Claim (a line): (OI) // (BC). Slip: (OI) ⟂ (BC) (mut.an3_perpendiculaire_parallele).",
+    "Conclude (a pick); one perpendicular alone is not enough (an3_une_perpendiculaire)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two segments standing on (EF) with right-angle marks."
+    }
+   ]
+  },
+  "an3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): corresponding angles on the parallels (OI) and (BC) cut by (AB).",
+    "Compute (a line): ∠AOI = ∠ABC = 60. Slips: 120 (the neighbour angle, mut.an3_angle_voisin), 30 (halving, mut.an3_moitie).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "angles-and-parallels"
+   ],
+   "prerequisites": [
+    "angles-and-parallels"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two parallels (EG) and (FH) cut by (EF), with two equal arcs."
+    }
+   ]
+  },
+  "an3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): OA = OD, AOD = AOI = 60°; OC = OD, DOC = 120 − 60 = 60°.",
+    "Claims (lines): OAD équilatéral, then OCD équilatéral. Slip: «OAD rectangle en O».",
+    "Conclude (a pick): both equilateral, all sides 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: an isosceles triangle K E F with 60° at K."
+    }
+   ]
+  },
+  "an3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): the four sides OA, AD, DC, CO are equal (3.a).",
+    "Claim (a line): OADC losange. Slip: «OADC carré» (mut.an3_losange_carre).",
+    "Conclude (a pick): a rhombus, not a square (no right angle)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a rhombus EFGH of side 5 with ticks on the four sides."
+    }
+   ]
+  },
+  "an3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): an inscribed angle is half the central angle of the same arc.",
+    "Compute (a line): ∠ABD = ∠AOD/2 = 30. Slip: 60 (mut.an3_inscrit_centre).",
+    "Claim (a line): [BD) bissectrice de ABC^ (DBC = 30 too). Confusion: one half-angle is enough (an3_bissectrice_un_angle)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the central angle 100° and the inscribed angle 50° on one arc of the circle of centre K."
+    }
+   ]
+  },
+  "an3Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Idea (a pick): two ways: ACD and ABD intercept the same arc AD; OAC is isosceles with AOC = 120°.",
+    "Compute (lines): ∠ACD = ∠ABD = 30; ∠OCA = (180 − 120)/2 = 30. Slips: ACD = 60 (mut.an3_inscrit_centre), OCA = 60 (mut.an3_isocele_base).",
+    "Conclude (a pick): OCD − OCA = 60 − 30 = 30, the same as the first way."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only models: two inscribed angles of 50° on one arc; an isosceles triangle with 100° at K (base angles 40°)."
+    }
+   ]
+  },
+  "an3Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): a point is on (C’) when its distance to D equals the radius DO. Confusion: distances from O (mut.an3_centre_cercle).",
+    "Claims (lines): DA = DO, then DC = DO (from 3.a). The board takes equal lengths: «A ∈ (C’)» cannot be typed.",
+    "Conclude (a pick): A and C are on (C’)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the circle of centre K with F at a radius and G inside."
+    }
+   ]
+  },
+  "an3Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): [OE] is a diameter of (C’) and A is on (C’), so OAE is right-angled at A.",
+    "Claims (lines): OAE rectangle en A; then (AE) ⟂ (AB) since (AO) = (AB). Slip: «rectangle en E» (mut.an3_angle_droit_sommet).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles",
+    "parallel-lines"
+   ],
+   "prerequisites": [
+    "inscribed-angles",
+    "parallel-lines"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the circle of centre K with the diameter [EF] and the right angle at G."
+    }
+   ]
+  },
+  "an3Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): AEC is inscribed in (C’); its central angle is ADC = AOC = 120° (opposite angles of the rhombus).",
+    "Compute (a line): ∠AEC = 120/2 = 60. Slip: 120 (mut.an3_inscrit_centre).",
+    "Conclude (a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: the central angle 100° and the inscribed angle 50°."
+    }
+   ]
+  },
+  "an3Q5d": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): E is on (OI), the médiatrice of [AC], so EA = EC; with AEC = 60° the triangle is equilateral.",
+    "Claim (a line): ACE équilatéral. Slip: «ACE rectangle en A» (mut.an3_equilateral_rectangle).",
+    "Conclude (a pick). Paper 5.d is split: this part is the claim, an3Q5d2 the Pythagore check."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inscribed-angles"
+   ],
+   "prerequisites": [
+    "inscribed-angles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: an isosceles triangle K E F with 60° at K."
+    }
+   ]
+  },
+  "an3Q5d2": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): the circle (C) of centre O, radius 4, diameter [AB]; C on (C) with ABC = 60°; I = A*C; D on [OI) and on (C). Its own figure adds E on (OD) with DE = DO and the circle (C’) of centre D through O. Idea (a pick): Pythagore in OAE (right at A, OE = 8, OA = 4) and in ABC (right at C, AB = 8, BC = 4).",
+    "Compute (lines): AE = √(64 − 16) = √48 = 4√3; AC the same. Slip: √80 (squares added, mut.an3_hypotenuse_somme).",
+    "Conclude (a pick): AE = AC = 4√3 cm."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "pythagore-theorem",
+    "radicals"
+   ],
+   "prerequisites": [
+    "pythagore-theorem",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a right triangle E F G with legs 5 and 12, hypotenuse 13."
+    }
+   ]
+  }
+ }
+}

@@ -37,6 +37,8 @@ export function filesOf(id: string) {
     ),
     trips: path.join(content, `trips.${id}.json`),
     help: path.join(content, 'help', `${id}.json`),
+    /** Its tutor notes (docs/NEW_EXERCISE.md stage 4). */
+    tutorNotes: path.join(content, 'notes', `${id}.json`),
     notes: path.join(ROOT, 'docs', 'exercises', `${id.toUpperCase()}.md`),
     /** Plays every question to its end on the board, with no AI. */
     playTest:
@@ -51,7 +53,7 @@ export const REGISTRIES = {
   catalog: path.join(ROOT, 'src', 'app', 'exercises.ts'),
   tour: path.join(ROOT, 'src', 'hybrid', 'tour', 'tour.ts'),
   help: path.join(ROOT, 'src', 'content', 'help', 'help.ts'),
-  tutorNotes: path.join(ROOT, 'src', 'ai', 'packs', 'notes.ts'),
+  tutorNotes: path.join(ROOT, 'src', 'content', 'notes', 'index.ts'),
   curriculum: path.join(ROOT, 'src', 'content', 'curriculumMap.json'),
 };
 

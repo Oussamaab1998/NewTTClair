@@ -1,0 +1,269 @@
+{
+ "about": [
+  "2ème Sciences, premier et second degré (docs/exercises/2S-T1-CH02-1.md), the pack B2.2 pilot. f(x) = 2x² − 5x − 3 = 2(x − 5/4)² − 49/8, Δ = 49, roots −1/2 and 3, f(x) = 2(x + 1/2)(x − 3); then X = x², X = √x, the bicarrée inequation, and sum/product. Hybrid lesson only; the engine computes and judges every value. Help examples use other trinômes."
+ ],
+ "questions": {
+  "t1c2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a = 2 in factor of the x terms only, −3 stays outside. Confusions: −3 put inside too (t1c2_factor_all), b not divided by a (t1c2_factor_half).",
+    "Rewrite (card rewrite, a line): f(x) = 2(x − 5/4)² − 49/8, by completing the square (half of 5/2 is 5/4, its square retracted then multiplied by 2). Slip: −49/16, β not multiplied by a (t1c2_beta_not_times_a).",
+    "Conclude (card conclude, a pick): the form that develops back to 2x² − 5x − 3. Confusion: α with the wrong sign (t1c2_alpha_sign).",
+    "Never first: α = 5/4 or β = −49/8."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model parabola x² − 2x − 8 with its lowest point (1, −9) marked: α and β are its coordinates (never 5/4 or −49/8)."
+    }
+   ]
+  },
+  "t1c2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Start (card rewrite, a pick): use the canonical form, not examples. Confusions: testing values (t1c2_examples_proof), dropping a term (t1c2_drop_term).",
+    "Compare (card compare, lines): f(x) + 49/8 = 2(x − 5/4)², a square is ≥ 0, times 2 > 0, so f(x) ≥ −49/8. Only the last line finishes; the first ones are steps on the way.",
+    "Conclude (card conclude, a pick): equality only at x = 5/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x² with the axis, or the model parabola with a horizontal line at its minimum: the curve never goes below it."
+    }
+   ]
+  },
+  "t1c2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Δ (card delta, a line): Δ = (−5)² − 4 × 2 × (−3) = 49. Slips: + 4ac (mut.poly_delta_plus), (−5)² read −25.",
+    "Roots (card roots, a line or the set): x₁ = (5 − 7)/4 = −1/2, x₂ = (5 + 7)/4 = 3, or S = {−1/2 ; 3}. Slips: Δ instead of √Δ (mut.poly_root_no_sqrt), b instead of −b (mut.poly_root_minus_b), divided by a (mut.poly_root_two_a).",
+    "Conclude (card conclude, a pick): S = {−1/2 ; 3}. Confusions: one root only (t1c2_one_root), √Δ given as a root (t1c2_sqrt_delta_roots)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model parabola cutting the axis twice (Δ > 0) next to one above the axis (Δ < 0); never f itself."
+    }
+   ]
+  },
+  "t1c2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a(x − x₁)(x − x₂). Confusions: a forgotten (t1c2_factor_no_a), root signs kept (t1c2_factor_signs).",
+    "Rewrite (card rewrite, a line): f(x) = 2(x + 1/2)(x − 3), or (2x + 1)(x − 3).",
+    "Conclude (card conclude, a pick): the product that develops back to f(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model parabola x² − 2x − 8 = (x + 2)(x − 4) with its two roots marked."
+    }
+   ]
+  },
+  "t1c2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): the roots −1/2 and 3, in order. Confusions: α placed in the table (t1c2_table_alpha), 0 added (t1c2_table_f0).",
+    "Table (card table, TableBuilder): + 0 − 0 + (sign of a = 2 outside the roots).",
+    "Solve (card solve, a line): S = [−1/2 ; 3], closed because ≤ keeps the zeros.",
+    "Conclude (card conclude, a pick): sign of a outside the roots, opposite between. Confusions: inside and outside swapped (t1c2_sign_rule_inside), always the sign of a (t1c2_sign_always_a)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "TableBuilder",
+     "when": "a model table of x² + 2x − 35 (roots −7 and 5), or −x² + 2x + 35 for a < 0, with reveal on."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model parabola: below the axis between its roots."
+    }
+   ]
+  },
+  "t1c2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): −1/2, 1 and 3, with 1 the forbidden value. Confusions: the denominator forgotten (t1c2_den_forgotten), 0 at the forbidden value (t1c2_forbidden_zero).",
+    "Table (card table, TableBuilder): a row for f(x), a row for x − 1, the quotient − 0 + ‖ − 0 +.",
+    "Solve (card solve, a line): S = [−1/2 ; 1[ ∪ [3 ; +∞[. Confusion: 1 included (t1c2_forbidden_included).",
+    "Conclude (card conclude, a pick): 0 gives a closed bracket with ≥, ‖ always an open one."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "TableBuilder",
+     "when": "the model quotient (x² + 2x − 35)/(x + 4): one row per factor, ‖ under −4."
+    }
+   ]
+  },
+  "t1c2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Change (card rewrite, a pick): X = x² gives 2X² − 5X − 3 = 0, with X ≥ 0. Confusion: a coefficient lost (t1c2_change_coeff).",
+    "Solve in X (card solve, a line): X = −1/2 or X = 3 (the same trinôme as question 2).",
+    "Conclude (card conclude, a pick): x² = −1/2 has no solution, x² = 3 gives ±√3; S = {−√3 ; √3}. Confusions: S given in X (t1c2_stay_in_X), only √3 (t1c2_sqrt_one_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x² with a horizontal line y = k: two points when k > 0, none when k < 0; or the model x⁴ − 10x² + 9 with its four roots."
+    }
+   ]
+  },
+  "t1c2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Change (card rewrite, a pick): X = √x ≥ 0 and x = X², so 2X² − 5X − 3 = 0 with X ≥ 0. Confusions: the wrong expression replaced (t1c2_change_wrong), X ≥ 0 forgotten (t1c2_forget_positive).",
+    "Solve in X (card solve, a line): X = 3 only (−1/2 < 0 is rejected).",
+    "Conclude (card conclude, a pick): √x = 3 so x = 9. Confusion: x = √3 (t1c2_back_sqrt_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "√x, never below the axis; or the model x − 6√x + 8 cutting the axis at 4 and 16."
+    }
+   ]
+  },
+  "t1c2Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): with X = x², the table of question 3 gives −1/2 < x² < 3. Confusions: ≤ instead of < (t1c2_strict_lost), outside the roots (t1c2_sign_rule_inside).",
+    "Solve (card solve, lines): −1/2 < x² always holds, x² < 3, then S = ]−√3 ; √3[ (he types sqrt(3)). Confusion: x < √3 only (t1c2_sqrt_one_sign).",
+    "Conclude (card conclude, a pick): open brackets, symmetric around 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x² under the line y = 9 between −3 and 3 (a model, never y = 3)."
+    }
+   ]
+  },
+  "t1c2Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Method (card method, a pick): put 1 in, no Δ (the question forbids it). Confusions: Δ computed (t1c2_delta_forbidden), a − b + c used (t1c2_abc_minus).",
+    "Check (card check, a line): 3 × 1² + 7 × 1 − 10 = 0.",
+    "Other root (card other, a line): 1 × x₂ = c/a, x₂ = −10/3. Slip: 10/3 (mut.poly_product_sign).",
+    "Conclude (card conclude, a pick): S = {1 ; −10/3}; the sum −b/a = −7/3 is a control. Confusion: −b/a taken as the root (t1c2_sum_as_root)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model 5x² − 12x + 7 through (1, 0), its other root 7/5."
+    }
+   ]
+  },
+  "t1c2Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card equation, a pick): X² − 7X + 11 = 0. Confusions: + S (mut.poly_sum_sign), sum and product swapped (t1c2_sum_product_swap).",
+    "Δ (card delta, a line): (−7)² − 4 × 11 = 5.",
+    "Roots (card roots, a line or the set): (7 − √5)/2 and (7 + √5)/2; √5 stays. Slips: mut.poly_root_no_sqrt, mut.poly_root_two_a.",
+    "Conclude (card conclude, a pick): the two numbers, checked by sum and product."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model parabola cutting the axis twice: its roots are the two numbers."
+    }
+   ]
+  },
+  "t1c2Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card equation, a pick): X² − 7X + 13 = 0.",
+    "Δ (card delta, a line): (−7)² − 4 × 13 = −3 < 0.",
+    "Roots (card roots, a pick): no real root. Confusions: √3 taken for √(−3) (t1c2_abs_delta), a double root 7/2 (t1c2_double_root_wrong).",
+    "Conclude (card conclude, a pick): no such reals; 7/2 × 7/2 ≠ 13. Confusion: S and P real so u and v exist (t1c2_given_reals)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model x² − 2x + 4 entirely above the axis (Δ < 0), next to x² − 6x + 9 touching it (Δ = 0)."
+    }
+   ]
+  }
+ }
+}

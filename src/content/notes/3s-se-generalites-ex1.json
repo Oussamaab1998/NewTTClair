@@ -1,0 +1,218 @@
+{
+ "about": [
+  "3ème Sc. exp., généralités sur les fonctions (docs/exercises/3S-SE-GENERALITES-EX1.md). f(x) = 2x/(x² + 1) on ℝ: parity, majorant/maximum, minorant/minimum, sense of variation by the sign of f(a) − f(b), the table; then h(x) = √f(x). No derivatives, no limits in this chapter. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "gn1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Domain (card domain, a pick): x^2 + 1 > 0, so D_f = R, symmetric about 0.",
+    "Calculation (card rewrite, a line from f(-x)): 2(-x)/((-x)^2+1) = -2x/(x^2+1). The decisive fact: (-x)^2 = x^2, only the numerator changes sign. Confusions: (-x)^2 = -x^2 (square_keeps_sign), the minus put on the square too.",
+    "Conclusion (card conclude, a pick): f odd, the curve symmetric about the origin O (not the y-axis: that is for an even function).",
+    "Another example if asked: u(x) = 5x/(x^2+7)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "function-parity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "PointOnCurve",
+     "when": "fn expr:2x/(x^2+1), showMirror true, domain [-4, 4]: (x, f(x)) and (-x, -f(x)) are symmetric about O"
+    }
+   ]
+  },
+  "gn1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): write 1 as (x^2+1)/(x^2+1).",
+    "Calculation (card rewrite, a line from 1 - 2x/(x^2+1)): (x^2 + 1 - 2x)/(x^2+1) = (x-1)^2/(x^2+1). Confusions: 1 subtracted from the numerator only (one_not_rewritten), (x+1)^2 (square_sign_wrong).",
+    "Conclusion (card conclude, a pick): true for every real x; it says nothing yet about the sign of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": []
+  },
+  "gn1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Start (card rewrite, a pick): use 2.a, the difference 1 - f(x).",
+    "Comparison (card compare, a line): 1 - f(x) = (x-1)^2/(x^2+1) >= 0, a square over a positive number.",
+    "Conclusion (pick): f(x) <= 1, f majorée par 1 (large inequality: it is reached). Then the maximum (pick): f(1) = 1, the bound is reached, so 1 is the maximum. Confusion: majorée taken as maximum without the point (bound_is_extremum)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [-5, 5] with an hline at 1 and a point at 1: the curve stays under y = 1 and touches it once"
+    }
+   ]
+  },
+  "gn1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Start (card rewrite, a pick): -x is a real too, so f(-x) <= 1 by 2.b.",
+    "Comparison (card compare, a line): f(x) = -f(-x) >= -1; multiplying by -1 flips the inequality. Confusion: the sense kept (order_kept_when_negating). The claim f(x) >= -1 copied alone finishes nothing.",
+    "Conclusion (pick): f minorée par -1; minimum (pick): f(-1) = -f(1) = -1 is reached, not f(0) = 0 (min_at_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [-5, 5] with an hline at -1 and points at -1 and 1: the minimum is the mirror of the maximum through O"
+    }
+   ]
+  },
+  "gn1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Picks only (two letters a and b: no line is judged). Same denominator (a^2+1)(b^2+1); numerator 2a(b^2+1) - 2b(a^2+1).",
+    "Factorise: 2ab^2 - 2a^2b + 2a - 2b = 2ab(b - a) + 2(a - b) = 2(a - b)(1 - ab), using b - a = -(a - b). Confusions: fractions subtracted part by part (fraction_subtract_parts), 2(a-b)(1+ab) (factor_sign_wrong).",
+    "Conclusion: true for all reals a and b. A numeric check with two small numbers helps."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": []
+  },
+  "gn1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Picks only. The denominator is positive; for a < b, a - b < 0.",
+    "On [0, 1]: ab < 1, so 1 - ab > 0 and f(a) - f(b) < 0: strictly increasing. On [1, +inf[: ab > 1, so 1 - ab < 0 and f(a) - f(b) > 0: strictly decreasing.",
+    "Confusions: ab > 1 for numbers in [0, 1] (product_bound_wrong), the same sign kept on both intervals (sign_copied_across)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [0, 6] with a point and a vline at 1: it rises to 1, then falls"
+    }
+   ]
+  },
+  "gn1Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Negative side (pick): f odd keeps the same sense on the symmetric interval (an even function reverses it): increasing on [-1, 0], decreasing on ]-inf, -1].",
+    "Value (card top, a line): f(1) = 2/(1+1) = 1. Confusion: the +1 forgotten (plus_one_forgotten).",
+    "Values (pick): f(0) = 0, f(-1) = -f(1) = -1. Table (pick): decreasing to -1, increasing from -1 to 1 through 0, then decreasing. No limits are asked in this chapter."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [-6, 6] with points at -1, 0 and 1: the whole table on the curve"
+    }
+   ]
+  },
+  "gn1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (pick): h(x) exists iff f(x) >= 0 (zero has a square root).",
+    "Solve (card solve, a chain of ⇔): 2x/(x^2+1) >= 0 ⇔ 2x >= 0 ⇔ x >= 0, since x^2 + 1 > 0.",
+    "Set (pick): D_h = [0, +inf[, closed at 0. Confusions: 0 excluded (sqrt_zero_excluded), only the denominator checked (sqrt_condition_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f on [-5, 5] with colorBySign true (solid where f > 0, dashed where f < 0) and a point at 0"
+    }
+   ]
+  },
+  "gn1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Known bounds (pick): on D_h, 0 <= f(x) <= 1 (4.a and 2.b).",
+    "Comparison (card compare, a line): h(x) = sqrt(2x/(x^2+1)) <= sqrt(1) = 1; the square root keeps the order. The claim h(x) <= 1 copied alone finishes nothing.",
+    "Conclusion (pick): 0 <= h(x) <= 1, minorée and majorée: bornée (one bound is not enough, bounded_needs_both)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "h = sqrt(2x/(x^2+1)) on [0, 6] with an hline at 1 and a point at 1"
+    }
+   ]
+  },
+  "gn1Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Picks only. f is strictly increasing and >= 0 on [0, 1] (3.b), so 0 <= f(a) < f(b) for 0 <= a < b <= 1.",
+    "The square root is strictly increasing on [0, +inf[: sqrt(f(a)) < sqrt(f(b)), so h is strictly increasing on [0, 1]. No derivative needed.",
+    "Confusion: the square root reverses the order between 0 and 1 (sqrt_reverses_order): it enlarges those numbers but keeps their order."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "h = sqrt(2x/(x^2+1)) on [0, 4] with points at 0 and 1: it rises from 0 to 1"
+    }
+   ]
+  }
+ }
+}

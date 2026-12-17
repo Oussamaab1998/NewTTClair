@@ -1,0 +1,113 @@
+{
+ "about": [
+  "3ème Sc. tech. / Sc. info., continuité (docs/exercises/3S-STSI-CONTINUITE-EX4.md). A QCM of four questions, one answer of three is right, justified: f(x) = (x² − 1)/(x − 1), f(1) = 2; g(x) = x + |x|/x, g(0) = 1; h(x) = √(x − 2)/(x − 5); u(x) = x² + 1 (x ≤ 1), 3x − 1 (x > 1) (k on the source sheet). Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "ct4Q1": {
+   "hybridOnly": true,
+   "route": [
+    "At 1 the fraction (x^2-1)/(x-1) gives 0/0: a forme indéterminée, not «no limit». Rewrite (card rewrite, a lim line): x^2 - 1 = (x - 1)(x + 1), simplify inside the limit.",
+    "Limit (card limit, a lim line): substitute 1 in x + 1. Confusions: 0/0 read as 0 (fi_as_value), x^2 - 1 = (x - 1)^2 (ct4_square_factor).",
+    "Answer (card interpret, a pick): the limit equals f(1), so f is continue en 1, answer a). Confusions: two expressions so not continuous (answer b, ct4_two_formulas), 0/0 so no limit (answer c, ct4_no_limit_00).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x + 1 on [-1, 3] with a point marker at 1: the point (1 ; f(1)) fills the hole, the curve has no gap"
+    }
+   ]
+  },
+  "ct4Q2r": {
+   "hybridOnly": true,
+   "route": [
+    "Right of 0 (card rewrite, a lim line): x > 0 so |x| = x, |x|/x = 1 and g(x) = x + 1.",
+    "Limit (card limit, a lim line): substitute 0 in x + 1. Confusion: the left formula on the right (side_swapped).",
+    "Compare (card interpret, a pick): the right limit equals g(0), so g is continue à droite en 0. Confusions: g(0) is given so g is continuous (ct4_value_enough), the sides swapped.",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x + abs(x)/x on [-2, 2] with hline markers at 1 and -1: two half-lines, a jump at 0, g(0) on the right one"
+    }
+   ]
+  },
+  "ct4Q2l": {
+   "hybridOnly": true,
+   "route": [
+    "Left of 0 (card rewrite, a lim line): x < 0 so |x| = -x, |x|/x = -1 and g(x) = x - 1.",
+    "Limit (card limit, a lim line): substitute 0 in x - 1. Confusion: the right formula on the left (side_swapped).",
+    "Answer (card interpret, a pick): the left limit differs from g(0), so g is not continue à gauche; with the right side (question 2 à droite), continue à droite seulement, answer b). Confusions: one side is enough (answer a, ct4_one_side), sides swapped (answer c).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the same g on [-2, 2] with both hline markers: the left half-line does not reach g(0)"
+    }
+   ]
+  },
+  "ct4Q3": {
+   "hybridOnly": true,
+   "route": [
+    "h is continue on its ensemble de définition. Conditions (card cond, a pick): x - 2 ≥ 0 for the root and x - 5 ≠ 0 for the denominator. Confusions: x - 2 > 0 (ct4_sqrt_strict), the denominator forgotten (domain_den_forgotten).",
+    "Solve (card solve, a chain with ⇔): x - 2 ≥ 0 ⇔ x ≥ 2.",
+    "Answer (card conclude, a pick): remove 5, so [2, 5[ ∪ ]5, +∞[, answer c). Confusions: the denominator forgotten (answer a), only where the denominator is positive (answer b, ct4_union_cut)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "sqrt(x-2)/(x-5) on [0, 9] with vline markers at 2 and 5: it starts at 2 and is cut at 5"
+    }
+   ]
+  },
+  "ct4Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Right of 1 (card rewrite, a pick): use 3x - 1, the expression for x > 1; no forme indéterminée. Confusions: the other side's expression (ct4_wrong_piece), a forme indéterminée seen (not_indeterminate).",
+    "Limit (card limit, a lim line): substitute 1 in 3x - 1. Confusion: the - 1 dropped (ct4_constant_dropped).",
+    "Answer (card interpret, a pick): the right limit equals u(1) = 1^2 + 1; left of 1 and at 1 it is one polynomial, so continue à gauche; elsewhere polynomials: u continue sur ℝ, answer a). Confusions: two expressions so only ℝ \\ {1} (answer b, ct4_poly_only), not continue à droite (answer c, ct4_right_fail).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the piecewise u on [-1, 3] with a point marker at 1: the parabola and the line meet without a jump"
+    }
+   ]
+  }
+ }
+}

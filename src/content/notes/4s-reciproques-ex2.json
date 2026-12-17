@@ -1,0 +1,265 @@
+{
+ "questions": {
+  "rc21a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute the limit of f(x) = x − 2√x at +∞. Write (card rewrite, a line): lim f(x) = lim √x(√x − 2). Write (card limit, a line): that product tends to +∞. Interpret (card interpret, a pick): the limit is +∞, no horizontal asymptote.",
+    "(+∞) − (+∞) is a forme indéterminée: factor by √x, then a product of two +∞. Confusion: «+∞ − +∞ = 0» (rc2_fi_zero).",
+    "Never first: the limit +∞ itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model q(x) = x − 3√x (name q), it dips then climbs without end; never f of the exercise"
+    }
+   ]
+  },
+  "rc21b1": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f′(x) = 1 − 1/√x on ]1, +∞[. Letter (card rule, a pick): √x is dérivable for x > 0. Write (card inner, a line): (√x)′ = 1/(2√x). Write (card derive, a line): f′(x) = 1 − 2·1/(2√x) = 1 − 1/√x.",
+    "The 2 in front simplifies with the 2 of the rule. Confusion: (√x)′ = 1/√x, giving 1 − 2/√x (rc2_sqrt_half). «Montrer que» asks for the calculation, not the result copied.",
+    "Never first: the derivative f′(x) written out."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model s(x) = 3x − 4√x, and √x for the inner step; never f of the exercise"
+    }
+   ]
+  },
+  "rc21b2": {
+   "hybridOnly": true,
+   "route": [
+    "Draw the tableau de variation of f on [1, +∞[. Pick (card sign): f′(x) ≥ 0, zero only at 1. Pick (card ends): f(1) = −1 and the limit +∞. Pick (card table): f strictly increasing from −1 to +∞.",
+    "f′ is 0 only at the closed end 1 and positive after. Confusion: a sign change invented at the end (rc2_sign_change_at_end).",
+    "Never first: the finished table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model k′(x) = 1 − 1/(2√x) above the axis, and k(x) = x − √x from its end point; the plot of f only after the last card"
+    }
+   ]
+  },
+  "rc22a": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f is a bijection from [1, +∞[ onto J. Pick (card monotone): continue and strictly increasing. Write (card start, a line): f(1) = 1 − 2√1 = −1. Write (card end, a line): lim f = +∞. Pick (card image): J = [−1, +∞[. Pick (card conclude): the bijection.",
+    "Continue + strictement monotone on an interval ⇒ bijection onto [f(1), lim[. Confusions: J = [1, +∞[ (the interval of x copied, rc2_J_is_I); «dérivable suffit» (rc2_bij_needs_monotone).",
+    "Never first: J itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model p(x) = x + 4√x on [1/4, +∞[ with its start point and a horizontal guide: every horizontal line above the start cuts it once"
+    }
+   ]
+  },
+  "rc22b": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f⁻¹ is dérivable at 0, find (f⁻¹)′(0) and the tangent to 𝒞′ at 0. Write (card antecedent): f(4) = 0 so f⁻¹(0) = 4. Write (card slope): f′(4) = 1/2. Write (card value): (f⁻¹)′(0) = 1/(1/2) = 2. Write (card tangent): y = 2(x − 0) + 4 = 2x + 4. Pick (card conclude): f′(4) ≠ 0.",
+    "(f⁻¹)′(b) = 1/f′(a) when f(a) = b and f′(a) ≠ 0. Confusions: the slope not inverted, y = x/2 + 4 (rc2_slope_not_inverted); the point forgotten, y = 2x (rc2_point_forgotten); f⁻¹ read as 1/f (rc2_inverse_as_reciprocal); f′ taken at 0 (rc2_derivative_at_b).",
+    "Never first: (f⁻¹)′(0) = 2 or the tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model p(x) = x + 4√x at 9 (p(9) = 21, p′(9) = 5/3) and its reciprocal q(x) = x + 8 − 4√(x + 4) at 21 (slope 3/5); never f of the exercise"
+    }
+   ]
+  },
+  "rc23a": {
+   "hybridOnly": true,
+   "route": [
+    "Show that f(x) = (√x − 1)² − 1. Pick (card idea): (a − b)² = a² − 2ab + b². Write (card rewrite, a line): (√x − 1)² − 1 = x − 2√x + 1 − 1. Pick (card conclude): the two expressions are equal for every x ≥ 1.",
+    "Develop the new expression back to f. Confusion: (a − b)² = a² − b², giving x − 2 (rc2_square_forgot_middle). One tested number is not a proof.",
+    "Never first: the developed line."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model m(x) = x − 10√x = (√x − 5)² − 25 (min −25)"
+    }
+   ]
+  },
+  "rc23b": {
+   "hybridOnly": true,
+   "route": [
+    "Find f⁻¹(x) for x in J = [−1, +∞[. Pick (card antecedent): f(y) = x with y ≥ 1, so (√y − 1)² = x + 1. Pick (card image): √y − 1 ≥ 0, so √y − 1 = √(x + 1). Write (card formula, a line): y = (1 + √(x + 1))² = x + 2 + 2√(x + 1). Pick (card conclude): on J.",
+    "The sign condition picks one root. Confusions: −√(x + 1) kept, x + 2 − 2√(x + 1) (rc2_minus_root); the middle term lost; «x ≥ 1» instead of J (rc2_J_is_I).",
+    "Never first: the formula of f⁻¹."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model m⁻¹(x) = x + 50 + 10√(x + 25) from its start point (−25 ; 25)"
+    }
+   ]
+  },
+  "rc24a": {
+   "hybridOnly": true,
+   "route": [
+    "Study the derivability of f⁻¹ at −1 on the right and interpret. Write (card rewrite, a line): the rate (f⁻¹(x) − 1)/(x + 1) = 1 + 2/√(x + 1). Write (card limit, a line): it tends to +∞. Pick (card interpret): not dérivable à droite at −1, demi-tangente verticale at B(−1 ; 1).",
+    "Simplify before replacing x; 2/√(x + 1) → +∞ as x → −1⁺. Confusions: «horizontale» (rc2_vertical_vs_horizontal), «asymptote».",
+    "Never first: the limit +∞ itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model r(x) = x + 3√(x + 5) with its start point (−5 ; −5)"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "help: r near −5, almost vertical"
+    }
+   ]
+  },
+  "rc24b1": {
+   "hybridOnly": true,
+   "route": [
+    "Show that (f⁻¹)′(x) = 1 + 1/√(x + 1) on ]−1, +∞[. Pick (card rule): derive the formula of f⁻¹ directly. Write (card inner): (√(x + 1))′ = 1/(2√(x + 1)). Write (card derive): 1 + 2·1/(2√(x + 1)) = 1 + 1/√(x + 1).",
+    "u′ = 1 here. Confusions: (√(x + 1))′ = 1/√(x + 1) (rc2_inner_lost); 1/f′(x) (the rule takes f′ at f⁻¹(x), rc2_inverse_derivative_at_x).",
+    "Never first: (f⁻¹)′(x) written out."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model r(x) = x + 3√(x + 5) at −1, and √(x + 5) for the inner step"
+    }
+   ]
+  },
+  "rc24b2": {
+   "hybridOnly": true,
+   "route": [
+    "Name g = (f⁻¹)′ and find g(0) again. Pick (card replace): replace x by 0 in g. Write (card value, a line): 1 + 1/√(0 + 1) = 2. Pick (card conclude): the same value as in 2.b.",
+    "Replace x by 0, not by 4: √1 = 1. Confusions: 1/2, which is f′(4) (rc2_slope_not_inverted); x replaced by 4 (rc2_derivative_at_b).",
+    "Never first: g(0) = 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model g(x) = 1 + 3/(2√(x + 5)) with its point at 4 (value 3/2)"
+    }
+   ]
+  },
+  "rc25a": {
+   "hybridOnly": true,
+   "route": [
+    "Study the position of 𝒞 and Δ: y = x. Write (card rewrite, a line): f(x) − x = −2√x. Write (card compare, a line): −2√x < 0. Pick (card conclude): 𝒞 is below Δ on [1, +∞[.",
+    "The position is the sign of f(x) − x. Confusion: «négatif = dessus» (rc2_position_sign).",
+    "Never first: the conclusion «below»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model h(x) = −5√x under the axis (no component draws a curve with an oblique line); the plot of f after the last card"
+    }
+   ]
+  },
+  "rc25b": {
+   "hybridOnly": true,
+   "route": [
+    "Draw 𝒞′ from 𝒞. Pick (card symmetry): 𝒞′ is 𝒞 reflected in Δ. Write (card point, a line): f(4) = 4 − 2√4 = 0, so (0 ; 4) is on 𝒞′. Pick (card conclude): the horizontal tangent at A becomes vertical at B, and 𝒞′ is above Δ.",
+    "(a ; b) ∈ 𝒞 ⇔ (b ; a) ∈ 𝒞′. Confusions: symmetry in O (rc2_mirror_axis); «tangente horizontale» at B (rc2_vertical_vs_horizontal); 𝒞′ below Δ like 𝒞 (rc2_position_sign).",
+    "Never first: the drawing of 𝒞′."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "writing-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: two frames, a model p(x) = x + 4√x and its reciprocal q(x) = x + 8 − 4√(x + 4) (no component draws both with Δ)"
+    }
+   ]
+  }
+ }
+}

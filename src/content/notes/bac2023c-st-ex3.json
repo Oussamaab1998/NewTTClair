@@ -1,0 +1,107 @@
+{
+ "about": [
+  "Bac Sciences techniques, contrôle 2023, Ex3 (docs/exercises/BAC2023C-ST-EX3.md). A balanced tetrahedral die with faces 1, 2, 2, 2; A = «la face porte 1». Then two balls from a box of 2 red and 3 black: simultaneously if A, successively with replacement if Ā. B = «les deux boules sont de même couleur». Help examples use a 12-face die with five 7s, a box of 5 red and 4 black, and model trees (2/9, 3/7, 4/5), never these numbers."
+ ],
+ "questions": {
+  "b23st3q1": {
+   "hybridOnly": true,
+   "route": [
+    "Total (card total, a line): card(Ω) = 4, the four faces; «équilibré» means the faces are equally likely. Count faces, never distinct numbers.",
+    "Favourable (card fav, a line): card(A) = 1, one face carries 1.",
+    "Ratio (card ratio, a line): p(A) = 1/4.",
+    "p(Ā) (pick p_not_a): p(Ā) = 1 − p(A) = 3/4. Confusions: 1/2 «two numbers» (b23st3_numbers_not_faces), 1/3 «one face against three» (b23st3_odds_not_probability, divides by the other faces instead of all faces)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "equiprobability",
+    "probability-by-counting",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the four faces as equal cells, the face 1 coloured; for p(Ā) the same box filled by E and «non E»; for a new example a 12-face die with five 7s"
+    }
+   ]
+  },
+  "b23st3q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Branch after A (card after_a, a line): two balls at once from 2 R + 3 N, «same colour» = two reds OR two blacks: (C(2,2) + C(3,2))/C(5,2) = (1 + 3)/10 = 2/5. The value alone is not credited (Montrer que).",
+    "Branch after Ā (card after_na, a line): two draws with replacement, independent: (2/5)(2/5) + (3/5)(3/5) = 13/25.",
+    "Tree (card tree, a pick): the branches of ONE node add to 1. Confusions: the two B branches adding to 1 (mut.sums_a_column), the same draw under A and Ā (b23st3_same_draw)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "simultaneous-draw",
+    "combinations-count",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "conditional-probability"
+   ],
+   "components": [
+    {
+     "name": "Urn",
+     "when": "display mode, the box of 2 red and 3 black for the simultaneous draw"
+    },
+    {
+     "name": "ProbabilityTree",
+     "when": "a two-level R/N tree with the RR and NN paths marked for the draw with replacement; then the main tree A, Ā then B, B̄ for the pick «l'arbre complet»"
+    }
+   ]
+  },
+  "b23st3q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Path A then B (card a_and_f, a line): p(A ∩ B) = p(A) × p(B/A) = 1/4 × 2/5 = 1/10.",
+    "Path Ā then B (card na_and_f, a line): p(Ā ∩ B) = 3/4 × 13/25 = 39/100; p(Ā) = 3/4 comes from question 1.",
+    "Total (card f, a line): p(B) = 1/10 + 39/100 = 49/100 = 0,49 (the value the paper gives), because A and Ā partition the universe. Multiply along a path, add across paths."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "total-probability",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "conditional-probability"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the two paths ending in B marked, one per card, both for the sum"
+    }
+   ]
+  },
+  "b23st3q3": {
+   "hybridOnly": true,
+   "route": [
+    "Known event (card cond, a line): «couleurs différentes» is B̄, it goes after the bar; p(B̄) = 1 − p(B) = 51/100.",
+    "Path (card path, a line): p(A ∩ B̄) = p(A) × (1 − p(B/A)) = 1/4 × 3/5 = 3/20.",
+    "Result (card back, a line): p(A/B̄) = (3/20)/(51/100) = 5/17, as a reduced fraction (the paper asks for a fraction).",
+    "Difference (pick p_order): p(A/B̄) is not the tree branch p(B̄/A). Confusions: the branch taken as the answer (mut.condition_for_reverse), dividing upside down (mut.quotient_upside_down)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "total-probability"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the full tree, the path A → B̄ marked as the numerator and both B̄ leaves as the denominator"
+    }
+   ]
+  }
+ }
+}

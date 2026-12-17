@@ -1,0 +1,284 @@
+{
+ "questions": {
+  "b26csi4I1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (ax + b) ln(x + 3) on ]−3, +∞[, a and b plain numbers. Idea (card idea, a pick): a product, (uv)′ = u′v + uv′ and (ln u)′ = u′/u. Compute (card compute, a line): f′(x) = a ln(x + 3) + (ax + b)·1/(x + 3). Conclude (card conclude, a pick): dérivable on ]−3, +∞[ since x + 3 > 0. Confusions: (ln(x + 3))′ written 1/x (b26csi4_ln_inner); the product derived factor by factor (b26csi4_product_rule)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the models h(x) = x ln(x + 5) and ln(x + 5) (domain x > −5); never f"
+    }
+   ]
+  },
+  "b26csi4I2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Conditions (card idea, a pick): O on (𝒞) gives f(0) = 0; the slope −2 of T gives f′(−2) = −2. Compute (card compute, a line): a ln 1 + (−2a + b)/1 = −2a + b. Conclude (card conclude, a pick): −2a + b = −2. Confusions: the slope read as f(−2) (b26csi4_value_slope_swap); ln 1 read as 1 (b26csi4_ln_one)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x²/4 with its tangent at x = 2 (slope 1), and ln(x + 5) crossing the axis at −4"
+    }
+   ]
+  },
+  "b26csi4I2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Method (card method, a pick): f(0) = b ln 3 = 0 and ln 3 ≠ 0, so b = 0, then substitution. Solve (card solve, lines of the system): −2a = −2, a = 1, S = {(1 ; 0)}. Conclude (card conclude, a pick): f(x) = x ln(x + 3). Confusions: ln 3 taken as 0 (b26csi4_ln3_zero); the couple (a ; b) swapped."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: ln(x + 5) above the axis at 0 (a ln other than ln 1 is not zero)"
+    }
+   ]
+  },
+  "b26csi4I2b1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x ln(x + 3) at +∞. Factors (card rewrite, a pick): x → +∞ and ln(x + 3) → +∞, a product, no forme indéterminée. Limit (card limit, a line): +∞. Next (card interpret, a pick): no horizontal asymptote, study f(x)/x. Confusion: ∞ × ∞ taken as a forme indéterminée (b26csi4_fi_false)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model h(x) = x ln(x + 5) rising on the right"
+    }
+   ]
+  },
+  "b26csi4I2b2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at +∞. Rewrite (card rewrite, a lim line): f(x)/x = ln(x + 3). Limit (card limit, a lim line): +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis (O, j⃗). Confusions: the axes swapped (b26csi4_branch_axis_swap); an oblique asymptote (b26csi4_oblique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: ln(x + 5) growing slowly without bound, and h(x) = x ln(x + 5) rising faster than any line"
+    }
+   ]
+  },
+  "b26csi4I2c": {
+   "hybridOnly": true,
+   "route": [
+    "At −3 from the right. Factors (card rewrite, a pick): x → −3 (negative), ln(x + 3) → −∞, no forme indéterminée. Limit (card limit, a line): (−3)(−∞) = +∞. Interpret (card interpret, a pick): vertical asymptote x = −3. Confusions: the sign of x forgotten, −∞ (b26csi4_minus3_sign); y = −3 instead of x = −3 (b26csi4_asym_axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: ln(x + 5) diving near −5 and h(x) = x ln(x + 5) rising near −5"
+    }
+   ]
+  },
+  "b26csi4II1a": {
+   "hybridOnly": true,
+   "route": [
+    "(Γ) in the annex is the curve of f′, not of f. Look (card look, a pick): A(α ; 0) on (Γ), its ordinate is f′(α). Then the board's read-only plot of (Γ). Read (card read1, a value): f′(α) = 0. Interpret (card conclude, a pick): horizontal tangent to 𝒞 at B(α, f(α)), not to (Γ) at A. Confusion: (Γ) read as the curve of f (b26csi4_curve_mixup)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "on the board, (Γ) itself (ln(x + 3) + x/(x + 3), no name); help: the model u = h′ = ln(x + 5) − 1 crossing the axis"
+    }
+   ]
+  },
+  "b26csi4II1b": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card look, a pick): (Γ) below the axis on ]−3, α[, above on ]α, +∞[. Then the plot of (Γ). At α (card read1, a pick): f′(α) = 0 and f′ changes sign. Sign (card conclude, a pick): f′ < 0 then > 0. Picks only, no similar question. Confusions: the sign reversed (b26csi4_sign_reversed); rising read as positive (b26csi4_curve_mixup)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the plot of (Γ); help: the model u = ln(x + 5) − 1, under then above the axis"
+    }
+   ]
+  },
+  "b26csi4II2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): from II.1b. Ends (card ends, a pick): +∞ at −3⁺ (I.2c) and +∞ at +∞ (I.2b). Table (card table, a pick): decreasing on ]−3, α], increasing on [α, +∞[, minimum f(α) kept as a symbol (≈ −0,72). Then the read-only plot of f. Picks only. Confusions: minimum read as maximum (b26csi4_min_max); wrong ends (b26csi4_ends_mixup)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the plot of f with its lowest point near α; help: the model (x + 5)ln(x + 5) − (x + 5), minimum at −4"
+    }
+   ]
+  },
+  "b26csi4II3": {
+   "hybridOnly": true,
+   "route": [
+    "The sketch as picks: points (card top): O, (−2 ; 0) where T touches 𝒞, B under the axis; branches (card asymptote): x = −3 and the parabolic branch (O, j⃗); curve (card symmetry): down from +∞ to B, then up, above T. Then the read-only plot of f. Picks only. Confusions: A put on 𝒞 (b26csi4_curve_mixup); T crossing 𝒞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the plot of f with the point (−2 ; 0); help: the model x²/4 above its tangent"
+    }
+   ]
+  },
+  "b26csi4II4a": {
+   "hybridOnly": true,
+   "route": [
+    "Integration by parts, I = ∫₋₂⁰ f, J = ∫₋₂⁰ x²/(x + 3). Choice (off-plan pick): u = ln(x + 3), v′ = x. du (a line): 1/(x + 3). v (a line): x²/2. Boundary (a line): u(0)v(0) − u(−2)v(−2) = 0 − 2 ln 1 = 0. Result (a line): I = 0 − ½J. Conclude (off-plan pick). Confusions: u and v′ swapped (b26csi4_parts_choice); v = x² (b26csi4_v_no_half); the minus forgotten, I = ½J (b26csi4_parts_sign); 1/x (b26csi4_ln_inner)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: x ln x on [1, 2] (its own numbers) and x²/2 for v; never f"
+    }
+   ]
+  },
+  "b26csi4II4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): start from the right side, same denominator x + 3. Rewrite (card rewrite, a line): x − 3 + 9/(x + 3) = ((x − 3)(x + 3) + 9)/(x + 3) = (x² − 9 + 9)/(x + 3) = x²/(x + 3). Conclude (card conclude, a pick): true on ]−3, +∞[. Confusion: the 9 lost (b26csi4_nine_dropped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x²/(x + 4) = x − 4 + 16/(x + 4), the same curve for both writings"
+    }
+   ]
+  },
+  "b26csi4II4c1": {
+   "hybridOnly": true,
+   "route": [
+    "J with 4.b. Form (card form, a pick): integrate x − 3 + 9/(x + 3) term by term. Primitive (card primitive, a line): F(x) = x²/2 − 3x + 9 ln(x + 3). Value (card value, a line): F(0) − F(−2) = 9 ln 3 − 8. Conclude (off-plan pick). Confusions: bounds swapped (b26csi4_bounds_swapped); 9 ln x (b26csi4_ln_inner)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: x²/(x + 4) on [0, 1] and ln x"
+    }
+   ]
+  },
+  "b26csi4II4c2": {
+   "hybridOnly": true,
+   "route": [
+    "Area between 𝒞 and the axis, x = −2 and x = 0 (board name K). Region (card region, a line on the AreaUnderCurve screen): top the axis, bottom 𝒞, x = −2..0. Form (card form, a pick): x ≤ 0 and ln(x + 3) ≥ 0, so f ≤ 0 and 𝒜 = −I. Value (card value, a line): K = −I = ½J = (9/2) ln 3 − 4 ≈ 0,94. Conclude (off-plan pick): in u.a. Confusions: 𝒜 = I, negative (b26csi4_area_sign, b26csi4_area_card); the ½ forgotten."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "the step c_region is the AreaUnderCurve screen itself; help: read-only, the region between the axis and a model w = x² − 3x on [0, 3] (haut=axe; bas=w), never f"
+    }
+   ]
+  }
+ }
+}

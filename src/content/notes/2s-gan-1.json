@@ -1,0 +1,335 @@
+{
+ "questions": {
+  "gan1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Orthonormal repère, A(−2 ; 1), B(2 ; 3), C(4 ; −1). Idea (a pick): components = arrival minus start. Confusion: start minus arrival (gn1_ordre / mut.rep_order).",
+    "Coords, coords2 (lines, repere_values): →AB = (2 − (−2) ; 3 − 1) = (4 ; 2), →AC = (6 ; −2).",
+    "Conclude (a pick): the two vectors with their components."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid` and `vectors`: an arrow of its own with its staircase, never A B C."
+    }
+   ]
+  },
+  "gan1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses →AB(4 ; 2), →AC(6 ; −2). Idea (a pick): det(→u, →v) = xy′ − yx′. Confusions: the + (gn1_det_plus), the order (gn1_det_ordre).",
+    "Coords (a line): det(→AB, →AC) = 4(−2) − 6 × 2 = −20.",
+    "Conclude (a pick): det ≠ 0, so the vectors are not colinear: (→AB, →AC) is a base and A, B, C are not aligned (1.b; the claims have no negation, so this is the pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid` and `vectors`: two arrows of its own from one point, not parallel."
+    }
+   ]
+  },
+  "gan1Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "E on the x-axis: E(x ; 0), unknown point with `meet`. Idea (a pick): A, B, E aligned ⟺ det(→AB, →AE) = 0. Confusion: E(0 ; y) on the wrong axis.",
+    "Coords (lines): →AE = (x + 2 ; −1), det = 4(−1) − 2(x + 2) = −2x − 8, −2x − 8 = 0, x = −4, E(−4 ; 0). Every true linear line in x is a step.",
+    "Conclude (a pick): E(−4 ; 0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a line of its own crossing the x-axis, the crossing point marked."
+    }
+   ]
+  },
+  "gan1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): M(x ; y) ∈ (AB) ⟺ det(→AM, →AB) = 0. Confusion: a normal vector used as a direction vector.",
+    "Equation (a line chain with ⟺, repere_equations, form cartesian): det(→AM, →AB) = 0 ⟺ 2(x + 2) − 4(y − 1) = 0 ⟺ x − 2y + 4 = 0 (any non-zero multiple is right).",
+    "Conclude (a pick): (AB): x − 2y + 4 = 0, checked with A and B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a line of its own, a free point M on it, →AM and the direction arrow colinear."
+    }
+   ]
+  },
+  "gan1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): isolate y. Confusions: a sign lost when moving a term, the slope read as the number without x.",
+    "Equation (a line, form reduced): x − 2y + 4 = 0 ⟺ 2y = x + 4 ⟺ y = ½x + 2.",
+    "Conclude (a pick): slope ½ and a direction vector (2 ; 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a line of its own with its staircase «+2 to the right, +1 up»."
+    }
+   ]
+  },
+  "gan1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Δ through C, parallel to (AB). Idea (a pick): parallel lines share a direction vector (2 ; 1). Confusion: the normal vector taken.",
+    "Equation (a line chain, cartesian): det(→CM, (2 ; 1)) = 0 ⟺ (x − 4) − 2(y + 1) = 0 ⟺ x − 2y − 6 = 0.",
+    "Conclude (a pick): Δ: x − 2y − 6 = 0, same a and b as (AB), another c."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: two parallel lines of its own with the same staircase."
+    }
+   ]
+  },
+  "gan1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): slope m′ = (y_C − y_B)/(x_C − x_B), then the line through B. Confusion: x over y (inverted), mixed orders.",
+    "Coords (a nameless value, given): (−1 − 3)/(4 − 2) = −2. Equation (reduced): y = −2(x − 2) + 3 ⟺ y = −2x + 7. A line with a letter p does not read: the hints show the point form.",
+    "Conclude (a pick): (BC): y = −2x + 7."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: the staircase between two points of its own, «Δx to the right, Δy down»."
+    }
+   ]
+  },
+  "gan1Q3a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): in an orthonormal repère, perpendicular ⟺ product of the slopes = −1. Confusions: opposite slopes, equal slopes (that is parallel).",
+    "Coords (nameless, given): ½ × (−2) = −1. Claim (geo_claims): «(AB) ⟂ (BC)».",
+    "Conclude (a pick): (AB) ⟂ (BC), the right angle is at B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: two perpendicular staircases (+2, +1) and (+1, −2) of its own."
+    }
+   ]
+  },
+  "gan1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): distance = √(Δx² + Δy²). Confusions: the root forgotten, Δx + Δy.",
+    "Coords, coords2 (lines): BA = √((−4)² + (−2)²) = √20 = 2√5, BC = √20 = 2√5. Claim: «ABC rectangle isocèle en B»; «en A» is gn1_angle_sommet.",
+    "Conclude (a pick): right isosceles in B (right angle from 3.a, equal sides)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a right isosceles triangle of its own, the equal sides marked."
+    }
+   ]
+  },
+  "gan1Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "D with ABCD a parallelogram: →AD = →BC. Idea (a pick): write →AD with D(x ; y) unknown. Confusions: vertex order (gn1_ordre_sommets), →AD = →CB.",
+    "Coords (lines): →AD = (x + 2 ; y − 1) = (2 ; −4), x = 0, y = −3, D(0 ; −3). Coords2 (nameless, given): 0 − 2(−3) − 6 = 0 so D ∈ Δ. Claim: «ABCD carré» (a parallelogram with a right angle and two equal adjacent sides).",
+    "Conclude (a pick): D(0 ; −3), ABCD is a square, D ∈ Δ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a square of its own on the grid with its vertices in order."
+    }
+   ]
+  },
+  "gan1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): d(M, ax + by + c = 0) = |ax_M + by_M + c|/√(a² + b²). Confusions: the root forgotten (gn1_dist_racine, 10/5 = 2), the absolute value dropped (gn1_dist_abs).",
+    "Coords (nameless, given): |4 − 2(−1) + 4|/√(1² + (−2)²) = 10/√5 = 2√5.",
+    "Conclude (a pick): d(C, (AB)) = BC, because B is the orthogonal projection of C on (AB) (3.a)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a point of its own, a line, and the perpendicular segment from the point to it."
+    }
+   ]
+  },
+  "gan1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): area of a square = side². Confusions: the side alone, the perimeter, the diagonal squared.",
+    "Coords (a line): AB² = (2√5)² = 20.",
+    "Conclude (a pick): area(ABCD) = 20."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a square of its own filled with unit squares."
+    }
+   ]
+  },
+  "gan1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Second part: I the midpoint of [AC] (the paper's Ω). Idea (a pick): a line with normal vector (a ; b) is ax + by + c = 0. Confusions: the normal taken as a direction, the midpoint as half of a sum missing (mut.rep_mid_half).",
+    "Coords (a line): I((−2 + 4)/2 ; (1 + (−1))/2) = (1 ; 0). Equation (cartesian): 6(x − 1) − 2(y − 0) = 0 ⟺ 3x − y − 3 = 0. A line with a letter c does not read: the hints show this point form.",
+    "Conclude (a pick): Δ′: 3x − y − 3 = 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a line of its own with a normal arrow standing on it."
+    }
+   ]
+  },
+  "gan1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): ab′ − a′b ≠ 0 means secant. Confusions: parallel read as secant, the constants compared.",
+    "Coords (nameless, given): 3(−2) − (−1)(1) = −5. Coords2 (unknown L with `meet`): y = 3x − 3, x − 2(3x − 3) + 4 = 0, −5x + 10 = 0, x = 2, y = 3, L(2 ; 3); every linear line true at L is a step. Claim: «L = B».",
+    "Conclude (a pick): the lines meet at B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "prerequisites": [
+    "repere-coordinates",
+    "line-circle-equations"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: two crossing lines of its own with their meeting point."
+    }
+   ]
+  },
+  "gan1Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): substitute D in Δ′; a line through the midpoint of [AC] and perpendicular to (AC) is its médiatrice. Confusion: médiatrice and médiane.",
+    "Coords (nameless, given): 3 × 0 − (−3) − 3 = 0 so D ∈ Δ′. Claim: «(BD) médiatrice de [AC]».",
+    "Conclude (a pick): Δ′ = (BD), the other diagonal of the square."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a square of its own with both diagonals crossing at right angles."
+    }
+   ]
+  }
+ }
+}

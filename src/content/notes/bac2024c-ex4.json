@@ -1,0 +1,221 @@
+{
+ "about": [
+  "Bac Maths 2024 contrôle, Ex4 Partie A (docs/exercises/BAC2024C-EX4.md). f(x) = e^(1 − √x) on [0, +∞[, f(0) = e, limit 0 at +∞, f(1) = 1, bijection onto J = ]0, e], f⁻¹(x) = (1 − ln x)². 5.b, 5.c and Partie B are «soon». Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "b24c4_1a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +infinity. Exponent (card rewrite, a pick): 1 − √x -> −infinity, and e^X -> 0 when X -> −infinity.",
+    "Limit (card limit, a line): lim(x→+∞)f(x)=0. Confusion: −infinity (b24c4_exp_minf).",
+    "Meaning (card interpret, a pick): y = 0 is an asymptote to (C) at +infinity. Confusion: an asymptote at 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model exponential with its horizontal asymptote marker (never y = 0, never f)"
+    }
+   ]
+  },
+  "b24c4_1b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at 0⁺, 0/0. Rewrite (card rewrite, a lim line): e^(1−√x) − e = e(e^(−√x) − 1), divided by x as e·[(e^(−√x) − 1)/(−√x)]·(−1/√x); the known rate needs its own brackets.",
+    "Limit (card limit, a lim line): the bracket -> 1 (eʰ − 1)/h with h = −√x, −e/√x -> −infinity; the limit is −infinity. Confusions: +infinity (b24c4_inf_sign); 0 (b24c4_fi_as_zero); the bracket -> 0 (b24c4_taux_lemma_zero).",
+    "Meaning (card interpret, a pick): f is not derivable at 0 on the right; (C) has a vertical half-tangent at A(0 ; e). Confusion: a vertical asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "SecantToTangent",
+     "when": "chords of a √-like model curve getting steep near its first point"
+    }
+   ]
+  },
+  "b24c4_2a": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) for x > 0. Rule (card rule, a pick): (eᵘ)′ = u′eᵘ.",
+    "Inner (card inner, a line): (1 − √x)′ = −1/(2√x). Confusions: −1/√x (b24c4_sqrt_derivative); +1/(2√x) (b24c4_inner_sign).",
+    "Derive (card derive, a line): a calculation ending at the target, -1/(2sqrt(x))*e^(1-sqrt(x))=-e^(1-sqrt(x))/(2sqrt(x)); the final form alone is not credited. Confusion: e^(1−√x), the chain rule forgotten (b24c4_chain_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model e^(2 − x/3), its tangent slope negative everywhere"
+    }
+   ]
+  },
+  "b24c4_2b": {
+   "hybridOnly": true,
+   "route": [
+    "All picks. Sign (card sign): eᵘ > 0 and 2√x > 0, so f′(x) < 0 on ]0, +infinity[. Confusion: f′ zero somewhere.",
+    "End (card ends): f is continuous at 0, so 0 is kept in the interval. Confusion: f derivable at 0.",
+    "Conclusion (card table): f is strictly decreasing on [0, +infinity[."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a decreasing model curve (3 − √x), never f"
+    }
+   ]
+  },
+  "b24c4_2c": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = f(x) − x. Sense (card sign, a pick): g is strictly decreasing, a sum of two strictly decreasing functions. Confusion: increasing «two minus signs» (b24c4_sum_monotone).",
+    "Value (card top, a line): e^(1-1)-1=0, so g(1) = 0. Confusion: e⁰ taken as e (b24c4_exp_zero_is_e; the board cannot read a line equal to e − 1, so this slip shows only in words).",
+    "Proof chain (card table): g continuous; strictly decreasing (2.b, an.somme-monotones); g(1) = 0; so 1 is the unique solution (an.solution-unique or an.monotone-ordre). Trap: the TVI alone (proof.tvi_for_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a decreasing model 3 − x − √x colored by sign, crossing the axis once"
+    }
+   ]
+  },
+  "b24c4_3a": {
+   "hybridOnly": true,
+   "route": [
+    "All picks. Sign (card sign): f′ < 0 on ]0, +infinity[ (2.a).",
+    "Ends (card ends): f(0) = e and the limit 0 at +infinity (1.a). Confusion: f(0) = 1 (b24c4_f0_is_one).",
+    "Table (card table): x from 0 to +infinity, f from e down to 0. Confusion: 0 written as a minimum reached (b24c4_limit_as_min)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a decreasing model with both ends marked"
+    }
+   ]
+  },
+  "b24c4_3b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing (C). Asymptote (card asym, a pick): y = 0 at +infinity.",
+    "Point (card top, a line): e^(1-1)=1, so (1 ; 1) is on (C) and on y = x (2.c). Confusion: f(1) = e.",
+    "Shape (card shape, a pick): vertical half-tangent at A(0 ; e), decreasing, above the x-axis. Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f itself with the asymptote y = 0 and the points at 0 and 1, only after the last card"
+    }
+   ]
+  },
+  "b24c4_4a": {
+   "hybridOnly": true,
+   "route": [
+    "Bijection. Conditions (card sign, a pick): continuous and strictly monotone. Confusions: derivable (b24c4_derivable_at_zero); positive (b24c4_bijection_conditions).",
+    "J (card ends, a pick): J = ]0, e], open at 0 because 0 is only a limit. Confusions: [0, e] (b24c4_limit_bound_closed); [0, +infinity[ (b24c4_j_is_domain).",
+    "Proof chain (card table): f continuous; strictly decreasing (2.b); bijection onto ]0, e] (an.bijection, 1.a). Trap: the TVI alone."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a decreasing model 3/(x + 1) + 1 whose images fill ]1, 4]"
+    }
+   ]
+  },
+  "b24c4_4b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing (C′), all picks. Mirror (card sym): (C′) is the image of (C) by the symmetry about y = x. Confusion: an axis as mirror (b24c4_wrong_mirror).",
+    "Asymptote (card asym): x = 0 for (C′). Confusion: y = 0 kept (b24c4_asymptote_not_swapped).",
+    "Points (card pts): B(1 ; 1) stays; A′(e ; 0) with a horizontal half-tangent. Confusion: vertical kept (b24c4_tangent_not_swapped). Then the plot of (1 − ln x)²."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the pairs e^x / ln x and x² / √x as one-curve models (no y = x mirror component exists)"
+    }
+   ]
+  },
+  "b24c4_5a": {
+   "hybridOnly": true,
+   "route": [
+    "f⁻¹(x) = (1 − ln x)² on J. Sign (card rewrite, a pick): √y ≥ 0, so squaring √y = 1 − ln x needs 1 − ln x ≥ 0. Confusion: no condition (b24c4_sqrt_condition_missing).",
+    "Condition (card solve, a ⇔ line): 1-ln(x)≥0⇔ln(x)≤1⇔x≤e, true on J = ]0, e].",
+    "Proof chain ⇔ (card conclude): f(y) = x ⇔ 1 − √y = ln x ⇔ √y = 1 − ln x ⇔ y = (1 − ln x)². Confusions: f⁻¹ = 1/f (b24c4_inverse_as_one_over); a = e^x for e^a = x (b24c4_ln_exp_swapped); 1 − (ln x)² (b24c4_square_split)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x under the line y = 1 up to e, and x² to show the square loses the sign"
+    }
+   ]
+  }
+ }
+}

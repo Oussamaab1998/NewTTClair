@@ -1,0 +1,378 @@
+{
+ "questions": {
+  "fd4Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Two curves 𝒞₁, 𝒞₂ on the board; f(x) = (ax + b)/(x² + 1) and f′. Look (a pick): compare the flat tangents of one curve with the zeros of the other. Confusion: the higher curve is f (fd4_curve_by_height).",
+    "Read (two bare-value lines): the tangents to 𝒞₁ at B (−1/2) and C (2) are horizontal, so the slopes are 0, 0.",
+    "Conclude (a pick): 𝒞₂ is zero exactly where 𝒞₁ is flat, so 𝒞₁ = 𝒞_f and 𝒞₂ = 𝒞_f′. Confusion: the reverse (fd4_curves_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "the exercise figure (𝒞₁, 𝒞₂); help: a model w(x) = 12x/(x² + 9) and w′ drawn together, flat at M(3, 2) and N(−3, −2)"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "help: the flat tangent of w at 3"
+    }
+   ]
+  },
+  "fd4Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): f(0) is read on 𝒞₁ (point A), f′(0) on 𝒞₂ (point D), both on the y-axis. Confusion: f′(0) estimated on 𝒞₁ (fd4_derivative_on_f).",
+    "Read (two bare values): f(0) = −3, f′(0) = 4. Confusion: the abscissa written instead (fd4_point_coords_swapped).",
+    "Conclude (a pick): f(0) = −3 and f′(0) = 4, each from its own curve."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: w and w′ with P(0, 0) on w and (0, 4/3) on w′"
+    }
+   ]
+  },
+  "fd4Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): f is a quotient, use (u/v)′ = (u′v − uv′)/v² with u = ax + b, v = x² + 1; a and b are fixed numbers. Confusions: derive top and bottom apart (derivative_apart_card), the product rule.",
+    "Compute (letter lines, from the rule applied): (a(x² + 1) − (ax + b)·2x)/(x² + 1)² = (−ax² − 2bx + a)/(x² + 1)². Confusions: denominator not squared (den_not_squared), u′v and uv′ swapped (quotient_sign).",
+    "Conclude (a pick): the printed expression, for every real x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model u(x) = (x + 5)/(x² + 3), the slope moving along the curve"
+    }
+   ]
+  },
+  "fd4Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): the same number two ways, the reading and the formula; equal them.",
+    "Compute (letter line): f(0) = (a·0 + b)/(0² + 1) = b. Confusion: a + b (fd4_zero_times).",
+    "Conclude (a pick): b = f(0) = −3, and f′(0) = a gives a = 4. Confusion: a and b swapped (fd4_ab_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: w and w′, the points on the y-axis"
+    }
+   ]
+  },
+  "fd4Q2d": {
+   "hybridOnly": true,
+   "route": [
+    "Now f(x) = (4x − 3)/(x² + 1). Replace (a pick): x becomes 2 everywhere.",
+    "Value (a line): f(2) = (8 − 3)/(4 + 1) = 1. Confusion: 2² read as 2, giving 5/3 (fd4_square_dropped).",
+    "Conclude (a pick): f(2) = 1 matches the point C(2, 1) on 𝒞₁, so a and b are right."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with its two extremum points shown"
+    }
+   ]
+  },
+  "fd4Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): the quotient rule, u = 4x − 3, v = x² + 1 (or reuse 2.b with a = 4, b = −3).",
+    "Inner (a line): v′(x) = 2x.",
+    "Derive (a line): (4(x² + 1) − 2x(4x − 3))/(x² + 1)² = (−4x² + 6x + 4)/(x² + 1)² = −2(2x + 1)(x − 2)/(x² + 1)². Check by expanding the factored form. Confusions: den_not_squared, quotient_sign."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: u(x) = (x + 5)/(x² + 3)"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: x² + 3, its slope 2x"
+    }
+   ]
+  },
+  "fd4Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): (x² + 1)² > 0, so f′ has the sign of −2(2x + 1)(x − 2): − 0 + 0 −. Confusions: positive because the denominator is (sign_from_denominator), the −2 forgotten (fd4_minus_two_forgotten).",
+    "Values (two lines): f(−1/2) = (−2 − 3)/(1/4 + 1) = −4; f(2) = 1. Confusion: (−1/2)² taken as −1/4 (den_value_slip).",
+    "Ends (a pick): degree 1 over degree 2, f behaves like 4/x, limits 0 at ±∞. Confusion: 4 or ∞ (fd4_degree_limit).",
+    "Table (a pick): decreasing from 0 to −4, increasing to 1, decreasing to 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "variation-table",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: −3(x + 5)(x − 1) with colorBySign; (5x + 1)/(x² + 7) with its asymptote; w for the table"
+    }
+   ]
+  },
+  "fd4Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): write 1 with the denominator x² + 1. Confusion: add the number to the numerator only (fd4_number_on_top).",
+    "Rewrite (a line, from the expression): (4x − 3)/(x² + 1) − 1 = (4x − 3 − x² − 1)/(x² + 1) = −(x² − 4x + 4)/(x² + 1) = −(x − 2)²/(x² + 1).",
+    "Conclude (a pick): true for every real x (not one x: fd4_identity_one_x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with the line y = 2; −2(x − 3)²/(x² + 9) with colorBySign"
+    }
+   ]
+  },
+  "fd4Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "Same as 4.a first part with +4: write 4 as 4(x² + 1)/(x² + 1).",
+    "Rewrite (a line): (4x − 3)/(x² + 1) + 4 = (4x² + 4x + 1)/(x² + 1) = (2x + 1)²/(x² + 1). Confusion: fd4_number_on_top.",
+    "Conclude (a pick): for every real x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with the line y = −2"
+    }
+   ]
+  },
+  "fd4Q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "En déduire (a pick): use the 4.a form, not the table or f′ again (fd4_ignore_deduire).",
+    "Compare (a relation line): −(x − 2)²/(x² + 1) ≤ 0 on ℝ.",
+    "Conclude (a pick): f(x) ≤ 1 = f(2): the maximum of f on ℝ is 1, reached at 2 only. Confusions: only local (fd4_local_only), not reached."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with an hline at its maximum 2"
+    }
+   ]
+  },
+  "fd4Q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "En déduire (a pick): the 4.a form (2x + 1)²/(x² + 1).",
+    "Compare (a relation line): (2x + 1)²/(x² + 1) ≥ 0 on ℝ.",
+    "Conclude (a pick): f(x) ≥ −4 = f(−1/2): the minimum of f on ℝ is −4, reached at −1/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with an hline at its minimum −2"
+    }
+   ]
+  },
+  "fd4Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (a line): f′(0) = −2(1)(−2)/1 = 4 (also read at D on 𝒞₂).",
+    "Value (a line): f(0) = −3.",
+    "Line (a line): y = 4(x − 0) + (−3) = 4x − 3. Confusions: 4x + 3 (tangent_sign), −3x + 4 (fd4_value_slope_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: w, the tangent at the origin y = 4x/3"
+    }
+   ]
+  },
+  "fd4Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): 4x − 3 is in both terms, factor it out instead of expanding; never cancel in a difference (fd4_miss_factor).",
+    "Rewrite (a line): (4x − 3)/(x² + 1) − (4x − 3) = (4x − 3)(1 − (x² + 1))/(x² + 1) = −x²(4x − 3)/(x² + 1). Confusion: 1 − (x² + 1) = x² (fd4_minus_bracket).",
+    "Conclude (a pick): for every real x, with the minus sign."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w(x) − 4x/3 with colorBySign"
+    }
+   ]
+  },
+  "fd4Q5c1": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): x² ≥ 0 and x² + 1 > 0, so the difference has the sign of −(4x − 3). Confusion: only the sign of x² (fd4_sign_one_factor).",
+    "Compare (a relation line on ]−∞, 3/4]): −x²(4x − 3)/(x² + 1) ≥ 0.",
+    "Conclude (a pick): 𝒞_f is above T on ]−∞, 3/4]; common points at x = 0 (A) and x = 3/4. Confusions: above/below inverted (fd4_position_inverted), no common point (fd4_tangent_no_common)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the difference w(x) − 4x/3 with colorBySign"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "help: w and its tangent at the origin"
+    }
+   ]
+  },
+  "fd4Q5c2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): as before, the sign of −(4x − 3).",
+    "Compare (a relation line on [3/4, +∞[): −x²(4x − 3)/(x² + 1) ≤ 0.",
+    "Conclude (a pick): 𝒞_f is below T on [3/4, +∞[, meeting it at 3/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the difference w(x) − 4x/3 with colorBySign"
+    }
+   ]
+  },
+  "fd4Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): f(x) = m ⟺ the horizontal line y = m meets 𝒞_f; count the common points. Confusions: the vertical line x = m (fd4_vertical_line), counting flat tangents.",
+    "Read (three counts, m < 0): m < −4: 0; m = −4: 1; −4 < m < 0: 2.",
+    "Conclude (a pick): the three cases with their counts."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with hlines at 3/2 and −2"
+    }
+   ]
+  },
+  "fd4Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "Look (a pick): the same horizontal line, now m ≥ 0.",
+    "Read (three counts): m = 0: 1 (only x = 3/4; the x-axis is an asymptote at ±∞, not a solution: fd4_asymptote_as_solution); 0 < m < 1: 2; m = 1: 1.",
+    "Conclude (a pick): those cases and m > 1: 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w with hlines at 3/2 and −2"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "questions": {
+  "b26p4_1a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f(x) = √(1 + e^x) at -infinity. Form (card rewrite, a pick): e^x -> 0, so 1 + e^x -> 1; no forme indéterminée. Confusions: «a forme indéterminée» (not_indeterminate); e^x -> +infinity at -infinity.",
+    "Limit (card limit, a lim line): lim(x→-∞)sqrt(1+e^x)=1. Confusion: 0, the 1 under the root forgotten (b26p4_root_of_zero).",
+    "Meaning (card interpret, a pick): the line y = 1 is a horizontal asymptote at -infinity. Confusions: x = 1 (vertical), y = 0.",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √(9 + e^x) on [−6, 2] with an asymptote marker at 3, or k(x) = e^x on [−6, 2]; never f itself near −∞"
+    }
+   ]
+  },
+  "b26p4_1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +infinity. Form (card rewrite, a pick): 1 + e^x -> +infinity, both terms positive; no forme indéterminée. Confusion: «the root slows it down to a number» (b26p4_root_slows).",
+    "Limit (card limit, a lim line): lim(x→+∞)sqrt(1+e^x)=+∞.",
+    "Meaning (card interpret, a pick): the values grow without bound; the shape on the right is read with f(x)/x at the next question. Confusion: a horizontal asymptote for an infinite limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √x on [0, 16] with an hline it crosses, or k(x) = √(3 + e^x)"
+    }
+   ]
+  },
+  "b26p4_1b2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at +infinity is «∞/∞», a forme indéterminée. Transform first (card rewrite, a lim line): for x > 0, √(1 + e^x) = e^(x/2)√(e^(-x) + 1), so f(x)/x = (e^(x/2)/x)√(e^(-x)+1). Confusion: √(e^x) = e^x (b26p4_root_exp_half).",
+    "Then read (card limit): e^(x/2)/x = ½·e^X/X with X = x/2 -> +infinity, and the root -> 1: +∞. Confusions: 0 («x wins», b26p4_ratio_zero), 1 (∞/∞ taken as 1).",
+    "Meaning (card interpret, a pick): with lim f = +∞, a branche parabolique of direction (O, j). Confusions: direction (O, i); an oblique asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "models: k(x) = √(e^x) on [−1, 5] (the root halves the exponent), k(x) = e^x/x on [0.5, 6] (e^x beats x), k(x) = x² on [0, 4] (vertical-direction branch)"
+    }
+   ]
+  },
+  "b26p4_2a1": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x), the first step of the table (the paper does not print it). Rule (card rule, a pick): (√u)′ = u′/(2√u) with u(x) = 1 + e^x > 0.",
+    "Small calculation (card inner, a line): u′(x) = e^x. Confusion: 1 + e^x, the constant kept (constant_derivative_kept).",
+    "Full calculation (card derive, a «given» line): the substitution first, (0+e^x)/(2√(1+e^x)), then f′(x) = e^x/(2√(1+e^x)). Confusions: e^x/√(1+e^x) (b26p4_sqrt_two_forgotten), 1/(2√(1+e^x)) (b26p4_chain_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model k(x) = √x at x0 = 4 or 1, or k(x) = √(x² + 3) at x0 = 1 or 2"
+    }
+   ]
+  },
+  "b26p4_2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Table of f, all picks. Sign (card sign): e^x > 0 and 2√(1 + e^x) > 0, so f′(x) > 0 on ℝ. Confusion: f′(0) = 0 (b26p4_exp_can_vanish).",
+    "Ends (card ends): 1 at −∞ (question 1.a), +∞ at +∞ (question 1.b). Confusions: swapped ends (lim_wrong_point); 0 at −∞.",
+    "Table (card table): one rising arrow from 1 to +∞, no value in the middle, no minimum."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = e^x on [−5, 2] (always above the axis), or k(x) = √(9 + e^x) on [−6, 4] (one rising arrow between its limits)"
+    }
+   ]
+  },
+  "b26p4_2b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing Γ, all picks. Asymptote (card asym): y = 1 at −∞ only; Γ is above it since 1 + e^x > 1. Confusions: on both sides; x = 0.",
+    "Branch (card branch): a branche parabolique of direction (O, j) at +∞. Confusions: an oblique asymptote; direction (O, i).",
+    "Curve (card curve): always rising, through (0 ; √2) since e^0 = 1. Confusions: crossing y = 1; f(0) = 1 (exp_zero_is_zero). Then the plot of Γ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f itself (expr:sqrt(1+e^x)) on [−6, 3] with the asymptote y = 1 and the point at 0, only after the last card; in help, the model k(x) = √(9 + e^x) with its asymptote at 3, and k(x) = x² for the branch"
+    }
+   ]
+  }
+ }
+}

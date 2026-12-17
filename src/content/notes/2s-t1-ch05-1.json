@@ -1,0 +1,256 @@
+{
+ "questions": {
+  "c51Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Free triangle ABC, M any point (pinned figure, judged in every position). Idea (card idea, a pick): a minus sign turns a vector round, −→MB = →BM. Confusion: the minus forgotten (c51_moins_oublie), so u = 2→AB instead of 2→BA.",
+    "Vector, vector2 (lines, line.vector): u = →BM + →MA + →BC + →CA = 2→BA (M disappears; c51_m_reste if it stays); v = 3→AB − 2→AC + 2→BC = →AB, writing →BC = →BA + →AC (c51_bc_somme for 5→AB).",
+    "Conclude (a pick): u = 2→BA and v = →AB."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `vectors`: two arrows of its own chained head to tail and their sum, never A B C M."
+    }
+   ]
+  },
+  "c51Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "E and F are defined by equalities: 2→EA + →EB = →0 and →CF = 2→FA. Idea (a pick): pass through A inside the equality (→EB = →EA + →AB), gather the unknown vector, divide.",
+    "Vector, vector2 (lines): 3→EA = −→AB so →AE = (1/3)→AB; →CA + →AF = −2→AF so →AF = (1/3)→AC. Every true equality is a step; given: copying the goal alone finishes nothing. Slip: 2/3 (c51_tiers_cote).",
+    "Conclude (a pick, the construction): E and F are at the first third of [AB] and [AC] from A."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a segment of its own cut in three equal parts, the point at the first mark from its start."
+    }
+   ]
+  },
+  "c51Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses →AE = (1/3)→AB and →AF = (1/3)→AC. Idea (a pick): write →EF through A.",
+    "Vector (a line): →EF = →EA + →AF = −(1/3)→AB + (1/3)→AC = (1/3)→BC. Slip: (1/3)→CB (mut.vec_reversed). Claim (a line): «(EF) // (BC)», reason gl.colineaires-paralleles.",
+    "Conclude (a pick): (EF) is parallel to (BC). Confusion: colinear vectors read as aligned points (c51_paralleles_alignes)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a small triangle of its own with the segment joining its two «third» points, parallel to the base."
+    }
+   ]
+  },
+  "c51Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "G the centroid: →GA + →GB + →GC = →0. Idea (a pick): pass through A in →GB and →GC.",
+    "Vector (lines): 3→GA + →AB + →AC = →0, then →AG = (1/3)(→AB + →AC) or (1/3)→AB + (1/3)→AC (both ends finish). Slip: 2/3 (c51_centre_deux_tiers, the 2/3 belongs to →AI).",
+    "Conclude (a pick): →AG = (1/3)(→AB + →AC)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a triangle of its own with one median and its centroid at two thirds from the vertex."
+    }
+   ]
+  },
+  "c51Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses →AE, →AF, →AG. Idea (a pick): the parallelogram rule, →AE + →AF = →AG means AEGF is a parallelogram.",
+    "Vector (a line): →AE + →AF = (1/3)→AB + (1/3)→AC = →AG. Claim (a line): «AEGF parallélogramme» (reason gl.regle-parallelogramme); AEFG is named c51_ordre_sommets (A and G must be opposite).",
+    "Conclude (a pick): AEGF is a parallelogram."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two arrows from one point of its own, the parallelogram they span and its diagonal as their sum."
+    }
+   ]
+  },
+  "c51Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "J the midpoint of [EF]. Idea (a pick): the diagonals of a parallelogram share their midpoint.",
+    "Claim (a line, geo_claims): «J = A*G». Slip: «G = A*J» (c51_milieu_point).",
+    "Conclude (a pick): J is the midpoint of [AG]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a parallelogram of its own with both diagonals and their common midpoint."
+    }
+   ]
+  },
+  "c51Q3d": {
+   "hybridOnly": true,
+   "route": [
+    "Uses J = A*G and →AG = (2/3)→AI. Idea (a pick): →AJ = (1/2)→AG.",
+    "Vector (a line): →AJ = (1/2)→AG = (1/3)→AI. Slip: (2/3)→AI (mut.vec_midpoint_half family: a half forgotten).",
+    "Conclude (a pick): →AJ = (1/3)→AI."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: a median of its own with the centroid at two thirds and the midpoint of the vertex–centroid segment at one third."
+    }
+   ]
+  },
+  "c51Q4": {
+   "hybridOnly": true,
+   "route": [
+    "P the symmetric of A about B (→AP = 2→AB), →AQ = (2/3)→AC. Idea (a pick): write →PI and →PQ with →AB and →AC, then compare.",
+    "Vector (a line, on the basis →AB, →AC): →PI = →PA + →AI = −(3/2)→AB + (1/2)→AC. Vector2: →PQ = −2→AB + (2/3)→AC = (4/3)→PI. Claim: «P, I, Q alignés» (reason gl.colineaires-alignes).",
+    "Conclude (a pick): P, I and Q are aligned. Confusion: colinear read as parallel lines (c51_paralleles_alignes)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "vectors-chasles"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: three aligned points of its own and two arrows from the first, one a multiple of the other."
+    }
+   ]
+  },
+  "c51Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "The repère (A, →AB, →AC): M(x ; y) means →AM = x→AB + y→AC, so A(0 ; 0), B(1 ; 0), C(0 ; 1). It is not orthonormal: no distance here. Idea (a pick): read the coordinates from the vector equalities already proved. Confusions: x and y swapped (mut.rep_swap), coordinates as lengths (c51_repere_longueurs).",
+    "Coords ×3 (lines, repere_values): I(1/2 ; 1/2), G(1/3 ; 1/3) (c51_centre_deux_tiers for (2/3 ; 2/3)), E(1/3 ; 0).",
+    "Conclude (a pick): the three points with their coordinates."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid` on an orthonormal grid of its own (a picture of «so many times →i, so many times →j»), never the slanted repère of the exercise."
+    }
+   ]
+  },
+  "c51Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Same repère. Idea (a pick): the same reading.",
+    "Coords ×3 (lines): F(0 ; 1/3), P(2 ; 0) (c51_symetrique_sens for (−1 ; 0)), Q(0 ; 2/3).",
+    "Conclude (a pick): the three points."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: a point of its own reached by its two coefficients."
+    }
+   ]
+  },
+  "c51Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Redo 2.b with coordinates. Idea (a pick): det(→u, →v) = xy′ − yx′, zero means colinear. Confusion: the + (mut.rep_det_plus), rows instead of columns (c51_det_lignes).",
+    "Coords (a line): →EF = (−1/3 ; 1/3). Coords2: det(→EF, →BC) = (−1/3)·1 − (1/3)·(−1) = 0. Claim: «(EF) // (BC)».",
+    "Conclude (a pick): (EF) // (BC). Confusion: a zero det read as perpendicular (c51_det_perpendiculaires)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid` and `vectors`: two parallel arrows of its own with their staircases."
+    }
+   ]
+  },
+  "c51Q5d": {
+   "hybridOnly": true,
+   "route": [
+    "Redo 4 with coordinates. Idea (a pick): two vectors from the same point P, det = 0 means aligned.",
+    "Coords (a line): det(→PI, →PQ) = (−3/2)(2/3) − (1/2)(−2) = 0. Claim: «P, I, Q alignés».",
+    "Conclude (a pick): P, I and Q are aligned."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with `grid`: three aligned points of its own and two arrows from the first."
+    }
+   ]
+  }
+ }
+}

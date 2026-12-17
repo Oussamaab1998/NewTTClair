@@ -1,0 +1,343 @@
+{
+ "questions": {
+  "n21Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): write 6³ = 2³ × 3³ and 4³ = (2²)³ = 2⁶. Confusions: (2²)³ = 2⁵ (n21_power_of_power), computing 6³ and 4³ first.",
+    "Compute (card compute, num_power): A = (2⁵ × 2³ × 3⁻² × 3³)/(2⁶ × 3) = 2⁸ × 3/(2⁶ × 3) = 2² = 4. Slips: 8 (mut.n21_power_of_power), 36 (mut.n21_negative_exponent).",
+    "Conclude (card conclude, a pick): A = 4.",
+    "Never first: A = 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x³ on [−2, 2]; model numbers powers of 2 and 5 (never A or the numbers of the question)."
+    }
+   ]
+  },
+  "n21Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): 0,00045 = 4,5 × 10⁻⁴. Confusions: 4,5 × 10⁴ (n21_sci_sign), 45 × 10⁻⁵ (n21_sci_form).",
+    "Compute (card compute, num_sci): B = (4,5 × 2,4)/0,6 × 10⁻⁴⁺⁷⁺² = 18 × 10⁵ = 1,8 × 10⁶.",
+    "Order (card approx): 2 × 10⁶. Confusion: 1 × 10⁶ (n21_order_truncated).",
+    "Conclude (a pick): 1,8 × 10⁶ and 2 × 10⁶.",
+    "Never first: 1,8 × 10⁶."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scientific-notation"
+   ],
+   "prerequisites": [
+    "scientific-notation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = 10x on [0, 1]; model numbers 0,0032 and 3,7 × 10⁻² (never B)."
+    }
+   ]
+  },
+  "n21Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): √75 = √(25 × 3) = 5√3. Confusions: √75 = √72 + √3 (n21_root_of_sum), 3√25.",
+    "Compute (card compute, num_radical): C = 5√3 − 4√3 + 3√3 = 4√3. Slips: √54 (mut.n21_root_of_sum), 6√3 (mut.n21_coeff_lost).",
+    "Conclude (a pick): C = 4√3, m = 4.",
+    "Never first: m = 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals"
+   ],
+   "prerequisites": [
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x² on [−4, 4]; model numbers √20, √50 and √8 (never C)."
+    }
+   ]
+  },
+  "n21Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): multiply by the conjugate √3 + 1. Confusions: by √3 − 1 (n21_conjugate_sign), by √3.",
+    "Product (card compute, num_power): (√3 − 1)(√3 + 1) = 3 − 1 = 2. Slip: 4 (mut.n21_conjugate_plus).",
+    "D (card compute2, the `more` value): 2(√3 + 1)/2 = √3 + 1.",
+    "Conclude (a pick): product 2 and D = √3 + 1.",
+    "Never first: D = √3 + 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals"
+   ],
+   "prerequisites": [
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x²; model numbers √5 − 2 and √7 − 2 (never √3)."
+    }
+   ]
+  },
+  "n21Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): 2√3 = √12 and 3√2 = √18. Confusions: comparing 2 and 3 only (n21_compare_coefficients), 2√3 = √6 (n21_enter_unsquared).",
+    "Compare (card compare, num_claim): 2√3 = √12 < √18 = 3√2.",
+    "Conclude (a pick): 2√3 < 3√2.",
+    "Never first: which one is bigger."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals"
+   ],
+   "prerequisites": [
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = √x on [0, 20]; model numbers 3√2 and 2√5 (never 2√3)."
+    }
+   ]
+  },
+  "n21Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "a = √3 − 1. Idea (card idea, a pick): 1 < 3 < 4. Confusions: the calculator (n21_calculator_proof), 2 < 3 < 9.",
+    "Encadrement (card compare, num_claim with a as a constant): 1 < √3 < 2, then 0 < a < 1.",
+    "Proof (card conclude, a chain): 1 < √3 < 2 (root keeps order; slip 1 < √3 < 4, n21_root_not_taken), then 0 < a < 1 (retract 1).",
+    "Never first: 0 < a < 1 with its reasons."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = √x on [0, 10] with 4, 5, 9; model number √5 − 2 (never √3)."
+    }
+   ]
+  },
+  "n21Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): (u − v)² = u² − 2uv + v². Confusions: u² − v² (n21_square_two_terms), a plus in the middle.",
+    "Compute (card compute, num_exact, given): (√3 − 1)² = 3 − 2√3 + 1 = 4 − 2√3. Slip: 2 (mut.n21_square_two_terms).",
+    "Conclude (a pick).",
+    "Never first: the three terms."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals"
+   ],
+   "prerequisites": [
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x²; model numbers (√6 − 1)² and (5 − 2)² (never √3)."
+    }
+   ]
+  },
+  "n21Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 0 < a < 1 (3.a). Idea (card idea, a pick): a − a² = a(1 − a) > 0. Confusions: the square is always bigger (n21_square_bigger), the calculator.",
+    "Order (card compare, num_claim): a² < a, a < √a, √a < 1 < 1/a, then a² < a < √a < 1/a.",
+    "Proof (card conclude, a chain of four): a² < a; a < √a; 1 < 1/a (slip 1/a < 1, n21_inverse_keeps_order); the order.",
+    "Never first: the order of the four."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x − x² on [0, 1] with 0,5 marked; model number 0,5 (never a)."
+    }
+   ]
+  },
+  "n21Q3d": {
+   "hybridOnly": true,
+   "route": [
+    "Uses a² = 4 − 2√3 (3.b) and a² < a (3.c). Idea (card idea, a pick): it is a² < a.",
+    "Difference (card compare, num_claim): (√3 − 1) − (4 − 2√3) = 3√3 − 5, and 5 = √25 < √27 = 3√3.",
+    "Conclude (a pick): 4 − 2√3 < √3 − 1. Confusion: 5 > 3√3 because 5 > 3 (n21_compare_coefficients).",
+    "Never first: the sign of the difference."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = √x; model numbers 3 and 2√2 (never 5 and 3√3)."
+    }
+   ]
+  },
+  "n21Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 1 < √3 < 2 (3.a). Signs (card sign, a pick): √3 − 2 < 0 and 1 − √3 < 0. Confusion: bars removed without the sign (n21_abs_sign).",
+    "Compute (card compute, abs_number): F = 2 − √3 + √3 − 1 = 1.",
+    "Conclude (a pick): F = 1.",
+    "Never first: F = 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x − 2 on [0, 4]; model numbers |√5 − 3| and |2 − 7| (never F)."
+    }
+   ]
+  },
+  "n21Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Given 1,732 < √3 < 1,733; uses a² = 4 − 2√3 (3.b). Idea (card idea, a pick): × (−2) reverses the order: −3,466 < −2√3 < −3,464. Confusion: order kept (n21_negative_keeps_order).",
+    "a (card compare, num_bounds): 0,732 < a < 0,733.",
+    "a² (card compare2, via 4 − 2√3): 0,534 < a² < 0,536.",
+    "Conclude (a pick).",
+    "Never first: the bounds."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = −2x on [0, 3]; model encadrement 2,449 < √6 < 2,45 (never √3)."
+    }
+   ]
+  },
+  "n21Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses the product 2 (2.b). Idea (card idea, a pick): 1/a = (√3 + 1)/2 by the conjugate. Confusion: 1/√3 − 1 (n21_inverse_split).",
+    "Encadrement (card compare, num_bounds via (√3 + 1)/2): 2,732 < √3 + 1 < 2,733, so 1,366 < 1/a < 1,3665.",
+    "Conclude (a pick): 1/a ≈ 1,366 to 10⁻³, rounded to the hundredth 1,37. Confusion: 1,36 (n21_round_truncated).",
+    "Never first: 1,37."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = (x + 1)/2 on [1, 3]; model encadrement 2,2245 < u < 2,225 (never 1/a)."
+    }
+   ]
+  },
+  "n21Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "−1 ≤ 2x − 3 ≤ 1/2. Solve (card solve, his ⇔ chain): 2 ≤ 2x ≤ 7/2 ⇔ 1 ≤ x ≤ 7/4. Confusion: stop at 2x (n21_forgot_divide).",
+    "Draw (card draw, the IntervalBuilder on a line graduated in quarters from 0 to 2): [1 ; 7/4], both ends closed.",
+    "Conclude (a pick): x ∈ [1 ; 7/4]. Confusion: open brackets (n21_bracket_open).",
+    "Never first: the interval."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "IntervalBuilder",
+     "when": "the card draw itself (never with the answer drawn)"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = 2x − 3 on [0, 2,5]; model 2 ≤ 4x − 2 ≤ 6 (never the question)."
+    }
+   ]
+  },
+  "n21Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 1 ≤ x ≤ 7/4 (6.a). Start (card rewrite, a pick): −7/2 ≤ −2x ≤ −2. Confusion: order kept (n21_negative_keeps_order).",
+    "Upper (card compare, fn_relation): 5 − 2x ≤ 5 − 2 = 3.",
+    "Lower (card bound): 5 − 2x ≥ 5 − 7/2 = 3/2.",
+    "Conclude (a pick): 3/2 ≤ 5 − 2x ≤ 3.",
+    "Never first: the two bounds."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = 5 − 2x on [0, 2,5] with 1 and 1,75; model 3 − x on [1, 2] (never 5 − 2x values)."
+    }
+   ]
+  },
+  "n21Q6c": {
+   "hybridOnly": true,
+   "route": [
+    "Uses 1 ≤ x ≤ 7/4 (6.a). Sign (card sign, a pick): −1 ≤ x − 2 ≤ −1/4 < 0. Confusion: positive (n21_abs_sign).",
+    "Rewrite (card compute, abs_on): |x − 2| = −(x − 2) = 2 − x.",
+    "Upper (card compare): 2 − x ≤ 2 − 1 = 1. Lower (card bound): 2 − x ≥ 2 − 7/4 = 1/4.",
+    "Conclude (a pick): |x − 2| = 2 − x and 1/4 ≤ |x − 2| ≤ 1.",
+    "Never first: the bounds."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = 2 − x on [0, 2]; model |x − 4| on [0, 1] (never |x − 2|)."
+    }
+   ]
+  }
+ }
+}

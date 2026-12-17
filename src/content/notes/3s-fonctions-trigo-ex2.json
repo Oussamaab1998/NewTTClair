@@ -1,0 +1,186 @@
+{
+ "about": [
+  "3ème Maths / Sc. exp., fonctions trigonométriques (docs/exercises/3S-FONCTIONS-TRIGO-EX2.md). f(x) = 2cos(2x + π/3) + 1: period π, axis x = π/3, f′(x) = −4 sin(2x + π/3), table on [0, π] (min f(π/3) = −1, max f(5π/6) = 3), horizontal tangents (trig_solve on [0, π]), f(x) = 0 (trig_solve in ℝ then [0, π]), sign of f, sketch. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "tf2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_period (cos repeats every 2π), line 2cos(2(x + π) + π/3) + 1 = 2cos(2x + π/3 + 2π) + 1 = 2cos(2x + π/3) + 1, pick k_pi (period π).",
+    "Slips: π shifted only once, 2cos(2x + π + π/3) + 1 (period_shift_once); thinking cos has period π; two points as a proof."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model cos(4x) with two vertical lines one period apart; never f itself"
+    }
+   ]
+  },
+  "tf2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_sym (the symmetric point of x about π/3 is 2π/3 − x), line 2cos(2(2π/3 − x) + π/3) + 1 = 2cos(5π/3 − 2x) + 1 = 2cos(2x + π/3) + 1 (cos even and 2π-periodic), pick k_axis.",
+    "Slips: π/3 − x, the axis value instead of twice it (axis_point_wrong); believing an axis needs f even; cos taken as odd (cos_odd)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "domain-symmetric"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model cosine with its vertical axis through a top"
+    }
+   ]
+  },
+  "tf2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_chain ((cos u)′ = −u′ sin u), line u′(x) = 2, line f′(x) = 2 × (−2 sin(2x + π/3)) = −4 sin(2x + π/3); the + 1 disappears.",
+    "Slips: u′ forgotten, −2 sin(2x + π/3) (chain_factor_missing); the minus sign lost (cos_derivative_sign); the + 1 kept (tf2_constant_kept); π/3 kept in u′."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: a model cos(ax + b) near a top, where the slope is 0"
+    }
+   ]
+  },
+  "tf2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "For x ∈ [0, π], u = 2x + π/3 ∈ [π/3, 7π/3]; f′ has the sign opposite to sin u: − on [0, π/3[, + on ]π/3, 5π/6[, − on ]5π/6, π] (pick k_sign).",
+    "Line f(π/3) = 2cos(π) + 1 = −1 (top), line f(5π/6) = 2cos(2π) + 1 = 3 (top2). Pick k_ends (f(0) = f(π) = 2), pick k_table.",
+    "Slips: the + 1 forgotten at a top, −2 or 2 (tf2_plus_one_lost); the sign of sin instead of −sin; u read on [0, π]; arrows reversed."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "sign-of-product",
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: u on the circle (division 6), to read the sign of sin u on [π/3, 7π/3]"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model cosine with its two tops marked"
+    }
+   ]
+  },
+  "tf2Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (pick k_ok): a horizontal tangent means f′(x) = 0 ⇔ sin(2x + π/3) = 0.",
+    "Interval (one line, trig_solve on [0, π], the engine's set): S = {π/3 ; 5π/6}.",
+    "Conclude (pick k_ok): the points (π/3 ; −1) and (5π/6 ; 3), read from the table.",
+    "Mistakes: solving f(x) = 0 instead, a point of the interval missed (trig_points_interval), ordinate 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: division 4, the two points where sine is 0"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model cosine with horizontal lines at its tops"
+    }
+   ]
+  },
+  "tf2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (pick k_ok): 2cos(2x + π/3) + 1 = 0 ⇔ cos(2x + π/3) = −1/2 = cos(2π/3).",
+    "Solve (one line, trig_solve in ℝ): x = π/6 + kπ ∨ x = −π/2 + kπ, k ∈ ℤ.",
+    "Interval (one line): S = {π/6 ; π/2} on [0, π]. Conclude (pick k_ok).",
+    "Slips named by the judge: a family forgotten (trig_family_missing), 2kπ not divided by 2, a point outside the interval or missed (trig_points_interval); − 1/2 taken as + 1/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: division 6, the two points with the same cosine (an angle and its opposite)"
+    }
+   ]
+  },
+  "tf2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (pick k_ok): a test value between the zeros π/6 and π/2.",
+    "Value (one line): f(π/4) = 2cos(5π/6) + 1 = 1 − √3 < 0. Slip: 1 + √3, the sign of cos(5π/6) lost (tf2_cos_5pi6_sign).",
+    "Conclude (pick k_ok): f ≥ 0 on [0, π/6] ∪ [π/2, π], f ≤ 0 on [π/6, π/2]. Mistakes: the sign from f(0) alone, the sign of f′ taken for f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: division 6, 5π/6 on the left half, so its cosine is negative"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model with one zero, 2cos(x) + √2, drawn by sign"
+    }
+   ]
+  },
+  "tf2Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Pick k_pts ((0 ; 2), (π/6 ; 0), (π/3 ; −1), (π/2 ; 0), (5π/6 ; 3), (π ; 2)), pick k_axis (x = π/3, tangents horizontal at the tops), pick k_trans ([−π, 0] by the translation of vector −π i).",
+    "Mistakes: a full turn 2π instead of the period π; a top drawn as a corner."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:2cos(2x+pi/3)+1 on [−3.2, 3.2]: the step extra, after the last card"
+    }
+   ]
+  }
+ }
+}

@@ -1,12 +1,12 @@
 /**
  * `npm run check:release-content` (docs/BACKEND_PLAN.md §6.11): run before
  * every release build (`npm run apk` runs it). Release builds carry only the
- * paper of the pilot's exercises, so their lessons must be on Supabase, and
+ * paper of every exercise (§6.12), so every lesson must be on Supabase, and
  * the same as the repo's:
  *
  *   1. the paper files are up to date (else: npm run content:papers);
- *   2. the bucket's manifest lists every pilot exercise with the version the
- *      repo builds today (else: npm run content:pack, then upload
+ *   2. the bucket's manifest lists every exercise with the version the
+ *      repo builds today (else: npm run content:pack, then content:upload
  *      build/content to the bucket).
  *
  * It only reads the public manifest (no key, nothing sent). Exit 1 on a
@@ -16,8 +16,7 @@ import { CONTENT_BASE_URL } from '../../src/config/content';
 import { ManifestSchema } from '../../src/content/lessons/pack';
 import { rel } from '../exercise/files';
 import { packOf } from './pack';
-import { stalePapers } from './papers';
-import { pilotIds } from './pilot';
+import { lessonIds, stalePapers } from './papers';
 
 async function main(): Promise<number> {
   const stale = stalePapers();
@@ -53,7 +52,7 @@ async function main(): Promise<number> {
   }
 
   const problems: string[] = [];
-  const ids = pilotIds();
+  const ids = lessonIds();
   for (const id of ids) {
     const local = packOf(id).version;
     const there = remote.get(id);
@@ -68,7 +67,7 @@ async function main(): Promise<number> {
       `✗ ${problems.length} lesson(s) differ on Supabase:\n  ${problems.join(
         '\n  ',
       )}\n` +
-        '  Run npm run content:pack, then upload build/content (the lessons folder and manifest.json) to the lessons bucket.',
+        '  Run npm run content:pack, then npm run content:upload.',
     );
     return 1;
   }

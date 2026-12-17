@@ -1,0 +1,225 @@
+{
+ "about": [
+  "4ème, variables aléatoires (docs/exercises/4S-VARIABLES-EX1.md). An urn of 4 white and 2 red balls, two drawn at once; the player pays 3 and gets 5 per red: X = 5 × (reds) − 3, values −3, 2, 7. Part 5: T uniform on [0, 6]. Help examples use a model game (5 white, 2 red, stake 5, 9 per red: values −5, 4, 13) and T uniform on [0, 9]; never ours."
+ ],
+ "questions": {
+  "va1q1": {
+   "hybridOnly": true,
+   "route": [
+    "Reds (card reds, a pick): two balls drawn, so 0, 1 or 2 reds. Confusions: no red forgotten (va1_no_red_forgotten); 3 reds (va1_more_reds_than_drawn).",
+    "Values (card values, three lines): X = 5 × reds − 3, so 5×0−3 = −3, 5×1−3 = 2, 5×2−3 = 7. Confusions: the money received given as the gain, stake forgotten (mut.stake_forgotten); the number of reds given (va1_counts_for_gains).",
+    "Check (card check, a pick): X(Ω) = {−3 ; 2 ; 7}.",
+    "Never first: X(Ω)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-values"
+   ],
+   "prerequisites": [
+    "simultaneous-draw"
+   ],
+   "components": [
+    {
+     "name": "Urn",
+     "when": "the model urn of 5 white and 2 red, two drawn at once, to count the reds 0, 1, 2"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "the model draws split by number of reds"
+    }
+   ]
+  },
+  "va1q2": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): the values of question 1.",
+    "Others (card others, three lines): each value is one number of reds; p(X = −3) = C(4,2)/C(6,2) = 2/5, p(X = 2) = C(4,1)×C(2,1)/C(6,2) = 8/15, p(X = 7) = C(2,2)/C(6,2) = 1/15. Confusion: counts of reds given as values (va1_counts_for_gains).",
+    "Check (card check, a line): 2/5 + 8/15 + 1/15 = 1; the sum checks, it is not the answer.",
+    "Never first: the law."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-law",
+    "law-sum-one"
+   ],
+   "prerequisites": [
+    "combinations-count",
+    "simultaneous-draw"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the model draws split by number of reds (0, 1, 2)"
+    },
+    {
+     "name": "LawChart",
+     "when": "the model law −5, 4, 13 with 10/21, 10/21, 1/21, the bars adding to 1"
+    }
+   ]
+  },
+  "va1q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): E(X) = Σ xᵢ p(X = xᵢ). Confusions: the plain average of −3, 2, 7 (mut.mean_of_values_unweighted); the probabilities summed (va1_mean_sums_probabilities).",
+    "Products (card products, three lines): (−3)×2/5 = −6/5, 2×8/15 = 16/15, 7×1/15 = 7/15; the loss keeps its minus sign.",
+    "Mean (card mean, a line): −6/5 + 16/15 + 7/15 = 1/3.",
+    "Never first: E(X)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "expectation"
+   ],
+   "prerequisites": [
+    "random-variable-law",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law −5, 4, 13, each value times its height"
+    }
+   ]
+  },
+  "va1q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): only the sign of E(X) decides. Confusions: the biggest gain decides (va1_best_case_decides); the most likely value decides (va1_most_likely_decides).",
+    "Compare (card compare, a line): E(X) = −6/5 + 16/15 + 7/15 = 1/3 > 0 (1/3 > 0 written alone is not his work).",
+    "Conclude (card conclude, a pick): the game is favorable to the player, on average. Confusions: he wins every time (va1_favorable_means_always); the sign read backwards (va1_sign_read_backwards).",
+    "Never first: «favorable»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "expectation"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law, losses below and gains above, E as the balance"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "the model draws, losing and winning draws coloured"
+    }
+   ]
+  },
+  "va1q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): V(X) = E(X²) − (E(X))². Confusions: the square of E(X) forgotten (mut.variance_forgets_square); the two terms swapped (mut.variance_reversed).",
+    "Square (card square, a line): E(X²) = 9×2/5 + 4×8/15 + 49×1/15 = 9; (−3)² = 9 is positive.",
+    "Variance (card var, a line): V(X) = 9 − (1/3)² = 80/9.",
+    "Never first: V(X)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variance"
+   ],
+   "prerequisites": [
+    "expectation",
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law, the squared values under the bars"
+    }
+   ]
+  },
+  "va1q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): σ(X) = √V(X). Confusions: σ = V (va1_sigma_is_variance); σ = V/2 (va1_sigma_is_half).",
+    "Compute (card compute, a line): √(80/9) = 4√5/3.",
+    "Round (card approx, a line): ≈ 2,981.",
+    "Conclude (card conclude, a pick): the exact value, then ≈ the rounded one. Confusion: the rounded value written with = (va1_rounded_as_exact).",
+    "Never first: σ(X)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variance"
+   ],
+   "prerequisites": [
+    "square-roots",
+    "rounding"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law, σ as the typical distance from E"
+    }
+   ]
+  },
+  "va1q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): for a uniform law on [0, 6], p(c ≤ T ≤ d) = (d − c)/6. Confusions: only the upper end d/6 (va1_uniform_upper_end_only); the quotient upside down (mut.swap_numerator_denominator).",
+    "Interval (card meet, a pick): [3 ; 5], of length 5 − 3.",
+    "Value (card value, a line): (5 − 3)/6 = 1/3.",
+    "Never first: the probability."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "uniform-law"
+   ],
+   "prerequisites": [
+    "interval-length"
+   ],
+   "components": [
+    {
+     "name": "PartWholeBar",
+     "when": "the model whole 9 (T uniform on [0, 9]), the interval coloured"
+    }
+   ]
+  },
+  "va1q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): the length of the interval over 6. Confusion: the wrong side taken (mut.uniform_wrong_side).",
+    "Interval (card meet, a pick): ]4 ; 6]: T stops at 6, not at infinity. Confusion: va1_uniform_past_end.",
+    "Value (card value, a line): (6 − 4)/6 = 1/3.",
+    "Never first: the probability."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "uniform-law"
+   ],
+   "prerequisites": [
+    "interval-length"
+   ],
+   "components": [
+    {
+     "name": "PartWholeBar",
+     "when": "the model whole 9, the part after a time coloured up to the end"
+    }
+   ]
+  },
+  "va1q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(A/B) = p(A ∩ B)/p(B); «dure depuis 3 minutes» is the condition T ≥ 3. Confusions: the condition ignored (mut.conditional_ignored); the quotient upside down (mut.quotient_upside_down).",
+    "Meet (card meet, a pick): (T ≤ 5) ∩ (T ≥ 3) = (3 ≤ T ≤ 5). Confusions: the meet taken as the condition (va1_meet_is_condition); as the union (va1_meet_is_union).",
+    "Lines (cards inter, given, quotient): p(3 ≤ T ≤ 5) = 2/6 = 1/3, p(T ≥ 3) = 3/6 = 1/2, then (1/3)/(1/2) = 2/3.",
+    "Never first: 2/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "uniform-law",
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "interval-length",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "PartWholeBar",
+     "when": "the model whole 9, the condition coloured, then the part of it inside the event"
+    }
+   ]
+  }
+ }
+}

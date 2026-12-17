@@ -1,0 +1,343 @@
+{
+ "questions": {
+  "eu2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x + √(x² + 2x + 2). Rewrite (one line): forme canonique x² + 2x + 2 = (x + 1)² + 1. Slip: (x + 1)² + 2, the constant not corrected (mut.eu2_square_constant).",
+    "Compare (one line): (x + 1)² + 1 ≥ 1 > 0. Confusion: «(x + 1)² < 0 when x + 1 < 0» (eu2_square_sign).",
+    "Conclude (a pick): f is defined on ℝ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model q(x) = x² + 10x + 89 with its lowest point at −5; never the question's expression"
+    }
+   ]
+  },
+  "eu2Q1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): (−∞) + (+∞) is a forme indéterminée; multiply and divide by the conjugate, then divide numerator and denominator by x.",
+    "Rewrite (one line, on ]−∞, 0[): x + √(x² + 2x + 2) = (2x + 2)/(√(x² + 2x + 2) − x) = (2 + 2/x)/(−√(1 + 2/x + 2/x²) − 1). Slips: √(x²) = x kept for x < 0 (mut.eu2_abs_forgotten), the conjugate with the wrong sign (mut.eu2_conj_sign).",
+    "Conclude (a pick): for x < 0, √(x²) = −x, which is where the minus comes from."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k(x) = x + √(x² + 10x + 89) on the left, with the horizontal line y = −5; and r(x) = √(x²)"
+    }
+   ]
+  },
+  "eu2Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim f in −∞ = lim of the divided form (from 1.b, no forme indéterminée left).",
+    "Limit (one line): numerator → 2, denominator → −2, so lim f = −1. Slips: 0 (mut.eu2_fi_zero), +1 (mut.eu2_minus_lost).",
+    "Interpret (a pick): y = −1 is an asymptote horizontale near −∞. Confusion: a vertical asymptote (eu2_asym_axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k on the left with y = −5 (hline marker)"
+    }
+   ]
+  },
+  "eu2Q1c1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): the gap is √A − (x + 1); the conjugate turns it into a fraction whose numerator is a number.",
+    "Rewrite (one line): f(x) − (2x + 1) = √(x² + 2x + 2) − (x + 1) = 1/(√(x² + 2x + 2) + x + 1). Slip: a sum in the numerator (mut.eu2_conj_plus). Confusion: √(a + b) = √a + √b (eu2_sqrt_split).",
+    "Conclude (a pick): the equality holds for every real x (the denominator never vanishes)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model gap d(x) = √((x + 5)² + 64) − (x + 5) with the axis (hline 0); there is no oblique-line marker"
+    }
+   ]
+  },
+  "eu2Q1c2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim (f(x) − (2x + 1)) in +∞ = lim 1/(√(x² + 2x + 2) + x + 1).",
+    "Limit (one line): the denominator → +∞, so the gap → 0. Slip: 1, the numerator (mut.eu2_numerator_limit).",
+    "Interpret (a pick): D : y = 2x + 1 is an asymptote oblique near +∞. Confusion: horizontal (eu2_asym_axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model gap d falling to the axis on the right"
+    }
+   ]
+  },
+  "eu2Q1c3": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): f(x) − (2x + 1) = √((x + 1)² + 1) − (x + 1).",
+    "Compare (one line): √((x + 1)² + 1) − (x + 1) > |x + 1| − (x + 1) ≥ 0.",
+    "Conclude (a pick): 𝒞_f is above D everywhere, never touching it. Confusion: the reading reversed (eu2_position_reversed), «above only near +∞»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model gap d, always above the axis"
+    }
+   ]
+  },
+  "eu2Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (a pick): (√u)′ = u′/(2√u) with u = x² + 2x + 2 > 0. Slips: u′/√u (mut.eu2_sqrt_half), u′ forgotten (mut.eu2_inner_forgotten).",
+    "Inner (one line): u′(x) = 2x + 2.",
+    "Derive (one line, given result): f′(x) = 1 + (2x + 2)/(2√(x² + 2x + 2)) = 1 + (x + 1)/√((x + 1)² + 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k and g = k′ (between 0 and 2)"
+    }
+   ]
+  },
+  "eu2Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Fact (a pick): |x + 1| < √((x + 1)² + 1), so −1 < (x + 1)/√((x + 1)² + 1) < 1.",
+    "Upper bound (one line): f′(x) < 1 + 1 = 2. Lower bound (one line): f′(x) > 1 − 1 = 0.",
+    "Conclude (a pick): 0 < f′(x) < 2 for every real x. Confusion: «≤ 2» (2 is only a limit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model g = k′ with the axis; it reaches neither 0 nor 2"
+    }
+   ]
+  },
+  "eu2Q2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): f′(x) > 0 on ℝ. Confusion: a sign change at −1 (eu2_sign_at_vertex; the fraction is 0 there, f′(−1) = 1).",
+    "Ends (a pick): −1 in −∞ and +∞ in +∞ (from 1.b and 1.c). Confusion: limits reached (eu2_limit_reached).",
+    "Table (a pick): f strictly increasing from −1 to +∞. Pick-only question, no similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning",
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k always rising, and g = k′ above the axis"
+    }
+   ]
+  },
+  "eu2Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Theorem (a pick): f continue and strictement croissante on ℝ. Confusion: «dérivable suffit» (eu2_bij_needs_monotone).",
+    "Start (one line): lim f in −∞ = −1. End (one line): lim f in +∞ = +∞.",
+    "Image (a pick): J = ]−1, +∞[, open bounds. Confusions: J closed at −1 (eu2_limit_reached), J = ℝ (eu2_J_is_I).",
+    "Conclude (a pick): f is a bijection from ℝ onto J."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k; every horizontal line above y = −5 cuts the curve once"
+    }
+   ]
+  },
+  "eu2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Value (one line): f(−1) = −1 + √1 = 0, so A(−1 ; 0).",
+    "Slope (one line): f′(−1) = 1 + 0/√(0 + 1) = 1.",
+    "Line (one line): T : y = 1(x + 1) + 0 = x + 1. Slips: x − 1 (mut.tangent_sign), the point forgotten y = x (mut.eu2_point_forgotten). Confusion: T taken for an asymptote (eu2_tangent_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help: TangentSlope on model k at −5 (k(−5) = 3, tangent y = x + 8)"
+    }
+   ]
+  },
+  "eu2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): f(x) − (x + 1) = √((x + 1)² + 1) − 1.",
+    "Compare (one line): √((x + 1)² + 1) − 1 ≥ √1 − 1 = 0, equal to 0 only at −1.",
+    "Conclude (a pick): 𝒞_f is above T and touches it only at A. Confusion: «traverse T» (eu2_touch_cross)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model gap e(x) = √((x + 5)² + 64) − 8 touching the axis at −5, then TangentSlope on k"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "the tangent T at A on the model k (x0 = −5), to see the curve stay above it"
+    }
+   ]
+  },
+  "eu2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "φ(x) = √(x² + 2x + 2) − 2x (so f(x) = 3x ⇔ φ(x) = 0). Theorem (a pick): φ continue and strictement décroissante on ℝ (φ′ = f′ − 3 < 0 since f′ < 2). Confusion: «continue suffit» (eu2_unique_needs_monotone).",
+    "Signs (one line): φ(1,5) < 0 < φ(1), by comparing squares (√5 > 2, √7,25 < 3).",
+    "Frame (one line): 1 < α < 1,5. Conclude (a pick): one solution α. Confusion: α = the midpoint (eu2_alpha_midpoint)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model p(x) = √(x² + 10x + 89) − 2x on [0 ; 12], crossing the axis once between 7 and 8"
+    }
+   ]
+  },
+  "eu2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (a pick): α > 1, so both sides of √(x² + 2x + 2) = 2x are positive and squaring is an equivalence. Confusion: «on peut toujours élever au carré» (eu2_square_both_signs).",
+    "Chain (lines joined by ⇔, on ]0, +∞[): x + √(x² + 2x + 2) = 3x ⇔ √(x² + 2x + 2) = 2x ⇔ x² + 2x + 2 = 4x² ⇔ 3x² − 2x − 2 = 0 ⇔ x = (1 + √7)/3.",
+    "Conclude (a pick): α = (1 + √7)/3, the positive root. Confusion: the negative root kept (eu2_negative_root)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model p; its root (5 + 2√73)/3 ≈ 7,36"
+    }
+   ]
+  },
+  "eu2Q5": {
+   "hybridOnly": true,
+   "route": [
+    "Asymptotes (a pick): y = −1 near −∞ and D : y = 2x + 1 near +∞. Confusion: swapped, or T called an asymptote.",
+    "Point and tangent (a pick): A(−1 ; 0) with T of slope 1.",
+    "Curve (a pick): always rising, above D and above T, through (0 ; √2). Confusion: a minimum at A. Pick-only question, no similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: model k with y = −5 and the point (−5 ; 3), then TangentSlope at −5"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "the tangent T at A on the model k (x0 = −5), to see the curve stay above it"
+    }
+   ]
+  }
+ }
+}

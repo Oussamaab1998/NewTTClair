@@ -1,0 +1,269 @@
+{
+ "questions": {
+  "dv2Q1a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 1 + 1/(1 + x) on I = [1, 2]. Pick (card rule): (1/v)′ = −v′/v² with v = 1 + x. Confusion: the plus sign kept.",
+    "Inner (one line): v′(x) = 1.",
+    "Derive (one line, from the rule): f′(x) = 0 − 1/(1 + x)² = −1/(1 + x)². Confusions: 1/(1 + x)², the minus lost (quotient_sign); −1/(1 + x), the denominator not squared (den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f on I going down after f′; help pictures use models 1/(x + 4) and x + 4, never f"
+    }
+   ]
+  },
+  "dv2Q1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rewrite): (1 + x)² > 0, so |f′(x)| = 1/(1 + x)².",
+    "Compare (one line): on I, 1 + x ≥ 2, (1 + x)² ≥ 4, so 1/(1 + x)² ≤ 1/4. Confusions: the order kept when inverting (dv2_inverse_order); the end 3 used instead of 2.",
+    "Conclude (a pick): for every x in I, |f′(x)| ≤ 1/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help only: models 1/(x + 3)² and |x|"
+    }
+   ]
+  },
+  "dv2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rewrite): bound f(x) from above and from below on I.",
+    "Upper (one line): 1/(1 + x) ≤ 1/2, so f(x) ≤ 3/2 ≤ 2.",
+    "Lower (one line): 1/(1 + x) ≥ 1/3, so f(x) ≥ 4/3 ≥ 1.",
+    "Conclude (a pick): f(I) ⊂ I. Confusion: the inclusion read the wrong way, I ⊂ f(I) (dv2_inclusion_way)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f between the lines y = 1 and y = 2 (hline markers); help: model 3 + 2/(x + 2)"
+    }
+   ]
+  },
+  "dv2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "φ(x) = f(x) − x. Pick (card sign): φ′ = f′ − 1 < 0, φ strictly decreasing. Confusion: φ increasing (dv2_sum_monotone).",
+    "Pick (card ends): φ(1) = 1/2 > 0 and φ(2) = −2/3 < 0.",
+    "Proof chain with its «car»: φ continuous (usual functions), strictly decreasing (1.a and the sign of φ′), signs at the ends (calculation), so one solution α in I (solution unique). Confusion: the TVI alone given for uniqueness (dv2_tvi_unique)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of φ crossing 0 once, colored by sign; help: model 4 − x²"
+    }
+   ]
+  },
+  "dv2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rewrite): multiply by 1 + x > 0.",
+    "Solve (one line of equivalences): 1 + 1/(1 + x) = x ⇔ x² = 2 ⇔ x = √2.",
+    "Conclude (a pick): α = √2 because −√2 is not in I. Confusion: −√2 kept (dv2_negative_root)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help only: the line x + 3 and the parabola x² − 7 meeting"
+    }
+   ]
+  },
+  "dv2Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Proof chain with its «car»: f dérivable on I, |f′| ≤ 1/4 on I (1.a), f(√2) = √2 (2.b), so the inégalité des accroissements finis applies between x and √2. Confusion: a number outside I (dv2_point_in_I).",
+    "Compare (one line): |f(x) − √2| = |f(x) − f(√2)| ≤ (1/4)|x − √2|.",
+    "Conclude (a pick): for every x in I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help only: model √x"
+    }
+   ]
+  },
+  "dv2Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "a = 3/2, b = f(a). Pick (card replace): x becomes 3/2 everywhere.",
+    "Value (one line): 1 + 1/(1 + 3/2) = 1 + 2/5 = 7/5. Confusion: 1/(5/2) written 5/2, so 5/3 (dv2_fraction_inverse).",
+    "Conclude (a pick): 1 < 7/5 < 2, b is in I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the point of f at 3/2 with its value; help: model 1 + 1/(3 + x)"
+    }
+   ]
+  },
+  "dv2Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "c = f(b) with b = 7/5. Pick (card replace).",
+    "Value (one line): 1 + 1/(1 + 7/5) = 1 + 5/12 = 17/12. Confusion: 12/7 (dv2_fraction_inverse).",
+    "Conclude (a pick): c is in I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the point of f at 7/5 with its value; help: model 1 + 1/(3 + x)"
+    }
+   ]
+  },
+  "dv2Q4a3": {
+   "hybridOnly": true,
+   "route": [
+    "d = f(c) with c = 17/12. Pick (card replace).",
+    "Value (one line): 1 + 1/(1 + 17/12) = 1 + 12/29 = 41/29. Confusion: 29/17 (dv2_fraction_inverse).",
+    "Conclude (a pick): d is in I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the point of f at 17/12 with its value; help: model 1 + 1/(3 + x)"
+    }
+   ]
+  },
+  "dv2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Proof chain with its «car»: a, b, c are in I (1.b and the values), so question 3 applies in a, in b and in c. Confusion: forgetting to check they are in I (dv2_point_in_I).",
+    "Compare (one chain): |d − √2| ≤ (1/4)|c − √2| ≤ (1/4)²|b − √2| ≤ (1/4)³|a − √2|, one factor 1/4 per step; the chain must end on the (1/4)³ form. Confusion: (1/4)³ read as 3/4 (dv2_power_as_product).",
+    "Conclude (a pick): the inequality asked."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help only: the shrinking model 3·(1/3)^x"
+    }
+   ]
+  },
+  "dv2Q4c1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): from 1,4 < √2 < 1,5, subtracting from 3/2 reverses the order. Confusion: the order kept (dv2_reverse_order).",
+    "Compare (one line): 0 = 3/2 − 1,5 < 3/2 − √2 < 3/2 − 1,4 = 0,1.",
+    "Conclude (a pick): a − √2 is positive, |a − √2| < 0,1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help only: the line −x reversing the order"
+    }
+   ]
+  },
+  "dv2Q4c2": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): use 4.b and 4.c1 together.",
+    "Compare (one chain): |d − √2| ≤ (1/64)|a − √2| < 0,1/64 = 1/640 < 0,002. Confusion: (1/4)³ computed as 3/4 (dv2_power_as_product).",
+    "Conclude (a pick): d is a valeur approchée of √2 à 2·10⁻³ près; d is not equal to √2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a and b on the curve of f with the line y = √2; help: model 3·(1/3)^x"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "questions": {
+  "b26c4_1a1": {
+   "hybridOnly": true,
+   "route": [
+    "Verify f(x) = ln(1 + 1/x) − 1/x on ]0, +infinity[, with f(x) = ln(x + 1) − ln x − 1/x. Rule (card idea, a pick): ln a − ln b = ln(a/b). Confusions: ln(a − b), which gives f = −1/x (b26c4_ln_of_difference).",
+    "Rewrite (card rewrite, a line): ln(x+1)-ln(x)-1/x=ln((x+1)/x)-1/x=ln(1+1/x)-1/x; the last −1/x is untouched. Confusion: (x + 1)/x read as 1 + x (b26c4_fraction_split).",
+    "Conclude (card conclude, a pick): true for every x > 0 (x + 1 > 0 and x > 0). Confusion: «for every real x»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the ln curve (expr:ln(x), named h) with points at 2, 3 and 6, heights ln 6 − ln 2 = ln 3; never f itself"
+    }
+   ]
+  },
+  "b26c4_1a2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +infinity. Form (card rewrite, a lim line): the first form is (+infinity) − (+infinity), a forme indéterminée; use the verified form ln(1 + 1/x) − 1/x.",
+    "Limit (card limit, a line): 1/x -> 0, so ln(1 + 1/x) -> ln 1 = 0; the limit is 0. Confusion: 1, ln 1 taken as 1 (b26c4_ln_one_is_one).",
+    "Meaning (card interpret, a pick): the line y = 0 is a horizontal asymptote at +infinity. Confusions: x = 0 (vertical); «a zero limit means no asymptote».",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = ln(1 + 7/x) + 4 with an asymptote marker at y = 4; never y = 0, never f itself"
+    }
+   ]
+  },
+  "b26c4_1b": {
+   "hybridOnly": true,
+   "route": [
+    "Show lim f = −infinity at 0+ (given). Form (card rewrite, a lim line): ln(x + 1) -> 0, −ln x -> +infinity and −1/x -> −infinity, a forme indéterminée; write −ln x − 1/x = −(1 + x ln x)/x, so f(x) = ln(x + 1) − (1 + x ln x)/x.",
+    "Limit (card limit, a line): x ln x -> 0 (cours), so 1 + x ln x -> 1 and (1 + x ln x)/x -> +infinity; the limit is −infinity. Confusions: x ln x -> −infinity (b26c4_xlnx_minf); the sign of the infinity lost (inf_sign).",
+    "Meaning (card interpret, a pick): the line x = 0 is a vertical asymptote. Confusions: y = 0; «Cf cuts the y-axis»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of h(x) = x ln x on [0.01, 1.5] for x ln x -> 0; for the asymptote, a model 1/(x − 2)² near 2; never f itself"
+    }
+   ]
+  },
+  "b26c4_2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = 1/(x²(x + 1)) (given). Rules (card rule, a pick): f is a sum; (ln u)′ = u′/u, (ln x)′ = 1/x, (1/x)′ = −1/x².",
+    "Inner (card inner, a line): (ln(x + 1))′ = 1/(x + 1). Confusion: 1/x, the inside forgotten (b26c4_ln_inside_forgotten).",
+    "Derive (card derive, a line): 1/(x+1)-1/x+1/x^2, then one denominator x²(x + 1) with every product expanded: (x^2-x^2-x+x+1)/(x^2(x+1))=1/(x^2(x+1)). Confusion: −1/x² for (−1/x)′ (b26c4_inverse_derivative_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "chain-rule-exp"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = ln(x + 3) at x0 = 0 (slope 1/3); never f itself"
+    }
+   ]
+  },
+  "b26c4_2b": {
+   "hybridOnly": true,
+   "route": [
+    "Variation table of f, all picks. Sign (card sign): x² > 0 and x + 1 > 0 on ]0, +infinity[, so f′ > 0. Confusion: a sign change at −1, outside the domain.",
+    "Ends (card ends): −infinity at 0+ (1.b) and 0 at +infinity (1.a). Confusion: the ends swapped.",
+    "Table (card table): f strictly increasing from −infinity to 0, so f(x) < 0 for every x > 0; 0 is a limit, not a maximum. Confusion: 0 taken as a maximum."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a positive model derivative 5/(x(x + 4)) with colorBySign, or an increasing model 2 − 1/x under its asymptote y = 2"
+    }
+   ]
+  },
+  "b26c4_3a": {
+   "hybridOnly": true,
+   "route": [
+    "Position of Cf and Cg, g(x) = −1/x. Difference (card rewrite, a line): f(x) − g(x) = f(x) + 1/x = ln(x + 1) − ln x = ln(1 + 1/x). Confusion: −g written −1/x, giving ln(1 + 1/x) − 2/x (b26c4_minus_g_sign).",
+    "Compare (card compare, a line): 1 + 1/x > 1, so ln(1 + 1/x) > 0.",
+    "Conclude (card conclude, a pick): Cf is above Cg on ]0, +infinity[, no crossing. Confusions: a positive difference read as «below»; a crossing point."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the ln curve with a point at 1 (ln > 0 after 1), or a model difference ln(1 + 4/x) above the axis"
+    }
+   ]
+  },
+  "b26c4_3b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing Cf with Cg, all picks. Asymptotes (card asym): x = 0 and y = 0 (at +infinity). Confusions: only one; an oblique asymptote.",
+    "Position (card pos): Cf below the x-axis (f < 0) and above Cg (3.a). Confusions: Cf on the axis; Cf below Cg.",
+    "Curve (card curve): increasing from −infinity to 0, through (1 ; ln 2 − 1 ≈ −0.31). Confusions: Cf cutting the x-axis; decreasing. Then the plot of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f itself with the asymptote marker y = 0 and the point at 1, only after the last card; while he picks, a model h(x) = 2 − 1/(x − 1) with asymptote y = 2"
+    }
+   ]
+  }
+ }
+}

@@ -51,5 +51,6 @@ Many users have cheap Android phones. Interactive visuals should stay smooth whi
 - Regenerate KaTeX CSS after upgrading `katex`: `npm run build:katex-css`
 - Replay harness: `npm run replay -- table|convert|agree ...` (see `tools/replay/README.md`)
 - New exercise: `npm run new-exercise -- <id> --chapter <chapter-id> --subject probability|analysis`, then `--register` once stages 1 to 3 pass; its check: `npm run check:exercise -- <id> [--stage n] [--fast]` (see `docs/NEW_EXERCISE.md`)
+- Lessons on Supabase (release builds carry only the papers, docs/BACKEND_PLAN.md §6.12): `npm run content:pack`, then `npm run content:upload` (key in `.env.supabase.local`, never printed), then `npm run check:release-content` before any release build. After editing an exercise: `npm run content:papers -- <id>` and commit its paper.
 
 Gotchas: RN Testing Library 14 `render`/`fireEvent` are async (`await` them). Write bidi controls and special spaces as `\u` escapes, never literal characters (a test enforces it).

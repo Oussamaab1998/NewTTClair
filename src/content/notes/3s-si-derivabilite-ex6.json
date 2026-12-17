@@ -1,0 +1,312 @@
+{
+ "questions": {
+  "nd6Q1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = √(4 − 2x) for x < 0, (x² + 2)/(x + 1) for x ≥ 0. Pick (card rewrite): at 0⁻ the expression is √(4 − 2x). Confusion: the other piece (nd6_wrong_piece).",
+    "Limit (one lim line): lim(x→0⁻) f(x) = √4 = 2. Confusion: 4, the root forgotten (nd6_sqrt_forgotten).",
+    "Interpret (a pick): f(0) = 2 from the right piece equals the limit, so f is continue en 0. Confusions: a value is enough (nd6_value_only), two formulas cut the curve (nd6_two_formulas)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = √(17 − x) on the left of 1 with its point; never f"
+    }
+   ]
+  },
+  "nd6Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Rate of u = (x² + 2)/(x + 1) at 0⁺: (f(x) − f(0))/x, subtract 2, same denominator, x leaves the top: (x − 2)/(x + 1) (lim line).",
+    "Limit: −2, so f′_d(0) = −2. Confusion: 2, the value for the nombre dérivé (nd6_rate_is_value).",
+    "Interpret (a pick): f dérivable à droite en 0. Confusion: one side is enough (nd6_one_side_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = (x² + 11)/(x + 2) at 1: the secants turn into the tangent; never f"
+    }
+   ]
+  },
+  "nd6Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate of v = √(4 − 2x) at 0⁻: multiply by the quantité conjuguée √(4 − 2x) + 2, the top is −2x: −2/(√(4 − 2x) + 2) (lim line). Confusion: the conjugate with − (nd6_conj_sign).",
+    "Limit: −1/2, so f′_g(0) = −1/2. Confusions: −1/3 (nd6_sqrt_forgotten), −2 from the other side (nd6_side_swapped).",
+    "Interpret (a pick): f dérivable à gauche en 0. Confusion: 0/0 at first means not dérivable (nd6_fi_not_derivable)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = √(17 − x) at 1 by the left; never f"
+    }
+   ]
+  },
+  "nd6Q2c1": {
+   "hybridOnly": true,
+   "route": [
+    "The board names the right piece u: u′(0) = −2 (= f′_d(0)), u(0) = 2, half-tangent y = −2x + 2 for x ≥ 0 (three lines). Confusions: −2x − 2 (tangent_sign), −x/2 + 2 (nd6_side_swapped).",
+    "Conclude (a pick): −2 ≠ −1/2, f is not dérivable en 0, point anguleux. Confusions: continue so dérivable (nd6_cont_enough), the mean of the slopes (nd6_average_slopes)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a corner model k(x) = 4 − |x − 1| at 1, for the point anguleux; never f"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = (x² + 11)/(x + 2) at 1"
+    }
+   ]
+  },
+  "nd6Q2c2": {
+   "hybridOnly": true,
+   "route": [
+    "The board names the left piece v: v′(0) = −1/2 (= f′_g(0)), v(0) = 2, half-tangent y = −x/2 + 2 for x ≤ 0. Confusions: −2x + 2 (nd6_side_swapped), −x/2 − 2 (tangent_sign).",
+    "Conclude (a pick): the two half-tangents, each with its side. Confusion: a whole line (nd6_half_whole_line)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the corner model k(x) = 4 − |x − 1|"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = √(17 − x) at 1"
+    }
+   ]
+  },
+  "nd6Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): write the top with the bottom, x² + 2 = (x − 1)(x + 1) + 3. Confusions: x cancelled in a sum (cancel_terms_in_sum), only the top divided (one_part_divided).",
+    "Rewrite (one line, fn_rewrite): f(x) = x − 1 + 3/(x + 1) for x ≥ 0. Confusion: − 3/(x + 1) (remainder_sign).",
+    "Conclude (a pick): a = 1, b = −1, c = 3. Confusion: the numerator coefficients (coef_copied)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = (x² + 7)/(x + 2) along its oblique line; never f"
+    }
+   ]
+  },
+  "nd6Q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞: ∞/∞; rewrite with 3.a (lim line): x − 1 + 3/(x + 1).",
+    "Limit: +∞ (x − 1 → +∞, 3/(x + 1) → 0). Confusions: 1 (fi_as_one), −∞ (inf_sign).",
+    "Interpret (a pick): no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = (x² + 7)/(x + 2) climbing"
+    }
+   ]
+  },
+  "nd6Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (lim line): f(x) − (x − 1) = 3/(x + 1).",
+    "Limit: 0. Confusion: 3, the remainder (remainder_as_limit).",
+    "Interpret (a pick): D : y = x − 1 is an asymptote oblique at +∞. Confusion: horizontal and vertical swapped (interpretation_misplaced)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the gap 11/(x + 2) of the model shrinking to 0"
+    }
+   ]
+  },
+  "nd6Q3b3": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (one line): (x² + 2)/(x + 1) − (x − 1) = 3/(x + 1). Confusion: −3/(x + 1) (remainder_sign).",
+    "Sign on [0, +∞[: 3/(x + 1) > 0.",
+    "Conclude (a pick): 𝒞 above D. Confusions: above and below swapped (position_reversed), the curve meets D (curve_meets_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model gap curve staying above 0"
+    }
+   ]
+  },
+  "nd6Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −∞ (v = √(4 − 2x)). Pick (card rewrite): 4 − 2x → +∞, no forme indéterminée. Confusions: a forme indéterminée (not_indeterminate), −∞ (inf_sign).",
+    "Limit (one lim line): +∞. Confusions: −∞ (inf_sign), 0 (la2_limit_zero).",
+    "Interpret (a pick): the curve goes up on the left, no horizontal asymptote (la2_infinite_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √(1 − 3x) rising to the left; never f"
+    }
+   ]
+  },
+  "nd6Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): 4 − 2x = x²(4/x² − 2/x) and √(x²) = −x for x < 0. Confusion: squaring (as6_square_difference).",
+    "Rewrite (one line): √(4 − 2x)/x = −√(4/x² − 2/x). Confusion: the sign lost, √(x²) = x (nd6_abs_forgotten).",
+    "Conclude (a pick): only for x < 0. Confusion: for every x (as6_sign_condition)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k(x) = √(1 − 3x) on the left, where x is negative"
+    }
+   ]
+  },
+  "nd6Q4a3": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rewrite): 4/x² → 0 and 2/x → 0, no forme indéterminée. Confusion: a fraction with a huge bottom goes to infinity (as5_frac_big_den).",
+    "Limit (one lim line): lim(x→−∞) f(x)/x = 0. Confusion: −∞, the limit of f (nd6_ratio_inf).",
+    "Interpret (a pick, paper 4.b): with lim f = +∞, branche parabolique de direction (Ox). Confusions: (Oy) (nd6_branch_axis_swapped), a horizontal asymptote (la2_infinite_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model −√(1/x² − 3/x) creeping to 0, then k rising slowly"
+    }
+   ]
+  },
+  "nd6Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at 1 by the definition (not the derivative): subtract f(1) = 3/2, the top is (x − 1)(2x − 1): (2x − 1)/(2(x + 1)) (lim line).",
+    "Limit: 1/4. Confusion: 3/2, the value (nd6_rate_is_value).",
+    "Interpret (a pick): f dérivable en 1, f′(1) = 1/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = (x² + 11)/(x + 2) at 3; never f"
+    }
+   ]
+  },
+  "nd6Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at 1 (three lines): f′(1) = 1/4, f(1) = 3/2, y = x/4 + 5/4. Confusions: x/4 + 7/4 (tangent_sign), x/4 + 3/2 (nd6_point_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = (x² + 11)/(x + 2) at 3"
+    }
+   ]
+  }
+ }
+}

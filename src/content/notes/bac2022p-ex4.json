@@ -1,0 +1,138 @@
+{
+ "questions": {
+  "b22p4A1a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f(x) = 1/ln x at +∞. Terms (card rewrite, a pick): ln x → +∞ while the numerator stays 1, so 1 over a huge number; no forme indéterminée. Confusions: the ∞ of ln x copied (b22p4_ln_inf_kept); «1/∞ is indeterminate» (not_indeterminate).",
+    "Limit (card limit, a lim line): lim(x→+∞) 1/ln x = 0.",
+    "Meaning (card interpret, a pick): the line y = 0 (the x-axis) is a horizontal asymptote of (C) at +∞. Confusion: a vertical asymptote.",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "ln-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x (named g) passing a horizontal line y = 3, or a model g(x) = 2 + 3/x with an hline at y = 2; never f itself, never y = 0"
+    }
+   ]
+  },
+  "b22p4A1b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at 1 to the right. Terms (card rewrite, a pick): ln 1 = 0 and ln x > 0 for x > 1, so 1/0⁺. Confusions: 0⁻ in the denominator, so −∞ (inf_sign); «0/0».",
+    "Limit (card limit, a lim line): lim(x→1⁺) 1/ln x = +∞.",
+    "Meaning (card interpret, a pick): the line x = 1 is a vertical asymptote of (C). Confusion: x = 0 (the official correction says x = 0; it is wrong, b22p4_asymptote_x0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "ln-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x near 1 with a point at 1 and an hline at y = 0, or a model g(x) = 3/(x − 2) with a vline at x = 2; never f itself near 1"
+    }
+   ]
+  },
+  "b22p4A2a": {
+   "hybridOnly": true,
+   "route": [
+    "f′ by the rule of an inverse (card rule, a pick): f = 1/v with v = ln x, (1/v)′ = −v′/v². Confusions: the minus forgotten (b22p4_inverse_sign); 1/v′ (b22p4_inverse_of_derivative).",
+    "v′ (card inner, a line): 1/x.",
+    "f′ (card derive, a line): −(1/x)/(ln x)² = −1/(x ln²x). Confusions: v′ forgotten, −1/ln²x (b22p4_inner_forgotten); the denominator not squared (den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "ln-derivative"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model h(x) = 1/(x + 1) (negative slope), or ln x at 3 and 5 (slope 1/x); never f itself"
+    }
+   ]
+  },
+  "b22p4A2b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f′ (card sign, a pick): x > 0 and ln²x > 0 on ]1, +∞[, the minus in front makes f′ < 0. Confusions: f′ > 0 (sign_arrow_mismatch); a sign change, so an extremum (extremum_without_sign_change).",
+    "Ends (card ends, a pick): +∞ at 1⁺ and 0 at +∞ (question 1). Confusion: f(1) = 0 written as a value (f is not defined at 1).",
+    "Table (card table, a pick): strictly decreasing on ]1, +∞[, double bar at 1. Confusion: the table from 0 (the official correction does this; it is wrong, b22p4_table_from_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model derivative −2/(x + 1)² with colorBySign, or a decreasing model 1 + 2/(x − 2) between its asymptotes x = 2 and y = 1"
+    }
+   ]
+  },
+  "b22p4A2c": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing (C), all picks. Asymptotes (card symmetry): x = 1 and y = 0. Confusions: x = 0; one asymptote only.",
+    "Position (card asymptote): f > 0, so (C) stays above the x-axis and never cuts it; f(e) = 1/ln e = 1 gives the point (e ; 1). Confusion: a cut at (e ; 0).",
+    "Curve (card top): comes down from +∞ along x = 1, through (e ; 1), towards the x-axis. Then the plot of (C)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f itself (expr:1/ln(x)) with the point at e, only after the last card; in help, a model 1 + 2/(x − 2) with a point at 4"
+    }
+   ]
+  },
+  "b22p4A3": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x has one solution α on ]1, +∞[, and α < e. Set g(x) = f(x) − x = 1/ln x − x. Sense of g (card sign, a pick): strictly decreasing, a sum of two decreasing functions (f by 2.b, and −x). Confusion: g increasing (b22p4_sum_monotone).",
+    "Ends of g (card ends, a pick): +∞ at 1⁺, −∞ at +∞ (0 − ∞ is not indeterminate).",
+    "Proof chain (card table): g continuous, strictly decreasing, a bijection of ]1, +∞[ onto ℝ, so 0 has one antecedent α. Confusion: the TVI alone for uniqueness (proof.tvi_for_unique). Then g(e) = 1 − e < 0 = g(α) and g decreasing give α < e. Confusion: the order reversed, α > e (b22p4_alpha_side).",
+    "Never shown as a fact: the value of α."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 3/x − x or k(x) = 2/(x − 2) − x with colorBySign and an hline at y = 0; never g or f itself"
+    }
+   ]
+  }
+ }
+}

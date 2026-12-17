@@ -1,0 +1,308 @@
+{
+ "about": [
+  "3ème analyse, étude de fonctions (docs/exercises/3S-ETUDE-EX3.md). f(x) = x³ + 3x² − 1: maximum 3 at −2, minimum −1 at 0, centre I(−1, 1), tangent T: y = −3x − 2 crossed at I, f(x) + 1 = x²(x + 3), f(x) − 3 = (x − 1)(x + 2)². Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "et3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x³ + 3x² − 1. Limit at −∞: x³ → −∞ and 3x² → +∞ clash (forme indéterminée). Factor (one line): x³(1 + 3/x − 1/x³). Confusion: the FI read as a value (fi_as_value).",
+    "Limit (one line): the bracket → 1, x³ → −∞, so lim = −∞. Confusion: the sign of x³ at −∞ (dominant_term_wrong).",
+    "Interpret (a pick): no horizontal asymptote, the values go far down. Confusion: an asymptote from an infinite limit (infinite_limit_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = 2x³ − 5x² (or 4x² − x³): the bracket tends to a number; never f"
+    }
+   ]
+  },
+  "et3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at +∞: every term goes up, no forme indéterminée (a pick).",
+    "Limit (one line): lim(+∞) f = +∞; the constant −1 changes nothing.",
+    "Interpret (a pick): the values go up without stopping, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = x³ + 4x + 2 climbing at +∞; never f"
+    }
+   ]
+  },
+  "et3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = 3x(x + 2). Rule (a pick): a polynomial, derived term by term, derivable on ℝ. Confusion: the sum rule taken as a product (sum_rule_as_product).",
+    "First term (one line): (x³)′ = 3x². Slips: 3x³ (power_keeps_exponent), x² (coefficient_dropped).",
+    "Derive then factor (one line): 3x² + 6x = 3x(x + 2). Slips: the constant kept, 3x² + 6x − 1 (et3_constant_kept); 3x² + 3x (et3_coefficient_lost)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "models x³ or 2x² − x + 6: the slope read as the derivative; never f"
+    }
+   ]
+  },
+  "et3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (a pick): 3x(x + 2) has roots −2 and 0, positive outside, negative between. Confusion: the sign inside the roots inverted (trinomial_sign_inverted).",
+    "Tops (two lines): f(−2) = −8 + 12 − 1 = 3 (maximum local), f(0) = −1 (minimum local). Slip: (−2)³ with the wrong sign (cube_of_negative).",
+    "Ends (a pick): −∞ at −∞, +∞ at +∞, from question 1 (ends_swapped). Table (a pick): up, down, up; extrema 3 and −1. Confusion: the abscissa −2 given as the maximum (sf1_extremum_is_abscissa)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model p(x) = x³ − 3x with derivative 3(x − 1)(x + 1): arrows follow the sign; never f"
+    }
+   ]
+  },
+  "et3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show I(−1, 1) is a centre of symmetry. Rule (a pick): f(2a − x) + f(x) = 2b; ℝ holds 2a − x. Confusions: f(−x) (center_as_origin), centre and axis mixed (center_axis_confused).",
+    "Rewrite (one line): f(−2 − x) = (−2 − x)³ + 3(−2 − x)² − 1 = −x³ − 3x² + 3 = 2 − f(x). Slip: the cube of a sum (et3_cube_of_sum).",
+    "Conclude (a pick): I is a centre. Confusions: «I is on the curve so it is the centre» (et3_point_is_centre), one value as proof (et3_one_value_proves)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model q(x) = x³ + 6x² + 9x + 1 with its centre (−2, −1) marked; never f"
+    }
+   ]
+  },
+  "et3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at I (three lines). Slope: f′(−1) = 3(−1)(1) = −3.",
+    "Value: f(−1) = −1 + 3 − 1 = 1.",
+    "Line: y = −3(x + 1) + 1 = −3x − 2. Slips: x − (−1) left as x (sf1_tangent_no_shift), −3x − 4 (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = x − 2 + 9/(x − 2) at a point; never f"
+    }
+   ]
+  },
+  "et3Q3c1": {
+   "hybridOnly": true,
+   "route": [
+    "Verify f(x) − (−3x − 2) = (x + 1)³ for every x. Idea (a pick): compute the left side, expand the right side, compare.",
+    "Rewrite (one line): x³ + 3x² − 1 + 3x + 2 = x³ + 3x² + 3x + 1 = (x + 1)³. Slips: the minus on one term only (et3_distribute_one), (x + 1)³ = x³ + 1 (et3_cube_of_sum).",
+    "Conclude (a pick): true for every real x. Confusion: one value as proof (et3_identity_one_point)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model k(x) = x³ − 6x² + 10x − 3 at x0 = 2 (tangent y = −2x + 5, gap (x − 2)³); never f"
+    }
+   ]
+  },
+  "et3Q3c2": {
+   "hybridOnly": true,
+   "route": [
+    "Position of 𝒞 and T. Sign (a pick): a cube has the sign of its base, so the gap has the sign of x + 1. Confusions: «a cube is positive» (et3_cube_positive), the sign of x (et3_sign_of_x).",
+    "Solve (one ⇔ line): (x + 1)³ > 0 ⇔ x + 1 > 0 ⇔ x > −1.",
+    "Conclude (a pick): 𝒞 below T for x < −1, above for x > −1; at I they meet and 𝒞 crosses T. Confusion: above and below swapped (position_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model k at x0 = 2: below then above its tangent; never f"
+    }
+   ]
+  },
+  "et3Q4a1": {
+   "hybridOnly": true,
+   "route": [
+    "Verify f(x) + 1 = x²(x + 3). Idea (a pick): expand the product, compare.",
+    "Rewrite (one line): x³ + 3x² − 1 + 1 = x³ + 3x² = x²(x + 3).",
+    "Conclude (a pick): true for every real x (et3_identity_one_point)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model p(x) = x³ − 5x² + 2 with y = 2 drawn, p(x) − 2 = x²(x − 5); never f"
+    }
+   ]
+  },
+  "et3Q4a2": {
+   "hybridOnly": true,
+   "route": [
+    "Verify f(x) − 3 = (x − 1)(x + 2)². Idea (a pick): expand the product, compare.",
+    "Rewrite (one line): x³ + 3x² − 4 = (x − 1)(x² + 4x + 4). Slip: (x + 2)² without the double product (et3_square_of_sum).",
+    "Conclude (a pick): true for every real x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model r(x) = x³ − 12x + 1 with y = −15 drawn, r(x) + 15 = (x − 2)²(x + 4); never f"
+    }
+   ]
+  },
+  "et3Q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "Solve f(x) = −1. Rewrite (a pick): f(x) = −1 ⇔ f(x) + 1 = 0 ⇔ x²(x + 3) = 0 by 4.a.",
+    "Solve (one ⇔ line): x²(x + 3) = 0 ⇔ x = 0 ou x = −3. Slip: the root sign, x = 3 (et3_root_sign).",
+    "Conclude (a pick): S = {−3; 0}. Confusions: m given as a solution (et3_value_for_solution), three solutions for three factors (et3_factor_dropped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x³ − 5x² with the x-axis, roots 0 and 5; never f"
+    }
+   ]
+  },
+  "et3Q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "Solve f(x) = 3. Rewrite (a pick): f(x) − 3 = 0 ⇔ (x − 1)(x + 2)² = 0 by 4.a.",
+    "Solve (one ⇔ line): x = 1 ou x = −2 (the square gives one solution).",
+    "Conclude (a pick): S = {−2; 1}. Confusions as 4.b1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (x + 4)(x − 2)² touching the axis at 2; never f"
+    }
+   ]
+  },
+  "et3Q4b3": {
+   "hybridOnly": true,
+   "route": [
+    "Discuss the number of solutions of f(x) = m. Look (a pick): the horizontal line y = m swept from bottom to top. Confusion: a vertical line (gn3_count_vertical).",
+    "Reads (three lines): −1 < m < 3: 3; m = −1: 2 (x = −3, 0 from 4.b); m = 3: 2 (x = −2, 1). Confusions: a touching point not counted (gn3_count_tangent), the count of tops (et3_count_tops).",
+    "Conclude (a pick): also m < −1 or m > 3: 1 solution (infinite limits). Confusions: zero outside (et3_count_outside_zero), a top as an asymptote (et3_top_as_asymptote)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model c(x) = x³ − 3x (max 2 at −1, min −2 at 1) with a horizontal line; f's own curve is a board extra, never in help"
+    }
+   ]
+  },
+  "et3Q5": {
+   "hybridOnly": true,
+   "route": [
+    "Draw T and 𝒞 (three picks). No asymptote: f is a polynomial on ℝ with infinite limits. Confusions: a top or the centre as an asymptote (et3_top_as_asymptote, et3_centre_as_asymptote).",
+    "Symmetry (a pick): centre I(−1, 1), one piece gives the other by a half-turn (center_axis_confused).",
+    "Curve (a pick): through (−3, −1), (−2, 3), I, (0, −1), (1, 3); 𝒞 crosses T at I."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model c(x) = x³ − 3x with centre O; never f"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "the model c at O, tangent y = −3x crossing the curve"
+    }
+   ]
+  }
+ }
+}

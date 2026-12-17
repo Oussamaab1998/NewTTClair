@@ -1,0 +1,275 @@
+{
+ "questions": {
+  "lg11a": {
+   "hybridOnly": true,
+   "route": [
+    "Solve ln(x + 1) + ln(x − 1) = ln 3. Domain (card cond, a pick): both logs need a positive inside, D = ]1 ; +∞[. Confusions: the condition of one log only (lg1_domain_one_log); no domain at all (lg1_domain_forgot).",
+    "Solve (card solve, ⇔ lines on the domain: ln((x + 1)(x − 1)) = ln 3 ⇔ x² − 1 = 3 ⇔ x = 2). Set (card conclude, a pick): S = {2}. Confusion: −2 kept although it is outside the domain (lg1_root_outside).",
+    "Never first: the set of solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "writing-domain-check"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = ln(x + 5) + ln(x − 5) with a vline at 5 (where its domain starts) and an hline at ln 11 (one meeting point); never the equation of the exercise"
+    }
+   ]
+  },
+  "lg11b": {
+   "hybridOnly": true,
+   "route": [
+    "Solve ln(3 − x) ≤ ln(x + 1). Domain (card cond, a pick): 3 − x > 0 and x + 1 > 0, D = ]−1 ; 3[. Confusion: one condition only (lg1_domain_one_log).",
+    "Solve (card solve, ⇔ lines: 3 − x ≤ x + 1 ⇔ x ≥ 1; ln is increasing, the sense stays). Set (card conclude, a pick): S = [1 ; 3[. Confusions: the sense flipped (lg1_sense_flipped); S = [1 ; +∞[, the domain forgotten at the end (lg1_domain_forgot)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "writing-domain-check"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model ln(x + 1) − ln(9 − x) coloured by sign on ]−1 ; 9[: positive on one side only, cut by the domain"
+    }
+   ]
+  },
+  "lg11c": {
+   "hybridOnly": true,
+   "route": [
+    "Solve (ln x)² − ln x − 2 = 0. Letter (card cond, a pick): X = ln x, X² − X − 2 = 0. Confusions: (ln x)² read as 2 ln x (lg1_square_of_ln); ln dropped, x² − x − 2 = 0 (lg1_drop_ln).",
+    "Solve (card solve, ⇔ lines: ln x = −1 ou ln x = 2 ⇔ x = e^(−1) ou x = e²). Set (card conclude, a pick): S = {e^(−1) ; e²}. Confusions: S = {−1 ; 2}, the values of X kept (lg1_letter_values); the negative X dropped (lg1_root_lost)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model X² − X − 6 coloured by sign (two roots for the letter), and ln x with two hlines (each level meets ln once)"
+    }
+   ]
+  },
+  "lg12a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x − 2 ln x on ]0 ; +∞[. Limit at 0⁺: terms (card rewrite, a pick): x → 0 and −2 ln x → +∞, because ln x → −∞. Confusions: ln x → 0 (lg1_ln_zero); the minus lost, −∞.",
+    "Limit (card limit, a line): lim f = +∞ at 0⁺. Meaning (card interpret, a pick): the vertical asymptote x = 0. Confusion: an horizontal asymptote (lg1_asym_kind)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x near 0 diving down; for the asymptote a model x − ln(x − 2) with its vline x = 2, never x = 0"
+    }
+   ]
+  },
+  "lg12b1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at +∞: (+∞) − (+∞) is a forme indéterminée. Rewrite (card rewrite, a line): f(x) = x(1 − 2 ln x / x). Confusion: ∞ − ∞ = 0 (fi_as_value).",
+    "Limit (card limit, a line): ln x / x → 0, so lim f = +∞. Meaning (card interpret, a pick): no horizontal asymptote, study f(x)/x next. Confusion: an oblique asymptote said too early (lg1_oblique_early)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x / x flattening to 0 with an hline at 0 (the course limit), then a model x − 5 ln x climbing"
+    }
+   ]
+  },
+  "lg12b2": {
+   "hybridOnly": true,
+   "route": [
+    "Quotient (card rewrite, a line): f(x)/x = 1 − 2 ln x / x. Limit (card limit, a line): it tends to 1. Confusion: the whole quotient sent to 0 (lg1_ratio_zero).",
+    "Meaning (card interpret, a pick): the slope of the direction is 1; study f(x) − x next. Confusions: y = 1 asymptote (lg1_ratio_asym); oblique asymptote at once (lg1_oblique_early)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 3 − 5 ln x / x with an hline at 3"
+    }
+   ]
+  },
+  "lg12b3": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (card rewrite, a line): f(x) − x = −2 ln x. Limit (card limit, a line): −∞. Confusion: the difference sent to 0 (lg1_diff_zero).",
+    "Meaning (card interpret, a pick): a branche parabolique of direction y = x. Confusions: y = x called an asymptote (lg1_asym_kind); the direction (Oy) (lg1_branch_axis_swap). The board then shows x + 2√x (an extra after the pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the pick: x + 2√x, a curve following a direction while moving away from it; in the help −5 ln x diving"
+    }
+   ]
+  },
+  "lg12c1": {
+   "hybridOnly": true,
+   "route": [
+    "Derivative. Rule (card rule, a pick): a difference, each term derived alone. Inner (card inner, a line): (ln x)′ = 1/x.",
+    "Derivative (card derive, a line): f′(x) = 1 − 2/x = (x − 2)/x. Confusions: ln x kept, 1 − 2 ln x (lg1_ln_kept); the minus lost, (x + 2)/x (lg1_minus_lost)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x (rising, so a positive derivative) and 1/x, its slope"
+    }
+   ]
+  },
+  "lg12c2": {
+   "hybridOnly": true,
+   "route": [
+    "Table. Sign (card sign, a pick): x > 0, so f′ has the sign of x − 2: negative before 2, positive after. Confusions: positive everywhere (lg1_sign_whole); reversed (lg1_sign_reversed).",
+    "Top (card top, a line): f(2) = 2 − 2 ln 2. Confusion: ln 2 read as 1, so 0 (lg1_ln2_one). Ends (card ends, a pick): +∞ at 0⁺ and at +∞; confusion −∞ at 0⁺ (lg1_lim0_sign). Table (card table, a pick): decreasing then increasing, minimum 2 − 2 ln 2 at 2; confusion arrows from the sign reversed (lg1_arrow_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(x − 5)/x coloured by sign, and a model x − 5 ln x with a vline at its minimum; after the table the board shows x − 4 ln x"
+    }
+   ]
+  },
+  "lg12d": {
+   "hybridOnly": true,
+   "route": [
+    "Show 2 ln x < x on ]0 ; +∞[. Minimum (card rewrite, a pick): f(x) ≥ 2 − 2 ln 2 > 0.",
+    "Compare (card compare, a line): 2 ln x = x − f(x) ≤ x − (2 − 2 ln 2) < x. Conclusion (card conclude, a pick): 2 ln x < x for every x > 0; strict because the minimum is positive."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 2x − ln x with a vline at its minimum 1/2, always above the axis"
+    }
+   ]
+  },
+  "lg12e": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent at 1. Slope (card slope, a line): f′(1) = 1 − 2/1 = −1. Value (card value, a line): f(1) = 1 − 2 ln 1 = 1.",
+    "Line (card line, a line): T : y = −(x − 1) + 1 = −x + 2. Confusion: y = −x, f(1) forgotten (lg1_tangent_value)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 3x − ln x with a point marker at 1"
+    }
+   ]
+  },
+  "lg12f": {
+   "hybridOnly": true,
+   "route": [
+    "Sketch. Lines (card asym, a pick): asymptote x = 0 and direction y = x. Minimum (card top, a pick): the point (2 ; 2 − 2 ln 2); confusion: the minimum at the tangent point (1 ; 1) (lg1_min_at_tangent), or at (2 ; 0) (lg1_ln2_one).",
+    "Curve (card curve, a pick): the curve with T : y = −x + 2 touching at (1 ; 1). The board then draws the curve of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 3x − 5 ln x with a vline at its minimum 5/3; after the last pick the curve of f itself"
+    }
+   ]
+  },
+  "lg12g": {
+   "hybridOnly": true,
+   "route": [
+    "Discuss the number of solutions of f(x) = m. Method (card look, a pick): the solutions are the common points of the curve and the horizontal line y = m. Confusions: solving by calculation (lg1_solve_by_calc); counting on the x-axis (lg1_m_axis).",
+    "Reads (cards read1, read2, lines): m < 2 − 2 ln 2 gives 0 solutions, m = 2 − 2 ln 2 gives 1. Conclusion (card conclude, a pick): m > 2 − 2 ln 2 gives 2, one on each side of 2. Confusions: one solution above the minimum (lg1_count_one_side); cases swapped (lg1_count_reversed).",
+    "Never first: the full discussion."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x − 5 ln x with hlines below, at and above its minimum; after the method card the board shows x − 4 ln x"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "questions": {
+  "fd3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (x² + 3)/(x − 1). Domain: pick «f(x) exists ⟺ x − 1 ≠ 0» (card rewrite). Confusions: the numerator ≠ 0 (domain_numerator), x − 1 > 0 (domain_sqrt_rule).",
+    "Solve (card solve, one ⇔ line): x − 1 = 0 ⇔ x = 1.",
+    "Conclude (a pick): D_f = ]−∞, 1[ ∪ ]1, +∞[. Confusion: D_f = {1} (domain_inverted). Never first: the value 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = (x + 7)/(x − 3) with a vline at 3 (the gap in the domain); never f"
+    }
+   ]
+  },
+  "fd3Q1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at −∞: ∞/∞, a forme indéterminée. Rewrite (lim line): factorise the highest terms, f(x) = x(1 + 3/x²)/(1 − 1/x) (x + 1 + 4/(x − 1) is also accepted).",
+    "Limit: x → −∞ and the quotient → 1, so −∞. Confusions: 1 (fi_as_one), +∞ (dominant_sign).",
+    "Interpret (a pick): the curve goes down on the left, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f as x → −∞, after a wrong value: the values go down without end"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = (x² − 5)/(x + 7) far out"
+    }
+   ]
+  },
+  "fd3Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞: ∞/∞, factorise: x(1 + 3/x²)/(1 − 1/x).",
+    "Limit: x → +∞ and the quotient → 1, so +∞. Confusions: 1 (fi_as_one), −∞ (dominant_sign).",
+    "Interpret (a pick): the curve goes up on the right, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f as x → +∞, after a wrong value"
+    }
+   ]
+  },
+  "fd3Q1b3": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at 1 on the left. Pick (card rewrite): numerator → 4, denominator → 0⁻. Confusions: 0/0 (not_indeterminate), 0⁺ (side_sign).",
+    "Limit (one lim line): lim(x→1⁻) f(x) = −∞. Confusion: +∞ (pole_side).",
+    "Interpret (a pick): the curve goes down along the line x = 1. Confusion: the curve crosses x = 1 (curve_crosses_pole)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f at 1 from the left: the values go down without end"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model 2/(x − 3) with its vline at 3; never f"
+    }
+   ]
+  },
+  "fd3Q1b4": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at 1 on the right. Pick (card rewrite): numerator → 4, denominator → 0⁺. Confusions: 0/0 (not_indeterminate), 0⁻ (side_sign).",
+    "Limit (one lim line): lim(x→1⁺) f(x) = +∞. Confusion: −∞ (pole_side).",
+    "Interpret (a pick): the curve goes up along the line x = 1. Confusion: the curve crosses x = 1 (curve_crosses_pole)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "LimitExplorer",
+     "when": "f at 1 from the right: the values go up without end"
+    }
+   ]
+  },
+  "fd3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f′(x) = (x − 3)(x + 1)/(x − 1)². Rule (a pick): the quotient rule (u/v)′ = (u′v − uv′)/v², u = x² + 3, v = x − 1. Confusions: u′/v′ (derivative_apart_card), u′v + uv′ (rule_product_for_quotient).",
+    "Inner (a line): v′(x) = 1.",
+    "Derive (lines): (2x(x − 1) − (x² + 3))/(x − 1)² = (x² − 2x − 3)/(x − 1)² = (x − 3)(x + 1)/(x − 1)². Confusions: the denominator not squared (den_not_squared), uv′ − u′v (quotient_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model quotient at a point, to show what f′ measures; never f"
+    }
+   ]
+  },
+  "fd3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Variation table. Sign (a pick): (x − 1)² > 0, so f′ has the sign of (x − 3)(x + 1): + outside −1 and 3, − between. Confusions: f′ > 0 because of the square (sign_from_denominator), the trinomial sign inverted (trinomial_sign_inverted).",
+    "Values (two lines): f(−1) = −2 and f(3) = 6. Confusion: x left in the denominator, (1 + 3)/2 (den_value_slip).",
+    "Ends (a pick): the four limits of 1.b. Confusion: a value written at 1 (value_at_pole).",
+    "Table (a pick): double bar at 1, maximum local −2 at −1, minimum local 6 at 3; the maximum is smaller than the minimum because they are on two branches (local_extrema_compare)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "VariationTableBuilder",
+     "when": "the table of f after the last pick"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model with two turning points on two branches (g(x) = (x² + 16)/x); never f before the table"
+    }
+   ]
+  },
+  "fd3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at A, abscissa 0 (three lines, no pick). Slope: f′(0) = −3.",
+    "Value: f(0) = −3.",
+    "Line: y = f′(0)(x − 0) + f(0) = −3x − 3. Confusion: the sign inside x − a, y = −3x + 3 (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g at another point (g′(7) = 5/9); never f at 0"
+    }
+   ]
+  },
+  "fd3Q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Another point B where the tangent is parallel to T. Rewrite (a pick): parallel means the same coefficient directeur, f′(x) = −3. Confusions: f(x) = −3x − 3 (parallel_as_intersection), f′(x) = 1/3 (parallel_as_perpendicular).",
+    "Solve (a chain of ⇔): (x − 3)(x + 1) = −3(x − 1)² ⇔ 4x² − 8x = 0 ⇔ x(x − 2) = 0.",
+    "Conclude (a pick): x = 0 is A, x = 2 gives B(2, 7), the only other point. Confusions: x = 0 only (product_zero_one_root), points without ordinate (point_ordinate_missing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model with two parallel tangents at two points"
+    }
+   ]
+  },
+  "fd3Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T′ at B(2, 7). Slope (a line): f′(2) = −3.",
+    "Parallel (a pick): f′(2) = f′(0), so T′ ∥ T. Confusions: T′ = T (parallel_as_same_line), perpendicular (parallel_as_perpendicular).",
+    "Value (a line): f(2) = 7. Line: y = −3(x − 2) + 7 = −3x + 13. Confusion: y = −3x + 1 (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the same model with its two parallel tangents"
+    }
+   ]
+  },
+  "fd3Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Points with a tangent parallel to the x-axis. Rewrite (a pick): slope 0, f′(x) = 0. Confusions: f(x) = 0 (fd3_axis_cut), f′(x) = 1 (fd3_axis_slope_one).",
+    "Solve (one ⇔ line): f′(x) = 0 ⇔ (x − 3)(x + 1) = 0 (a fraction is 0 when its numerator is).",
+    "Conclude (a pick): the points (−1, −2) and (3, 6), the extrema of the table. Confusion: only the abscissas, or ordinate 0 (point_ordinate_missing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model with an hline at each turning point; never f"
+    }
+   ]
+  },
+  "fd3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Show f(x) ≥ 6 for x > 1, from the table. Minimum (a pick): on ]1, +∞[ the minimum is f(3) = 6. Confusion: a maximum (sign_arrow_mismatch).",
+    "Compare (a relation line): f(x) ≥ f(3) = 6; the claim copied alone is not enough. Confusion: f(x) > 6 (ineq_strict).",
+    "Conclude (a pick): for every x > 1, equality only at 3. Confusion: for every x of D_f (fd3_min_whole_domain: f < 0 for x < 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x + 16/x with an hline at its minimum 8 (the curve never goes below)"
+    }
+   ]
+  },
+  "fd3Q4b1": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce x² + 3 ≥ 6(x − 1) for x > 1. Idea (a pick): x − 1 > 0, multiply f(x) ≥ 6 by it, the sense stays. Confusions: the sense flipped (fd3_sense_flip), one side only (fd3_one_side).",
+    "Compare (a relation line): x² + 3 = f(x)(x − 1) ≥ 6(x − 1).",
+    "Conclude (a pick): for every x > 1, equality only at 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the same model h(x) = x + 16/x: above stays above after multiplying by a positive"
+    }
+   ]
+  },
+  "fd3Q4b2": {
+   "hybridOnly": true,
+   "route": [
+    "The same inequality directly. Rewrite (lines): x² + 3 − 6(x − 1) = x² + 3 − 6x + 6 = x² − 6x + 9 = (x − 3)². Confusion: −6(x − 1) = −6x − 6 (fd3_minus_bracket).",
+    "Compare (a relation line): (x − 3)² ≥ 0. Confusion: a square negative (fd3_square_sign).",
+    "Conclude (a pick): true for every real x, so for x > 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (x − 2)² touching the axis at one point"
+    }
+   ]
+  }
+ }
+}

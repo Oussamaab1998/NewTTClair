@@ -1,0 +1,215 @@
+{
+ "questions": {
+  "nd4Q1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x² − 3x + 2 for x < 2, √(x² + 5) − 3 for x ≥ 2. Pick (card rewrite): at 2⁻ the expression is the polynomial, no forme indéterminée. Confusions: the other piece (nd4_wrong_piece), a forme indéterminée seen (not_indeterminate).",
+    "Limit (one lim line): lim(x→2⁻) f(x) = 4 − 6 + 2 = 0.",
+    "Interpret (a pick): f(2) = √9 − 3 = 0 equals the limit, so f is continue en 2. Confusions: a value is enough (nd4_value_only), two formulas cut the curve (nd4_two_formulas)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = x² − 4x + 5 (x < 4), √(x² + 9) (x ≥ 4), one piece at a time with the point at 4; never f"
+    }
+   ]
+  },
+  "nd4Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Rate of u = √(x² + 5) − 3 at 2⁺: multiply by the quantité conjuguée √(x² + 5) + 3, the top is x² − 4 = (x − 2)(x + 2): (x + 2)/(√(x² + 5) + 3) (lim line). Confusion: the conjugate with − (nd4_conj_sign).",
+    "Limit: 4/6 = 2/3, so f′_d(2) = 2/3. Confusions: 0, the value for the nombre dérivé (nd4_rate_is_value); 4/3, the conjugate applied to the top only (nd4_conj_half).",
+    "Interpret (a pick): f dérivable à droite en 2. Confusion: 0/0 at first means not dérivable (nd4_fi_not_derivable)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model g on its right piece √(x² + 9) at 4: the secants turn into the right half-tangent; never f"
+    }
+   ]
+  },
+  "nd4Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Rate of v = x² − 3x + 2 at 2⁻: f(2) = 0 and x² − 3x + 2 = (x − 1)(x − 2), so the rate is x − 1 (lim line).",
+    "Limit: 1, so f′_g(2) = 1. Confusion: 0, the value for the nombre dérivé (nd4_rate_is_value).",
+    "Interpret (a pick): f dérivable à gauche en 2. Confusion: one side is enough (nd4_one_side_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model g on its left piece x² − 4x + 5 at 4; never f"
+    }
+   ]
+  },
+  "nd4Q2d1": {
+   "hybridOnly": true,
+   "route": [
+    "Right half-tangent on u at 2: slope u′(2) = 2/√9 = 2/3, value u(2) = 0 (two lines).",
+    "Line: y = (2/3)(x − 2) + 0 = 2x/3 − 4/3, for x ≥ 2. Confusions: 2x/3 + 4/3 (tangent_sign), x − 2, the left slope (nd4_side_swapped).",
+    "Conclude (a pick): 2/3 ≠ 1, f is not dérivable en 2, a point anguleux. Confusions: continue so dérivable (nd4_cont_enough), one side is enough (nd4_one_side_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model g on its right piece at 4, for the slope, the value and the line; never f"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the corner m(x) = 3 − |x − 4| for the point anguleux"
+    }
+   ]
+  },
+  "nd4Q2d2": {
+   "hybridOnly": true,
+   "route": [
+    "Left half-tangent on v at 2: slope v′(2) = 2·2 − 3 = 1, value v(2) = 0 (two lines).",
+    "Line: y = 1(x − 2) + 0 = x − 2, for x ≤ 2. Confusions: 2x/3 − 4/3, the right slope (nd4_side_swapped), x + 2 (tangent_sign).",
+    "Conclude (a pick): two half-tangents, each with its side. Confusions: the average of the slopes (nd4_average_slopes), whole lines (nd4_half_whole_line)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model g on its left piece at 4; never f"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the corner m(x) = 3 − |x − 4|: a half-line on each side"
+    }
+   ]
+  },
+  "nd4Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): en revenant à la définition = the rate with h, (f(a + h) − f(a))/h, for a < 2. Confusions: the rule 2x − 3 used directly (nd4_rule_not_definition), the value f(a) alone (nd4_value_not_rate).",
+    "Compute (lines in a and h): f(a + h) − f(a) = 2ah + h² − 3h, divided by h: 2a − 3 + h. Confusion: h dropped before the limit, 2a − 3 (nd4_h_dropped).",
+    "Conclude (a pick): h → 0 gives f′(a) = 2a − 3, a real number, so f is dérivable en a. Confusions: h kept (nd4_h_kept), 0/0 means not dérivable (nd4_fi_not_derivable)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model k(x) = x² − 6x: the secants between a and a + h become the tangent; never f"
+    }
+   ]
+  },
+  "nd4Q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (a pick): parallel to y = −x + 5 means the same slope, f′(x) = −1. Confusions: f(x) = the line (parallel_as_intersection), the perpendicular rule (parallel_as_perpendicular).",
+    "Solve (one ⇔ chain): 2x − 3 = −1 ⇔ 2x = 2 ⇔ x = 1.",
+    "Conclude (a pick): 1 < 2, the point B(1, 0) with f(1) = 0. Confusions: the slope −1 as the ordinate (nd4_slope_as_ordinate), the ordinate from the line (point_ordinate_missing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model k(x) = x² − 6x with its tangent parallel to y = 4x + 1 at 5; never f"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with the point (5, −5) on its curve"
+    }
+   ]
+  },
+  "nd4Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (a line): f′(1) = 2·1 − 3 = −1.",
+    "Parallel (a pick): −1 is the slope of y = −x + 5, so the tangent is parallel. Confusions: parallel = the same line (parallel_as_same_line), the perpendicular rule (parallel_as_perpendicular).",
+    "Value f(1) = 0, then the line y = −1(x − 1) + 0 = −x + 1. Confusion: −x − 1 (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "the model k at 5 for the slope, the parallel and the line; never f"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model k with its point, for the value"
+    }
+   ]
+  },
+  "nd4Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (lim line): x² − 4 = (x − 2)(x + 2), so the quotient is the rate of 2.a times 1/(x + 2) = 1/(√(x² + 5) + 3).",
+    "Limit: 1/6 (2/3 × 1/4). Confusion: 2/3, the rate of 2.a alone (nd4_q4_rate_only).",
+    "Interpret (a pick): the nombre dérivé à droite times the limit of the other fraction. Confusion: forme indéterminée means no limit (nd4_fi_no_limit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model quotient q(x) = (√(x² + 9) − 5)/(x² − 4x) near 4⁺; never f"
+    }
+   ]
+  }
+ }
+}

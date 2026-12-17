@@ -1,0 +1,212 @@
+{
+ "questions": {
+  "i51a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute A = ∫₀² (3x² − 2x + 1) dx. Rule (card form, a pick): a polynomial, term by term. Write (card primitive, a line): any primitive F. Write (card value, a line): F(2) − F(0) = …. Conclude (card conclude, a pick): A is a number.",
+    "F(x) = x³ − x² + x, so A = F(2) − F(0). Confusions: the derivative instead, 6x − 2 (i5_derive_instead); the power not divided (i5_power_no_divide); F(0) − F(2), the bounds swapped (i5_bounds_swapped).",
+    "Never first: the value of A."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only: the area under a model w(x) = 4x³ + 1 from 1 to 2 (region haut=w; bas=axe), «the integral of a positive w is the area under its curve»; never the integrand of A"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "a model primitive W(x) = x⁴ + x: its slope is w"
+    }
+   ]
+  },
+  "i51b": {
+   "hybridOnly": true,
+   "route": [
+    "Compute B = ∫₀¹ 2x/(x² + 1)² dx. Rule (card form, a pick): u′/u² with u = x² + 1. Write (card primitive, a line): F(x) = −1/(x² + 1). Write (card value, a line): F(1) − F(0) = …. Conclude (card conclude, a pick): B is a number.",
+    "Confusions: the minus of −1/u lost (i5_sign_inverse); the bounds swapped (i5_bounds_swapped). Suggest deriving 1/u to see the minus.",
+    "Never first: the value of B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model W(x) = −1/(x² + 4) (name W): it increases where w = 2x/(x² + 4)² is positive"
+    },
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only: the area under the model w from 0 to 2"
+    }
+   ]
+  },
+  "i51c": {
+   "hybridOnly": true,
+   "route": [
+    "Compute C = ∫₀⁴ √(2x + 1) dx. Rule (card form, a pick): √(2x + 1) = ½ u′ u^{1/2} with u = 2x + 1. Write (card primitive, a line): F(x) = (1/3)(2x + 1)^{3/2}. Write (card value, a line): F(4) − F(0) = …. Conclude (card conclude, a pick).",
+    "Confusions: forgetting to divide by u′ = 2, (2/3)(2x + 1)^{3/2} (i5_inner_factor); the bounds swapped.",
+    "Never first: the value of C."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model W(x) = (2/9)(3x + 1)^{3/2}: deriving it gives √(3x + 1)"
+    },
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only: the area under the model √(3x + 1) from 0 to 5"
+    }
+   ]
+  },
+  "i51d": {
+   "hybridOnly": true,
+   "route": [
+    "Compute D = ∫₀^{π/2} sin x cos²x dx. Rule (card form, a pick): −u′u² with u = cos x. Write (card primitive, a line): F(x) = −cos³x/3. Write (card value, a line): F(π/2) − F(0) = …. Conclude (card conclude, a pick).",
+    "Confusions: (cos x)′ = sin x, so cos³x/3 (i5_cos_sign); a primitive of each factor (i5_product_primitive).",
+    "Never first: the value of D."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model W(x) = −cos⁴x/4: its slope is sin x cos³x"
+    },
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only: the area under sin x cos³x from 0 to π/3 (cut label π/3)"
+    }
+   ]
+  },
+  "i52a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute K = ∫₀^{π/2} x cos x dx by parts. Choice (a pick before the plan): u = x, v′ = cos x. Lines: u′(x) = 1; v(x) = sin x; the crochet u(π/2)v(π/2) − u(0)v(0) = …; the new integral G(π/2) − G(0) = … with G = −cos; K = crochet − new integral. Conclusion (a pick after the result): K = [uv] − ∫ u′v.",
+    "Confusions: v = −sin x (i5_cos_primitive_sign); u = cos x, v′ = x, harder (i5_ipp_wrong_choice); [uv] + ∫ u′v (i5_ipp_sign); ∫u × ∫v′ (i5_product_primitive).",
+    "Never first: the value of K."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of sin with cos: each is the slope of the other, with a sign; or a model x cos x on [0, π] (name h) for «no direct primitive»"
+    }
+   ]
+  },
+  "i52b": {
+   "hybridOnly": true,
+   "route": [
+    "Compute L = ∫₀^{π} x sin x dx by parts, same plan as K: u = x, v′ = sin x, so v(x) = −cos x; crochet u(π)v(π) − u(0)v(0); new integral G(π) − G(0) with G = −sin; L = crochet − new integral.",
+    "Confusions: v = cos x (i5_cos_primitive_sign); the minus of the formula (i5_ipp_sign); cos π = −1 read wrong.",
+    "Never first: the value of L."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of cos with the point at π/3 marked: read cos and sin on a model, never at π"
+    }
+   ]
+  },
+  "i53a": {
+   "hybridOnly": true,
+   "route": [
+    "𝒫: y = −x² + 3x and D: y = x. Equation (card rewrite, a pick): −x² + 3x = x ⇔ −x² + 2x = 0. Solve (card solve, a line): one chain of ⇔ to S = {0 ; 2}. Position (card conclude, a pick): on [0, 2], (−x² + 3x) − x = x(2 − x) ≥ 0, 𝒫 above D.",
+    "Confusions: dividing by x and losing 0 (i5_divide_by_x); −x² + 3x = 0, the axis instead of D (i5_axis_not_line); the sign read the wrong way (i5_position_sign).",
+    "Never first: the solutions."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model parabola y = −x² + 5x with its points at 0 and 3 marked, or the difference h(x) = x(3 − x) coloured by sign; never 𝒫 itself"
+    }
+   ]
+  },
+  "i53b": {
+   "hybridOnly": true,
+   "route": [
+    "Area 𝒜 in cm² between 𝒫 and D. Borders (card region, a line from the AreaUnderCurve screen): haut = 𝒫, bas = D, x = 0 and x = 2 (from 3.a). Rule (card form, a pick): ∫₀² ((−x² + 3x) − x) dx. Write F, then F(2) − F(0) = I (u.a.). Area (card area, a line): 1 u.a. = 2 cm × 2 cm = 4 cm², I × 4 = …. Conclusion (a pick after the area).",
+    "Confusions: D − 𝒫 (i5_area_order); 𝒫 alone, down to the axis (i5_area_one_curve); I × 2, the side of the unit (i5_unit_side); I left in u.a. (i5_unit_forgot).",
+    "Never first: the area."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "the step itself (borders mode, 𝒫 and D, cuts 0, 2, 3, unit 2 cm); in help read-only on a model y = −x² + 5x over y = 2x from 0 to 3, or one unit square of 3 cm for the cm² step"
+    }
+   ]
+  },
+  "i54": {
+   "hybridOnly": true,
+   "route": [
+    "Mean value of sin on [0, π]. Primitive (card integrate1, a pick): −cos x. Write (card mean, a line): (1/π)(F(π) − F(0)) = …. Conclusion (card conclude, a pick): μ = (1/(π − 0)) ∫₀^π sin x dx.",
+    "Confusions: cos x as a primitive of sin (i5_cos_primitive_sign); no division by b − a (i5_mean_no_divide); (sin 0 + sin π)/2 (i5_mean_endpoints).",
+    "Never first: the mean value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only: the area under sin from 0 to π/2 (a model interval), «the mean value is the height of the rectangle with the same area»"
+    }
+   ]
+  }
+ }
+}

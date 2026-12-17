@@ -1,0 +1,110 @@
+{
+ "questions": {
+  "pr21a": {
+   "hybridOnly": true,
+   "route": [
+    "Show that F′(x) = [5ax² + (4a + 3b)x + 2b + c]/(2√(x + 1)) for F(x) = (ax² + bx + c)√(x + 1), x > −1. Letter (card idea, a pick): the product rule with (√u)′ = u′/(2√u). Write (card compute, lines): F′ with the letters a, b, c kept, down to the printed form; the printed form copied alone is not credited. Conclude (card conclude, a pick): the form holds for every x > −1.",
+    "F′(x) = (2ax + b)√(x + 1) + (ax² + bx + c)/(2√(x + 1)), then everything over 2√(x + 1). a, b, c are numbers: never derive them, never give them values here. Confusions: (uv)′ = u′v′ (pr2_product_as_product); (√(x + 1))′ = 1/√(x + 1) (pr2_sqrt_half); saying F is already a primitive of f (pr2_too_early).",
+    "Never first: the full calculation."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model w(x) = (x² + 3)√x (name w, x0 = 1): the product rule, then over 2√x, w′(x) = (5x² + 3)/(2√x); never F of the exercise"
+    }
+   ]
+  },
+  "pr21b": {
+   "hybridOnly": true,
+   "route": [
+    "Find a, b, c so that F is a primitive of f. Letter (card method, a pick): F′ = f, f written over 2√(x + 1), the numerators equal for every x, identify the coefficients. Write (card solve, lines): 5a = 2, 4a + 3b = 0, 2b + c = 0, one equation per line, ending with the triplet S = {(a ; b ; c)}. Conclude (card conclude, a pick): F(x) with the numbers.",
+    "a = 2/5, b = −8/15, c = 16/15, so F(x) = (2/15)(3x² − 4x + 8)√(x + 1). Confusions: comparing with x² instead of 2x² (pr2_numerator_half); one value of x only (pr2_one_value); b with the wrong sign (pr2_coef_sign). The three values on one line separated by commas are not read: one equation per line, or the triplet.",
+    "Never first: the three equations or the values."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model p(x) = 3x² − 7 (name p): two expressions equal for every x have the same coefficients; never F or f of the exercise"
+    }
+   ]
+  },
+  "pr22a": {
+   "hybridOnly": true,
+   "route": [
+    "Write H(x), the primitive of f that vanishes at 0. Letter (card form, a pick): H = F + k. Write (card constant, a line): the bare value of k, not «k = …». Write (card result, a line): H(x). Conclude (card conclude, a pick): the only primitive vanishing at 0.",
+    "F(0) = 16/15 (√1 = 1, 8 × 2/15), so k = −16/15 and H(x) = (2/15)(3x² − 4x + 8)√(x + 1) − 16/15. Confusions: H = F (pr2_forget_constant); k = +16/15 (pr2_constant_sign); k added to f (pr2_primitive_vs_function).",
+    "Never first: k or H(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model W(x) = (x + 5)√(x + 1), value 5 at 0, then W − 5 (name V) through 0, marker point at 0: the condition picks one curve of the family; never H of the exercise"
+    }
+   ]
+  },
+  "pr22b": {
+   "hybridOnly": true,
+   "route": [
+    "Without H(x), find the variations and the sign of H. Letter (card sign, a pick): H′ = f = x²/√(x + 1) ≥ 0, zero only at 0. Letter (card ends, a pick): H(0) = 0 from the statement. Prove (card table, a proof chain of 3 steps): H′ ≥ 0 (the statement: H is a primitive), H strictly increasing (an.signe-derivee), then the sign (H(0) = 0 and an.signe-monotone-zero).",
+    "H < 0 on ]−1, 0[, H(0) = 0, H > 0 on ]0, +∞[. Confusions: deriving H(x) again (pr2_derive_again); x² negative for x < 0 (pr2_square_negative); f(0) = 0 taken for H(0) = 0 (pr2_condition_on_f); increasing so positive (pr2_increasing_positive). No similar questions.",
+    "Never first: the sign of H."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = x³ − 8 (name g, colorBySign, point at 2): it climbs and crosses zero once, negative before, positive after; never H of the exercise"
+    }
+   ]
+  },
+  "pr23": {
+   "hybridOnly": true,
+   "route": [
+    "Find a primitive of k(x) = (x² − 2)/√(x + 1). Letter (card form, a pick): k = f − 2/√(x + 1). Write (card primitive, a line): K(x) = …, any constant number is right; «+ k» is not read because k is the function. Conclude (card conclude, a pick): K is a primitive of k on ]−1, +∞[.",
+    "A primitive of 1/√(x + 1) is 2√(x + 1), so K(x) = F(x) − 4√(x + 1) = (2/15)(3x² − 4x + 8)√(x + 1) − 4√(x + 1). Confusions: k = f − 2 (pr2_split_wrong); primitive of numerator over primitive of denominator (pr2_quotient_split); 2√(x + 1) instead of 4√(x + 1) (pr2_root_half).",
+    "Never first: the primitive itself."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model w(x) = 6√(x + 2) (name w, x0 = 2): its slope is 3/√(x + 2); never K of the exercise"
+    }
+   ]
+  }
+ }
+}

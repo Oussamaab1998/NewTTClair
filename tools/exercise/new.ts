@@ -11,7 +11,8 @@
  *
  *   npm run new-exercise -- <id> --register [--chapter <chapter-id>] [--force]
  *     once stages 1 to 3 of `npm run check:exercise -- <id>` pass: adds it
- *     to the app (src/app/exercises.ts), the tour and the help registries,
+ *     to the app (src/app/exercises.ts), the tour, help and tutor-notes
+ *     registries (an empty src/content/notes/<id>.json to fill at stage 4),
  *     and its chapter in src/content/curriculumMap.json.
  */
 import { execFileSync } from 'node:child_process';
@@ -396,6 +397,18 @@ function register(id: string, args: string[]): void {
     `'./${id}.json'`,
   );
   add(REGISTRIES.help, 'sources', `  '${id}': ${name},`, `'${id}':`);
+  // Its tutor notes are data (docs/BACKEND_PLAN.md §6.12): an empty file to
+  // fill at stage 4, read lazily through the notes list.
+  if (!fs.existsSync(files.tutorNotes)) {
+    fs.writeFileSync(files.tutorNotes, json({ questions: {} }));
+    done.push(`${rel(files.tutorNotes)}: empty, to fill at stage 4`);
+  }
+  add(
+    REGISTRIES.tutorNotes,
+    'notes',
+    `  '${id}': () => require('./${id}.json'),`,
+    `require('./${id}.json')`,
+  );
 
   if (!chapter.exercises.some(e => e.id === id)) {
     chapter.exercises.push({ id });
@@ -408,6 +421,20 @@ function register(id: string, args: string[]): void {
     stdio: 'pipe',
   });
   done.push('src/app/catalogIndex.generated.json: its summary');
+  // Release builds carry only its paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12).
+  try {
+    execFileSync(
+      'npx',
+      ['tsx', path.join(__dirname, '..', 'content', 'papers.ts'), id],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+    done.push(`src/content/papers/${id}.json: its paper`);
+  } catch {
+    // Only with --force: the exercise does not load yet.
+    done.push(
+      `src/content/papers/${id}.json: NOT written (it does not load yet): npm run content:papers -- ${id}`,
+    );
+  }
   console.log(
     done.length > 0
       ? `\n${id} is in the app:\n  ${done.join('\n  ')}`
@@ -416,7 +443,7 @@ function register(id: string, args: string[]): void {
   console.log(`
 Next (docs/NEW_EXERCISE.md, stage 4):
   - its play test: ${rel(files.playTest)}
-  - its tutor notes: src/ai/packs/notes.ts (TUTOR_NOTES)
+  - its tutor notes: ${rel(files.tutorNotes)} ({ "questions": { <question id>: notes } })
   then: npm run check:exercise -- ${id}
 `);
 }

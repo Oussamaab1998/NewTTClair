@@ -1,0 +1,303 @@
+{
+ "about": [
+  "4ème (shared Sc. exp., M, ST, SI), continuité et limites (docs/exercises/4S-LIMITES-EX1.md). Pack C with the formula hidden: curve_read (1, 2, 3, 4.a, 5.a), fn_limit_lines (4.b) and analysis_small extension (5.b). 𝒞f has x = 1 and Δ: y = x − 1 as asymptotes, A(0 ; −2) its maximum and B(2 ; 2) its minimum. Hybrid lesson only; the engine reads every value."
+ ],
+ "questions": {
+  "lc11ai": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of f at −∞ and +∞, read on 𝒞 (formula hidden). Look (a pick): the two ends of the curve. Confusions: a value near 0 read as a limit (lc1_limit_is_value), the x-axis.",
+    "Two limit lines: the left end goes down, the right end climbs along Δ. Conclusion (a pick). Confusions: the sides swapped (lc1_sides_swapped), the sign of ∞ (inf_sign).",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model p(x) = −3x, rising on the left and falling on the right; never the annex formula"
+    }
+   ]
+  },
+  "lc11aii": {
+   "hybridOnly": true,
+   "route": [
+    "Limits of f at 1 on the left and on the right. Look (a pick): the curve close to the vertical line x = 1, each side alone. Confusions: f(1) (it does not exist), one side read for both (lc1_one_side).",
+    "Two limit lines: 1⁻ → −∞, 1⁺ → +∞; the line x = 1 is an asymptote verticale. Conclusion (a pick).",
+    "Never first: the sign of either infinity."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model v(x) = −3/(x − 5) with a vertical line at 5, the two sides going opposite ways"
+    }
+   ]
+  },
+  "lc11b": {
+   "hybridOnly": true,
+   "route": [
+    "Δ: y = x − 1 is an asymptote at +∞, so two limits. Look (a pick): the vertical gap f(x) − (x − 1). Confusions: the coefficient directeur taken for the gap, f(x) alone.",
+    "Two lines: lim [f(x) − (x − 1)] = 0 and lim f(x)/x = 1. Conclusion (a pick). Confusions: f(x)/x → b (lc1_ratio_is_b), the gap tends to ∞ like f (lc1_gap_not_zero).",
+    "Never first: either limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "read-only: the model m(x) = 3x − 5 + 4/x with its line y = 3x − 5"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the gap 4/x going down to 0, with its asymptote marker"
+    }
+   ]
+  },
+  "lc11c": {
+   "hybridOnly": true,
+   "route": [
+    "Tableau de variation read on 𝒞. Look (a pick): cut at the maximum A, the valeur interdite 1 (double bar) and the minimum B. Confusion: the valeur interdite forgotten (lc1_pole_forgot).",
+    "Two value lines: f(0) = −2, f(2) = 2 (bare numbers); ends from 1.a. Conclusion (a pick). Confusion: arrows in the wrong direction (lc1_arrow_sign).",
+    "Never first: f(0) or f(2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model r(x) = x + 25/x with its points at −5 and 5 and a vertical line at 0"
+    }
+   ]
+  },
+  "lc12a": {
+   "hybridOnly": true,
+   "route": [
+    "Images of the two branches. Look (a pick): the y reached, not the x. Confusion: f(I) = I (lc1_image_is_x).",
+    "Two lines: the minimum 2 on ]1, +∞[ and the maximum −2 on ]−∞, 1[ (bare numbers). Conclusion (a pick): [2, +∞[ and ]−∞, −2]. Confusions: images at the ends only (lc1_image_ends), an open bracket at a reached value (lc1_bracket_open).",
+    "Never first: either interval."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model s(x) = x² − 6x + 14 (look at the y), then r(x) = x + 25/x on each branch"
+    }
+   ]
+  },
+  "lc12b": {
+   "hybridOnly": true,
+   "route": [
+    "f([2, 3]): f is continuous and increasing there. Look (a pick): the y reached.",
+    "Two lines: f(2) = 2 and f(3) = 5/2. Conclusion (a pick): [2, 5/2]. Confusions: 3 (the x) written for f(3), the bounds reversed.",
+    "Never first: f(3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x + 25/x on its right branch, rising from its minimum at 5"
+    }
+   ]
+  },
+  "lc13a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = m for m < 2. Look (a pick): the horizontal line y = m moved up the curve; solutions are the common points.",
+    "Three counts (bare numbers): m < −2 two, m = −2 one, −2 < m < 2 none. Conclusion (a pick). Confusion: a branch not counted (lc1_count_missed_branch).",
+    "Never first: any count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x + 25/x with a horizontal line below, at and between its turning points"
+    }
+   ]
+  },
+  "lc13b": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = m for m = 2 and m > 2. Look (a pick): the horizontal line y = m.",
+    "Two counts: one at the minimum, two above it (right branch only). Conclusion (a pick). Confusion: two at the minimum.",
+    "Never first: either count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x + 25/x with a horizontal line at and above its minimum"
+    }
+   ]
+  },
+  "lc14a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 1 has no solution; domain of f∘f. Look (a pick): f(f(x)) needs x in D and f(x) in D, so f(x) ≠ 1. Confusion: the second condition forgotten (lc1_domain_forgot).",
+    "One count: 0 (1 is between −2 and 2). Conclusion (a pick): the domain is ℝ ∖ {1}.",
+    "Never first: the count or the domain."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x + 25/x with the line y = 3 passing between its branches"
+    }
+   ]
+  },
+  "lc14bi": {
+   "hybridOnly": true,
+   "route": [
+    "lim f(1/x) at +∞. Rewrite (a pick): the inside 1/x tends to 0.",
+    "One limit line: f is continuous at 0, so the limit is f(0) = −2. Conclusion (a pick). Confusion: 0 written, the inside's limit (lc1_comp_inner_only, a known slip line).",
+    "Never first: the value −2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the inside 1/x going to 0, then the model s(x) = x² + 5, continuous at 0"
+    }
+   ]
+  },
+  "lc14bii": {
+   "hybridOnly": true,
+   "route": [
+    "lim f(1 + x²) at 0. Rewrite (a pick): the inside tends to 1 from the right (x² ≥ 0).",
+    "One limit line: f's limit at 1⁺, +∞. Conclusion (a pick). Confusion: the left side used, −∞ (lc1_comp_side, a known slip line).",
+    "Never first: the side or the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model v(x) = −3/(x − 5) on the right of its vertical line (v(5 + x²))"
+    }
+   ]
+  },
+  "lc14biii": {
+   "hybridOnly": true,
+   "route": [
+    "lim f(f(x)) at 1⁺. Rewrite (a pick): the inside f(x) tends to +∞ (read in 1.a).",
+    "One limit line: f at +∞ gives +∞. Conclusion (a pick). Confusions: −∞ (inf_sign), f's limit at 1 reused as the answer.",
+    "Never first: the value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model q(x) = 1/x (q(q(x)) as the example)"
+    }
+   ]
+  },
+  "lc15a": {
+   "hybridOnly": true,
+   "route": [
+    "h = 1/f defined and continuous on ℝ ∖ {1}. Look (a pick): h needs f(x) defined and f(x) ≠ 0.",
+    "One count: f(x) = 0 has no solution (0 between −2 and 2). Conclusion (a pick): a quotient of continuous functions with a non-zero denominator.",
+    "Never first: the count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x + 25/x and the x-axis passing between its branches"
+    }
+   ]
+  },
+  "lc15b": {
+   "hybridOnly": true,
+   "route": [
+    "h prolongeable par continuité at 1. Two limit lines: h at 1⁻ and 1⁺, both 0 (1 over ∞).",
+    "The extension value H(1): the bare number 0 (the card refuses «H(1)=0»). Conclusion (a pick). Confusions: h(1) computed, «not prolongeable because f is infinite».",
+    "Never first: the value 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model k(x) = 1/v(x) = −(x − 5)/3 with its hole at 5 closed"
+    }
+   ]
+  }
+ }
+}

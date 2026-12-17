@@ -1,0 +1,187 @@
+{
+ "questions": {
+  "n23Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "a = √5 + 2 and b = √5 − 2. Idea (card idea, a pick): the identity (u + v)(u − v) = u² − v² with u = √5, v = 2. Confusions: u² + v² (mut.n23_sq_sum), u² − v (mut.n23_two_not_squared).",
+    "Compute (card compute, a line written after the printed «ab =»): (√5 + 2)(√5 − 2) = (√5)² − 2² = 5 − 4 = 1. Slips: 5 + 4 (mut.n23_sq_sum), 5 − 2 (mut.n23_two_not_squared). He does not retype «ab =».",
+    "Conclude (card conclude, a pick): ab = 1, so a and b are inverses (1/a = b). Confusion: opposites (n23_inverse_opposite).",
+    "Never first: ab = 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = (x + 7)(x − 7), the same curve as x² − 49, crossing the axis at ±7 (never √5 or 2)."
+    }
+   ]
+  },
+  "n23Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "a = √5 + 2, b = √5 − 2, ab = 1 (question 1.a). Idea (card idea, a pick): aⁿ × bⁿ = (ab)ⁿ, with one a set apart. Confusions: adding the exponents (n23_exp_add), the calculator.",
+    "A (card compute, num_power with a and b as constants, his line after the printed «A = a²⁰²⁶ × b²⁰²⁵ =»): a²⁰²⁵ × b²⁰²⁵ × a = (ab)²⁰²⁵ × a = a = √5 + 2. Slip: A = 1 (mut.n23_power_one).",
+    "B (card compute2): a⁻⁶ × b⁻⁵ = (ab)⁻⁵ × a⁻¹ = 1/a = b = √5 − 2. Slip: B = 1 (mut.n23_power_one).",
+    "Conclude (card conclude, a pick): A = √5 + 2 and B = √5 − 2. Confusion: A and B swapped.",
+    "Never first: A = √5 + 2 or B = √5 − 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x³ on [−2, 2] with 1 marked (1 to any power stays 1), or g(x) = 1/x for a negative exponent; model numbers 2 and 0,5 (never a, b or √5)."
+    }
+   ]
+  },
+  "n23Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a² + b² = (a + b)² − 2ab. Confusions: a² + b² = (a + b)² (n23_sq_of_sum), the difference of two squares.",
+    "a + b (card compute): √5 + 2 + √5 − 2 = 2√5.",
+    "a² + b² (card compute2): (a + b)² − 2ab = (2√5)² − 2 × 1 = 18. Slip: 20 (mut.n23_sq_of_sum).",
+    "1/a + 1/b (card compute3): 1/a = b and 1/b = a, so b + a = 2√5. Confusion: 1/(a + b) (n23_inverse_of_sum).",
+    "Conclude (card conclude, a pick): the three numbers. Never first: 18 or 2√5."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x² with 3 and 4 marked (3² + 4² = 25, not 49), or g(x) = 1/x for inverses; model c = √10 + 3, d = √10 − 3 (never √5)."
+    }
+   ]
+  },
+  "n23Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Start (card idea, a pick): 4 < 5 < 9, so √5 is framed by known roots. Confusion: the calculator value as a proof (n23_calculator_proof).",
+    "Frame a (card compare, num_claim): 2 < √5 < 3 is a step on the way; 2 + 2 < √5 + 2 < 3 + 2 finishes. The claim 4 < a < 5 typed alone finishes nothing.",
+    "Proof (card conclude, a chain with reason cards): s1 «2 < √5 < 3» [la racine carrée garde l'ordre]; s2 his line [step 1 + ajouter un même nombre]; s3 «b = 1/a» [question 1.a + deux nombres inverses]; s4 «0 < b < 1/4» [steps 2 and 3 + passage aux inverses]. Confusions: 4 < √5 < 9 (n23_root_not_taken), b = −a (n23_inverse_opposite), b > 1/4 (n23_inverse_keeps_order).",
+    "Never first: 4 < a < 5 or 0 < b < 1/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = √x on [0, 180] with 144 and 169 marked (12 < √150 < 13), or g(x) = 1/x on [0,1; 8] to show that inverses reverse the order (never 4, 5 or √5)."
+    }
+   ]
+  },
+  "n23Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Given 2,236 < √5 < 2,237. Idea (card idea, a pick): a² = (√5 + 2)² = 9 + 4√5, √5 once. Confusion: 5 + 4 (n23_lost_term).",
+    "b (card compare, num_bounds: every inequality he writes with √5 must hold for the whole given interval): 2,236 − 2 < √5 − 2 < 2,237 − 2, so 0,236 < b < 0,237.",
+    "a² (card compare2): 8,944 < 4√5 < 8,948, then 17,944 < a² < 17,948. Squaring 4,236 < a < 4,237 gives a wider true encadrement: a step, not the end.",
+    "Conclude (card conclude, a pick): both encadrements. Confusions: a calculator value (n23_calculator_proof), a² near 9 (n23_lost_term).",
+    "Never first: 0,236 < b < 0,237 or 17,944 < a² < 17,948."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = √x on [0, 16] with 9 and 10 marked, or the line g(x) = 6x + 19 (an increasing function keeps the order); model 3,162 < √10 < 3,163 (never √5)."
+    }
+   ]
+  },
+  "n23Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "x > 0 and y > 0. Idea (card idea, a pick): everything over the common denominator xy. Confusion: adding numerators and denominators (n23_add_fractions).",
+    "Compute (card compute, letter_lines, the goal is given): x/y + y/x − 2 = (x² + y² − 2xy)/(xy) = (x − y)²/(xy). Copying the goal alone finishes nothing. Slip: (x + y)²/(xy) (mut.n23_identity_sign).",
+    "Proof (card conclude): s1 his line; s2 «(x − y)² ≥ 0» [un carré est positif]; s3 «xy > 0» [the statement + signe d'un produit]; s4 «(x − y)²/(xy) ≥ 0» [steps 2, 3 + signe d'un quotient]; s5 «x/y + y/x ≥ 2» [steps 1, 4 + comparer par la différence, or ajouter un même nombre]. Confusion: a square strictly positive (n23_square_strict).",
+    "Never first: x/y + y/x ≥ 2 as a fact."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = (x − 12)² on [0, 24], or g(x) = x², a square that touches zero once and stays above the axis (never t + 1/t, which draws the answer)."
+    }
+   ]
+  },
+  "n23Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): expand, four products x/x + x/y + y/x + y/y. Confusions: the product equals 1 (n23_inverse_of_sum), two products only (n23_lost_term).",
+    "Compute (card compute, letter_lines, the goal is given): (x + y)(1/x + 1/y) = x/x + x/y + y/x + y/y = 2 + x/y + y/x. Slip: 1 + x/y + y/x (mut.n23_one_not_two).",
+    "Proof (card conclude): s1 his line; s2 «(x + y)(1/x + 1/y) ≥ 4» [step 1 + question 3.a + ajouter un même nombre]; s3 «1/x + 1/y ≥ 4/(x + y)» [step 2 + multiplier par un positif]; s4 «égalité si et seulement si x = y» [question 3.a + un carré nul]. Confusion: the order changed when dividing by x + y (n23_divide_flips).",
+    "Never first: 1/x + 1/y ≥ 4/(x + y) or x = y."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = 12/x on [0,5; 12], a positive quantity, or g(x) = x² for the case of equality (a square is zero only at zero)."
+    }
+   ]
+  },
+  "n23Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "a and b > 0, ab = 1. Idea (card idea, a pick): a/b = a × 1/b = a². Confusion: a/b = 1 (n23_inverse_opposite).",
+    "Compute (card compute, num_power with a and b as constants): a/b + b/a = a² + b² = 18 (question 1.c).",
+    "Check (card conclude, a pick): 18 ≥ 2, so 3.a holds for x = a, y = b; no equality since a ≠ b.",
+    "Never first: 18."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "radicals",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: g(x) = x + 1/x on [0,2; 6], at least 2 and equal to 2 only at x = 1 (after his computation only), model numbers 2 and 0,5."
+    }
+   ]
+  }
+ }
+}

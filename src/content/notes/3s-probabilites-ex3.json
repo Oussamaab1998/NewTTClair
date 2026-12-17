@@ -1,0 +1,305 @@
+{
+ "questions": {
+  "pb3q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Three sweets drawn SIMULTANEOUSLY from 9 (4 mint, 3 lemon, 2 orange): a draw is a group, order does not count. The read word is « simultanément ».",
+    "Kind (card kind, a pick): groups, no order, no repeat. Stages (card stages, a pick): the ordered choices 9 × 8 × 7, then divide by the 3! orders of one group.",
+    "Product (card product): card(Ω) = C(9,3) = 9 × 8 × 7 / (3 × 2 × 1). Confusions: 9 × 8 × 7 kept (drop_division), 9³ (repeats_allowed).",
+    "Never first: the division by 3!, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "simultaneous-draw",
+    "combinations-count",
+    "sample-space"
+   ],
+   "prerequisites": [
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "4 balls, 2 drawn, show_all: each group appears once, whatever the order."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "a small urn drawn simultaneously, to count the cells and see card(Ω)."
+    }
+   ]
+  },
+  "pb3q1bA": {
+   "hybridOnly": true,
+   "route": [
+    "A: the three sweets have the same flavour. Total (card total): card(Ω) from 1.a, he may write it again.",
+    "Fav (card fav): three mint OR three lemon, disjoint cases added: C(4,3) + C(3,3). Then the pick p_orange: three orange is impossible (only two in the box). Confusions: an orange case added (ball_drawn_twice), the cases multiplied (multiplies_paths).",
+    "Ratio (card ratio): p(A) = card(A)/card(Ω), simplified. Confusion: the fraction upside down (swap_numerator_denominator).",
+    "Never first: why orange gives no draw, or the sum."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "combinations-count",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "simultaneous-draw",
+    "equiprobability"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, coloured by the all_equal event: the coloured cells are of two sorts, count each and add."
+    },
+    {
+     "name": "Urn",
+     "when": "when he doubts orange: two orange balls cannot give three."
+    }
+   ]
+  },
+  "pb3q1bB": {
+   "hybridOnly": true,
+   "route": [
+    "B: one sweet of each flavour. Total (card total) as in 1.a.",
+    "Fav (card fav): one mint × one lemon × one orange = 4 × 3 × 2, no division (each sweet is of a different flavour). Confusions: dividing by the orders as in 1.a, adding the counts.",
+    "Ratio (card ratio): p(B) = card(B)/card(Ω), simplified. Confusion: dividing by the ordered draws of 2.a (ordered_instead_of_groups).",
+    "Never first: that there is no division."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "multiplication-principle",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "one stage per flavour: a mint, then a lemon, then an orange; the product appears."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, exactly one red coloured, on a small urn."
+    }
+   ]
+  },
+  "pb3q1bC": {
+   "hybridOnly": true,
+   "route": [
+    "C: at least one mint. Total (card total) as in 1.a.",
+    "Fav (card fav): the contrary « no mint » = three among the 5 others, C(5,3); card(C) = card(Ω) − C(5,3). This is the idea of the question: never say it first.",
+    "Ratio (card ratio): p(C), simplified. Confusions: the contrary given as the answer (forgot_one_minus on the ratio, forgot_to_subtract on the count)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "au-moins-un",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "ComplementView",
+     "when": "from_complement, simultaneous: the light cells are « no red », the rest is « at least one »."
+    }
+   ]
+  },
+  "pb3q1bD": {
+   "hybridOnly": true,
+   "route": [
+    "D: exactly two mint. Total (card total) as in 1.a.",
+    "Fav (card fav): two mint among 4, C(4,2), and the third among the 5 non-mint: C(4,2) × 5. Confusions: the third among all 9 (rest_among_all), the third forgotten (rest_forgotten).",
+    "Ratio (card ratio): p(D), simplified. It comes back in 2.c."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "event-as-set",
+    "combinations-count",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "simultaneous, value_eq(count of red, 2) coloured: each coloured cell is two red and one black."
+    }
+   ]
+  },
+  "pb3q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Now SUCCESSIVELY and WITHOUT replacement: order counts, a sweet drawn stays out. The read words are « successivement » and « sans remise ».",
+    "Kind (card kind, a pick): ordered, no return. Stages (card stages, a pick): 9, then 8, then 7.",
+    "Product (card product): card(Ω) = A(9,3) = 9 × 8 × 7. Confusions: 9³ (repeats_allowed), dividing by 3! (order_ignored)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ordering-vs-choosing",
+    "multiplication-principle",
+    "sample-space"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "SlotsPattern",
+     "when": "three places, free: one fewer choice at each place."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "ordered, 2 drawn: red then black and black then red are two cells."
+    }
+   ]
+  },
+  "pb3q2b": {
+   "hybridOnly": true,
+   "route": [
+    "E: mint, then lemon, then lemon, in that order. Kind (card kind, a pick) as in 2.a.",
+    "First (card first): the choices place by place, 4 × 3 × 2 (the second lemon has one fewer). Product (card product): that product. Confusions: the same lemon count twice (colour_not_removed), nine for the first (rest_among_all).",
+    "Ratio (card ratio): over the ordered total of 2.a. Confusion: over the simultaneous total of 1.a (ordered_instead_of_groups)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "place by place: a red first, then a black."
+    },
+    {
+     "name": "OutcomeSpace",
+     "when": "ordered, at_position(1, red) coloured."
+    }
+   ]
+  },
+  "pb3q2c": {
+   "hybridOnly": true,
+   "route": [
+    "F: exactly two mint, ordered. Total (card total): A(9,3) from 2.a.",
+    "Fav (card fav): the non-mint sweet takes one of 3 places; for each, 4 × 3 for the two mints in order and 5 for it: 3 × 4 × 3 × 5. Confusion: the places forgotten (4 × 3 × 5): the board does not name this one, it goes to the AI.",
+    "Ratio (card ratio), then the pick p_vs: p(F) = p(D). The order multiplies the numerator and the denominator by the same 3! when the event does not speak of places. Confusion: « more draws, so bigger » (order_ignored on the pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "combinations-count"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "the same small urn simultaneous then ordered, both red coloured: each cell doubles, the fraction stays."
+    }
+   ]
+  },
+  "pb3q2d": {
+   "hybridOnly": true,
+   "route": [
+    "G: the third sweet is orange. Kind (card kind, a pick) as in 2.a.",
+    "First (card first): start with the imposed place, 2 orange. Rest (card rest): the first and second among the 8 left, 8 × 7. Confusion: the rest among all 9 (rest_among_all).",
+    "Product (card product): 2 × 8 × 7. Ratio (card ratio): over A(9,3). The result equals 2/9, the chance of orange on any single place.",
+    "Never first: to start with the third place."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "ordered, at_position(1, red) coloured: the imposed place first, the other among the rest."
+    }
+   ]
+  },
+  "pb3q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Now successively WITH replacement: order counts, the sweet goes back, the box never changes. The read words are « avec remise ».",
+    "Kind (card kind, a pick): ordered, return. Stages (card stages, a pick): 9, 9, 9.",
+    "Product (card product): card(Ω) = 9³. Confusions: 3⁹ (base_exponent_swapped), 9 × 3 (adds_stages), 9 × 8 × 7 (removal_assumed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ordering-vs-choosing",
+    "multiplication-principle",
+    "sample-space"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "OutcomeSpace",
+     "when": "ordered_with_replacement, 2 drawn: the cells (A, A) exist only with replacement."
+    }
+   ]
+  },
+  "pb3q3b": {
+   "hybridOnly": true,
+   "route": [
+    "H: three mint. Independent (card independent, a pick): the box is the same at each draw.",
+    "Win (card win): p(mint) = 4/9 at one draw. Branch (card branch): (4/9) × (4/9) × (4/9). Confusions: the non-mint 5/9 used (swaps_success_failure, this exercise's own entry), the draws added (adds_instead_of_multiplies).",
+    "Counting gives the same: 4³ / 9³."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "multiplication-principle",
+    "equiprobability"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "two levels, the same fractions on each level, the red-red path marked."
+    }
+   ]
+  },
+  "pb3q3c": {
+   "hybridOnly": true,
+   "route": [
+    "I: at least one orange. Kind (card kind, a pick) as in 3.a.",
+    "None (card none): no orange at any draw, 7 choices each time: 7³. Confusion: 7 × 6 × 5 (removal_assumed). This is the idea of the question: never say it first.",
+    "Subtract (card subtract): 9³ − 7³. Confusion: 7³ given as the answer (forgot_to_subtract). Ratio (card ratio): over 9³."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "au-moins-un",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "ComplementView",
+     "when": "from_complement, ordered_with_replacement: the light cells have no red."
+    }
+   ]
+  }
+ }
+}

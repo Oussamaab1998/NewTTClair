@@ -1,0 +1,250 @@
+{
+ "about": [
+  "4ème, variables aléatoires (docs/exercises/4S-VARIABLES-EX2.md). Partie A: X ~ B(10 ; 0,05), the defective components among 10. Partie B: D exponential with p(D > 2) = 0,8, λ = −(1/2) ln 0,8. Help examples use their own numbers (binomial n = 5, p = 0,3; p(T > 5) = 0,75; three lamps at 0,85); never ours."
+ ],
+ "questions": {
+  "va2a2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): ten independent draws, success «défectueux», so X ~ B(10 ; 0,05). Confusions: B(10 ; 0,95) (va2_success_swapped); parameters swapped (va2_params_order); «not binomial» (va2_not_independent).",
+    "Compute (card compute, a line): p(X = 0) = 0,95^10. Confusion: 0,05^10 (mut.va2_success_power).",
+    "Approx (card approx, a line): 0,599.",
+    "Conclude (card conclude, a pick): «aucun» is X = 0. Confusions: X = 1, X = 10.",
+    "Never first: 0,599."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the model draws split by number of successes, the slice «aucun» marked"
+    }
+   ]
+  },
+  "va2a2b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): «au moins un» is the contrary of «aucun». Confusions: «exactly one» (mut.exactly_instead_of_at_least); «all defective» as the contrary (mut.complement_of_all).",
+    "Compute (card compute, a line): 1 − 0,95^10.",
+    "Approx (card approx, a line): 0,401.",
+    "Conclude (card conclude, a pick): «au moins un» is X ≥ 1.",
+    "Never first: 0,401."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "complement-event",
+    "au-moins-un"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the same model rectangle split «aucun» / the rest"
+    },
+    {
+     "name": "ComplementView",
+     "when": "after a slip on the contrary of «au moins un»"
+    }
+   ]
+  },
+  "va2a2c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): C(10, 2) × 0,05² × 0,95⁸; the exponents add to 10. Confusions: C(10, 2) forgotten (mut.va2_forgets_count); 0,95⁸ forgotten (mut.va2_forgets_failures).",
+    "Compute (card compute, a line): 45 × 0,05² × 0,95⁸.",
+    "Approx (card approx, a line): 0,075.",
+    "Conclude (card conclude, a pick): exactly two is X = 2.",
+    "Never first: 0,075."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the model slice k = 2 among the others"
+    }
+   ]
+  },
+  "va2a3": {
+   "hybridOnly": true,
+   "route": [
+    "One trial (card mean1, a line): 0 × 0,95 + 1 × 0,05 = 0,05.",
+    "E(X) (card meann, a line): 10 × 0,05 = 0,5.",
+    "One trial (card var1, a line): 0,05 × 0,95 = 0,0475.",
+    "V(X) (card varn, a line): 10 × 0,0475 = 0,475.",
+    "Formulas (a pick): E = np, V = np(1 − p). Confusions: np² (mut.variance_p_squared); V = E (mut.variance_as_mean).",
+    "Never first: 0,5 and 0,475."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-mean",
+    "variance"
+   ],
+   "prerequisites": [
+    "binomial-law"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "one model trial as a success / failure split, then repeated"
+    }
+   ]
+  },
+  "va2a4": {
+   "hybridOnly": true,
+   "route": [
+    "Inequation (card inequation, a line): 1 − 0,95^n ≥ 0,95 ⇔ 0,95^n ≤ 0,05.",
+    "Sign (card flip, a pick): ln(0,95) < 0, so dividing flips the sense. Confusion: the sense kept (mut.ineq_direction).",
+    "Solve (card solve, a line): n ≥ ln(0,05)/ln(0,95) ≈ 58,4.",
+    "Smallest (card smallest, a line): 59. Confusion: 58 (mut.smallest_n_rounds_down).",
+    "Never first: 59."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "au-moins-un",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model decreasing power curve and the bound, the first integer below it"
+    }
+   ]
+  },
+  "va2b1": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(D > t) = e^(−λt). Confusions: 1 − e^(−λt) (mut.exponential_side_swapped); the minus sign dropped (va2_exp_no_minus).",
+    "Equation (card equation, a line): e^(−2λ) = 0,8 ⇔ λ = −(1/2) ln(0,8).",
+    "Approx (card approx, a line): 0,112.",
+    "Never first: λ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model survival curve e^(−at) read at a time (named g)"
+    }
+   ]
+  },
+  "va2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(D ≤ t) = 1 − e^(−λt). Confusions: the side swapped (mut.exponential_side_swapped); the minus sign dropped (va2_exp_no_minus).",
+    "Square (card given, a pick): e^(−4λ) = (e^(−2λ))². Confusion: 2 e^(−2λ) (va2_exp_double).",
+    "Value (card value, a line): 1 − 0,8² = 0,36; λ in decimals is not needed.",
+    "Never first: 0,36."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model survival curve at two times, one double the other"
+    }
+   ]
+  },
+  "va2b3": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(A/B) = p(A ∩ B)/p(B); «fonctionne depuis 3 ans» is the condition D > 3. Confusions: the quotient upside down (va2_cond_upside_down); the condition ignored (mut.conditional_ignored).",
+    "Meet (card meet, a pick): (D > 5) ∩ (D > 3) = (D > 5). Confusion: the bigger event or D > 2 (va2_meet_larger).",
+    "Quotient (card quotient, a line): e^(−5λ)/e^(−3λ) = e^(−2λ) = 0,8: the law does not age.",
+    "Never first: 0,8."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "conditional-probability",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the model «vit 3 ans» part containing «vit 8 ans»"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model survival curve, the same shape restarted at the condition"
+    }
+   ]
+  },
+  "va2b4": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): p(D ≤ t) = 1 − e^(−λt).",
+    "Equation (card equation, a line): 1 − e^(−λt) = 0,5 ⇔ t = ln 2/λ, λ kept exact.",
+    "Approx (card approx, a line): t ≈ 6,213 years.",
+    "Months (card months, a line): 6,213… × 12 ≈ 74,6, so 75. Confusions: 74 (mut.rounds_down); months from λ ≈ 0,112 (mut.uses_rounded_value).",
+    "Never first: 75."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model survival curve crossing one half"
+    }
+   ]
+  },
+  "va2b5": {
+   "hybridOnly": true,
+   "route": [
+    "Independent (card independent, a pick): «indépendamment» and all three must work, so multiply. Confusion: adding (va2_adds_independent).",
+    "One (card win, a line): p(D > 2) = 0,8. Confusion: 0,2 (mut.swaps_success_failure).",
+    "Product (card branch, a line): 0,8 × 0,8 × 0,8 = 0,512 (0,8^3 is not read on this pad).",
+    "Never first: 0,512."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "a model three-level tree «marche / panne», the top path marked"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "questions": {
+  "af1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f affine with f(−2) = 7 and f(4) = −2. Slope (card c_slope, a value line): a = (f(4) − f(−2))/(4 − (−2)) = −3/2, numerator and denominator in the same order; never a prefix «a =» on the line. Slip: Δx/Δy (mut.affine_slope_inverted).",
+    "Intercept (card c_intercept, a value line): b = f(−2) − a × (−2) = 4. Slip: + a·x₁ instead of − (mut.affine_intercept_sign).",
+    "The function (card c_function, a line in x): f(x) = −3/2 x + 4 (−1,5x + 4 finishes too).",
+    "Never first: a = −3/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model line y = 3x − 4 through A(1 ; −1) and B(3 ; 5) (our own numbers, never f)."
+    }
+   ]
+  },
+  "af1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card c_replace, a pick): x replaced by 6 with the multiplication kept, in parentheses. Confusion: adding 6 to the coefficient (af1_replace_add), solving f(x) = 6 instead (af1_image_antecedent).",
+    "Value (card c_value, a value line): (−3/2) × 6 + 4 = −5; write the product with parentheses (an ambiguous 3/2*6 is read back).",
+    "Conclude (card c_conclude, a pick): f(6) = −5, the image of 6.",
+    "Never first: −5."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = −5/2 x + 1 with its point at 4."
+    }
+   ]
+  },
+  "af1Q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Same as 1.b at 1/3: (−3/2) × (1/3) + 4 = −1/2 + 4 = 7/2 (card c_value). Fraction times fraction: numerators together, denominators together, then simplify.",
+    "Picks c_replace and c_conclude as in 1.b (af1_replace_add, af1_image_antecedent).",
+    "Never first: 7/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = −5/2 x + 1 with its point at 1/5."
+    }
+   ]
+  },
+  "af1Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_rewrite, a pick): the antecedent of 10 solves f(x) = 10. Confusion: computing f(10) (af1_image_antecedent).",
+    "Solve (card c_solve, a chain of ⇔): −3/2 x + 4 = 10 ⇔ −3/2 x = 6 ⇔ x = −4.",
+    "Conclude (card c_conclude, a pick): the antecedent of 10 is −4.",
+    "Never first: x = −4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 2/3 x − 1 with its point at height 5."
+    }
+   ]
+  },
+  "af1Q1c2": {
+   "hybridOnly": true,
+   "route": [
+    "Same as 1.c with 0: −3/2 x + 4 = 0 ⇔ −3/2 x = −4 ⇔ x = 8/3 (card c_solve). Watch the sign of 4 when it moves.",
+    "Picks c_rewrite and c_conclude as in 1.c.",
+    "Never first: x = 8/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 2/3 x − 1 crossing the x-axis at 3/2."
+    }
+   ]
+  },
+  "af1Q1d": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (card c_slope, a value line): a = −3/2 again.",
+    "Rule (card c_rule, a pick): f(x) − f(x′) = a(x − x′) for an affine f. Confusion: adding instead (af1_rule_sum), computing f(103) and f(100) (af1_compute_both, the question forbids it).",
+    "Difference (card c_difference, a value line): (−3/2) × (103 − 100) = −9/2; the bare value is not credited. Slip: (100 − 103) (mut.affine_difference_order).",
+    "Never first: −9/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 7x − 60 between 10 and 12."
+    }
+   ]
+  },
+  "af1Q2": {
+   "hybridOnly": true,
+   "route": [
+    "g from A(−2 ; −9) and B(4 ; 6), as 1.a: slope (6 − (−9))/(4 − (−2)) = 5/2 (card c_slope), b = −9 − (5/2)(−2) = −4 (card c_intercept), g(x) = 5/2 x − 4 (card c_function).",
+    "Slips: mut.affine_slope_inverted, mut.affine_intercept_sign.",
+    "Never first: g(x) = 5/2 x − 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model line y = −2x + 4 with two of its points."
+    }
+   ]
+  },
+  "af1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Axes (card c_rewrite, a pick): (OJ) is x = 0 (the point (0 ; b)), (OI) is y = 0 (solve g(x) = 0). Confusion: the root put on (OJ) (af1_root_on_oj).",
+    "Solve (card c_solve): 5/2 x − 4 = 0 ⇔ x = 8/5; D: (0 ; 4) and (8/3 ; 0) carried from 1.c.",
+    "Conclude (card c_conclude, a pick): the four points (0 ; 4), (8/3 ; 0), (0 ; −4), (8/5 ; 0). Confusion: coordinates swapped on an axis (af1_axis_swap).",
+    "Never first: (8/5 ; 0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model line y = 3x − 7 and its two axis points."
+    }
+   ]
+  },
+  "af1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card c_look, a pick): two points per line, e.g. its point on (OJ) and one more. Confusion: one point only (af1_one_point).",
+    "Place (card c_place1, the grid, component CurveDraw): D through (0 ; 4) with slope −3/2, Δ through (0 ; −4) with slope 5/2.",
+    "Conclude (card c_conclude, a pick): D and Δ are secant (−3/2 ≠ 5/2). No similar questions (a drawing).",
+    "Never first: the drawn lines."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model line y = −2x + 5 through (0 ; 5) and (1 ; 3)."
+    }
+   ]
+  },
+  "af1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Method (card c_method, a pick): E is on both lines, so equal the two expressions of y. Confusion: a point on one line only (af1_point_one_line).",
+    "Solve (card c_solve, system lines): −3/2 x + 4 = 5/2 x − 4, −4x = −8, x = 2, then y = 1; the set S = {(2 ; 1)} finishes.",
+    "Conclude (card c_conclude, a pick): check E in BOTH equations (af1_check_one).",
+    "Never first: E(2 ; 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model lines y = x − 1 and y = −2x + 17 meeting at M(6 ; 5)."
+    }
+   ]
+  },
+  "af1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Reading (card c_rewrite, a pick): f(x) ≤ g(x) where D is under Δ, x ≥ 2. Confusion: reading where D is above (af1_read_above).",
+    "Solve (card c_solve, a chain of ⇔): −3/2 x + 4 ≤ 5/2 x − 4 ⇔ −4x ≤ −8 ⇔ x ≥ 2 (dividing by −4 changes the sense).",
+    "Conclude (card c_conclude, a pick): S = [2 ; +∞[, 2 included. Confusion: ]2 ; +∞[ (af1_open_bound).",
+    "Never first: x ≥ 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model lines y = −x + 8 and y = 2x − 7 with their crossing."
+    }
+   ]
+  },
+  "af1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "h(0) = 3 and h(2) = 8, as 1.a: slope (8 − 3)/(2 − 0) = 5/2, b = h(0) = 3 read at once, h(x) = 5/2 x + 3.",
+    "Slips: mut.affine_slope_inverted, mut.affine_intercept_sign.",
+    "Never first: h(x) = 5/2 x + 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model line y = 3x − 1 with its point on (OJ)."
+    }
+   ]
+  },
+  "af1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_rewrite, a pick): h(x) = g(x) written in full.",
+    "Solve (card c_solve): 5/2 x + 3 = 5/2 x − 4 ⇔ 3 = −4, false for every x: S = ∅. Confusion: S = {0} (af1_empty_zero).",
+    "Conclude (card c_conclude, a pick): Δ and Δ′ are parallel, and it was foreseeable: same slope, different intercepts. Confusion: secant (af1_secant).",
+    "Never first: S = ∅."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "affine-functions"
+   ],
+   "prerequisites": [
+    "affine-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only model parallel lines y = 3x − 1 and y = 3x + 2."
+    }
+   ]
+  }
+ }
+}

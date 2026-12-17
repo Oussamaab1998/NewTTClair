@@ -1,0 +1,205 @@
+{
+ "questions": {
+  "b23p4A1a": {
+   "hybridOnly": true,
+   "route": [
+    "Continuity of f(x) = √x(1 − ln x), f(0) = 0, at 0 to the right. Idea (card idea, a pick): continuous means lim at 0⁺ = f(0). Confusion: «f(0) is defined is enough» (b23p4_value_is_enough).",
+    "Rewrite (card rewrite, a line): ln x = 2 ln √x, so f(x) = √x − 2√x ln √x. Confusions: 2√x ln x, the 2 kept (b23p4_ln_sqrt_double); √x ln √x, the 2 lost (b23p4_ln_sqrt_half).",
+    "Conclude (card conclude, a pick): X ln X → 0 with X = √x → 0⁺, so the limit is 0 = f(0). Confusions: +∞ because ln x → −∞; «0 × anything = 0» (fi_as_value).",
+    "Never first: the rewritten form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x ln x near 0⁺ with an hline at y = 0 (the course limit X ln X → 0); never f itself near 0"
+    }
+   ]
+  },
+  "b23p4A1b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at 0⁺. Rewrite (card rewrite, a lim line): f(x)/x = (1 − ln x)/√x (√x/x = 1/√x).",
+    "Limit (card limit): 1 − ln x → +∞ and √x → 0⁺, so +∞.",
+    "Meaning (card interpret, a pick): f is not dérivable à droite en 0; ξ has a demi-tangente verticale at O. Confusions: a vertical asymptote x = 0 (f has a value at 0); a horizontal tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "algebraic-fractions",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = √(x − 1) + 2 with a point at 1: a vertical half-tangent at its start; never f itself near 0"
+    }
+   ]
+  },
+  "b23p4A2a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at +∞. Form (card rewrite, a pick): √x → +∞ and 1 − ln x → −∞, (+∞) × (−∞), no forme indéterminée. Confusions: «∞ × ∞ is indeterminate»; both to +∞.",
+    "Limit (card limit, a lim line): lim(x→+∞) f(x) = −∞.",
+    "Meaning (card interpret, a pick): an infinite limit, no horizontal asymptote; the next question studies f(x)/x for the branch. Confusions: «y = −∞»; «x = +∞»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = 3 − ln x on a wide window: it goes down slowly without a floor; never f itself"
+    }
+   ]
+  },
+  "b23p4A2b": {
+   "hybridOnly": true,
+   "route": [
+    "Branch at +∞. Idea (card idea, a pick): f → −∞, so f(x)/x tells the direction of the curve. Confusions: «f(x)/x is f′» ; «it gives a vertical asymptote».",
+    "Rewrite (card rewrite, a line): f(x)/x = 1/√x − 2 ln √x/√x (ln x = 2 ln √x again). Confusion: the 2 lost (b23p4_ln_sqrt_half).",
+    "Conclude (card conclude, a pick): ln X/X → 0 with X = √x, so the limit is 0: branche parabolique de direction (O, i). Confusions: a horizontal asymptote y = 0 (b23p4_ratio_as_asymptote); direction (O, j) (b23p4_branch_axis_swapped).",
+    "Never first: the rewritten form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "ln x next to ln x/x (models named g and h) on a wide window: g grows forever, h goes to 0; never f itself"
+    }
+   ]
+  },
+  "b23p4A3a": {
+   "hybridOnly": true,
+   "route": [
+    "f′ by the product rule (card rule, a pick): (uv)′ = u′v + uv′, u = √x, v = 1 − ln x. Confusions: u′v′ (b23p4_product_rule); u′v − uv′.",
+    "v′ (card inner, a line): −1/x. Confusion: +1/x (b23p4_v_sign).",
+    "f′ (card derive, a line): (1/(2√x))(1 − ln x) − √x/x = (1 − ln x − 2)/(2√x), so f′(x) = −(1 + ln x)/(2√x). Confusions: (3 − ln x)/(2√x) from the wrong sign of v′ (b23p4_v_sign); u′ × v′ (b23p4_product_as_product)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a product model g(x) = x(2 − ln x) at a point, its slope from the product rule; never f itself"
+    }
+   ]
+  },
+  "b23p4A3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f′ (card sign, a pick): 2√x > 0, so the sign of −(1 + ln x): positive before 1/e, negative after. Confusions: always negative «because of the minus» (sign_arrow_mismatch); the change at x = 1.",
+    "Top (card top, a pick): f(1/e) = (1/√e)(1 + 1) = 2/√e (ln(1/e) = −1). Confusions: 0 «where f′ = 0»; ln(1/e) = 1 (b23p4_ln_inverse_sign).",
+    "Ends (card ends, a pick): f(0) = 0 and −∞ at +∞ (question 2.a). Confusions: +∞; 0.",
+    "Table (card table, a pick): increasing from 0 to 2/√e, then decreasing to −∞. Confusion: a minimum (extremum_without_sign_change)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model 2 + ln x with colorBySign (it changes sign at 1/e²), or a model x(1 − ln x) for the top of a table; never f itself"
+    }
+   ]
+  },
+  "b23p4A4a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at I(e, 0). Values (card idea, a pick): f(e) = 0 and f′(e) = −(1 + 1)/(2√e) = −1/√e (ln e = 1). Confusions: ln e = 0, slope −1/(2√e) (b23p4_ln_e_zero); f(e) = √e.",
+    "Rewrite (card rewrite, a line): y = f′(e)(x − e) + f(e) = −(x − e)/√e. Confusion: a plus sign (tangent_sign).",
+    "Conclude (card conclude, a pick): this is the equation in the question. Confusions: f(e) and f′(e) swapped in the formula (b23p4_tangent_formula); a rising tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g(x) = √x at x0 = 4 (point and slope put in the formula); never f itself"
+    }
+   ]
+  },
+  "b23p4A4b": {
+   "hybridOnly": true,
+   "route": [
+    "Position of ξ and T on [e, +∞[, all picks. Difference (card rewrite): φ(x) = f(x) + (x − e)/√e, φ′(x) = f′(x) + 1/√e. Confusions: f minus T written with a minus (common_denominator_sign); the sign of f alone.",
+    "Compare (card compare): the table of f′ (from question 3.a) shows f′(x) ≥ −1/√e, its minimum at e, so φ′ ≥ 0 and 0 only at e. Confusions: f′ < 0 so φ′ < 0 (b23p4_increasing_means_positive); f′ → 0 at +∞.",
+    "Conclude (card conclude): φ increases from φ(e) = 0, so φ ≥ 0: ξ is above T on [e, +∞[. Confusion: only one side checked (b23p4_sign_one_side)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (x − 2)² − 3, or x³/8 − 1, with a point where it is 0: a function that increases from 0 stays ≥ 0; never f itself"
+    }
+   ]
+  },
+  "b23p4A5b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing ξ, all picks. Lines (card lines): T through I(e, 0), and the demi-tangente verticale at O. Confusions: an asymptote x = 0; a horizontal tangent at O.",
+    "Points (card points): O, the top (1/e ; 2/√e) and I(e ; 0) on the x-axis. Confusions: the top at x = 1; I at x = 1.",
+    "Curve (card curve): up from O to the top, then down, crossing at e under T on the left and above after, with the branche parabolique (O, i). Then the plot of ξ with T."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "f itself (expr:sqrt(x)*(1-ln(x))) at x0 = e, only after the last card; in help, a model 4 − (x − 2)² with its top"
+    }
+   ]
+  }
+ }
+}

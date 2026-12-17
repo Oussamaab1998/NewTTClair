@@ -5,7 +5,7 @@
  * to read a public bucket, and no key is ever in the app (CLAUDE.md rule 3).
  *
  * The owner's free project (2026-12-17). Release builds carry only the
- * paper of the pilot's exercises and download their lessons (§6.11).
+ * paper of every exercise and download its lesson (§6.11, §6.12).
  */
 export const CONTENT_BASE_URL =
   'https://erxzwnepinaynqsugwpw.supabase.co/storage/v1/object/public/lessons';
@@ -14,6 +14,3 @@ export const CONTENT_BASE_URL =
 export const CONTENT_ALLOWED_HOSTS: readonly string[] = [
   'erxzwnepinaynqsugwpw.supabase.co',
 ];
-
-/** The pilot (owner, 2026-12-17): the Bac Mathématiques track only. */
-export const PILOT_TRACK = '4s-m';

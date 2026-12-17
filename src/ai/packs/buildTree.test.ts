@@ -11,7 +11,7 @@ import { mutationsFor } from '../../method/mutations';
 import { buildGraphFor, templateOf } from '../../method/templates';
 import type { GraphRuntime } from '../checks/lines';
 import { buildExercisePack, givenNumbers } from './build';
-import { hasTutorNotes, TUTOR_NOTES } from './notes';
+import { bundledNotes, hasTutorNotes } from './notes';
 
 const TREE = 'bac2022p-sc-ex2';
 /** The template of each question (src/method/templatesTree.ts). */
@@ -105,7 +105,7 @@ describe('the given numbers of a tree question', () => {
 });
 
 describe(`the notes of ${TREE}`, () => {
-  const notes = TUTOR_NOTES[TREE]!;
+  const notes = bundledNotes(TREE)!;
 
   it('exist for its four questions and never open the AI-led chat', () => {
     expect(Object.keys(notes)).toEqual(['t1', 't2', 't3', 't4']);
@@ -154,7 +154,7 @@ describe(`the exercise pack of ${TREE}`, () => {
       const q = pack().questions.get(id)!;
       expect(q.domain).toBe('tree');
       expect(q.main!.graph.template).toBe(TEMPLATES[id]);
-      expect(q.notes).toBe(TUTOR_NOTES[TREE]![id]);
+      expect(q.notes).toBe(bundledNotes(TREE)![id]);
       // The three fractions the statement gives (two only on its figure), whole.
       expect(q.given.slice(0, 3)).toEqual(['2/3', '1/4', '5/12']);
       for (const part of ['2', '3', '5', '12']) {

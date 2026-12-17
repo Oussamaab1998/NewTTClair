@@ -1,0 +1,151 @@
+{
+ "questions": {
+  "dq11a": {
+   "hybridOnly": true,
+   "route": [
+    "Solve (E1): y′ + 3y = 2. Pick (card form): write it y′ = −3y + 2, so a = −3 and b = 2. Write (card general, a line): y(x) = k e^(−3x) + 2/3. Pick (card conclude): the solutions are x ↦ k e^(−3x) + 2/3 for every real k.",
+    "Moving 3y across flips its sign: a = −3, not 3 (dq1_sign_a). The constant is −b/a, the constant solution (slips: −2/3 dq1_sign_ba, 2 dq1_b_not_ba). No condition here: k stays free (dq1_one_solution).",
+    "Never first: the general solution written out."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model solution w(x) = 7e^(−x) + 5 of w′ = −w + 5 (name w) with an asymptote marker at 5: every solution settles on the constant solution y = −b/a; never the exercise's equation"
+    }
+   ]
+  },
+  "dq11b": {
+   "hybridOnly": true,
+   "route": [
+    "Find the solution f with f(0) = 1. Pick (card form): replace x by 0 in the general solution. Write (card general, a line): f(x) = k e^(−3x) + 2/3. Write (card initial, the bare value or a calculation ending in it): k = 1/3 («k =» is printed). Write (card solution, a line): f(x) = (1/3)e^(−3x) + 2/3. Pick (card conclude): one solution.",
+    "e⁰ = 1, so k + 2/3 = 1. Confusions: point and value swapped (dq1_condition_swapped), the condition put in the equation (dq1_condition_on_equation), 2/3 added instead of subtracted (dq1_k_sum), k left as 1 (dq1_k_one).",
+    "Never first: the value of k or f(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "chain-rule-exp"
+   ],
+   "prerequisites": [
+    "chain-rule-exp"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model w(x) = 7e^(−x) + 5 (name w) with a point marker at x = 0 showing w(0) = 12: the condition picks the one curve through that point; never f of the exercise"
+    }
+   ]
+  },
+  "dq11c": {
+   "hybridOnly": true,
+   "route": [
+    "Compute lim f(x) at +∞ with f(x) = (1/3)e^(−3x) + 2/3. Pick (card rewrite): −3x → −∞ so e^(−3x) → 0, no forme indéterminée. Write (card limit, a lim line): the limit is 2/3. Pick (card interpret): y = 2/3 is a horizontal asymptote at +∞.",
+    "The minus sign of the exponent decides. Confusions: +∞ (dq1_exp_inf), 1 = f(0) (dq1_lim_f0), a vertical asymptote (dq1_asym_kind).",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits"
+   ],
+   "prerequisites": [
+    "exp-limits"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model g(x) = 6e^(−x/2) + 5 (name g) with an asymptote marker at 5, the curve settling from above; never f of the exercise"
+    }
+   ]
+  },
+  "dq12a": {
+   "hybridOnly": true,
+   "route": [
+    "Vrai ou faux: y(x) = cos 2x + sin 2x is the solution of y″ + 4y = 0 with y(0) = 1 and y′(0) = 2. Write (card substitute, a line): y″ + 4y down to 0, with y′ = −2 sin 2x + 2 cos 2x and y″ = −4 cos 2x − 4 sin 2x. Write (card value, a calculation ending in its value): y(0) = 1. Write (card slope): y′(0) = 2. Pick (card conclude): Vrai.",
+    "cos 0 = 1 and sin 0 = 0 (dq1_derivative_at_zero). Two derivatives bring cos back with a minus (dq1_second_sign). «Vrai» needs all three plus the uniqueness of the solution with y(0), y′(0) given; the equation alone is not enough (dq1_conditions_forgotten).",
+    "Never first: the verdict."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model w(x) = cos 4x + sin 4x (name w, solution of w″ + 16w = 0) or v(x) = cos 4x − sin 4x (name v) with a point marker at 0: its value and whether it rises or falls there; never y of the exercise"
+    }
+   ]
+  },
+  "dq12b": {
+   "hybridOnly": true,
+   "route": [
+    "Vrai ou faux: y(x) = cos 2x − sin 2x is the solution of y″ + 4y = 0 with y(0) = 1 and y′(0) = 2. Write (card substitute, a line): y″ + 4y down to 0, with y′ = −2 sin 2x − 2 cos 2x and y″ = −4 cos 2x + 4 sin 2x. Write (card value, a calculation ending in its value): y(0) = 1. Write (card slope): y′(0) = −2. Pick (card conclude): Faux.",
+    "cos 0 = 1 and sin 0 = 0 (dq1_derivative_at_zero). Two derivatives bring cos back with a minus (dq1_second_sign). y′(0) = −2 ≠ 2: one failed condition is enough for «Faux», even though y″ + 4y = 0 and y(0) = 1 hold (dq1_conditions_forgotten if he says vrai).",
+    "Never first: the verdict."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model w(x) = cos 4x + sin 4x (name w, solution of w″ + 16w = 0) or v(x) = cos 4x − sin 4x (name v) with a point marker at 0: its value and whether it rises or falls there; never y of the exercise"
+    }
+   ]
+  },
+  "dq12c": {
+   "hybridOnly": true,
+   "route": [
+    "Vrai ou faux: y(x) = 3cos(x/2) is a solution of 4y″ + y = 0. Pick (card form): compute y″ and replace in 4y″ + y, for every x. Write (card substitute, a line): 4(−(3/4)cos(x/2)) + 3cos(x/2) = 0. Pick (card conclude): Vrai.",
+    "The factor 1/2 comes out at each of the two derivatives: y″ = −(3/4)cos(x/2) (dq1_chain_half if once). The 4 does not break the form: divide by 4, y″ + (1/4)y = 0 (dq1_coefficient_four). No condition: one point is not a check (dq1_one_point).",
+    "Never first: the verdict or y″."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model u(x) = 2cos(x/4) (name u), a solution of 16u″ + u = 0, slow waves; never y of the exercise"
+    }
+   ]
+  },
+  "dq12d": {
+   "hybridOnly": true,
+   "route": [
+    "Vrai ou faux: for every real x, cos 2x + sin 2x = √2 cos(2x − π/4). Pick (card idea): start from √2 cos(2x − π/4) and expand cos(a − b). Write (card rewrite, one chain of = from the left side): √2(cos 2x·√2/2 + sin 2x·√2/2) = cos 2x + sin 2x. Pick (card conclude): Vrai.",
+    "cos(a − b) = cos a cos b + sin a sin b, a plus in the middle (dq1_cos_diff_sign); cos does not distribute (dq1_cos_linear); cos(π/4) = sin(π/4) = √2/2 and √2·√2/2 = 1 (dq1_lost_root). An identity is proved by the calculation for every x, never by trying one x (dq1_one_point). The target alone is a copy.",
+    "Never first: the simplified chain."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model h(x) = cos(x − π/6) (name h) with a point marker at π/6, its maximum: the same curve as (√3/2)cos x + (1/2)sin x; never the exercise's identity"
+    }
+   ]
+  }
+ }
+}

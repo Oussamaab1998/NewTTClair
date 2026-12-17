@@ -1,0 +1,260 @@
+{
+ "about": [
+  "3ème Sc. exp., limites et comportements asymptotiques (docs/exercises/3S-SE-ASYMPTOTES-EX2.md). f(x) = √(x² + 2x + 5) = √((x + 1)² + 4), the distance from the antenna A(−1, 2) to the car M(x, 0) (the bank calls it d; the board reads only f, g, h…). Symmetry axis x = −1, minimum 2 at H(−1, 0), slanted asymptotes y = x + 1 at +∞ and y = −x − 1 at −∞. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "la2_1a": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card idea, a pick): AM = √((x_M − x_A)² + (y_M − y_A)²). Confusions: the two gaps added (la2_distance_sum), the root forgotten (la2_distance_no_root).",
+    "Calculation (card rewrite, a line): √((x − (−1))² + (0 − 2)²) = √(x² + 2x + 1 + 4) = √(x² + 2x + 5). Slips: x − (−1) written x − 1 (la2_minus_negative), (x + 1)² = x² + 1 (la2_square_sum).",
+    "Conclusion (card conclude, a pick): true for every real x, no condition was used.",
+    "Another example if asked: B(3, 3), N(x, 0) gives √(x² − 6x + 18)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": []
+  },
+  "la2_1b": {
+   "hybridOnly": true,
+   "route": [
+    "Canonical form (card rewrite, a line): x² + 2x + 5 = (x + 1)² + 4. Slip: (x + 1)² + 5 (la2_square_constant).",
+    "Comparison (card compare, a line): (x + 1)² + 4 ≥ 4 > 0. The decisive fact: a square is ≥ 0.",
+    "Conclusion (card conclude, a pick): defined (positive under the root) and continuous (root of a continuous positive polynomial). Confusion: only «defined» concluded (la2_half_shown)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^2+2x+5 on [−4, 2], range [−1, 14], hline at 4, point at −1: the parabola never goes below 4"
+    }
+   ]
+  },
+  "la2_2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): replace x in the canonical form √((x + 1)² + 4). Confusions: computing f(−x) (la2_parity_instead), f(−2 − x) = −2 − f(x) (la2_composition_split).",
+    "Calculation (card rewrite, lines): √((−2 − x + 1)² + 4) = √((−x − 1)² + 4) = √((x + 1)² + 4). The decisive fact: (−x − 1)² = (x + 1)². Slip: the sign in the bracket lost (la2_bracket_sign).",
+    "Axis (card conclude, a pick): Q′(−2 − x, f(x)) is on (C), so x = −1 is an axis of symmetry. Confusions: the y-axis (la2_axis_zero), a centre (la2_center_axis).",
+    "For the car (pick p_car): two positions symmetric about H(−1, 0) are equally far from the antenna."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5) on [−6, 4], range [0, 6], vline at −1, point at −1: fold the curve on the vertical line"
+    }
+   ]
+  },
+  "la2_2b": {
+   "hybridOnly": true,
+   "route": [
+    "Writing (card rewrite, a pick): f(x) = √((x + 1)² + 4). Confusions: √(a + b) = √a + √b (la2_root_split), the root dropped (la2_root_dropped).",
+    "Comparison (card compare, a line): f(x) = √((x + 1)² + 4) ≥ √4 = 2, the root being increasing.",
+    "Minimum (card conclude, a pick): equality only when (x + 1)² = 0, x = −1: the car at H. Confusions: the minimum at O (la2_min_at_zero), never reached (la2_min_not_reached)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5) on [−6, 4], range [0, 6], hline at 2, point at −1: the curve touches y = 2 once"
+    }
+   ]
+  },
+  "la2_3a": {
+   "hybridOnly": true,
+   "route": [
+    "Form (card rewrite, a pick): every term under the root → +∞, no forme indéterminée. Confusions: «factor first» (not_indeterminate), √(+∞) unknown (la2_root_unknown).",
+    "Limit (card limit, a lim line): lim(x→+∞) f(x) = +∞. Slips: −∞ (inf_sign), 0 (la2_limit_zero).",
+    "Meaning (card interpret, a pick): the distance grows without bound; no horizontal asymptote (la2_infinite_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5) on [−1, 10], range [0, 12]: it climbs without stopping"
+    }
+   ]
+  },
+  "la2_3b": {
+   "hybridOnly": true,
+   "route": [
+    "At −∞, x² → +∞ and 2x → −∞ under the root: a forme indéterminée.",
+    "Rewrite (card rewrite, a lim line): factor x² under the root, √(x²(1 + 2/x + 5/x²)).",
+    "Limit (card limit): x² → +∞, the bracket → 1, so +∞. Slip: −∞ because x is negative (inf_sign); a root is positive.",
+    "Meaning (card interpret, a pick): the distance grows without bound to the left too."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5) on [−10, 1], range [0, 12]"
+    },
+    {
+     "name": "LimitExplorer",
+     "when": "fn expr:sqrt(x^2+2x+5), direction -inf: slide x to the left and watch f(x) grow"
+    }
+   ]
+  },
+  "la2_4a": {
+   "hybridOnly": true,
+   "route": [
+    "Absolute value (card rewrite, a pick): |x + 1| = √((x + 1)²). Confusions: |x + 1| = x + 1 (la2_abs_dropped), = (x + 1)² (la2_abs_square).",
+    "Comparison (card compare, a line): f(x) = √((x + 1)² + 4) > √((x + 1)²) = |x + 1|, the root strictly increasing.",
+    "Deduction (pick p_deduce): |a| ≥ a and |a| ≥ −a give f(x) − x − 1 > 0 and f(x) + x + 1 > 0, for every x. Confusion: only one of the two (la2_half_shown).",
+    "Conclusion (card conclude, a pick): strict, for every real x. Confusion: ≥ only (strict_needed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5)-abs(x+1) on [−8, 6], range [−0.5, 2.5], hline at 0: the gap stays above 0"
+    }
+   ]
+  },
+  "la2_4b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): multiply and divide by f(x) + x + 1, which is > 0 by 4.a. Confusions: squaring the difference (la2_square_difference), splitting the root (la2_root_split).",
+    "Calculation (card rewrite, a line): (x² + 2x + 5 − (x + 1)²)/(f(x) + x + 1) = 4/(f(x) + x + 1). Slip: a plus between the squares (la2_conj_plus).",
+    "Conclusion (card conclude, a pick): true for every x; nothing is excluded (la2_den_zero_wrong).",
+    "Another example if asked: √10 − 3 = 1/(√10 + 3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": []
+  },
+  "la2_4c": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (card rewrite, a lim line): lim(f(x) − (x + 1)) = lim 4/(√(x² + 2x + 5) + x + 1), from 4.b.",
+    "Limit (card limit): a fixed number over something → +∞ gives 0. Slip: 4, the numerator (la2_numerator_limit).",
+    "Meaning (card interpret, a pick): Δ : y = x + 1 is an oblique asymptote at +∞. Confusions: y = 0 horizontal (la2_hor_for_oblique), the curve cuts Δ (la2_asym_cut).",
+    "Position (pick p_position): f(x) − (x + 1) > 0 by 4.a, so (C) is above Δ. Confusions: below (la2_position_reversed), read from the limit (la2_position_from_limit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5)-(x+1) on [0, 30], range [−0.3, 2.5], asymptote marker at 0: the gap shrinks to 0, always positive (f with its slanted line cannot be drawn yet)"
+    },
+    {
+     "name": "LimitExplorer",
+     "when": "fn expr:sqrt(x^2+2x+5)-(x+1), direction +inf: slide x and watch the gap tend to 0"
+    }
+   ]
+  },
+  "la2_4d": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (card rewrite, a lim line): lim(f(x) − (−x − 1)) = lim 4/(√(x²(1 + 2/x + 5/x²)) − x − 1); the root is factored as in question 3 at −∞.",
+    "Limit (card limit): the denominator → +∞, so 0.",
+    "Meaning (card interpret, a pick): Δ′ : y = −x − 1 is an oblique asymptote at −∞.",
+    "Symmetry (pick p_sym): the symmetric of (x, x + 1) about x = −1 is (−2 − x, x + 1), on Δ′. Confusions: Δ and Δ′ parallel (la2_parallel_lines), symmetric about O (la2_center_axis)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5)+x+1 on [−30, −1], range [−0.3, 2.5], asymptote marker at 0: the gap shrinks to 0 on the left"
+    }
+   ]
+  },
+  "la2_5a": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card rewrite, a pick): for x ≥ −1 both f(x) and x + 1,1 are positive, so squaring keeps the order. Confusions: squaring without checking (la2_square_any_sign), squaring reverses (la2_square_reverses).",
+    "Chain (card solve, lines of ⇔): f(x) < x + 1,1 ⇔ x² + 2x + 5 < (x + 1,1)² ⇔ 3,79 < 0,2x ⇔ x > 18,95.",
+    "Meaning (card conclude, a pick): past abscissa 18,95, AM and HM differ by less than 100 m (the asymptote in kilometres). Confusions: before the point (la2_equiv_reversed), AM itself small (la2_difference_read)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2+2x+5)-(x+1) on [−1, 30], range [0, 2.2], hline at 0.1, vline at 18.95: the gap goes under 0.1 after the vertical line"
+    }
+   ]
+  },
+  "la2_5b": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (card rewrite, a pick): 25 > 18,95, so 5.a applies. Confusions: the calculator (la2_calculator), the limit used for a value (la2_limit_for_value).",
+    "Upper bound (card compare, a line): f(25) < 25 + 1,1 = 26,1.",
+    "Encadrement (card conclude, a pick): 4.a gives f(25) > 26, so 26 < f(25) < 26,1. Confusions: one bound only (la2_half_shown), bounds on the wrong side (la2_bound_wrong).",
+    "Check without a root if asked: 26² = 676 < 680 < 681,21 = 26,1²."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": []
+  }
+ }
+}

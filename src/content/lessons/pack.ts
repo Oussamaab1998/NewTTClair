@@ -20,6 +20,16 @@ export const QuestionNotesSchema = z.strictObject({
   hybridOnly: z.literal(true).optional(),
 });
 
+/**
+ * An exercise's tutor notes file in the repo, src/content/notes/<id>.json
+ * (docs/BACKEND_PLAN.md §6.12). Only `questions` travels in the package.
+ */
+export const NotesFileSchema = z.strictObject({
+  /** The authors' remarks on the exercise; never sent to the model. */
+  about: z.array(z.string()).optional(),
+  questions: z.record(z.string(), QuestionNotesSchema),
+});
+
 export const LESSON_PACK_FORMAT = 1;
 
 export const LessonPackSchema = z.strictObject({

@@ -1,0 +1,216 @@
+{
+ "questions": {
+  "ls3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Compute u₁ and u₂ for u₀ = 1, uₙ₊₁ = (1/2)uₙ + 3. Rule (card rule, a pick): the term after is the formula applied to the term before (n = 0 gives u₁ from u₀).",
+    "u₁ (card u1, a line such as u(1) = (1/2)(1) + 3 = 7/2), then u₂ from u₁ (card u2). Confusions: uₙ replaced by n (ls3_index_for_term); u₂ computed from u₀; 3 not put over the common denominator.",
+    "Never first: the values u₁ or u₂."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = (2/3)x + 4 with a point at x = 9, so h(9) reads as the next term; never the recurrence of the exercise"
+    }
+   ]
+  },
+  "ls3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Show (uₙ) is neither arithmetic nor geometric: one counter-example each way, from u₀, u₁, u₂.",
+    "Lines u₁ − u₀, then u₂ − u₁ (different: not arithmetic), then u₂/u₁ compared with u₁/u₀ (different: not geometric; divide by a fraction = multiply by its inverse); conclusion is a pick. Confusions: «many terms are needed» (ls3_counterexample_not_enough); «it grows, so arithmetic» (ls3_growing_means_arith).",
+    "Never first: the two differences or the quotient values."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "12 − 3(2/3)ˣ with points at 0, 1, 2: the steps shrink, so not arithmetic"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "8(3/4)ˣ with points: what a geometric sequence looks like, the same ratio each time"
+    }
+   ]
+  },
+  "ls3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Show vₙ = uₙ − 6 is geometric; give its ratio and first term. First card (a pick): what to show is vₙ₊₁ = q vₙ for every n.",
+    "Relation line: vₙ₊₁ = uₙ₊₁ − 6 = (1/2)uₙ − 3 = (1/2)(uₙ − 6) = (1/2)vₙ (a bare copy of the result is not credited); then v₀ = u₀ − 6. Confusions: the ratio inverted, 2vₙ (known slip line ls3_ratio_inverse); one quotient v₁/v₀ given as a proof (ls3_one_ratio_enough).",
+    "Never first: the ratio or v₀."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "8(3/4)ˣ with points at 0 to 3: each term is the one before times the ratio"
+    }
+   ]
+  },
+  "ls3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Write vₙ then uₙ in terms of n. Formula (a pick): vₙ = v₀ qⁿ.",
+    "Line vₙ = v₀(1/2)ⁿ with v₀ replaced; then uₙ = vₙ + 6 written out in n. Confusions: qⁿ⁺¹ (known slip ls3_power_shift); uₙ = vₙ − 6 (known slip ls3_back_sign). Check: n = 0 gives u₀.",
+    "Never first: the closed forms."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "8(3/4)ˣ with its points for vₙ"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "12 − 3(2/3)ˣ with its points: an explicit form gives every term"
+    }
+   ]
+  },
+  "ls3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Deduce lim vₙ and lim uₙ. Fact (a pick): 0 < 1/2 < 1 so (1/2)ⁿ → 0.",
+    "Line lim vₙ = 0; then read uₙ = 6 − 5(1/2)ⁿ term by term in a small table «terme | limite»: lim uₙ = 6 − 5 × 0. Confusions: lim vₙ = v₀ (known value slip ls3_limit_first_term); «the power grows»; «the power stays 1/2».",
+    "Never first: the limit values."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(2/3)ˣ going down to its asymptote 0"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "12 − 3(2/3)ˣ settling at its asymptote 12"
+    }
+   ]
+  },
+  "ls3Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ₊₁ − uₙ = 5(1/2)ⁿ⁺¹ (printed: a bare copy is not credited), then deduce the sens de variation.",
+    "Line: subtract the two explicit forms (the 6s cancel), factor 5(1/2)ⁿ, reach 5(1/2)ⁿ⁺¹; then the line uₙ₊₁ − uₙ > 0; conclusion «strictement croissante» is a pick. Confusions: uₙ − uₙ₊₁ (known slip ls3_diff_order); «the difference shrinks, so décroissante»; «it tends to 0, so constante».",
+    "Never first: the conclusion croissante."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "12 − 3(2/3)ˣ with points rising: each step is the difference, always positive"
+    }
+   ]
+  },
+  "ls3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Sₙ = v₀ + … + vₙ in terms of n, then its limit. Formula (a pick): n + 1 terms, q ≠ 1, Sₙ = v₀(1 − qⁿ⁺¹)/(1 − q).",
+    "Line Sₙ = −5(1 − (1/2)ⁿ⁺¹)/(1/2) = −10(1 − (1/2)ⁿ⁺¹); line lim (1/2)ⁿ⁺¹ = 0; line lim Sₙ = −10(1 − 0). Confusions: qⁿ instead of qⁿ⁺¹ (known slip ls3_sum_count); the arithmetic-sum formula; lim Sₙ = 0 (known value slip ls3_sum_limit_zero).",
+    "Never first: the closed form or the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "32(1 − (3/4)^{x+1}): partial sums of 8(3/4)ⁿ climbing to their asymptote 32"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "(2/3)ˣ going to 0, for the power"
+    }
+   ]
+  },
+  "ls3Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "wₙ = u₀ + … + uₙ (the source's S'ₙ) in terms of n, then its limit. Relation (a pick): uₖ = vₖ + 6, so wₙ = Sₙ + 6(n + 1).",
+    "Line wₙ = Sₙ + 6(n + 1) = 6n − 4 + 10(1/2)ⁿ⁺¹; line lim wₙ = +∞, read term by term (6n − 4 → +∞, the rest → 0, no forme indéterminée). Confusions: Sₙ + 6n (known slip ls3_count_sixes); Sₙ + 6 (ls3_six_once); the limit of Sₙ given.",
+    "Never first: the closed form of wₙ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the line 12x + 3: a sum that grows like a line"
+    }
+   ]
+  },
+  "ls3Q5": {
+   "hybridOnly": true,
+   "route": [
+    "Smallest n with uₙ > 5,99. Start (a pick): uₙ = 6 − 5(1/2)ⁿ, not the recurrence or the limit.",
+    "⇔ chain: 6 − 5(1/2)ⁿ > 599/100 ⇔ 5(1/2)ⁿ < 1/100 ⇔ 2ⁿ > 500 ⇔ n ≥ 9 (5.99 may be typed with a point); conclusion (a pick): 2⁸ = 256 < 500 < 512 = 2⁹ and 2ⁿ grows. No ln (ST and SI). Confusions: the inequality not reversed when multiplying by −1 or inverting; n = 8 (ls3_threshold_off_by_one); n = 10 (ls3_strict_reading).",
+    "Never first: n = 9 or the number 500."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "2ˣ crossing the line 100 between 6 and 7 (a help model); never the exercise's 500"
+    }
+   ]
+  }
+ }
+}

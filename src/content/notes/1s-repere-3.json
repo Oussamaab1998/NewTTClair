@@ -1,0 +1,154 @@
+{
+ "questions": {
+  "rp3Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Orthonormal repère (O, I, J) on a grid x from −3 to 5, y from −4 to 4. Points A(−2 ; 1), B(2 ; 3), C(4 ; −1). Look (card look, a pick): the abscissa is read on the horizontal axis first, the ordinate on the vertical axis; a minus sign means left or down. Confusion: x and y swapped (mut.rep_swap), a sign dropped (rp3_signe_place).",
+    "Place (card place1, a line, curve_draw): «A(-2;1) B(2;3) C(4;-1)», judged point by point on the grid. A point at the wrong place is refused and stays on the step.",
+    "Conclude (card conclude, a pick): the three points are placed by their two coordinates."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with prop `grid`: one point of its own (never A B C) reached from O by its two steps, «les marches»."
+    }
+   ]
+  },
+  "rp3Q2": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board, with its grid): A(−2 ; 1), B(2 ; 3), C(4 ; −1). Idea (card idea, a pick): the components of →AB are the arrival minus the start, x with x and y with y, written as a column. Confusion: start minus arrival (mut.rep_order, the opposite vector).",
+    "Coords, coords2, coords3 (lines, judged by src/engine/repere.ts): →AB = (4 ; 2), →BC = (2 ; −4), →AC = (6 ; −2). Slips: x_B − x_C for →BC (mut.rep_order: after «Vérifier» the figure draws his arrow dashed with its staircase, «les marches»), x and y swapped (mut.rep_swap), a sign lost in −(−2).",
+    "Conclude (card conclude, a pick): the three vectors and their components."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with props `grid` and `vectors`: one arrow of its own with its staircase «+3 →, +2 ↑», never the points A B C."
+    }
+   ]
+  },
+  "rp3Q3": {
+   "hybridOnly": true,
+   "route": [
+    "Same figure (triangle ABC drawn on the grid). Idea (card idea, a pick): in an orthonormal repère AB = √((x_B − x_A)² + (y_B − y_A)²), Pythagoras on the staircase. Confusion: the sum of the components without squares (rp3_sans_carres).",
+    "Coords, coords2, coords3 (lines): AB = √20 = 2√5, BC = √20 = 2√5, AC = √40 = 2√10; the root and its simplification may come on two lines. Slips: the root forgotten (mut.rep_no_root), the components not squared (rp3_sans_carres), a negative squared to a negative.",
+    "Conclude (card conclude, a pick): AB = BC, so ABC is isosceles in B. Never first: the right angle (question 4)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with prop `grid`: a segment of its own and its staircase as a right triangle (a 3-4-5 one), never A B C."
+    }
+   ]
+  },
+  "rp3Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Same figure. Idea (card idea, a pick): compare the square of the longest side with the sum of the squares of the two others (réciproque de Pythagore). Confusion: comparing the lengths without squares.",
+    "Coords (a line): AB² + BC² = 20 + 20 = 40. Coords2 (a line): AC² = 6² + (−2)² = 40.",
+    "Claim (card claim, a line, engine.geo2d): «ABC rectangle isocèle en B»; reason card gl.pythagore-reciproque. Slip: the right angle at A (rp3_angle_droit_sommet: the right angle is at the vertex opposite the longest side).",
+    "Conclude (card conclude, a pick): ABC is right-angled and isosceles in B."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with prop `grid`: a right isosceles triangle of its own with its two equal staircases, never A B C."
+    }
+   ]
+  },
+  "rp3Q5": {
+   "hybridOnly": true,
+   "route": [
+    "Same figure (K not drawn yet). Idea (card idea, a pick): the midpoint has the mean of the coordinates, ((x_A + x_C)/2 ; (y_A + y_C)/2). Confusion: the half of the difference (rp3_milieu_difference).",
+    "Coords (a line): K((−2 + 4)/2 ; (1 + (−1))/2) = (1 ; 0). Slip: the sum not divided by two (mut.rep_mid_half).",
+    "Conclude (card conclude, a pick): K(1 ; 0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with prop `grid`: a segment of its own with its midpoint halfway along each staircase."
+    }
+   ]
+  },
+  "rp3Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Same figure with K (D not drawn yet). D is the point with →AD = →BC. Idea (card idea, a pick): name D(x ; y), write →AD with x and y, set its components equal to those of →BC = (2 ; −4). Confusion: D taken as the components of →BC (rp3_point_vecteur).",
+    "Coords (lines, D unknown: every right line on the way counts): →AD = (x + 2 ; y − 1), then (x + 2 ; y − 1) = (2 ; −4), x = 0, y = −3, D(0 ; −3). Slips: start minus arrival in →AD (mut.rep_order), x and y swapped (mut.rep_swap).",
+    "Conclude (card conclude, a pick): D(0 ; −3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with props `grid` and `vectors`: one arrow of its own and the same arrow started at another point."
+    }
+   ]
+  },
+  "rp3Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure: the square ABCD with K and its dashed diagonals. Idea (card idea, a pick): the diagonals [AC] and [BD] have the same midpoint, so ABCD is a parallelogram; with AB = BC (question 3) a losange; with the right angle at B (question 4) a carré. Confusion: the wrong diagonal [AB] (rp3_mauvaise_diagonale).",
+    "Coords (a line): the midpoint of [BD], ((2 + 0)/2 ; (3 + (−3))/2) = (1 ; 0), the same as K. The bare «(1;0)» is not credited (it is given). Slip: not divided by two (mut.rep_mid_half).",
+    "Claim (card claim, a line): «ABCD parallélogramme»; reason card gl.parallelogramme-diagonales. Slip: ABDC (rp3_ordre_sommets, the vertices out of the tour).",
+    "Claim2 (card claim2, a line): «ABCD carré»; reason cards gl.losange then gl.carre (the losange step is in the hints). Confusion: a rectangle only (rp3_rectangle_carre).",
+    "Conclude (card conclude, a pick): ABCD is a square."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "repere-coordinates",
+    "vectors-chasles"
+   ],
+   "prerequisites": [
+    "repere-coordinates"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model with prop `grid`: a parallelogram of its own with its diagonals and their common midpoint, never A B C D."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "about": [
+  "4ème Mathématiques, fonction logarithme népérien (our own exercise, docs/exercises/BAC-M-LN-EX1.md). Partie A: φ(x) = ln x − x + 1 on ]0, +∞[; Partie B: f(x) = x − 1 + (1 + ln x)/x on ]0, +∞[, (C) its curve. A printed question with two limits, or a derivative then a table, is two app questions. Limit lines are written `lim(x→a) … = …`, relation lines with ≤ ≥ < > ⇔; no label in front of a line (no «f(x) =», no «y =»). Hybrid lesson only; the engine computes and judges every value.",
+  "3ème Sc. exp., limites et continuité (docs/exercises/3S-SE-LIMITES-CONTINUITE-EX1.md). Partie A.1: four limits at a point with 0/0; A.2: h(x) = (2x² + |x|)/x; Partie B: f(x) = (x² − 3x + 2)/(√x − 1). No infinite limits in this chapter. Hybrid lesson only; the engine computes and judges every value."
+ ],
+ "questions": {
+  "lc1A1a": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→2) (x^3-8)/(x^2-4). At 2 both vanish: 0/0, so x - 2 divides both. Rewrite (card rewrite, a lim line): x^3 - 8 = (x - 2)(x^2 + 2x + 4), x^2 - 4 = (x - 2)(x + 2), simplify inside the limit.",
+    "Limit (card limit, a lim line): substitute 2 in (x^2+2x+4)/(x+2). Confusions: 0/0 read as 0 (fi_as_value); x^3 - 8 = (x - 2)(x^2 + 4) (cube_factor_wrong).",
+    "Meaning (card interpret, a pick): the curve runs into an empty point; not a vertical asymptote (finite limit).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the simplified fraction (x^2+2x+4)/(x+2) on [0, 4] with vline x = 2 and hline at the limit: the curve runs into the empty point"
+    }
+   ]
+  },
+  "lc1A1b": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→1) (sqrt(x+3)-2)/(x-1): 0/0 with a root on top. Rewrite (a lim line): multiply top and bottom by the conjugate sqrt(x+3)+2; the top becomes x - 1 and cancels, leaving 1/(sqrt(x+3)+2).",
+    "Limit (a lim line): substitute 1. Confusions: the conjugate with the same sign (conjugate_sign); 0/0 read as 0.",
+    "Meaning (a pick): an empty point on the curve, not an asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "1/(sqrt(x+3)+2) on [-2, 4] with vline x = 1 and hline at the limit"
+    }
+   ]
+  },
+  "lc1A1c": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→3) sqrt((x^2-9)/(x-3)): 0/0 under the root. Rewrite (a lim line): the fraction is x + 3 for x ≠ 3, positive near 3; the root stays.",
+    "Limit (a lim line): sqrt of the limit under the root. Confusion: the root dropped at the end (root_forgotten).",
+    "Meaning (a pick): an empty point on the curve."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "sqrt(x+3) on [1, 5] with vline x = 3: the root of the simplified fraction"
+    }
+   ]
+  },
+  "lc1A1d": {
+   "hybridOnly": true,
+   "route": [
+    "lim(x→-1) (x^2+3x+2)/(|x|-1). Near -1, x < 0 so |x| = -x and |x| - 1 = -(x + 1); x^2 + 3x + 2 = (x + 1)(x + 2). Rewrite (a lim line) to -(x + 2).",
+    "Limit (a lim line): substitute -1. Confusions: |x| = x near a negative number (abs_as_x, gives 0); the minus in front lost (minus_sign_lost).",
+    "Meaning (a pick): an empty point on the curve."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "|x| on [-3, 3]: left of 0 the graph is -x; then -(x+2) with vline x = -1"
+    }
+   ]
+  },
+  "lc1A2r": {
+   "hybridOnly": true,
+   "route": [
+    "h(x) = (2x^2+|x|)/x, limit at 0 from the right. Rewrite (a lim line): for x > 0, |x| = x, so h(x) = 2x + 1.",
+    "Limit (a lim line): substitute 0. Confusion: the left-hand rewriting used (side_swapped).",
+    "Meaning (a pick): from the right the curve runs into an empty point on the y-axis; h is not defined at 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "h on [-2, 2] with hlines y = 1 and y = -1: two half-lines and a jump at 0"
+    }
+   ]
+  },
+  "lc1A2l": {
+   "hybridOnly": true,
+   "route": [
+    "Same h, limit at 0 from the left. Rewrite (a lim line): for x < 0, |x| = -x, so h(x) = 2x - 1.",
+    "Limit (a lim line): substitute 0. Confusion: the right-hand rewriting used (side_swapped).",
+    "Meaning (a pick): from the left the curve runs into another empty point."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "h on [-2, 2] with both hlines: each side has its own point"
+    }
+   ]
+  },
+  "lc1A2c": {
+   "hybridOnly": true,
+   "route": [
+    "Three picks: compare the right and left limits (different), so h has no limit at 0, so h is not prolongeable par continuité (a prolongement needs a finite limit).",
+    "Confusions: one side is enough (one_side_enough); the mean of the two; 1 and -1 equal up to the sign (sign_ignored); no limit because h(0) does not exist."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "h on [-2, 2] with both hlines: one point cannot close the jump"
+    }
+   ]
+  },
+  "lc1B1": {
+   "hybridOnly": true,
+   "route": [
+    "D_f of f(x) = (x^2-3x+2)/(sqrt(x)-1). Conditions (a pick): x >= 0 and sqrt(x) - 1 ≠ 0.",
+    "Solve (a ⇔ line): sqrt(x)-1=0 ⇔ sqrt(x)=1 ⇔ x=1.",
+    "Conclusion (a pick): [0, 1[ ∪ ]1, +∞[. Confusions: the root condition forgotten (domain_root_forgotten); the denominator forgotten (domain_den_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "sqrt(x) on [0, 4]: nothing left of 0"
+    }
+   ]
+  },
+  "lc1B2": {
+   "hybridOnly": true,
+   "route": [
+    "Montrer que f(x) = (x - 2)(sqrt(x) + 1) on D_f. Idea (a pick): x^2 - 3x + 2 = (x - 1)(x - 2) and x - 1 = (sqrt(x) - 1)(sqrt(x) + 1) for x >= 0.",
+    "Calculation (lines, the calculation before the given form): simplify by sqrt(x) - 1, not zero on D_f. Confusions: x - 1 = (sqrt(x) - 1)^2 (conjugate_sign).",
+    "Conclusion (a pick): true for every x of D_f, not at 1 (simplify_at_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(x-2)(sqrt(x)+1) on [0, 3], only if he asks to see f"
+    }
+   ]
+  },
+  "lc1B3": {
+   "hybridOnly": true,
+   "route": [
+    "En déduire lim(x→1) f(x): 0/0 at 1. Rewrite (a lim line): use the form of the previous question inside the limit.",
+    "Limit (a lim line): substitute 1 in (x - 2)(sqrt(x) + 1). Confusions: 0/0 read as 0; a lost minus.",
+    "Meaning (a pick): an empty point on the curve of f."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(x-2)(sqrt(x)+1) on [0, 3] with vline x = 1 and hline at the limit: the empty point"
+    }
+   ]
+  },
+  "lc1B4": {
+   "hybridOnly": true,
+   "route": [
+    "Three picks: 1 is not in D_f and the limit at 1 is finite; so f is prolongeable par continuité at 1; F(x) = f(x) on D_f and F(1) = the limit.",
+    "Confusions: F(1) = 0 (extension_without_limit); F without its value at 1 (extension_value_missing); «not defined, so no limit» (undefined_means_no_limit)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(x-2)(sqrt(x)+1) on [0, 3] with vline x = 1 and hline at the limit: the point is now on the curve of F"
+    }
+   ]
+  },
+  "lc1B5": {
+   "hybridOnly": true,
+   "route": [
+    "Three picks: sqrt(x) is continuous on [0, +∞[ (right-continuous at 0) and x - 2 is affine; F(x) = (x - 2)(sqrt(x) + 1) on all of [0, +∞[, even at 1; a product of continuous functions is continuous.",
+    "Confusions: sqrt not continuous at 0 (root_not_continuous_at_zero); continuity at one point taken for the whole interval (one_point_enough)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "(x-2)(sqrt(x)+1) on [0, 3]: drawn without lifting the pencil"
+    }
+   ]
+  }
+ }
+}

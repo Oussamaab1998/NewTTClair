@@ -1,0 +1,150 @@
+{
+ "questions": {
+  "s3Q1": {
+   "hybridOnly": true,
+   "route": [
+    "(Σ): 2x + 3y = 13 and 3x − 2y = 0, by elimination. Method (card c_method, a pick): multiply the first by 2 and the second by 3 so that 6y and −6y cancel when added. Confusion: equal coefficients instead of opposite ones (s3_same_sign_coeffs).",
+    "Solve (card c_solve, his lines, each judged as a consequence of the system): 4x + 6y = 26, 9x − 6y = 0, add: 13x = 26, x = 2, y = 3. Slip: 4x + 6y = 13 (mut.sys_rhs_not_multiplied). The set line S = {(2 ; 3)} finishes; (3 ; 2) is mut.sys_couple_swapped.",
+    "Conclude (card c_conclude, a pick): check the couple in BOTH equations. Confusion: checking only one (s3_check_one), no check at all (s3_no_check).",
+    "Never first: the couple (2 ; 3). Questions 2.a, 2.b and 2.c reuse it."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: read-only picture of two lines crossing at one point, on our own example 3x + 2y = 16 and 5x − 3y = 14 meeting at P(4 ; 2), never the point (2 ; 3)."
+    }
+   ]
+  },
+  "s3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ1): 2|x| + 3y² = 13 and 3|x| − 2y² = 0. Pose (card c_pose, a pick): X = |x| and Y = y² give (Σ) again. Confusions: Y = y (s3_pose_half), X = x and Y = y (s3_pose_plain).",
+    "Solve (card c_solve, one line): (X ; Y) = (2 ; 3), read from question 1, no new calcul.",
+    "Back (card c_back, his lines): |x| = 2 so x = 2 or x = −2; y² = 3 so y = √3 or y = −√3. Slip: one root kept (mut.sys_root_lost). The set of the four couples finishes.",
+    "Conclude (card c_conclude, a pick): four couples, every x with every y. Confusion: only the couples with matching signs (s3_signs_paired).",
+    "Never first: the four couples."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "absolute-value"
+   ],
+   "prerequisites": [
+    "linear-systems",
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: y = |x| and y = x², each cut by a horizontal line in two points (two roots), on our own heights, never 2 or 3."
+    },
+    {
+     "name": "GridPlacer",
+     "when": "help: our own system in X, Y (2X + Y = 7, X − Y = 2 meeting at (3 ; 1)), or four points placed for four couples."
+    }
+   ]
+  },
+  "s3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ2): 2/(x − 1) + 3√y = 13 and 3/(x − 1) − 2√y = 0, with x ≠ 1 and y ≥ 0. Pose (card c_pose, a pick): X = 1/(x − 1) and Y = √y. Confusion: X = x − 1 (s3_pose_inverse), X = x and Y = y (s3_pose_plain).",
+    "Solve (card c_solve, one line): (X ; Y) = (2 ; 3).",
+    "Back (card c_back, his lines): 1/(x − 1) = 2 so x − 1 = 1/2, x = 3/2; √y = 3 so y = 9. Confusion: y = √3 (s3_sqrt_inverse). The set S = {(3/2 ; 9)} finishes.",
+    "Conclude (card c_conclude, a pick): x = 3/2 ≠ 1 and y = 9 ≥ 0, so S = {(3/2 ; 9)}. Confusion: the conditions not looked at (s3_no_condition).",
+    "Never first: (3/2 ; 9)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "algebraic-fractions",
+    "radicals"
+   ],
+   "prerequisites": [
+    "linear-systems",
+    "radicals"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: y = 1/(x + 2) and y = √x, each cut once by a horizontal line (one root), on our own functions, never 1/(x − 1)."
+    }
+   ]
+  },
+  "s3Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Uses S = {(2 ; 3)} of (Σ) (question 1). (Σ3): 2(x + y) + 3(x − y) = 13 and 3(x + y) − 2(x − y) = 0. Pose (card c_pose, a pick): X = x + y and Y = x − y. Confusion: X and Y swapped (s3_pose_swapped).",
+    "Solve (card c_solve, one line): (X ; Y) = (2 ; 3).",
+    "Back (card c_back, his lines): a new linear system x + y = 2 and x − y = 3; add: 2x = 5, x = 5/2, y = −1/2. The set S = {(5/2 ; −1/2)} finishes; (−1/2 ; 5/2) is mut.sys_couple_swapped. Developing first (5x − y = 13, x + 5y = 0) also works.",
+    "Conclude (card c_conclude, a pick): S = {(5/2 ; −1/2)}. Confusion: (X ; Y) = (2 ; 3) given as the answer in x, y (s3_capitals_as_answer).",
+    "Never first: (5/2 ; −1/2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: our own lines x + y = 3 and x − y = 1 meeting at (2 ; 1), beside the picture of the system in X, Y; never (5/2 ; −1/2)."
+    }
+   ]
+  },
+  "s3Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "(Tm): 2x + 3y = 13 and mx − 2y = 0, m a real. Show it is equivalent to y = (m/2)x and (m/2 + 2/3)x = 13/3. Method (card c_method, a pick): isolate y in the second equation (no division by m). Confusions: y = (2/m)x (s3_isolate_divide), y = −(m/2)x (mut.sys_sign_moved).",
+    "Solve (card c_solve, his lines, judged at eight sample values of m): 2y = mx, y = (m/2)x, 2x + 3(m/2)x = 13, (m/2 + 2/3)x = 13/3. The step finishes when both printed equations are reached after his work; y = (m/2)x copied first finishes nothing, so start from 2y = mx.",
+    "Conclude (card c_conclude, a pick): each step (replace y, divide by 3) goes both ways, for every m. Confusions: one value of m tried as a proof (s3_one_value_proof), solving instead of showing (s3_solved_not_equiv).",
+    "Never first: the printed system."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: our own example with m = 2, y = −3x + 5 and y = 2x meeting at (1 ; 2): one value of m gives two lines that cross."
+    }
+   ]
+  },
+  "s3Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Uses (Tm) equivalent to y = (m/2)x and (m/2 + 2/3)x = 13/3 (3.a). Method (card c_method, a pick): no solution when the coefficient of x is zero, m/2 + 2/3 = 0, m = −4/3. Confusions: m = 4/3 (mut.sys_sign_moved), m = 0 (s3_m_zero: then y = 0 and x = 13/2).",
+    "Solve (card c_solve, his lines with m = −4/3): 0x = 13/3, no x works; the line S = ∅ finishes. A couple is refused.",
+    "Conclude (card c_conclude, a pick): y = −(2/3)x + 13/3 and y = −(2/3)x have the same coefficient directeur and different ordonnées à l'origine: parallel and distinct lines. Confusions: the same line (s3_parallel_same), lines that cross (s3_lines_cross).",
+    "Never first: m = −4/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "linear-systems",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "linear-systems"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: our own example with m = −3, two parallel lines y = −3x + 5 and y = −3x, never the lines of (T−4/3)."
+    }
+   ]
+  }
+ }
+}

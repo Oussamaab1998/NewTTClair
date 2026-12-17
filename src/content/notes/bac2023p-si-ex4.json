@@ -1,0 +1,321 @@
+{
+ "questions": {
+  "b23si41a1": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = e²ˣ − 2x. Rule (card rule, a pick): a difference, each term derived alone. Inner (card inner, a line): (e²ˣ)′ = 2e²ˣ. Derive (card derive, a line): g′(x) = 2e²ˣ − 2. Confusions: the factor 2 of (e²ˣ)′ forgotten (b23si4_chain_forgotten); e²ˣ derived as a power (b23si4_exp_as_power); the sign of −2x lost (b23si4_exp_term_sign). Never first: g′(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model h(x) = e^{3x} + 5x and e^{3x} (its slope is three times itself); never g"
+    }
+   ]
+  },
+  "b23si41a2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of g′ (card rewrite, a pick): g′(x) = 2(e²ˣ − 1) and 2 > 0, so read e²ˣ − 1. Solve (card solve, a line): 2e²ˣ − 2 > 0 ⇔ e²ˣ > 1 ⇔ 2x > 0 ⇔ x > 0. Conclude (card conclude, a pick): negative before 0, zero at 0, positive after. Confusions: the sign reversed (b23si4_sign_reversed); e⁰ taken as 0 (b23si4_exp_zero). Never first: x > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model e^{x−1} − 1, below the axis then above, crossing at 1; never g′"
+    }
+   ]
+  },
+  "b23si41a3": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): g′ < 0 then > 0. Top (card top, a line): g(0) = e⁰ − 0 = 1. Ends (card ends, a pick): −∞ and +∞ with no limits asked. Table (card table, a pick): decreasing then increasing, minimum 1. Then the board's read-only plot of g. Confusions: minimum read as maximum (b23si4_min_max); the table started at 0 (b23si4_table_from_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: a model parabola x² − 4x + 1 with its lowest point at 2; on the board, the read-only plot of g after the table"
+    }
+   ]
+  },
+  "b23si41b": {
+   "hybridOnly": true,
+   "route": [
+    "Minimum (card rewrite, a pick): g goes down to its minimum then up, so g(x) ≥ g(0). Compare (card compare, a line): g(x) ≥ 1 > 0. Conclude (card conclude, a pick): g(x) > 0 for every real x. Confusion: one value tested instead of all x (b23si4_one_point). Never first: the chain g(x) ≥ 1 > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x² − 2x + 3, lowest point (1 ; 2) above the axis"
+    }
+   ]
+  },
+  "b23si42a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = ½e²ˣ − x² + ½ at −∞. Terms (card rewrite, a pick): e²ˣ → 0, −x² → −∞, no indeterminate form. Limit (card limit, a line): lim f = −∞. Interpret (card interpret, a pick): no horizontal asymptote, look at f(x)/x next. Confusions: e²ˣ → 0 taken as the limit (b23si4_exp_minf); the kind of asymptote (b23si4_asym_kind)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model e^x + x going down on the left"
+    }
+   ]
+  },
+  "b23si42a2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at −∞. Rewrite (card rewrite, a line): f(x)/x = e²ˣ/(2x) − x + 1/(2x). Limit (card limit, a line): → +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis. Then the board's read-only plot. Confusions: the axes swapped (b23si4_branch_axis_swap); an oblique asymptote (b23si4_oblique); the sign of the ratio (b23si4_ratio_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the models e^x/x and e^x − x (rising almost vertically)"
+    }
+   ]
+  },
+  "b23si42b": {
+   "hybridOnly": true,
+   "route": [
+    "Prove x²[½(eˣ/x)² − 1] + ½ = f(x) for x ≠ 0 (engine: on ]0 ; +∞[). Idea (card idea, a pick): develop the bracket, (eˣ)² = e²ˣ, x² cancels. Rewrite (card rewrite, a line): x²(½(eˣ/x)² − 1) + ½ = ½e²ˣ − x² + ½. Conclude (card conclude, a pick): true for every x ≠ 0. Confusions: the denominator not squared (b23si4_square_denominator); x = 0 forgotten (b23si4_domain_zero); (eˣ)² as e^(x²) (b23si4_exp_square)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model e^x − x, the same curve under another writing"
+    }
+   ]
+  },
+  "b23si42c1": {
+   "hybridOnly": true,
+   "route": [
+    "f at +∞, an indeterminate form. Rewrite (card rewrite, a line): lim f = lim x²(½(eˣ/x)² − 1) + ½, using 2.b. Limit (card limit, a line): +∞ since eˣ/x → +∞. Interpret (card interpret, a pick): no horizontal asymptote. Confusions: ∞ − ∞ added directly; the ½ taken as the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model e^x − x rising on the right"
+    }
+   ]
+  },
+  "b23si42c2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at +∞. Rewrite (card rewrite, a line): x(½(eˣ/x)² − 1) + 1/(2x). Limit (card limit, a line): +∞. Interpret (card interpret, a pick): parabolic branch along the y-axis. Then the board's read-only plot. Confusions: the axes swapped (b23si4_branch_axis_swap); 1/(2x) taken as the limit (b23si4_ratio_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the models e^x/x and e^x − x"
+    }
+   ]
+  },
+  "b23si43a": {
+   "hybridOnly": true,
+   "route": [
+    "f′ = g. Rule (card rule, a pick): each term derivable on ℝ, derived alone. Inner (card inner, a line): (e²ˣ)′ = 2e²ˣ. Derive (card derive, a line): f′(x) = ½·2e²ˣ − 2x = e²ˣ − 2x. Confusions: the ½ kept after the chain (b23si4_half_chain); the constant ½ kept in f′ (b23si4_constant_kept)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model h(x) = e^{3x} + 5x"
+    }
+   ]
+  },
+  "b23si43b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): f′ = g > 0 from 1.b. Ends (card ends, a pick): −∞ at left, +∞ at right (question 2). Table (card table, a pick): strictly increasing on ℝ. Then the board's read-only plot of f. Picks only, no similar question. Confusions: g mixed with g′ (b23si4_g_vs_gprime); the ends swapped (b23si4_ends_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the models x² − 2x + 3 (always above the axis) and x³/3 + x (always rising)"
+    }
+   ]
+  },
+  "b23si43c": {
+   "hybridOnly": true,
+   "route": [
+    "Bijection (card tvi, a pick): f continuous, strictly increasing, 0 between its limits: one solution α. Signs (card signs, a line): f(−0,8) < 0 < f(−0,7). Frame (card frame, a line): −0,8 < α < −0,7. Conclude (card conclude, a pick): (C) meets the x-axis once, at α. Confusions: uniqueness without monotony (b23si4_tvi_unique); α «computed» (b23si4_alpha_calc)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "ivt-encadrement",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "ivt-encadrement"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x³ + x − 1 crossing the axis between 0,6 and 0,7"
+    }
+   ]
+  },
+  "b23si44a": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): f″ = g′ is negative before 0, zero at 0, positive after. Point (card point, a line): f(0) = e⁰/2 − 0 + ½ = 1. Conclude (card conclude, a pick): f″ vanishes and changes sign, I(0 ; 1) is an inflection point. Then the board's plot with the point. Confusions: f″(0) = 0 alone (b23si4_inflection_zero_only); f′ used instead of f″ (b23si4_inflection_fprime)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x³ − 3x² with its inflection point (1 ; −2)"
+    }
+   ]
+  },
+  "b23si44b": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (card slope, a line): f′(0) = g(0) = 1. Value (card value, a line): f(0) = 1. Line (card line, a line): y = 1(x − 0) + 1 = x + 1. Confusions: the point forgotten (b23si4_point_forgotten); the slope taken as f(0); the side of T (b23si4_tangent_side). Never first: y = x + 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x² + 3x with its tangent at x = 1"
+    }
+   ]
+  },
+  "b23si45": {
+   "hybridOnly": true,
+   "route": [
+    "The sketch as picks: branches (card asym): two parabolic branches along the y-axis; points (card top): I and α with T; curve (card curve): always rising, under T before I and above after. Then the board's read-only plot of f. Picks only, no similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x³/3 + x; on the board, the read-only plot of f with I"
+    }
+   ]
+  },
+  "b23si46": {
+   "hybridOnly": true,
+   "route": [
+    "Area of the part under (C) from x = 0 to x = 1. Region (card region, a line on the AreaUnderCurve screen): top (C), bottom the axis, x = 0..1. Form (card form, a pick): f ≥ 0 on [0 ; 1] since α < 0, so 𝒜 = ∫₀¹ f. Primitive (card primitive, a line): F(x) = e²ˣ/4 − x³/3 + x/2. Value (card value, a line): F(1) − F(0) = e²/4 − 1/12. Conclude (off-plan pick): 𝒜 in u.a. Confusions: the area of g (b23si4_area_g); the sign of f on [0 ; 1] (b23si4_area_sign); bounds swapped (b23si4_bounds_swapped); the chain forgotten in the primitive (b23si4_primitive_chain); derived instead of integrated (b23si4_derive_instead)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-rules",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "the step c_region is the AreaUnderCurve screen itself; help: read-only, the area under a model w = e^x from 0 to 2 (haut=w; bas=axe), never f"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "questions": {
+  "b23st4A1a": {
+   "hybridOnly": true,
+   "route": [
+    "lim g at 0⁺, g(x) = x² + 2 − ln x. Terms (card rewrite, a pick): not an indeterminate form, −ln x → +∞. Write (card limit, a line): lim(x→0⁺)g(x) = +∞. Interpret (card interpret, a pick): x = 0 vertical asymptote.",
+    "Confusions: ln x taken positive near 0 (b23st4_ln_zero_sign); stopping at «FI» (b23st4_fi_stop).",
+    "Never first: +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model r(x) = x − ln x near 0, and ln near 0; never g"
+    }
+   ]
+  },
+  "b23st4A1b": {
+   "hybridOnly": true,
+   "route": [
+    "lim g at +∞ = +∞. Factorisation (card rewrite, a pick): g(x) = x²(1 + 2/x² − ln x/x²). Write (card limit, a line). Interpret (card interpret, a pick): no horizontal asymptote.",
+    "Confusions: +∞ − ∞ left as it is (b23st4_fi_stop). Hint: ln x/x² → 0.",
+    "Never first: the factorised form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r(x) = x − ln x to the right"
+    }
+   ]
+  },
+  "b23st4A2a": {
+   "hybridOnly": true,
+   "route": [
+    "g′(x) = 2x − 1/x = 2(x − √2/2)(x + √2/2)/x. Rule (card rule, a pick): term by term. Write (card inner, a line): (ln x)′ = 1/x. Write (card derive, a line): g′(x) = 2x − 1/x = the factorised form (sqrt(2) on the keypad).",
+    "Confusions: (ln x)′ = x or ln x (mut.b23st4_lnx_derivative). Hint: a² − b² with 2x² − 1 = 2(x² − 1/2).",
+    "Never first: the factorised form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on the model r(x) = x − ln x and on ln: the slope is the derivative"
+    }
+   ]
+  },
+  "b23st4A2b": {
+   "hybridOnly": true,
+   "route": [
+    "Table of g. Sign (card sign, a pick): sign of x − √2/2. Write (card top, a line): g(√2/2) = 5/2 + ln(2)/2 ≈ 2,85. Bounds (card ends, a pick): +∞ at both ends. Table (card table, a pick): ↘ min ↗.",
+    "Confusions: −ln(√2/2) taken negative, giving 5/2 − ½ ln 2 (mut.b23st4_ln_half_sign); arrows against the sign (sign_arrow_mismatch).",
+    "Never first: the minimum value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the derivative of the model, 1 − 1/x, coloured by sign; the model r with its minimum point (1 ; 1)"
+    }
+   ]
+  },
+  "b23st4A2c": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) > 0 on ]0, +∞[. Minimum (card rewrite, a pick): g has a minimum 5/2 + ½ ln 2 at √2/2. Write (card compare, a line): x² + 2 − ln x ≥ 5/2 + ln(2)/2 > 0. Conclude (card conclude, a pick).",
+    "Confusions: a minimum read without its sign (b23st4_min_not_positive). Used later for the sign of f′.",
+    "Never first: the inequality line."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model r with its minimum point: the whole curve above it"
+    }
+   ]
+  },
+  "b23st4B1a": {
+   "hybridOnly": true,
+   "route": [
+    "lim f at 0⁺ = −∞, f(x) = (x² − 1 + ln x)/x. Terms (card rewrite, a pick): numerator → −∞, denominator → 0⁺. Write (card limit, a line). Interpret (card interpret, a pick): x = 0 vertical asymptote.",
+    "Confusions: «∞/0 is FI», or +∞ (b23st4_quotient_zero).",
+    "Never first: −∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model q(x) = x + 2 ln x/x near 0; never f"
+    }
+   ]
+  },
+  "b23st4B1b1": {
+   "hybridOnly": true,
+   "route": [
+    "lim f at +∞ = +∞. Writing (card rewrite, a pick): f(x) = x − 1/x + ln x/x. Write (card limit, a line). Interpret (card interpret, a pick): no horizontal asymptote, look for an oblique one.",
+    "Hint: ln x/x → 0 (cours).",
+    "Never first: +∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model q to the right: it climbs like y = x"
+    }
+   ]
+  },
+  "b23st4B1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Δ : y = x asymptote at +∞. Write (card rewrite, a line): lim(x→+∞)(f(x) − x) = lim(x→+∞)(ln x/x − 1/x). Write (card limit, a line): … = 0. Interpret (card interpret, a pick).",
+    "Confusions: Δ said asymptote at −∞ too (b23st4_asym_wrong_side): f lives on ]0, +∞[.",
+    "Never first: the difference simplified."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "asymptote-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model difference 2 ln x/x tending to 0"
+    }
+   ]
+  },
+  "b23st4B1c": {
+   "hybridOnly": true,
+   "route": [
+    "Position of C_f and Δ. Difference (card rewrite, a pick): f(x) − x = (ln x − 1)/x, x > 0. Write (card solve, a line): (ln x − 1)/x > 0 ⇔ ln x − 1 > 0 ⇔ x > e. Conclude (card conclude, a pick): below on ]0, e[, above on ]e, +∞[, common point (e ; e).",
+    "Confusions: positive read as below (b23st4_position_swap); ln x = 1 at x = 1 (b23st4_ln_equals_one).",
+    "Never first: e."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model difference 2 ln x/x coloured by sign (changes at 1, not e)"
+    }
+   ]
+  },
+  "b23st4B2a": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x) = g(x)/x². Rule (card rule, a pick): term by term from B1b. Write (card inner, a line): (ln x/x)′ = (1 − ln x)/x². Write (card derive, a line): f′(x) = 1 + 1/x² + (1 − ln x)/x² = (x² + 2 − ln x)/x².",
+    "Confusions: quotient rule upside down, (ln x − 1)/x² (mut.b23st4_lnx_over_x); only the numerator derived.",
+    "Never first: the final fraction."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on the model q: the slope is always positive"
+    }
+   ]
+  },
+  "b23st4B2b": {
+   "hybridOnly": true,
+   "route": [
+    "Table of f, picks only. Sign (card sign, a pick): g > 0 (Partie A) and x² > 0, so f′ > 0. Bounds (card ends, a pick): −∞, +∞. Table (card table, a pick): one rising arrow.",
+    "Confusions: a sign change at 1 or e (b23st4_sign_from_g); a minimum (extremum_without_sign_change).",
+    "Never first: the table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model derivative (x² + 2 − 2 ln x)/x² above the axis; the model q rising"
+    }
+   ]
+  },
+  "b23st4B3": {
+   "hybridOnly": true,
+   "route": [
+    "f bijection of ]0, +∞[ onto ℝ. Sense (card monotone, a pick): continuous and strictly increasing. Write (card start, a line): lim(x→0⁺)f(x) = −∞. Write (card end, a line): lim(x→+∞)f(x) = +∞. Image (card image, a pick): ℝ. Conclude (card conclude, a pick).",
+    "Confusions: image ]0, +∞[ or closed brackets (b23st4_image_closed); continuity alone.",
+    "Never first: ℝ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model q taking every value once; eˣ as a known bijection"
+    }
+   ]
+  },
+  "b23st4B4": {
+   "hybridOnly": true,
+   "route": [
+    "Draw C_f and C_{f⁻¹}. Symmetry (card symmetry, a pick): about Δ, orthonormal frame. Write (card point, a line): f(1), the bare value 0. Asymptote (card image, a pick): x = 0 becomes y = 0 at −∞. Tracé (card conclude, a pick): (0 ; 1), (e ; e), above Δ before e.",
+    "Confusions: mirror about O or an axis (b23st4_mirror_axis); position not swapped (b23st4_position_swap).",
+    "Never first: the point (0 ; 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-interpretation",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "writing-interpretation"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "eˣ and ln with a marked point: (a ; b) becomes (b ; a); never f"
+    }
+   ]
+  },
+  "b23st4B5a": {
+   "hybridOnly": true,
+   "route": [
+    "F primitive of f. Rule (card rule, a pick): show F′ = f. Write (card inner, a line): ((ln x)²/2)′ = ln x/x. Write (card derive, a line): F′(x) = x − 1/x + ln x/x = (x² − 1 + ln x)/x.",
+    "Confusions: the chain rule forgotten on u² (mut.b23st4_lnsq_derivative); deriving f instead.",
+    "Never first: F′(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "on a model W(x) = x ln x + x²/2: its slope is its derivative"
+    }
+   ]
+  },
+  "b23st4B5b": {
+   "hybridOnly": true,
+   "route": [
+    "S = ∫₁ᵉ f. Region (card region, a line on the AreaUnderCurve screen): haut=C; bas=axe; x=1..e. Rule (card form, a pick): S = F(e) − F(1). Write (card value, a line): F(e) − F(1) = e²/2 − 1. Conclude (card conclude, a pick): S ≈ 2,69.",
+    "Confusions: bounds swapped, 1 − e²/2 (mut.b23st4_bounds_swapped); replacing in f. Hint: ln e = 1, ln 1 = 0.",
+    "Never first: e²/2 − 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "the step c_region is the AreaUnderCurve screen itself; help: read-only, the area under 1/x from 1 to 3, never f"
+    }
+   ]
+  },
+  "b23st4B5c1": {
+   "hybridOnly": true,
+   "route": [
+    "𝒜 in terms of S. Symmetry (card look, a pick): Δ cuts the region in two equal pieces. Region (card c_tri, a line on AreaUnderCurve): haut=D; bas=axe; x=0..e, the triangle e²/2. Region (card c_S, a line): haut=C; bas=axe; x=1..e, the region of S. Conclude (card conclude, a pick): 𝒜 = 2(e²/2 − S) = e² − 2S.",
+    "Confusions: 𝒜 = S or 2S (b23st4_area_one_curve); the factor 2 forgotten (b23st4_area_half). f⁻¹ has no formula: never integrate it.",
+    "Never first: e² − 2S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-interpretation",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "writing-interpretation"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "the two region steps are the AreaUnderCurve screen; help: read-only √x and x² on [0, 1], the triangle under y = x"
+    }
+   ]
+  },
+  "b23st4B5c2": {
+   "hybridOnly": true,
+   "route": [
+    "𝒜 = 2. Idea (card idea, a pick): replace S in 𝒜 = e² − 2S. Write (card c_calc, a line, I is S): e² − 2(e²/2 − 1) = 2. Conclude (card conclude, a pick): 2 u.a.",
+    "Confusions: e² − 2 (that is 2S); 1 (one piece, b23st4_area_half).",
+    "Never first: 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "writing-interpretation"
+   ],
+   "components": [
+    {
+     "name": "AreaUnderCurve",
+     "when": "read-only √x and x² on [0, 1]"
+    }
+   ]
+  }
+ }
+}

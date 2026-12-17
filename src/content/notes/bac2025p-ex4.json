@@ -1,0 +1,138 @@
+{
+ "questions": {
+  "b25p4I1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f(x) = ln x/(1 − ln x) at e⁻. Form (card rewrite, a pick): ln x → 1 and 1 − ln x → 0⁺ before e (ln x < 1 there), so 1/0⁺; no forme indéterminée. Confusions: «a forme indéterminée» (not_indeterminate); 0⁻ in the denominator, so −∞ (inf_sign).",
+    "Limit (card limit, a lim line): lim(x→e⁻) f(x) = +∞.",
+    "Meaning (card interpret, a pick): the line x = e is a vertical asymptote of ζ. Confusions: a horizontal line; «at +∞».",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model g(x) = 3/(2 − x) with a vline at x = 2 (the pole), or ln x with an hline at y = 1 to show ln x < 1 before e; never f itself near e"
+    }
+   ]
+  },
+  "b25p4I2a": {
+   "hybridOnly": true,
+   "route": [
+    "Continuity of f at 0 to the right. Idea (card idea, a pick): continuous means lim at 0⁺ = f(0) = −1 (given), not «f(0) exists» (b25p4_value_is_enough).",
+    "Rewrite (card rewrite, a line): ∞/∞, so divide numerator and denominator by ln x (x in ]0, 1[): f(x) = 1/(1/ln x − 1). Confusion: 1/(1 − 1/ln x) (b25p4_split_order).",
+    "Conclude (card conclude, a pick): 1/ln x → 0, so the limit is −1 = f(0). Confusions: −∞ (inf_sign); «∞/∞ = 1» (fi_as_value).",
+    "Never first: the rewritten form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = 1/ln x near 0⁺ with an hline at y = 0 (it goes to 0 slowly), or ln x near 0; never f itself near 0"
+    }
+   ]
+  },
+  "b25p4I2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at 0⁺. Rewrite (card rewrite, a lim line): f(x) + 1 = 1/(1 − ln x), so (f(x) + 1)/x = 1/(x − x ln x); expanding removes the 0 × ∞ in x(1 − ln x).",
+    "Limit (card limit): x ln x → 0 (course limit), so x − x ln x → 0⁺ and the limit is +∞.",
+    "Meaning (card interpret, a pick): f is not dérivable à droite en 0; ζ has a demi-tangente verticale at (0 ; −1). Confusions: a vertical asymptote (f has a value at 0); a horizontal tangent."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x ln x near 0⁺ with an hline at y = 0, or g(x) = √x for a vertical half-tangent; never f itself near 0"
+    }
+   ]
+  },
+  "b25p4I3a": {
+   "hybridOnly": true,
+   "route": [
+    "f′ by the quotient rule (card rule, a pick): (u′v − uv′)/v², u = ln x, v = 1 − ln x. Confusions: a plus in the rule (quotient_sign); u′/v′.",
+    "u′ (card inner, a line): 1/x; v′ = −1/x.",
+    "f′ (card derive, a line): numerator (1/x)(1 − ln x) + (ln x)/x = 1/x, ln x cancels; f′(x) = 1/(x(1 − ln x)²). Confusion: the denominator not squared (den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model g = ln x (slope 1/x) or g = ln x/(3 + ln x); never f itself"
+    }
+   ]
+  },
+  "b25p4I3b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign of f′ (card sign, a pick): f′ > 0 on ]0, e[ (x > 0, a square). Confusions: a sign change, so an extremum (extremum_without_sign_change); negative (sign_arrow_mismatch).",
+    "Ends (card ends, a pick): f(0) = −1 (closed, continuous, question 2.a) and +∞ at e⁻ (question 1). Confusions: −∞ at 0; the ends swapped (inf_sign).",
+    "Table (card table, a pick): strictly increasing from −1 to +∞, no extremum."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model derivative 1/(x(x + 1)²) with colorBySign, or a model g(x) = 1/(2 − x) + 2 with a point at 0 and a vline at 2 for the closed and open ends"
+    }
+   ]
+  },
+  "b25p4I5b": {
+   "hybridOnly": true,
+   "route": [
+    "Drawing ζ, all picks. Asymptote and start (card asym): x = e vertical asymptote, demi-tangente verticale at (0 ; −1). Confusions: a horizontal asymptote; the curve from the origin.",
+    "Axis point (card axis): f(x) = 0 ⇔ ln x = 0 ⇔ x = 1, the point (1 ; 0). Confusions: x = e; the origin.",
+    "Curve (card curve): increasing everywhere, from (0 ; −1) up along x = e. Confusions: decreasing; flattening. Then the plot of ζ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "f itself (expr:ln(x)/(1-ln(x))) with the point at 1 and a vline at e, only after the last card; in help, a model g(x) = √x/(2 − x), or g(x) = ln x − 2 for «f(x) = 0 ⇔ numerator = 0»"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "questions": {
+  "lm4Q1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = mx − 8 if x ≤ 4, (x − 4)/(√x − 2) if x > 4. Conditions (card rewrite, a pick): the affine piece always computes; the fraction needs x ≥ 0 and √x − 2 ≠ 0. Confusions: the numerator must be non-zero (lm4_num_condition), m changes the domain (lm4_m_condition).",
+    "Compare (card compare, a line): x > 4 so √x > √4, √x − 2 > √4 − 2 = 0.",
+    "Conclude (card conclude, a pick): D_f = ℝ. Confusions: 4 excluded (lm4_four_forbidden), negatives excluded (lm4_root_everywhere).",
+    "Never first: D_f = ℝ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-domain-check",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "writing-domain-check"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = √x − 6 on [0, 64] with y = 0 and x = 36 (never f)."
+    }
+   ]
+  },
+  "lm4Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): for x > 4, x − 4 = (√x)² − 2², a difference of two squares. Confusions: (x − 2)(x + 2) (lm4_square_x), dividing term by term (lm4_cancel_terms).",
+    "Rewrite (card rewrite, a line): (x − 4)/(√x − 2) = (√x − 2)(√x + 2)/(√x − 2) = √x + 2; simplify since √x − 2 ≠ 0 (question 1). Confusion: √x − 2 kept (conjugate_sign).",
+    "Conclude (card conclude, a pick): valid only on ]4 ; +∞[. Confusions: for every x (lm4_identity_everywhere), at 4 (lm4_wrong_piece).",
+    "Never first: √x + 2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-simplify"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = √x + 7 on [36, 64] with x = 49 and y = 14 (never f)."
+    }
+   ]
+  },
+  "lm4Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "At 4 the fraction is 0/0. Rewrite (card rewrite, a lim line): lim(x→4⁺) f(x) = lim(x→4⁺)(√x + 2), by 2.a. Confusion: 0/0 = 0 (fi_as_value).",
+    "Limit (card limit, a line): √ is continue at 4, so √4 + 2 = 4.",
+    "Meaning (card interpret, a pick): a finite limit, the curve on the right approaches the point (4 ; 4). Confusions: a vertical asymptote (interpretation_misplaced), f(4) equals the limit (limit_is_value).",
+    "Never first: 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = √x + 7 near 49 with x = 49 and the point (never f)."
+    }
+   ]
+  },
+  "lm4Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Piece (card rewrite, a pick): left of 4, x ≤ 4, so f(x) = mx − 8. Confusion: the √x + 2 form or the fraction (lm4_wrong_piece).",
+    "Limit (card limit, a line with the letter m): lim(x→4⁻)(mx − 8) = 4m − 8.",
+    "Compare (card interpret, a pick): f(4) = 4m − 8 too, so continue à gauche for every m. Confusions: m must be found (lm4_m_needed), f(4) not compared (lm4_f4_missing).",
+    "Never first: 4m − 8."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "writing-conclusion"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = 2x + 5 on [0, 6] arriving at its point at 6 (never f)."
+    }
+   ]
+  },
+  "lm4Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (card cond, a pick): left limit = right limit = f(4). Confusions: f(4) existing is enough (lm4_value_enough), the limits must be 0 (lm4_limits_zero).",
+    "Solve (card solve, a chain in m): left already equals f(4) (3.a); right limit 4 (2.b): 4m − 8 = 4 ⇔ 4m = 12 ⇔ m = 3.",
+    "Conclude (card conclude, a pick): continue at 4 if and only if m = 3. Confusions: for every m (lm4_left_enough), m = 1 from a sign slip (lm4_m_sign).",
+    "Never first: m = 3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "writing-conclusion"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = x + 3 with the point at 6 and y = 10 showing the jump (never f)."
+    }
+   ]
+  },
+  "lm4Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Piece (card rewrite, a pick): replace m by 1 first: f(x) = x − 8 for x ≤ 4. Confusions: m kept (lm4_m_kept), the root piece (lm4_wrong_piece).",
+    "Limit (card limit, a line): lim(x→4⁻)(x − 8) = −4. Confusion: 4, the right side value (side_swapped).",
+    "Answer (card interpret, a pick): −4 ≠ 4, a jump, f is not continue at 4. Confusions: continue à gauche is enough (lm4_left_enough), f undefined at 4 (lm4_undefined).",
+    "Never first: −4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "writing-conclusion"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: the jump model g(x) = x + 3 (point at 6, y = 10) (never f)."
+    }
+   ]
+  },
+  "lm4Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "m = 3. Left (card left, a pick): 3x − 8 is affine, continue on ]−∞ ; 4[ by the rule of the course. Confusion: a limit at every point (lm4_pieces_need_limit).",
+    "Right (card right, a pick): f(x) = √x + 2 there (2.a), √ is continue on [0 ; +∞[. Confusions: the fraction is not continue (lm4_frac_not_cont), √ continue on ℝ (lm4_root_everywhere).",
+    "At 4 (card at4, a pick): continue by 3.b since m = 3. Confusions: 4 forgotten (lm4_four_forgotten), left side only (lm4_left_enough).",
+    "No similar questions here (three picks). Never first: continue on ℝ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-conclusion",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "writing-conclusion"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: models g(x) = 2x + 7 (affine), h(x) = √x, and the jump plot for the point (never f)."
+    }
+   ]
+  },
+  "lm4Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "m = 3. Before 4 (card cond, a pick): 3x − 8 = 7 gives x = 5, but 5 > 4, refused. Confusions: 5 kept (lm4_piece_condition), only after 4 solved (lm4_one_piece).",
+    "After 4 (card solve, a chain on ]4 ; +∞[): √x + 2 = 7 ⇔ √x = 5 ⇔ x = 25, S = {25}. Confusion: x = √5 (lm4_square_lost). A value outside ]4 ; +∞[ in S is refused.",
+    "Conclude (card conclude, a pick): S = {25}. Confusions: {5 ; 25} (lm4_piece_condition), √5 (lm4_square_lost).",
+    "Never first: S = {25}."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = √x + 5 on [6, 49] with y = 11 and x = 36 (never f)."
+    }
+   ]
+  }
+ }
+}

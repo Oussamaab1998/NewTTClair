@@ -1,0 +1,418 @@
+{
+ "questions": {
+  "fd1A1a": {
+   "hybridOnly": true,
+   "route": [
+    "f₁(x) = x⁴ − 2x³ + 5x − 1 on ℝ: a polynomial, derivable on ℝ (pick k_poly). Derive term by term, (xⁿ)′ = n xⁿ⁻¹, a constant gives 0.",
+    "Lines: (x⁴)′ = 4x³ (inner node), then the rule line 4x³ − 2 × 3x² + 5 = 4x³ − 6x² + 5 (the result alone is «skipped»: he shows the rule line first).",
+    "Slips: the exponent kept (power_keeps_exponent, 4x⁴), x kept in (5x)′ (linear_term_kept_x), the −1 kept (constant_derivative_kept); card: derivatives multiplied (sum_rule_as_product)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "rarely needed; for «Un autre exemple», an own polynomial such as fn expr:x^3-4x on [−3, 3] with its derivative fn expr:3x^2-4"
+    }
+   ]
+  },
+  "fd1A1b": {
+   "hybridOnly": true,
+   "route": [
+    "f₂(x) = (3x − 1)⁴: (uⁿ)′ = n u′ uⁿ⁻¹ with u = 3x − 1 (pick k_chain). Line u′ = 3, then 4 × 3(3x − 1)³ = 12(3x − 1)³.",
+    "Slips: u′ forgotten (chain_factor_forgotten, 4(3x − 1)³), the exponent kept (power_keeps_exponent), (u′)ⁿ (power_of_derivative). Never develop the parenthesis."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "not needed; explain with an own parenthesis such as (2x + 7)³ written as lines"
+    }
+   ]
+  },
+  "fd1A1c": {
+   "hybridOnly": true,
+   "route": [
+    "f₃(x) = (2x + 1)/(x − 3) on ]3, +∞[: a quotient of polynomials, the denominator does not vanish on I (pick k_quot). Line v′ = 1, then (2(x − 3) − (2x + 1) × 1)/(x − 3)² = −7/(x − 3)².",
+    "Slips: u′/v′ (quotient_apart), a plus in the numerator (quotient_sign, 7/(x − 3)²), the denominator not squared (den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the curve of f₃, fn expr:(2x+1)/(x-3) on [3.3, 12], range [0, 26], with an asymptote marker at 3"
+    }
+   ]
+  },
+  "fd1A1d": {
+   "hybridOnly": true,
+   "route": [
+    "f₄(x) = √(x² − 2x + 5): u = (x − 1)² + 4 ≥ 4 > 0, so √u is derivable on ℝ (pick k_sqrt; sqrt_sign_not_checked if he skips u > 0). Line u′ = 2x − 2, then (2x − 2)/(2√(x² − 2x + 5)) = (x − 1)/√(x² − 2x + 5).",
+    "Slips: the 2 forgotten (sqrt_two_forgotten), u′ forgotten (chain_factor_forgotten), √(u′) (sqrt_of_derivative)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the radicand fn expr:x^2-2x+5 on [−2, 4], range [0, 13], to show it never goes below 4"
+    }
+   ]
+  },
+  "fd1A1e": {
+   "hybridOnly": true,
+   "route": [
+    "f₅(x) = x√x on ]0, +∞[: product rule, √x derivable for x > 0 only (pick k_prod; sqrt_derivable_at_zero). Line (√x)′ = 1/(2√x), then √x + x/(2√x) = (3/2)√x, since x/√x = √x.",
+    "Slips: u′v′ (product_rule_as_product), one term dropped (product_term_dropped), 1/√x or 2√x for (√x)′."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x) on [0, 4] to show the vertical tangent at 0 (why the interval is open at 0)"
+    }
+   ]
+  },
+  "fd1A1f": {
+   "hybridOnly": true,
+   "route": [
+    "f₆(x) = 1/(x² + 1)²: (1/uⁿ)′ = −n u′/uⁿ⁺¹ with u = x² + 1 > 0 (pick k_inv). Line u′ = 2x, then −2 × 2x/(x² + 1)³ = −4x/(x² + 1)³.",
+    "Slips: the minus dropped (inverse_sign_dropped), u′ forgotten (chain_factor_forgotten), the wrong exponent (inverse_power_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "not needed; if asked, the bell fn expr:1/(x^2+1)^2 on [−3, 3] going up then down, matching the sign of −4x"
+    }
+   ]
+  },
+  "fd1A2a": {
+   "hybridOnly": true,
+   "route": [
+    "All picks. (x − 3)² > 0 and −7 < 0 so f₃′ < 0 on ]3, +∞[ (k_neg). Ends: +∞ at 3⁺, 2 at +∞ (k_ends). f₃ strictly decreasing on ]3, +∞[ (k_dec), then the curve.",
+    "Slips: «a square in the denominator makes it positive» (square_means_positive), a sign change at 3 (sign_change_outside), increasing for f′ < 0 (derivative_sign_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:(2x+1)/(x-3) on [3.3, 12], range [0, 26], with a horizontal asymptote marker at y = 2: it only goes down"
+    }
+   ]
+  },
+  "fd1A2b": {
+   "hybridOnly": true,
+   "route": [
+    "The denominator √(x² − 2x + 5) is positive, so f₄′ has the sign of x − 1 (pick k_sign). Line f₄(1) = √(1 − 2 + 5) = √4 = 2 (top node, in f₄, not in f₄′). f₄ decreases then increases: a minimum 2 at 1 (pick k_min).",
+    "Slips: «a root makes f′ positive» (root_means_positive), the sign of x − 1 reversed (affine_sign_reversed), max/min swapped, no minimum seen (extremum_not_seen)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:sqrt(x^2-2x+5) on [−3, 5], range [0, 5], markers [{type: point, at: 1, showValue: true}]"
+    }
+   ]
+  },
+  "fd1B2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = x³ − 3x² + 1, f′(x) = 3x² − 6x (given). Pick k_factor: factorise to read the sign. Line 3x² − 6x = 3x(x − 2). Pick k_sign: + 0 − 0 + (roots 0 and 2).",
+    "Slips: deciding from 3x² alone (square_term_decides), testing a few values (sign_from_samples), the root 0 forgotten (factor_root_forgotten), signs reversed (trinome_sign_reversed); in the line 3x(x − 6) or 3(x − 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the parabola of f′, fn expr:3x^2-6x on [−1, 3], range [−4, 9]: below the axis between the roots"
+    }
+   ]
+  },
+  "fd1B3a1": {
+   "hybridOnly": true,
+   "route": [
+    "At −∞: x³ → −∞ and −3x² → −∞, the same side, no forme indéterminée (pick k_no_fi). Line lim f = −∞. Pick k_far: no horizontal asymptote.",
+    "Slips: x³ → +∞ at −∞ (odd_power_sign), the sign of the result (inf_sign), a forme indéterminée seen (not_indeterminate)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−3, 1], range [−30, 3]: the curve goes down to the left"
+    }
+   ]
+  },
+  "fd1B3a2": {
+   "hybridOnly": true,
+   "route": [
+    "At +∞: (+∞) + (−∞) is a forme indéterminée. Line: factorise by x³, x³(1 − 3/x + 1/x³); read term by term in a small table (3/x → 0, 1/x³ → 0, the bracket → 1). Line +∞. Pick k_far.",
+    "Slips: the FI taken as 0 (fi_as_value), −3x² taken as the winner (dominant_term_wrong)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [1, 5], range [−4, 50]: it dips, then climbs for good"
+    }
+   ]
+  },
+  "fd1B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Signs from fd1B2 (pick k_sign). Line f(2) = 8 − 12 + 1 = −3 (top node; f(0) = 1 is read on the table card). Limits from fd1B3a (pick k_ends). Table −∞ ↗ 1 ↘ −3 ↗ +∞ (pick k_table), then the curve.",
+    "Slips: arrows reversed (arrow_reversed), the turn missed (turn_not_seen), 3 × 2² computed as 3 × 2 (square_as_double, 8 − 6 + 1), limits swapped (lim_wrong_point)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "sign-of-product",
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers at 0 and 2 with showValue"
+    }
+   ]
+  },
+  "fd1B4a1": {
+   "hybridOnly": true,
+   "route": [
+    "f(−1): replace x in f, not in f′ (pick k_in_f; value_in_derivative, value_read_from_table). Line (−1)³ − 3(−1)² + 1 = −1 − 3 + 1 = −3 (top node). Pick k_sign: negative, the point is under the x-axis.",
+    "Slips: (−1)³ taken as 1 (cube_of_negative, 1 − 3 + 1), (−1)² taken as −1 (square_of_negative), −3 read as a root (value_taken_as_root)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers [{type: point, at: -1, showValue: true}]: the point under the axis"
+    }
+   ]
+  },
+  "fd1B4a2": {
+   "hybridOnly": true,
+   "route": [
+    "f(1) = 1 − 3 + 1 = −1 (pick k_in_f, top node, pick k_sign: negative). Slip: the 3 in front of x² forgotten (coefficient_dropped, 1 − 1 + 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers at 0 and 1 with showValue: the sign changes between them"
+    }
+   ]
+  },
+  "fd1B4a3": {
+   "hybridOnly": true,
+   "route": [
+    "f(3) = 27 − 27 + 1 = 1 (pick k_in_f, top node, pick k_sign: positive, above the axis). Slips: 3³ computed as 9 (cube_as_square), the coefficient forgotten (coefficient_dropped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers at 2 and 3 with showValue"
+    }
+   ]
+  },
+  "fd1B4b1": {
+   "hybridOnly": true,
+   "route": [
+    "α on ]−∞, 0]: f continuous (polynomial) and strictly increasing there, and f changes sign (pick k_tvi). Lines f(−1) < 0 then f(0) > 0 (signs node, values from 4.a and the table), then −1 < α < 0 (frame node). Pick k_conc: α is the only solution on ]−∞, 0].",
+    "Slips: «the sign changes, so unique» (uniqueness_missing), working on all of ℝ (monotone_on_whole_line), «we cannot conclude» (sign_change_ignored)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers at −1 and 0: the curve crosses the axis once between them"
+    }
+   ]
+  },
+  "fd1B4b2": {
+   "hybridOnly": true,
+   "route": [
+    "β on [0, 2]: f strictly decreasing there (pick k_tvi). Lines f(0) > 0 then f(1) < 0, then 0 < α < 1: the board only knows the letter α, so the student writes α for β (say so if he asks; on paper he writes β). Pick k_conc.",
+    "Same slips as fd1B4b1; also the order of the bounds (the smaller on the left)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5], markers at 0 and 1"
+    }
+   ]
+  },
+  "fd1B4b3": {
+   "hybridOnly": true,
+   "route": [
+    "γ on [2, +∞[: f strictly increasing there (pick k_tvi). Lines f(2) < 0 then f(3) > 0, then 2 < α < 3 (α stands for γ on the board). Pick k_conc: one solution on each of the three intervals of the table, so exactly three solutions.",
+    "Slips: «only two solutions» (uniqueness_missing), sign_change_ignored."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5]: the three crossings of the axis"
+    }
+   ]
+  },
+  "fd1B5a1": {
+   "hybridOnly": true,
+   "route": [
+    "Start from f(x) + 3, never from the printed result (pick k_from_f; start_from_target, identity_from_one_value). Line x³ − 3x² + 1 + 3 = x³ − 3x² + 4 = (x² − 4x + 4)(x + 1) = (x − 2)²(x + 1) (the printed form alone is «skipped»). Pick k_roots: f(x) = −3 ⟺ x = −1 or x = 2.",
+    "Slip: a sign inside a factor, (x − 2)²(x − 1) (factor_sign_swapped): develop to check."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-parentheses",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "writing-parentheses"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5] with the line y = −3 drawn as fn expr:-3: it touches at 2 and crosses at −1"
+    }
+   ]
+  },
+  "fd1B5a2": {
+   "hybridOnly": true,
+   "route": [
+    "Start from f(x) − 1 (pick k_from_f). Line x³ − 3x² + 1 − 1 = x³ − 3x² = x²(x − 3). Pick k_roots: f(x) = 1 ⟺ x = 0 or x = 3.",
+    "Slips: x²(x + 3) (factor_sign_swapped), one root forgotten (factor_root_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "writing-parentheses",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "writing-parentheses"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "fn expr:x^3-3x^2+1 on [−1.5, 3.5], range [−5, 5] with fn expr:1: it touches at 0 and crosses at 3"
+    }
+   ]
+  }
+ }
+}

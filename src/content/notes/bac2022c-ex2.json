@@ -1,0 +1,94 @@
+{
+ "about": [
+  "Bac 2022, session de contrôle, Mathématiques, exercice 2 (ex2-1.0.0):",
+  "balls carry NUMBERS (−1, 0, 0, 1, 2), two drawn at once; no colours."
+ ],
+ "questions": {
+  "1a": {
+   "hybridOnly": true,
+   "route": [
+    "The balls carry numbers, not colours: −1, 0, 0, 1, 2. The two balls 0 are two DIFFERENT balls. Never speak of red or black balls in this exercise.",
+    "All draws (card total): two balls together among five, order does not matter: C(5,2), or 5×4 over 2×1. Confusions: ordered draws (5×4); the two balls 0 taken as one ball (four balls, C(4,2)); 5 × 2 (a trap: it lands on the right number with these numbers, a bare number is never his calculation here).",
+    "Same number (card fav): only one number is on two balls, so only ONE draw has two equal numbers (the two balls 0). Confusions: he counts the balls that carry it (2) instead of the draws; he pairs each number with itself as if a ball could be drawn twice (the number 1 is on one ball only).",
+    "The division (card ratio): favourable draws over all draws. Confusion: balls over balls (the real session divided by the five balls).",
+    "Never first: that only the two balls 0 make the event, or the number of favourable draws."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "counting-pairs",
+    "simultaneous-draw",
+    "equiprobability",
+    "probability-by-counting"
+   ],
+   "prerequisites": [
+    "listing-systematically",
+    "combinations-count"
+   ],
+   "components": []
+  },
+  "1b": {
+   "hybridOnly": true,
+   "route": [
+    "He must SHOW a printed result (« Montrer que »): the calculation is the answer, a bare value is never his result.",
+    "The word « au moins » makes the direct count long: the opposite event is « no ball carries 0 », the two balls taken among the three balls without 0. This is the idea of the question: never say it first.",
+    "Opposite event (card none): its draws, C(3,2), then its probability over all draws. Confusions: he takes the opposite as « exactly one 0 »; three balls for three draws (a trap with these numbers: ask for the calculation); balls over balls (3 over 5, the real session).",
+    "Result (card result): 1 minus the opposite probability, or the draws counted directly (one 0 and one other, plus the draw with both 0). Confusions: he gives the opposite probability as the answer; counted directly, he forgets the draw with the two balls 0.",
+    "Never first: the opposite event, or which balls the draws of the opposite are taken from."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "au-moins-un",
+    "combinations-count"
+   ],
+   "prerequisites": [
+    "event-as-set",
+    "probability-sure-event"
+   ],
+   "components": []
+  },
+  "2a": {
+   "hybridOnly": true,
+   "route": [
+    "X is the PRODUCT of the two numbers drawn. The law is a table: each value X takes and its probability.",
+    "Values (card values, a pick, no line): the products of the ten draws, each value written once. Confusions: he lists the numbers on the balls; he adds the product 1 (1 is on one ball only); he adds 4 (2 is on one ball only).",
+    "Product zero (card reuse): X = 0 exactly when at least one ball carries 0, which is the event of 1.b: its probability is reused. Confusion: the opposite probability (no ball 0). Never say the link first: ask when a product is zero.",
+    "Other values (card others, three lines): each comes from ONE draw only, so each is one draw over all draws. Several lines have the same value here: the card closes with the last one. Confusion: balls over balls.",
+    "Check (card check): the probabilities of the law added give 1; a sum below 1 means a value is missing.",
+    "Never first: the list of values, or which draw gives which value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-values",
+    "random-variable-law",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "sign-of-product",
+    "counting-pairs",
+    "law-sum-one"
+   ],
+   "components": []
+  },
+  "2b": {
+   "hybridOnly": true,
+   "route": [
+    "From the law of 2.a. Mean (card mean): each value times its probability, added; negative values keep their sign. Confusions: the plain average of the values; the signs dropped. A bare value is never his result: the sum of products is.",
+    "Mean of the squares (card square): each value squared times its probability. Confusions: the square of the mean; a negative value squared kept negative.",
+    "Variance (card var): the mean of the squares minus the square of the mean. Confusions: minus the mean (not its square); plus the square; the two terms the other way round (a negative variance). The official correction prints 8,9: the engine value is the right one.",
+    "Never first: the formula of the variance, or which number is squared."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "expectation",
+    "variance"
+   ],
+   "prerequisites": [
+    "random-variable-law",
+    "fractions-operations",
+    "powers-rules"
+   ],
+   "components": []
+  }
+ }
+}

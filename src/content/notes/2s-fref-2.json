@@ -1,0 +1,323 @@
+{
+ "questions": {
+  "fr2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "φ(x) = 10x/(x − 10) for x ≠ 10. Idea (card c_idea, a pick): put 10 + 100/(x − 10) on one denominator or split 10x = 10(x − 10) + 100. Slip: adding numerators and denominators (fr2_add_denominators).",
+    "Rewrite (card c_rewrite, a chain of =): 10x/(x − 10) = (10(x − 10) + 100)/(x − 10) = 10 + 100/(x − 10).",
+    "Conclude (card c_conclude, a pick): true for every x ≠ 10. Confusion: x = 10 allowed (fr2_forbidden_value).",
+    "Never first: 10 + 100/(x − 10)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ."
+    }
+   ]
+  },
+  "fr2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "φ(x) = 10 + 100/(x − 10): β + k/(x − α). Centre (card c_centre, two value lines): x_Ω = 10, y_Ω = 10. Slip: y_Ω = 100, k taken as β (fr2_k_as_beta); x_Ω = −10 (mut.asymptote_sign).",
+    "Asymptotes (card c_asymptotes, two value lines): x = 10 and y = 10.",
+    "Conclude (card c_conclude, a pick): H is a hyperbola of centre Ω(10 ; 10), asymptotes x = 10 and y = 10.",
+    "Never first: Ω(10 ; 10)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 7 + 49/(x − 7) with its centre (7 ; 7) and its asymptotes, never φ."
+    }
+   ]
+  },
+  "fr2Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Difference (card c_difference, a chain of =): for 10 < a < b, φ(a) − φ(b) = 100/(a − 10) − 100/(b − 10) = 100(b − a)/((a − 10)(b − 10)).",
+    "Sign (card c_sign, a line): φ(a) > φ(b), every factor positive. Slip: φ(a) < φ(b) (mut.ineq_direction).",
+    "Conclude (card c_conclude, a pick): φ strictly decreasing on ]10 ; +∞[.",
+    "Never first: φ(a) > φ(b)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k with two points a < b, k(a) above k(b)."
+    }
+   ]
+  },
+  "fr2Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a chain of =): φ(x) − 10 = (10x − 10(x − 10))/(x − 10) = 100/(x − 10).",
+    "Compare (card c_compare, a line): φ(x) − 10 > 0 since x − 10 > 0. Slip: below (fr2_position_reversed), «not always true» (mut.ineq_false_somewhere).",
+    "Conclude (card c_conclude, a pick): H above the line y = 10 on ]10 ; +∞[.",
+    "Never first: H above y = 10."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k with its horizontal asymptote y = 7."
+    }
+   ]
+  },
+  "fr2Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card c_look, a pick): draw the two asymptotes first, then points of H. Confusion: points only.",
+    "Asymptotes (card c_place1, the grid): the vertical line x = 10 and the horizontal line y = 10 (comp CurveDraw).",
+    "Points (card c_place2, the grid): A(15 ; 30), B(20 ; 20), C(30 ; 15), computed with φ. Slip: images swapped (mut.curve_ratio_inverted).",
+    "Conclude (card c_conclude, a pick): H stays above y = 10 and falls toward it. No similar questions (a drawing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ."
+    }
+   ]
+  },
+  "fr2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a chain of =): φ(x) − x = (10x − x(x − 10))/(x − 10) = x(20 − x)/(x − 10).",
+    "Compare (card c_compare, a line): φ(x) − x > 0 on ]10 ; 20[ (x > 0, 20 − x > 0, x − 10 > 0). Slip: below (fr2_position_reversed).",
+    "Conclude (card c_conclude, a pick): H above Δ on ]10 ; 20[, below on ]20 ; +∞[. Confusion: above everywhere (fr2_domain_forgotten).",
+    "Never first: x(20 − x)/(x − 10)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k with the line y = x, crossing at 14."
+    }
+   ]
+  },
+  "fr2Q2b2": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_rewrite, a pick): φ(x) = x ⇔ φ(x) − x = 0, the form of 2.b.",
+    "Solve (card c_solve, a chain of ⇔): φ(x) = x ⇔ x(20 − x)/(x − 10) = 0 ⇔ x = 20 (x = 0 refused, x > 10). Slip: x = 0 kept (fr2_domain_forgotten), a root dropped (fr2_root_dropped).",
+    "Conclude (card c_conclude, a pick): S = {20}, the object at 20 cm gives an image at 20 cm.",
+    "Never first: x = 20."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k with y = x, the meeting point (14 ; 14)."
+    }
+   ]
+  },
+  "fr2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "γ = φ(x)/x, named g(x). Form (card c_form, a chain of =): 10x/(x(x − 10)) = 10/(x − 10) (given). Slip: x cancelled inside x − 10 (fr2_cancel_term).",
+    "Centre (card c_centre, two value lines): x_Ω = 10, y_Ω = 0. Slip: the centre of H again (fr2_k_as_beta).",
+    "Asymptotes (card c_asymptotes, two value lines): x = 10 and y = 0. Conclude (card c_conclude, a pick).",
+    "Never first: 10/(x − 10)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-simplify"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model g(x) = 7/(x − 7) with centre (7 ; 0), never γ."
+    }
+   ]
+  },
+  "fr2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_rewrite, a pick): «deux fois plus grande» means g(x) = 2. Confusion: g(x) = 1/2.",
+    "Solve (card c_solve, a chain of ⇔): 10/(x − 10) = 2 ⇔ x − 10 = 5 ⇔ x = 15. Slip: x = 5, x − 10 read as x (fr2_domain_forgotten).",
+    "Conclude (card c_conclude, a pick): the object at 15 cm.",
+    "Never first: x = 15."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model g(x) = 7/(x − 7) with the line y = 1/3."
+    }
+   ]
+  },
+  "fr2Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card c_replace, a pick): the image is at φ(15), not γ. Confusion: g(15).",
+    "Value (card c_value, a line): φ(15) = 10×15/(15 − 10) = 30. Slip: x = 10 put in (fr2_forbidden_value).",
+    "Conclude (card c_conclude, a pick): the image at 30 cm.",
+    "Never first: 30."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 7x/(x − 7) = 7 + 49/(x − 7) (focal length 7), never φ."
+    }
+   ]
+  },
+  "fr2Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "d(x) named h(x) = x + φ(x). Idea (card c_idea, a pick): one denominator x − 10. Slip: fr2_add_denominators.",
+    "Rewrite (card c_rewrite, a chain of =): h(x) = (x(x − 10) + 10x)/(x − 10) = x²/(x − 10).",
+    "Conclude (card c_conclude, a pick): h(x) = x²/(x − 10) for x > 10.",
+    "Never first: x²/(x − 10)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x²/(x − 7), never h."
+    }
+   ]
+  },
+  "fr2Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a chain of =): h(x) − 40 = (x² − 40x + 400)/(x − 10) = (x − 20)²/(x − 10).",
+    "Compare (card c_compare, a line): h(x) − 40 ≥ 0, a square over a positive. Slip: > instead of ≥ (mut.strict_needed).",
+    "Conclude (card c_conclude, a pick): the distance is at least 40 cm, reached at x = 20 (the minimum).",
+    "Never first: (x − 20)²."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x²/(x − 7) with the line y = 28 and its lowest point (14 ; 28)."
+    }
+   ]
+  },
+  "fr2Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_equation, a pick): h(x) = 45 ⇔ x² − 45x + 450 = 0 (x > 10).",
+    "Δ (card c_delta, a line): Δ = 45² − 4×450 = 225. Roots (card c_roots, a line): x1 = 15 et x2 = 30. Slip: one root kept (fr2_root_dropped).",
+    "Conclude (card c_conclude, a pick): two positions, 15 cm and 30 cm, both > 10.",
+    "Never first: 15 and 30."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x² − 21x + 98 with its roots 7 and 14."
+    }
+   ]
+  },
+  "fr2Q4c2": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card c_equation, a pick): h(x) = 35 ⇔ x² − 35x + 350 = 0.",
+    "Δ (card c_delta, a line): Δ = 35² − 4×350 = −175 < 0. Roots (card c_roots, a pick): none. Slip: roots computed anyway (fr2_delta_negative).",
+    "Conclude (card c_conclude, a pick): no position; 35 < 40, the minimum of 4.b.",
+    "Never first: no solution."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model x² − 5x + 11, above the axis."
+    }
+   ]
+  }
+ }
+}

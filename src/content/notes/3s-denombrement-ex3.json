@@ -1,0 +1,238 @@
+{
+ "about": [
+  "3ème, dénombrement (docs/exercises/3S-DENOMBREMENT-EX3.md). Counting only, no probability: a 4-digit padlock code (digits 0 to 9), the anagrams of LIVRE and ANANAS, a grid of 8 answers « Vrai » / « Faux »."
+ ],
+ "questions": {
+  "dn3q1a": {
+   "hybridOnly": true,
+   "route": [
+    "A 4-digit padlock code, digits 0 to 9: an ordered list where a digit may come back. The read word is « chaque » (each place takes any digit).",
+    "Kind (card kind, a pick): ordered, with repeats. Stages (card stages, a pick): 10 choices at each of the 4 places, always the same.",
+    "Product (card product): 10^4 = 10000. Confusions: 4^10 (base_exponent_swapped), 10 × 4 (adds_stages), choices dropping 10 × 9 × 8 × 7 (removal_assumed, not named by the board on this line: answer it yourself).",
+    "Never first: the power, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "counting-principle",
+    "multiplication-principle",
+    "choices-and-product"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "a repeating pool (pool.repeat true, stages from all) on a small model: 2 letters among a, b, c, 3 × 3 = 9."
+    }
+   ]
+  },
+  "dn3q1b": {
+   "hybridOnly": true,
+   "route": [
+    "« deux à deux distincts »: a digit used is gone, the choices drop by one at each place.",
+    "Kind (card kind, a pick): ordered, no repeat. Stages (card stages, a pick): 10, then 9, then 8, then 7.",
+    "Product (card product): A(10,4) = 10 × 9 × 8 × 7 = 5040. Confusions: 10^4 (repeats_allowed), dividing by 4! as for a group, C(10,4) (order_ignored).",
+    "Never first: the dropping choices, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing",
+    "choices-and-product"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "without repeat: a pool of 4 letters, 2 stages, 4 × 3 = 12."
+    }
+   ]
+  },
+  "dn3q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Digits all different AND the first one even: start with the place that has a condition.",
+    "Kind (card kind, a pick): ordered, no repeat. First (card first): the even digits 0, 2, 4, 6, 8, so 5 choices (0 included: a code may start with 0).",
+    "Rest (card rest): 9 × 8 × 7 = 504 for the 3 other places. Product (card product): 5 × 504 = 2520, half of 1.b. Confusions: 10 choices left instead of 9 (rest_among_all), 0 forgotten among the even digits (4 choices).",
+    "Never first: which place to start with, or the 5 choices."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "choices-and-product"
+   ],
+   "prerequisites": [
+    "ordering-vs-choosing"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "two pool groups (V vowels, C consonants), the first stage takes only from V, the others from all."
+    }
+   ]
+  },
+  "dn3q1d": {
+   "hybridOnly": true,
+   "route": [
+    "« au moins une fois le chiffre 0 »: count the contrary, the codes with no 0 at all, and take them away from all the codes.",
+    "Kind (card kind, a pick): ordered, with repeats. None (card none): no 0 means 9 choices at each place, 9^4 = 6561.",
+    "Subtract (card subtract): 10^4 − 9^4 = 3439 (all the codes from 1.a). Confusions: stopping at 6561 (forgot_to_subtract), counting exactly one 0 only, choices dropping (removal_assumed).",
+    "Never first: the word « aucun », or the subtraction."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "au-moins-un",
+    "complement-event",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "two slices « sans a » / « avec un a » on a small model: codes of 2 letters among a, b, c, 9 = 4 + 5."
+    }
+   ]
+  },
+  "dn3q2a": {
+   "hybridOnly": true,
+   "route": [
+    "An anagram of LIVRE uses all 5 letters, all different, in a new order: a permutation. The read word is « toutes ».",
+    "Kind (card kind, a pick): an arrangement of all the letters. Stages (card stages, a pick): 5, then 4, 3, 2, 1.",
+    "Product (card product): 5! = 120. Confusions: 5^5 (repeats_allowed), « 5 letters so 5 words » (counts_balls_not_draws).",
+    "Never first: the factorial, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "ordering-vs-choosing"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "4 stages over a pool of 4 letters without repeat: 4! = 24."
+    }
+   ]
+  },
+  "dn3q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Anagrams of LIVRE that start with a vowel: the vowels are I and E. Start with the place that has a condition.",
+    "Kind (card kind, a pick): a permutation. First (card first): 2 choices (I or E). Rest (card rest): the 4 letters left in 4! = 24 orders.",
+    "Product (card product): 2 × 24 = 48. Confusions: arranging all 5 letters after the first (rest_among_all), adding 2 + 24 (add_instead_of_multiply).",
+    "Never first: the 2 vowels, or the product."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "multiplication-principle",
+    "choices-and-product"
+   ],
+   "prerequisites": [
+    "ordering-vs-choosing"
+   ],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "groups V and C, the first stage from V, the others from all, no repeat."
+    }
+   ]
+  },
+  "dn3q2c": {
+   "hybridOnly": true,
+   "route": [
+    "ANANAS: 6 places, three A, two N, one S. The three A are the same letter: only the places they take count, not their order.",
+    "Choose (card choose): the 3 places of the A among 6, C(6,3) = 20. Choose2 (card choose2): the 2 places of the N among the 3 left, C(3,2) = 3. Fill (card fill): S takes the last place, 1 way.",
+    "Product (card product): 20 × 3 × 1 = 60 = 6!/(3! 2!). Confusions: 6 × 5 × 4 kept for the A (drop_division), 6! = 720 as if the letters were all different, the N chosen among 6 places (rest_among_all).",
+    "Never first: that equal letters give groups of places, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count",
+    "ordering-vs-choosing",
+    "multiplication-principle"
+   ],
+   "prerequisites": [
+    "counting-principle"
+   ],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "show_all, places chosen together: 5 places A..E, k = 2, each group of places appears once."
+    }
+   ]
+  },
+  "dn3q3a": {
+   "hybridOnly": true,
+   "route": [
+    "A grid is the ordered list of the 8 answers, each « Vrai » or « Faux »: the same 2 answers come back at every question.",
+    "Kind (card kind, a pick): ordered, with repeats. Stages (card stages, a pick): 2 choices for each of the 8 questions.",
+    "Product (card product): 2^8 = 256. Confusions: 8^2 (base_exponent_swapped), 2 × 8 (adds_stages).",
+    "Never first: the power, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "counting-principle",
+    "multiplication-principle",
+    "choices-and-product"
+   ],
+   "prerequisites": [],
+   "components": [
+    {
+     "name": "ChoiceProduct",
+     "when": "a repeating pool of 2 answers over 3 questions: 2 × 2 × 2 = 8."
+    }
+   ]
+  },
+  "dn3q3b": {
+   "hybridOnly": true,
+   "route": [
+    "A grid with exactly 3 « Vrai » is known once we know which 3 questions get « Vrai »: a group of places, no order.",
+    "Choose (card choose): C(8,3) = 56. Fill (card fill): the 5 other answers are « Faux », 1 way.",
+    "Product (card product): 56 × 1 = 56. Confusions: 8 × 7 × 6 = 336 kept (drop_division), giving the others two choices C(8,3) × 2^5.",
+    "Never first: that the places of the « Vrai » decide the grid, or the number."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "combinations-count",
+    "ordering-vs-choosing"
+   ],
+   "prerequisites": [
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "GroupBoxes",
+     "when": "4 questions A..D, k = 2: the 6 groups of two « Vrai »."
+    }
+   ]
+  },
+  "dn3q3c": {
+   "hybridOnly": true,
+   "route": [
+    "« au moins un Vrai »: the contrary is « aucun Vrai », and only one grid has no « Vrai » (eight « Faux »).",
+    "Kind (card kind, a pick): ordered, with repeats. None (card none): 1^8 = 1 grid.",
+    "Subtract (card subtract): 2^8 − 1 = 255 (all the grids from 3.a). Confusions: stopping at 1 (forgot_to_subtract), counting exactly one « Vrai » (8).",
+    "Never first: the contrary, or the subtraction."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "au-moins-un",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "multiplication-principle"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the slice « aucun Vrai » against the rest, on a small model where « none » is more than one grid (3 answers among a, b, c, « aucun a »)."
+    }
+   ]
+  }
+ }
+}

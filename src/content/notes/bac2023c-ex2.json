@@ -1,0 +1,169 @@
+{
+ "about": [
+  "Bac Maths, contrôle 2023, Ex2 (docs/exercises/BAC2023C-EX2.md). A die with faces −2, −2, 1, 1, 1, 1 thrown twice; A = «le produit est positif». Then cards drawn simultaneously from a box of 2 green and 3 red: 3 cards if A, 2 if Ā. B = «deux cartes vertes». X = the discount, 20 dinars per green card. Paper 1.b is two app questions (b23c2q1b1 the branches, b23c2q1b2 the total). Help examples use a model tree p(A) = 3/8 then a box of 4 green and 3 red, and a law Y on 0, 5, 10 (2/7, 4/7, 1/7), never these numbers."
+ ],
+ "questions": {
+  "b23c2q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Issues (card event, a pick): A = {PP ; NN}, the two faces of the same sign (P = face 1, N = face −2). Confusions: only PP (forgets (−2) × (−2) = 4 > 0), the mixed paths {PN ; NP} (the contrary).",
+    "Paths (card paths, a line): p(PP) = (4/6)² = 4/9 and p(NN) = (2/6)² = 1/9, the two throws are independent.",
+    "Add (card add, a line): p(A) = 4/9 + 1/9 = 5/9 (the two issues cannot happen together). Confusion: adding along a path instead of multiplying."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "two throws, branches 2/3 (P) and 1/3 (N), the paths PP and NN marked; for a new example a bag of tokens 3 and −1 with the negative-product paths marked"
+    }
+   ]
+  },
+  "b23c2q1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Branch after A (card after_a, a line): three cards drawn together, p(B/A) = C(2,2) × C(3,1) / C(5,3) = 3/10. Confusion: forgetting the red card C(3,1).",
+    "Branch after Ā (card after_na, a line): only two cards, p(B/Ā) = C(2,2) / C(5,2) = 1/10. Confusion: the draw sizes swapped (3 cards under Ā).",
+    "Tree (card tree, a pick): the branches of ONE node add to 1 (p(B̄/A) = 7/10, p(B̄/Ā) = 9/10). Confusion: the two B branches adding to 1 (a column, not a node)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "combinations-count",
+    "simultaneous-draw"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "conditional-probability"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree p(A) = 3/8, box of 4 green and 3 red: the branch under A, then under Ā, then the two branches of node A marked"
+    }
+   ]
+  },
+  "b23c2q1b2": {
+   "hybridOnly": true,
+   "route": [
+    "Path A then B (card a_and_f, a line): p(A ∩ B) = 5/9 × 3/10 = 1/6.",
+    "Path Ā then B (card na_and_f, a line): p(Ā ∩ B) = 4/9 × 1/10 = 2/45. Confusion: the branch under A reused under Ā.",
+    "Total (card f, a line): p(B) = 1/6 + 2/45 = 19/90 (the value the paper gives). Confusions: one path only, adding the branches without the first level."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "total-probability",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, the path A–E marked, then Ā–E, then both"
+    }
+   ]
+  },
+  "b23c2q2": {
+   "hybridOnly": true,
+   "route": [
+    "Which (card which, a pick): «on a obtenu deux cartes vertes» is known, so it goes after the bar: p(A/B). Confusions: p(B/A), p(A ∩ B).",
+    "Formula (card formula, a pick): p(A/B) = p(A ∩ B) / p(B). Confusions: dividing by p(A), the quotient upside down.",
+    "Result (card result, a line): (1/6) / (19/90) = 15/19."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "total-probability"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, both paths to E marked (the denominator), then the path through A (the numerator)"
+    }
+   ]
+  },
+  "b23c2q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Path A then (X = 0) (card a_and_f, a line): no green card among three, C(3,3)/C(5,3) = 1/10, so 5/9 × 1/10 = 1/18.",
+    "Path Ā then (X = 0) (card na_and_f, a line): no green among two, C(3,2)/C(5,2) = 3/10, so 4/9 × 3/10 = 2/15. Note the sizes swap compared with B.",
+    "Total (card f, a line): p(X = 0) = 1/18 + 2/15 = 17/90 (the paper's value). Confusion: 1 − p(B) taken as p(X = 0)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "total-probability",
+    "combinations-count",
+    "simultaneous-draw"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "probability-tree"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree p(A) = 2/7 with (Y = 0) leaves (1/35, 1/7), each path marked then both"
+    }
+   ]
+  },
+  "b23c2q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): X ∈ {0 ; 20 ; 40}; 60 is impossible (only two green cards). Confusions: 60 added, 40 missing.",
+    "Reuse (card reuse, lines): p(X = 0) = 17/90 from 3.a and p(X = 40) = p(B) = 19/90 from 1.b.",
+    "Others (card others, a line): p(X = 20) = 1 − 17/90 − 19/90 = 3/5. Nice check: p(X = 20/A) = p(X = 20/Ā) = 3/5.",
+    "Check (card check, a line): 17/90 + 3/5 + 19/90 = 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "random-variable-law",
+    "law-sum-one"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "total-probability"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law Y on 0, 5, 10 with 2/7, 4/7, 1/7: the known columns, then the missing one"
+    }
+   ]
+  },
+  "b23c2q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card formula, a pick): E(X) = Σ xᵢ p(X = xᵢ). Confusions: the plain average of the values (20), the sum of the probabilities.",
+    "Products (card products, lines): 20 × 3/5 = 12 and 40 × 19/90 = 76/9; the value 0 adds nothing.",
+    "Mean (card mean, a line): E(X) = 12 + 76/9 = 184/9 ≈ 20,44 dinars, between 0 and 40."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "expectation",
+    "random-variable-law"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "LawChart",
+     "when": "the model law Y with its formula, E(Y) = 30/7, leaning toward the tallest column"
+    }
+   ]
+  }
+ }
+}

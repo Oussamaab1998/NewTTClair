@@ -1,0 +1,237 @@
+{
+ "questions": {
+  "as6Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = √(x² + x + 1) + x. Complete the square: x² + x + 1 = (x + 1/2)² + 3/4; a square is ≥ 0, so the sum is ≥ 3/4 > 0, hence f is defined and continuous on ℝ.",
+    "Confusion: (x + 1/2)² + 1, forgetting the 1/4 already inside the square (as6_square_constant).",
+    "Never first: the canonical form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "distributivity",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: x² + x + 1 on [−3, 2]; the parabola never reaches the x-axis."
+    }
+   ]
+  },
+  "as6Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "√(x² + x + 1) > |x + 1/2|: write |x + 1/2| = √((x + 1/2)²); under the root on the left there is 3/4 more, and the root is strictly increasing, so the inequality is strict for every real x.",
+    "Confusions: |x + 1/2| = x + 1/2 (false when the bracket is negative), or (x + 1/2)² with no root; writing ≥ instead of >.",
+    "Never first: the comparison of the two roots."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the conclusion: √(x² + x + 1) − |x + 1/2| on [−6, 5]; always above the axis, never touching it."
+    }
+   ]
+  },
+  "as6Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞: √(x² + x + 1) → +∞ and x → +∞, so (+∞) + (+∞) = +∞; no forme indéterminée here.",
+    "Interpretation (a pick): an infinite limit gives no horizontal asymptote at +∞. Confusions: calling it a forme indéterminée, or a horizontal asymptote.",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the interpretation: f on [−1, 8]; the curve climbs without stopping."
+    }
+   ]
+  },
+  "as6Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) − (2x + 1/2) = √(x² + x + 1) − (x + 1/2). The sum √(x² + x + 1) + x + 1/2 is > 0 by 1.b (the root beats |x + 1/2| ≥ −(x + 1/2)), so multiply and divide by it; the top is x² + x + 1 − (x + 1/2)² = 3/4.",
+    "Conclusion (a pick): true for every real x. Confusions: squaring the difference, a plus between the squares (as6_conj_plus), excluding x = −1/2.",
+    "Never first: the numerator 3/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "components": []
+  },
+  "as6Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "Δ : y = 2x + 1/2 at +∞: by 2.b, f(x) − (2x + 1/2) = (3/4)/(√(x² + x + 1) + x + 1/2); the bottom → +∞, so the difference → 0 and Δ is an oblique asymptote.",
+    "Position (a pick): the fraction is positive for every x, so 𝒞 is above Δ on ℝ. Confusion: taking the numerator 3/4 as the limit (as6_numerator_limit).",
+    "Never first: the limit 0 or the position."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the position: f(x) − (2x + 1/2) on [−4, 12]; always positive and tending to 0."
+    }
+   ]
+  },
+  "as6Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "For x < 0: multiply and divide by √(x² + x + 1) − x (the conjugate), top x + 1; then √(x² + x + 1) = −x·√(1 + 1/x + 1/x²) because x < 0, and divide top and bottom by x.",
+    "Confusions: √(x²) = x, losing the minus (as6_abs_forgotten); stating the result for x > 0.",
+    "Never first: the final form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "powers-rules",
+    "distributivity"
+   ],
+   "components": []
+  },
+  "as6Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at −∞: the first writing is (+∞) + (−∞), a forme indéterminée; the 3.a form gives (1 + 0)/(−1 − 1) = −1/2.",
+    "Interpretation (a pick): y = −1/2 is a horizontal asymptote at −∞ only. Confusions: 0, +1/2 (sign lost, as6_half_sign), valid at +∞ too, or vertical.",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the interpretation: f on [−20, 2]; the curve flattens towards y = −1/2 on the left."
+    }
+   ]
+  },
+  "as6Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) + 1/2 = √((x + 1/2)² + 3/4) + (x + 1/2) > |x + 1/2| + (x + 1/2) ≥ 0, because |a| + a ≥ 0 for every a.",
+    "Position (a pick): 𝒞 is above the line y = −1/2 on ℝ. Confusions: «below», «cuts the line far left», reading the position from the limit alone.",
+    "Never first: the sign of f(x) + 1/2."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the position: f on [−15, 2] with an hline at y = −1/2; the curve stays above it."
+    }
+   ]
+  },
+  "as6Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) = x·f(x). For x ≠ 0, g(x)/x = f(x) = √(x² + x + 1) + x, and f → +∞ at +∞ by 2.a, so g(x)/x → +∞.",
+    "Interpretation (a pick): a parabolic branch of direction (Oy) at +∞. Confusions: an oblique asymptote, direction (Ox), dividing f(x) by x again.",
+    "Never first: the limit of g(x)/x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the interpretation: g on [−1, 6]; it climbs faster than any line."
+    }
+   ]
+  },
+  "as6Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "g(x) + x/2 = x(√(x² + x + 1) + x + 1/2); multiply and divide by √(x² + x + 1) − x − 1/2, which is > 0 by 1.b (the root beats |x + 1/2| ≥ x + 1/2); the top becomes (3/4)x.",
+    "Conclusion (a pick): true for every real x. Confusions: a plus between the squares (as6_conj_plus), excluding x = 0 (x is on top, not below).",
+    "Never first: the top (3/4)x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "writing-domain-check"
+   ],
+   "prerequisites": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "components": []
+  },
+  "as6Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "For x < 0, divide top and bottom of (3/4)x/(√(x² + x + 1) − x − 1/2) by x, with √(x² + x + 1) = −x·√(1 + 1/x + 1/x²): the bottom → −1 − 1 = −2, so the limit is (3/4)/(−2) = −3/8.",
+    "Interpretation (a pick): g(x) − (−x/2 − 3/8) → 0, so y = −x/2 − 3/8 is an oblique asymptote at −∞. Confusions: +3/8 (as6_half_sign), y = −3/8 horizontal, y = −x/2 without the constant.",
+    "Never first: the limit value."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "forme-indeterminee",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the interpretation: g(x) + x/2 on [−30, −1] with an hline at y = −3/8."
+    }
+   ]
+  }
+ }
+}

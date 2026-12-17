@@ -1,0 +1,241 @@
+{
+ "questions": {
+  "sf1A1": {
+   "hybridOnly": true,
+   "route": [
+    "QCM: f(x) = √(2x + 5) on ]−5/2, +∞[; answers a) 1/(2√(2x + 5)), b) 1/√(2x + 5), c) 2/√(2x + 5). Rule (a pick): (√u)′ = u′/(2√u), u = 2x + 5 > 0 on the interval.",
+    "Inner (a line): u′(x) = 2. Derive (lines): f′(x) = 2/(2√(2x + 5)) = 1/√(2x + 5).",
+    "Answer (a pick): b). Confusions: a) forgets u′ (chain_factor_forgotten), c) forgets the 2 under the root (sqrt_two_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = x² + 6x + 11, always above the axis; never 2x + 5"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model √(x² + 6x + 11) at −1; the answer pick: x³ at 1"
+    }
+   ]
+  },
+  "sf1A2": {
+   "hybridOnly": true,
+   "route": [
+    "QCM: g(1) = 3 and g′(1) = −2 are given, g itself never is. Slope (a line): g′(1) = −2, read in the question. Value (a line): g(1) = 3.",
+    "Line (a line): y = −2(x − 1) + 3 = −2x + 5. Answer (a pick): a).",
+    "Confusions: b) y = 3x − 2 swaps slope and value (sf1_slope_value_swapped); c) y = −2x + 3 forgets x − 1 (sf1_tangent_no_shift: at x = 1 it gives 1, not 3)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model rational g(x) = x − 2 + 9/(x − 2) at 8; the answer pick: x³ at 1"
+    }
+   ]
+  },
+  "sf1A3": {
+   "hybridOnly": true,
+   "route": [
+    "QCM: h(x) = (x² − 1)(x + 2); answers a) 2x, b) 3x² + 4x − 1, c) 3x² + 4x + 1. Rule (a pick): (uv)′ = u′v + uv′, u = x + 2, v = x² − 1.",
+    "Inner (a line): v′(x) = 2x. Derive (a line): h′(x) = (x² − 1) + (x + 2)·2x = 3x² + 4x − 1.",
+    "Answer (a pick): b). Confusions: a) multiplies the derivatives (product_rule_as_product), c) turns −1 into +1 (sf1_minus_one_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model product x²(x − 3); never h"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model x² − 4 (the constant does not change the slope), x(x − 4) (two terms)"
+    }
+   ]
+  },
+  "sf1A4": {
+   "hybridOnly": true,
+   "route": [
+    "QCM: k(x) = (3x − 1)/(x + 2) on ]−2, +∞[; answers a) 7/(x + 2)², b) −7/(x + 2)², c) 3. Rule (a pick): (u/v)′ = (u′v − uv′)/v², x + 2 ≠ 0 on the interval.",
+    "Inner (a line): v′(x) = 1. Derive (a line): k′(x) = (3(x + 2) − (3x − 1))/(x + 2)² = 7/(x + 2)².",
+    "Answer (a pick): a). Confusions: b) swaps the order in the numerator (quotient_sign), c) derives top and bottom apart (quotient_apart)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model (x + 1)/(x − 2) right of its pole; the line x − 5 (slope 1)"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model 3x/(x + 1) at 0"
+    }
+   ]
+  },
+  "sf1B1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 2x³ − 3x² − 12x + 1, limit at −∞: a forme indéterminée too. Rewrite (lim line): factorise by x³, x³(2 − 3/x − 12/x² + 1/x³).",
+    "Limit (lim line): the bracket → 2 > 0 and x³ → −∞, so −∞. Confusions: +∞ (inf_sign), the term with the minus decides (dominant_term_wrong).",
+    "Interpret (a pick): the curve goes down without bound on the left, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "model cubics 2x³ − 5x² and 4x² − x³ far out; −1 + 2/(x² + 1) to contrast a finite limit"
+    }
+   ]
+  },
+  "sf1B1b": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +∞: forme indéterminée. Rewrite (lim line): x³(2 − 3/x − 12/x² + 1/x³).",
+    "Limit (lim line): the bracket → 2 > 0 and x³ → +∞, so +∞. Confusion: the forme indéterminée read as 0 (fi_as_value).",
+    "Interpret (a pick): the curve goes up without bound on the right, no horizontal asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "model cubics 2x³ − 5x² and 4x² − x³ far out; never f"
+    }
+   ]
+  },
+  "sf1B2a": {
+   "hybridOnly": true,
+   "route": [
+    "«Montrer que» f′(x) = 6(x − 2)(x + 1). Rule (a pick): a polynomial, derived term by term, derivable on ℝ.",
+    "Inner (a line): (2x³)′ = 6x². Derive (lines): f′(x) = 6x² − 6x − 12 = 6(x² − x − 2) = 6(x − 2)(x + 1) (check (x − 2)(x + 1) = x² − x − 2).",
+    "Confusions: x kept on the linear term (linear_term_kept_x), the constant kept (constant_derivative_kept), the exponent kept (power_keeps_exponent). The target is printed: never accept it alone."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model x⁵ + 2x (a polynomial, no break)"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "a model x³ at 1, 2x² − x + 6 at 1"
+    }
+   ]
+  },
+  "sf1B2b": {
+   "hybridOnly": true,
+   "route": [
+    "Table of f. Sign (a pick): 6 > 0, so f′ has the sign of (x − 2)(x + 1): + 0 − 0 +. Confusion: the sign inverted (trinomial_sign_inverted).",
+    "Values (lines): f(−1) = 8, f(2) = −19. Confusions: (−1)³ = 1 (cube_of_negative), the abscissa given as the extremum (sf1_extremum_is_abscissa).",
+    "Ends (a pick): −∞ at −∞, +∞ at +∞, from 1. Table (a pick): ↗ 8 ↘ −19 ↗, maximum local 8 at −1, minimum local −19 at 2. Confusion: arrows against the sign (sign_arrow_mismatch)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product",
+    "limit-at-infinity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model p(x) = x³ − 3x with colorBySign, its turning points at ±1, its far ends; never f"
+    }
+   ]
+  },
+  "sf1B3a": {
+   "hybridOnly": true,
+   "route": [
+    "Tangent T at 0. Slope (a line): f′(0) = 6(0 − 2)(0 + 1) = −12, from 2.a.",
+    "Value (a line): f(0) = 1 (only the constant stays).",
+    "Line (a line): y = −12(x − 0) + 1 = −12x + 1. Confusion: the sign inside x − a lost (tangent_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model rational g(x) = x − 2 + 9/(x − 2) at 8; never f"
+    }
+   ]
+  },
+  "sf1B3b": {
+   "hybridOnly": true,
+   "route": [
+    "Horizontal tangents. Rewrite (a pick): horizontal ⇔ slope 0 ⇔ f′(x) = 0. Confusions: solving f(x) = 0 (sf1_axis_cut), slope 1 (sf1_axis_slope_one).",
+    "Solve (one ⇔ line): 6(x − 2)(x + 1) = 0 ⇔ (x − 2)(x + 1) = 0.",
+    "Conclude (a pick): the points (−1, 8) and (2, −19), ordinates read in the table. Confusion: the abscissas only (point_ordinate_missing)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "product-zero"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "a model p(x) = x³ − 3x at its turning points −1 and 1"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "its derivative 3(x − 1)(x + 1) cutting the axis; p with its two points"
+    }
+   ]
+  }
+ }
+}

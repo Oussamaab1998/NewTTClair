@@ -1,0 +1,300 @@
+{
+ "questions": {
+  "dv1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = 2 + √(x² − 4) on [2, +∞[, f(2) = 2. Pick (card idea): for x > 2, x − 2 = √((x − 2)²), so both roots join under one. Confusion: √(x² − 4) split as x − 2 (dv1_sqrt_split).",
+    "Rewrite (one line, from the rate): (2 + √(x² − 4) − 2)/(x − 2) = √(x² − 4)/(x − 2) = √((x + 2)/(x − 2)).",
+    "Pick (card conclude): true for x > 2 only (strict). Confusion: x ≥ 2 kept (dv1_bound_included)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help pictures use the model rate √((x + 4)/(x − 4)) of k(x) = √(x² − 16), never f"
+    }
+   ]
+  },
+  "dv1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line): lim(x→2⁺)(f(x) − 2)/(x − 2) = lim(x→2⁺)√((x + 2)/(x − 2)) (from 1.a).",
+    "Limit (one line): (x + 2)/(x − 2) → 4/0⁺ = +∞, so the root → +∞. Confusion: the numerator sent to 0 (dv1_rate_zero).",
+    "Pick (card interpret): f is not derivable at 2 on the right; vertical half-tangent at A(2 ; 2). Confusions: «f′(2) = +∞» as a number (dv1_inf_as_number), a horizontal half-tangent (dv1_tangent_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "derivative-meaning",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: the curve of f near 2 after the interpretation; help uses √(x − 1), never f"
+    }
+   ]
+  },
+  "dv1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rule): (√u)′ = u′/(2√u), where u > 0, so on ]2, +∞[ only. Confusions: the 2 forgotten (dv1_sqrt_half), u′ forgotten (dv1_sqrt_inner).",
+    "Inner (one line): u′(x) = 2x with u(x) = x² − 4.",
+    "Derive (one line, from the rule): f′(x) = 0 + 2x/(2√(x² − 4)) = x/√(x² − 4). The bare result alone is skipped."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help picture on the model √(x² + 7), never f"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model derivative x/√(x² + 7)"
+    }
+   ]
+  },
+  "dv1Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card sign): x > 0 and √(x² − 4) > 0 on ]2, +∞[, so f′(x) > 0.",
+    "Pick (card ends): f(2) = 2 (a value, the bound is closed) and lim(+∞) f = +∞.",
+    "Pick (card table): f increasing from 2 to +∞, a double bar for f′ at 2. Confusion: f′(2) = 0 written in the table (dv1_bar_as_zero)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: the curve of f after the table; help uses k(x) = 1 + √(x² − 16)"
+    }
+   ]
+  },
+  "dv1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): multiply and divide by the conjugate √(x² − 4) + x. Confusion: a wrong conjugate (dv1_conj_wrong).",
+    "Rewrite (one line, from the difference): 2 + √(x² − 4) − (x + 2) = ((x² − 4) − x²)/(√(x² − 4) + x) = −4/(√(x² − 4) + x). Confusion: +4, the minus lost (dv1_conj_sign).",
+    "Pick (card conclude): true for every x ≥ 2, the denominator is > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "forme-indeterminee"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model difference 7/(√(x² + 7) + x), never f"
+    }
+   ]
+  },
+  "dv1Q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line, given 3.a): lim(x→+∞)(f(x) − (x + 2)) = lim(x→+∞) −4/(√(x² − 4) + x).",
+    "Limit (one line): the denominator → +∞, so the quotient → 0. Confusion: the numerator sent to infinity (dv1_numerator_limit).",
+    "Pick (card interpret): Δ : y = x + 2 is an oblique asymptote at +∞. Confusion: «y = 0 asymptote» (dv1_zero_as_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-infinity",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: the difference getting close to 0; help uses the model p(x) = √(x² + 7)"
+    }
+   ]
+  },
+  "dv1Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line, given 3.a): 2 + √(x² − 4) − (x + 2) = −4/(√(x² − 4) + x).",
+    "Compare (one line): −4/(√(x² − 4) + x) < 0, numerator −4 < 0, denominator > 0. Confusion: ≤ instead of < (ineq_strict).",
+    "Pick (card conclude): 𝒞_f is below Δ on [2, +∞[. Confusion: above/below swapped (dv1_position_swap)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model difference 7/(√(x² + 7) + x), never f"
+    }
+   ]
+  },
+  "dv1Q4": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (one line): f′(5/2) = (5/2)/√(25/4 − 4) = (5/2)/(3/2) = 5/3.",
+    "Value (one line): f(5/2) = 2 + √(9/4) = 2 + 3/2 = 7/2.",
+    "Line (one line): T : y = 5/3 (x − 5/2) + 7/2 = 5/3 x − 2/3. Confusions: x + a (tangent_sign), f(a) forgotten (dv1_point_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "help picture on the model √(x² + 7) at 3, never f"
+    }
+   ]
+  },
+  "dv1Q5a1": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card rule): f′ = u/v with u = x, v = √(x² − 4); (u/v)′ = (u′v − uv′)/v².",
+    "Inner (one line): v′(x) = 2x/(2√(x² − 4)) = x/√(x² − 4) (the same as f′).",
+    "Derive (one line, from the rule): f″(x) = (√(x² − 4) − x·x/√(x² − 4))/(x² − 4) = −4/((x² − 4)√(x² − 4)). Confusion: u′v and uv′ swapped (quotient_sign)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model second derivative 7/((x² + 7)√(x² + 7)), never f"
+    }
+   ]
+  },
+  "dv1Q5a2": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): an inflection point needs f″ to change sign. Confusion: «f″ ≠ 0 so inflection» (dv1_inflection_nonzero).",
+    "Pick (card sign): numerator −4 < 0, denominator > 0, so f″(x) < 0 on ]2, +∞[.",
+    "Pick (card conclude): f″ never changes sign: 𝒞_f has no inflection point."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: the curve of f bending one way; help uses c(x) = x³ and p(x) = √(x² + 7)"
+    }
+   ]
+  },
+  "dv1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card idea): write the difference as √(x² − 4) − (5x − 8)/3 and multiply by the conjugate; 5x − 8 > 0 for x ≥ 2.",
+    "Rewrite (one line, from the difference): 2 + √(x² − 4) − (5/3 x − 2/3) = −4(2x − 5)²/(3(3√(x² − 4) + 5x − 8)). Confusion: the minus lost (dv1_conj_sign).",
+    "Pick (card conclude): true for every x ≥ 2, the denominator is > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model gap √(x² + 7) − (3x + 7)/4, never f"
+    }
+   ]
+  },
+  "dv1Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (one line, given 5.b): the difference equals −4(2x − 5)²/(3(3√(x² − 4) + 5x − 8)).",
+    "Compare (one line): the quotient ≤ 0, a square ≥ 0 times −4, zero only at 5/2. Confusion: a strict < (ineq_strict).",
+    "Pick (card conclude): 𝒞_f is below T and touches it only at (5/2 ; 7/2). Confusion: the contact point forgotten."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: the difference touching 0 at 5/2; help uses the model gap"
+    },
+    {
+     "name": "TangentSlope",
+     "when": "help: the model √(x² + 7) and its tangent at 3"
+    }
+   ]
+  },
+  "dv1Q6": {
+   "hybridOnly": true,
+   "route": [
+    "Pick (card start): the curve starts at A(2 ; 2) going up vertically (1.b). Confusion: a horizontal start (dv1_zero_as_horizontal).",
+    "Pick (card asymptote): f increasing, below Δ : y = x + 2 and getting close at +∞ (3.b).",
+    "Pick (card tangent): it touches T : y = 5/3 x − 2/3 at (5/2 ; 7/2) and stays below (5.c)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "asymptote-interpretation",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the board extra: f with the points A and (5/2 ; 7/2); Δ and T are not drawn (no oblique-line marker)"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "questions": {
+  "b25c2I1a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f(x) = x e^x/(1 + x) at −1 on the right. Form (card rewrite, a pick): the numerator x e^x -> −1/e < 0, the denominator 1 + x -> 0⁺ because x > −1. Confusions: 0⁻ for the denominator (pole_side_wrong); replacing x by −1 (value_at_pole).",
+    "Limit (card limit, a lim line): negative over a small positive gives lim(x→-1⁺)f(x)=-∞.",
+    "Meaning (card interpret, a pick): the line x = −1 is a vertical asymptote. Confusions: a horizontal asymptote (asymptote_axes_swapped); the curve cutting the line.",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "limit-at-a-point",
+    "asymptotes"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = (x − 5)/(x − 2) on [2.05, 5], diving near 2⁺; never f itself near −1"
+    }
+   ]
+  },
+  "b25c2I1b1": {
+   "hybridOnly": true,
+   "route": [
+    "Limit of f at +infinity: «∞/∞», a forme indéterminée. Transform first (card rewrite, a lim line): divide top and bottom by x, f(x) = e^x/(1/x + 1).",
+    "Then read (card limit): e^x -> +infinity and 1/x + 1 -> 1, so +∞. Confusions: 1 («∞/∞ = 1», fi_ratio_one), the forme indéterminée written as the value (fi_as_value).",
+    "Meaning (card interpret, a pick): no horizontal asymptote, the shape on the right is read with f(x)/x next. Confusions: a horizontal asymptote for an infinite limit (infinite_limit_asymptote); an oblique asymptote with no proof (oblique_without_proof)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = e^x on [0, 4], outgrowing every line; never f itself"
+    }
+   ]
+  },
+  "b25c2I1b2": {
+   "hybridOnly": true,
+   "route": [
+    "f(x)/x at +infinity simplifies to e^x/(1 + x), still «∞/∞». Transform (card rewrite, a lim line): divide by x, (e^x/x)/(1/x + 1).",
+    "Then read (card limit): e^x/x -> +infinity (croissances comparées) and 1/x + 1 -> 1, so +∞. Confusions: e^x/x -> 0 (exp_over_x_zero); 1 (fi_ratio_one).",
+    "Meaning (card interpret, a pick): with lim f = +∞, a branche parabolique of direction (O, j). Confusions: direction (O, i) (parabolic_axis_swapped); an oblique asymptote."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "exp-limits",
+    "forme-indeterminee",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "models: u(x) = e^x/x on [0.5, 6] (e^x beats x), h(x) = e^x/4 on [0, 5] (a vertical-direction branch)"
+    }
+   ]
+  },
+  "b25c2I2a": {
+   "hybridOnly": true,
+   "route": [
+    "f′(x), printed by the paper. Rule (card rule, a pick): the quotient rule, u = x e^x (itself a product) and v = 1 + x. Confusions: u′/v′ (quotient_rule_apart); f seen as a product (quotient_as_product).",
+    "Small calculation (card inner, a line): u′(x) = (x + 1)e^x. Confusion: e^x alone (product_rule_apart).",
+    "Full calculation (card derive, a «given» line): ((x+1)e^x(1+x) − x e^x·1)/(1+x)², e^x in factor, then the printed form. The printed forms alone are a copy, not credited. Confusions: + in the numerator (quotient_sign); the denominator not squared (den_not_squared)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "quotient-rule",
+    "derivative-meaning",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "k(x) = e^x on [−3, 2] with a point at 0 (slope = value): the exponential is its own derivative"
+    }
+   ]
+  },
+  "b25c2I2b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card sign, a pick): e^x > 0 and (1 + x)² > 0, so f′ has the sign of x² + x + 1, whose discriminant is −3 < 0 with a > 0: f′ > 0. Confusions: the trinôme has roots (trinome_no_roots); the sign of x read (sign_of_x_read).",
+    "Ends (card ends, a pick): −∞ at −1⁺ (question 1.a) and +∞ at +infinity (1.b). Confusions: the ends swapped (lim_wrong_point); a value written at −1 (value_at_pole).",
+    "Table (card table, a pick): one rising arrow from −∞ to +∞, a double bar at −1. Confusions: a falling arrow (sign_arrow_reversed); a minimum without a sign change."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "models: p(x) = x² + 2x + 3 on [−4, 2] with colorBySign (always above the axis), k(x) = x − 1/(x − 2) on [2.1, 7] (rising from −∞ to +∞)"
+    }
+   ]
+  },
+  "b25c2I3a": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (card slope, a line): f′(0) = (0 + 0 + 1)e^0/(1 + 0)² = 1. Confusion: e^0 = 0 (exp_zero_is_zero).",
+    "Value (card value, a line): f(0) = 0·e^0/(1 + 0) = 0.",
+    "Line (card line): y = 1(x − 0) + 0 = x. Confusion: y = x + 1, slope and value swapped (tangent_value_slope_swapped).",
+    "Meaning (card conclude, a pick): T passes through the origin. Confusions: horizontal (tangent_value_as_slope); vertical (tangent_axis_swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = (x + 1)e^x on [−3, 1] with a point at 0 (its own tangent y = 2x + 1); never f itself"
+    }
+   ]
+  },
+  "b25c2I3b": {
+   "hybridOnly": true,
+   "route": [
+    "Study (card rewrite, a pick): g(x) = e^x − 1 − x, g′(x) = e^x − 1, negative then positive, so g has its minimum g(0) = 0. Confusions: a maximum (sign_arrow_reversed); one value for every x (one_value_for_all).",
+    "Compare (card compare, a line): e^x = (e^x − 1 − x) + 1 + x ≥ 0 + 1 + x = 1 + x.",
+    "Conclude (card conclude, a pick): true for every real x, with equality at 0. Confusions: only for x ≥ 0 (claim_domain_shrunk); a strict sign (ineq_strict)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table",
+    "exp-rules"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = x² − 2x + 1 on [−1, 3] (minimum 0 at 1), or g(x) = e^x − 1 − x on [−2, 2], the function the question defines, never with the inequality drawn"
+    }
+   ]
+  },
+  "b25c2I3c": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): f(x) − x = x(e^x − 1 − x)/(1 + x); the bracket is ≥ 0 (3.b) and 1 + x > 0 on ]−1, +∞[, so the sign is the sign of x. Confusions: the factor x forgotten (factor_sign_forgotten); the denominator read negative (den_sign_read).",
+    "Solve (card solve, a chain of ⇔): f(x)−x>0 ⇔ x>0. Known engine limit: the factored middle link x(e^x−1−x)/(1+x)>0 is not accepted on the board yet; f(x)−x>0⇔x>0 is.",
+    "Conclude (card conclude, a pick): ζ below T on ]−1, 0[, above on ]0, +∞[, they meet at O. Confusion: above and below swapped (position_reversed)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "exp-rules"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model u(x) = x²/(x + 1) − x on [−0.8, 4] with colorBySign (the difference for an own k and y = x)"
+    }
+   ]
+  }
+ }
+}

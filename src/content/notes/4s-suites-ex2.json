@@ -1,0 +1,140 @@
+{
+ "questions": {
+  "su1Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Compute u₁ and u₂ for u₀ = 1, uₙ₊₁ = √(3uₙ + 4): put the term before under the root (card u1, a line u(1) = sqrt(3×1 + 4) = sqrt(7); card u2, a line with u₁ under the root). A root in a root does not simplify.",
+    "Nature (card nature, a pick): compare u₁ − u₀ with u₂ − u₁ and u₁/u₀ with u₂/u₁ (calculator, 3 decimals); one unequal pair is enough to say no. Confusions: «it grows, so arithmetic» (su1_growth_means_arithmetic); one quotient taken as a ratio (su1_one_quotient_enough).",
+    "Never first: the values u₁, u₂ or the verdict."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(x + 20) with a point at x = 0 (the next term is the height above the term before), or g(x) = 5 − 4(1/2)ˣ with points climbing by shrinking steps for the nature; never the f of the exercise"
+    }
+   ]
+  },
+  "su1Q2": {
+   "hybridOnly": true,
+   "route": [
+    "Show 0 < uₙ < 4 for every n, by récurrence. Initialisation (card init, a line): 0 < u₀ = 1 < 4.",
+    "Hérédité, upper side (card up, a line): uₙ < 4 gives 3uₙ + 4 < 16, and the root is croissante, so uₙ₊₁ = √(3uₙ + 4) < √16 = 4. Lower side (card down, a line): a root of a positive is positive, uₙ₊₁ > 0. Confusions: the inequality reversed under the root; «16» not explained (3 × 4 + 4).",
+    "Never first: the hérédité lines."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(x + 20) on [0, 5] with the line y = 5 (in under the line, out under the line)"
+    }
+   ]
+  },
+  "su1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Show uₙ₊₁² − uₙ² = (4 − uₙ)(uₙ + 1). Square (card square, a pick): (√A)² = A since A ≥ 0, so uₙ₊₁² = 3uₙ + 4.",
+    "The line (card line): uₙ₊₁² − uₙ² = 3uₙ + 4 − uₙ² = (4 − uₙ)(uₙ + 1); the bare copy of the goal is not credited. Check (card check, a pick): expanding the right side gives −uₙ² + 3uₙ + 4. Confusions: (3uₙ + 4)² under the root kept (su1_root_square); the minus sign lost when expanding (su1_expand_sign).",
+    "Never first: the factorised form."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "NumericTwin",
+     "when": "compare (a + 20) − a² with (5 − a)(a + 4) for a = 8, 10, 12: a check by numbers, not a proof"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "x² on [0, 5] for the square card"
+    }
+   ]
+  },
+  "su1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Show (uₙ) is strictly increasing. Signs (card signs, a pick): from 0 < uₙ < 4, 4 − uₙ > 0 and uₙ + 1 > 0. Squares (card sq, a line): uₙ₊₁² − uₙ² = (4 − uₙ)(uₙ + 1) > 0.",
+    "Factor (card fact, a pick): a² − b² = (a − b)(a + b) with a + b > 0. Difference (card diff, a line): uₙ₊₁ − uₙ = (uₙ₊₁² − uₙ²)/(uₙ₊₁ + uₙ) > 0. Confusions: «4 − uₙ has a minus, so negative» (su1_minus_means_negative); the root of a difference (su1_root_of_difference); squares compared without saying both are positive (su1_square_order_any_sign).",
+    "Never first: uₙ₊₁ − uₙ > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "x² on [0, 5] (on positives a bigger square means a bigger number), or g(x) = 5 − 4(1/2)ˣ with points climbing"
+    }
+   ]
+  },
+  "su1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Show (uₙ) converges. Increasing (card inc, a pick) from 3.b; bounded (card max, a line): uₙ < 4 from 2.",
+    "Theorem (card thm, a pick): croissante et majorée, so convergent to ℓ with 1 ≤ ℓ ≤ 4. Confusions: «croissante, so +∞» (su1_increasing_means_infinite); «majorée par 4, so the limit is 4» (su1_bound_is_limit: any bigger number is a majorant too).",
+    "Never first: the value of the limit."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "g(x) = 5 − 4(1/2)ˣ with its asymptote 5 and points climbing under it"
+    }
+   ]
+  },
+  "su1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Compute lim uₙ. Equation (card eq, a pick): f(x) = √(3x + 4) is continue on [1, 4] and uₙ₊₁ = f(uₙ), so ℓ = f(ℓ).",
+    "Solve (card solve, a ⇔ chain written in x for ℓ): √(3x + 4) = x ⇔ 3x + 4 = x² ⇔ (x − 4)(x + 1) = 0 ⇔ x = 4 on [1, 4]. Conclude (card conc, a pick): −1 is outside the interval. Confusions: ℓ = f(u₀) (su1_limit_at_start); both roots kept (su1_two_limits); −1 kept (su1_wrong_root).",
+    "Never first: the limit 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "limit-at-infinity"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model h(x) = √(x + 20) with its point at 5 and the lines y = 5, x = 5 (the fixed point); never the f of the exercise"
+    }
+   ]
+  }
+ }
+}

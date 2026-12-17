@@ -20,8 +20,10 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 
-import { TUTOR_NOTES } from '../../src/ai/packs/notes';
+import { bundledNotes } from '../../src/ai/packs/notes';
+import { paperFileText, PAPERS_DIR } from '../content/papers';
 import { bannedIn } from '../../src/ai/prompt/lexicon';
 import { CATALOG, exerciseName, loadChecked } from '../../src/app/exercises';
 import { summarize } from '../../src/app/catalogSummary';
@@ -327,9 +329,9 @@ function curriculumIssues(id: string, loaded: LoadedExercise): string[] {
 }
 
 function notesIssues(id: string, raw: unknown): string[] {
-  const notes = TUTOR_NOTES[id];
-  if (!notes) {
-    return ['no tutor notes (src/ai/packs/notes.ts, TUTOR_NOTES)'];
+  const notes = bundledNotes(id);
+  if (!notes || Object.keys(notes).length === 0) {
+    return [`no tutor notes (src/content/notes/${id}.json)`];
   }
   return questionsOf(raw).flatMap(q => {
     const n = notes[q];
@@ -650,6 +652,27 @@ function check(id: string, fast: boolean): Stage[] {
         'npm run catalog:index',
       ),
     );
+    // Release builds carry only the paper; the lesson is downloaded (docs/BACKEND_PLAN.md §6.12).
+    const paperFile = path.join(PAPERS_DIR, `${id}.json`);
+    let paperIssues: string[] = [];
+    if (e?.result.ok) {
+      try {
+        const want = paperFileText(id);
+        paperIssues =
+          fs.existsSync(paperFile) && fs.readFileSync(paperFile, 'utf8') === want
+            ? []
+            : ['out of date'];
+      } catch (err) {
+        paperIssues = [(err as Error).message];
+      }
+    }
+    s4.push(
+      row(
+        `its paper is up to date (src/content/papers/${id}.json)`,
+        paperIssues,
+        `npm run content:papers -- ${id}`,
+      ),
+    );
   }
   s4.push(
     row(
@@ -680,9 +703,9 @@ function check(id: string, fast: boolean): Stage[] {
     raw !== undefined
       ? warn(
           row(
-            'tutor notes for every question, for the AI teacher (src/ai/packs/notes.ts)',
+            `tutor notes for every question, for the AI teacher (src/content/notes/${id}.json)`,
             notesIssues(id, raw),
-            'src/ai/packs/notes.ts',
+            `src/content/notes/${id}.json`,
           ),
         )
       : wait('tutor notes', needs1),

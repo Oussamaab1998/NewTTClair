@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 
-import { notesFor, TUTOR_NOTES } from '../../ai/packs/notes';
+import { bundledNotes, notesFor } from '../../ai/packs/notes';
 import { HELP_SOURCES, helpFor } from '../../content/help/help';
 import { setLessonSource } from '../../content/lessons/downloaded';
 import {
@@ -44,7 +44,7 @@ function packWith(over: Partial<Omit<LessonPack, 'version'>> = {}): LessonPack {
     misconceptions,
     help: HELP_SOURCES[ID] ?? null,
     trips,
-    notes: (TUTOR_NOTES[ID] as LessonPack['notes'] | undefined) ?? null,
+    notes: (bundledNotes(ID) as LessonPack['notes'] | undefined) ?? null,
     ...over,
   } as const;
   const version = createHash('sha256')
@@ -299,7 +299,7 @@ describe('the lookups read a downloaded package first', () => {
     expect(back?.ok && back.loaded.exercise.contentVersion).toBe(
       exercise.contentVersion,
     );
-    expect(notesFor(ID)).toBe(TUTOR_NOTES[ID]);
+    expect(notesFor(ID)).toBe(bundledNotes(ID));
   });
 });
 

@@ -1,0 +1,165 @@
+{
+ "questions": {
+  "eq2Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Three yearly pool tarifs; x is the number of entries (a whole number). Idea (card idea, a pick): a price = a part paid once + the price of one entry × x. Confusions: the card paid at each entry, (30 + 2,5)x (eq2_card_each), the card times x (mut.eq2_swap).",
+    "Rewrite (card rewrite, a line, no chip): B(x) = 30 + 2,5x (2,5x + 30 also finishes). Slips: 30x + 2,5 (eq2_swap), 32,5x (eq2_merge).",
+    "Conclude (card conclude, a pick): A(x) = 4x, B(x) = 30 + 2,5x, C(x) = 120. Confusions: C(x) = 120x (eq2_c_times), A(x) = 4 + x (eq2_a_plus).",
+    "Never first: B(x) = 30 + 2,5x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "distributivity",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model tarif g(x) = 9 + 7x on [0, 10] (a card of 9, then 7 per séance); for a fixed tarif, w(x) = 64 (never 30 + 2,5x)."
+    }
+   ]
+  },
+  "eq2Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Replace (card idea, a pick): x replaced by 15 where it stands, B(15) = 30 + 2,5 × 15. Confusions: (30 + 2,5) × 15 (mut.eq2_merge15), 30 + 2,5 + 15 (eq2_add_x).",
+    "Compute (card compute, a line): multiplication before addition, 30 + 2,5 × 15 = 30 + 37,5 = 67,5.",
+    "Conclude (card conclude, a pick): A(15) = 60 < B(15) = 67,5 < C(15) = 120, tarif A is the cheapest. Confusions: B because its entry is cheaper (eq2_cheapest_per_entry), C because unlimited (eq2_c_unlimited).",
+    "Never first: 67,5 or «tarif A»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "order-of-operations",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = 9 + 7x on [0, 10] with a point at x = 4 (its height is the price; never the exercise's tarifs)."
+    }
+   ]
+  },
+  "eq2Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): A(x) < B(x) is 4x < 30 + 2,5x. Confusions: the order reversed (eq2_ineq_reversed), = instead of < (eq2_eq_for_ineq).",
+    "Solve (card solve, a ⇔ line on [0, +∞[): 4x < 30 + 2,5x ⇔ 1,5x < 30 ⇔ x < 20; dividing by a positive number keeps the sign (ineq_direction).",
+    "Conclude (card conclude, a pick): x is a whole number, S = {0 ; 1 ; … ; 19}. Confusions: 20 kept (eq2_bound_in), [0 ; 20[ (eq2_real_interval).",
+    "Never first: x < 20 or S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model difference h(x) = 4x − 8 (11x against 8 + 7x) on [0, 5] with y = 0 and x = 2: under the axis, the first tarif is cheaper."
+    }
+   ]
+  },
+  "eq2Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): the same price is the equation A(x) = B(x), 4x = 30 + 2,5x. Confusions: < instead of = (eq2_ineq_for_eq), 4x − 30 = 0 (eq2_price_zero).",
+    "Solve (card solve, a ⇔ line): 4x = 30 + 2,5x ⇔ 1,5x = 30 ⇔ x = 20.",
+    "Conclude (card conclude, a pick): 20 entries, A(20) = B(20) = 80 D. Confusions: 80 given as the number of entries (eq2_price_for_x), 30 the card (eq2_card_as_x).",
+    "Never first: x = 20."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model h(x) = 4x − 8 on [0, 5] with a point at its zero x = 2 (the two model prices are equal there)."
+    }
+   ]
+  },
+  "eq2Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): C(x) = 120 is a number, B(x) < C(x) is 30 + 2,5x < 120. Confusions: 120x (eq2_c_times), the order reversed (eq2_ineq_reversed).",
+    "Solve (card solve, a ⇔ line): 30 + 2,5x < 120 ⇔ 2,5x < 90 ⇔ x < 36.",
+    "Conclude (card conclude, a pick): S = {0 ; 1 ; … ; 35}. Confusions: 36 kept (eq2_bound_in), [0 ; 36[ (eq2_real_interval).",
+    "Never first: x < 36 or S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = 9 + 7x on [0, 10] with y = 58 (a model fixed tarif) and x = 7 where they meet."
+    }
+   ]
+  },
+  "eq2Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): a budget of 100 D is «price ≤ 100» (≤: he can spend exactly 100), 4x ≤ 100. Confusions: < (eq2_strict_budget), ≥ (eq2_budget_reversed).",
+    "Solve (card solve, a ⇔ line): 4x ≤ 100 ⇔ x ≤ 25. When the division is not exact, «au plus» is the whole number just below (model 7x ≤ 50 ⇔ x ≤ 50/7 ≈ 7,14, so 7).",
+    "Conclude (card conclude, a pick): he can pay, at most 25 entries. Confusions: 24 (eq2_strict_budget), 100 entries (eq2_price_for_x).",
+    "Never first: 25."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model k(x) = 7x on [0, 10] with y = 50 (a model budget; never 4x and 100)."
+    }
+   ]
+  },
+  "eq2Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card rewrite, a pick): the card is paid from the same budget, 30 + 2,5x ≤ 100. Confusions: 2,5x ≤ 100 (eq2_card_forgot), < (eq2_strict_budget).",
+    "Solve (card solve, a ⇔ line): 30 + 2,5x ≤ 100 ⇔ 2,5x ≤ 70 ⇔ x ≤ 28.",
+    "Conclude (card conclude, a pick): C costs 120 > 100, impossible whatever x; A gives 25, B gives 28: tarif B. Confusions: C for unlimited (eq2_c_unlimited), A because it was cheapest for 15 entries (eq2_cheapest_at15).",
+    "Never first: x ≤ 28 or «tarif B»."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "writing-conclusion"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "when needed: model g(x) = 9 + 7x on [0, 13] with y = 86 and x = 11."
+    }
+   ]
+  }
+ }
+}

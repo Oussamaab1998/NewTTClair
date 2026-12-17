@@ -1,0 +1,226 @@
+{
+ "questions": {
+  "e13Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Distance (card distance, a pick): |2x − 5| = 2|x − 5/2|, so the distance from x to 5/2 is at most 3/2. Confusions: centre 5 (e13_abs_centre_coef), centre −5/2 (e13_abs_centre_sign).",
+    "Solve (card solve, abs_solve ⇔ chain): |2x − 5| ≤ 3 ⇔ −3 ≤ 2x − 5 ≤ 3 ⇔ 2 ≤ 2x ≤ 8 ⇔ 1 ≤ x ≤ 4; the same operation on the three members. Slip: one side only, 2x − 5 ≤ 3 (e13_abs_one_side).",
+    "Conclude (card conclude, a pick): S = [1 ; 4], closed because ≤. Confusions: ]1 ; 4[ (e13_abs_bracket), the outside (e13_abs_inside_outside).",
+    "Never first: S = [1 ; 4]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the V curve g(x) = |x − 7| on [−5, 19] with an hline at y = 9 and points at −2 and 16 (never the numbers of the question)."
+    },
+    {
+     "name": "IntervalBuilder",
+     "when": "when needed: a read-only model interval [−2 ; 16] on a graduated line."
+    }
+   ]
+  },
+  "e13Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Solve (card solve, ⇔ chain): |x + 1| > 2 ⇔ x + 1 < −2 ou x + 1 > 2 ⇔ x < −3 ou x > 1 (> means far from −1). Slip: one side only (e13_abs_one_side).",
+    "Draw (card draw, IntervalBuilder): two pieces to infinity, open at −3 and 1; the drawing arrives as ]−∞ ; −3[ ∪ ]1 ; +∞[.",
+    "Conclude (card conclude, a pick): S = ]−∞ ; −3[ ∪ ]1 ; +∞[. Confusions: ]−3 ; 1[ (e13_abs_inside_outside), closed brackets (e13_abs_bracket).",
+    "Never first: S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "absolute-value",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "absolute-value"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: g(x) = |x − 7| with the hline y = 9: the parts above the line are the solutions of |x − 7| > 9."
+    },
+    {
+     "name": "IntervalBuilder",
+     "when": "the board step draw; a model union ]−∞ ; −2[ ∪ ]16 ; +∞[ when needed."
+    }
+   ]
+  },
+  "e13Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): a² − b² = (a − b)(a + b) with a = 3x − 2, b = x + 4 (whole brackets). Confusions: a = 3x (e13_ab_part), developing first (e13_ab_develop).",
+    "Rewrite (card rewrite, poly_rewrite factored): (3x − 2 − x − 4)(3x − 2 + x + 4) = (2x − 6)(4x + 2); the minus changes both signs of b.",
+    "Conclude (card conclude, a pick): check with x = 0. Confusions: (2x + 2)(4x + 2) (e13_minus_bracket), (4x + 2)² (e13_ab_sum_square).",
+    "Never first: (2x − 6)(4x + 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "polynomials",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: h(x) = (x + 9)² − 64 on [−20, 4], zeros −17 and −1 marked: the factors show where it cuts the axis."
+    }
+   ]
+  },
+  "e13Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): by 2.a the inequation is (2x − 6)(4x + 2) ≤ 0; 2x − 6 = 0 for 3, 4x + 2 = 0 for −1/2. Confusions: −3 and 1/2 (e13_root_sign), 6 and −2 (e13_root_no_divide).",
+    "Table (card table, TableBuilder): one row per factor, product row + 0 − 0 +.",
+    "Solve (card solve): S = [−1/2 ; 3]. Slip: open brackets.",
+    "Conclude (card conclude, a pick): the rule of signs. Confusions: adding signs (e13_sign_add), one factor only (e13_sign_one_factor).",
+    "Never first: S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities",
+    "polynomials"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "TableBuilder",
+     "when": "help: read-only table of p(x) = (x − 7)(3x + 8) (values −8/3 and 7)."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: the curve of (x − 7)(3x + 8), under the axis between its zeros."
+    }
+   ]
+  },
+  "e13Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): write 2 as 2(x + 2)/(x + 2), x ≠ −2. Confusions: 2 taken from the numerator only (e13_frac_whole), from top and bottom (e13_frac_both).",
+    "Rewrite (card rewrite, fn_rewrite): (x − 1 − 2(x + 2))/(x + 2) = (x − 1 − 2x − 4)/(x + 2) = (−x − 5)/(x + 2).",
+    "Conclude (card conclude, a pick): the numerator −x − 5. Confusions: −x + 3 (e13_minus_bracket), −x − 3 (e13_distrib_half).",
+    "Never first: the numerator."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: q(x) = (x + 9)/(x − 7) − 3 on [−10, 24], horizontal asymptote y = −2: both writings draw the same curve."
+    }
+   ]
+  },
+  "e13Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Values (card values, a pick): (x − 1)/(x + 2) ≥ 2 ⇔ (−x − 5)/(x + 2) ≥ 0 by 3.a; −5 from the numerator, −2 forbidden. Confusions: 5 (e13_root_sign), the denominator forgotten (e13_den_forgotten).",
+    "Table (card table, TableBuilder): −x − 5 is + then − (negative coefficient), x + 2 is − then +, quotient − 0 + ‖ −.",
+    "Solve (card solve): S = [−5 ; −2[. Never multiply both sides by x + 2 (its sign changes).",
+    "Conclude (card conclude, a pick): −5 included, −2 excluded. Confusions: [−5 ; −2] (e13_forbidden_included), the − cases (e13_sign_read_wrong).",
+    "Never first: S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "TableBuilder",
+     "when": "help: read-only table of r(x) = (9 − x)/(x − 7), a negative leading coefficient and a ‖ column at 7; also (x − 8)/(x + 7)."
+    }
+   ]
+  },
+  "e13Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Equation (card rewrite, a pick): (x + 4)(x − 3) = (x − 1)². Confusions: perimeters (e13_area_perimeter), the side as the area (e13_area_square_side).",
+    "Solve (card solve, fn_equiv on ]3 ; +∞[): x² + x − 12 = x² − 2x + 1 ⇔ 3x = 13 ⇔ x = 13/3; x² cancels.",
+    "Conclude (card conclude, a pick): 13/3 > 3, it fits. Confusions: rejecting a non-whole x (e13_condition_whole), no check (e13_condition_skip).",
+    "Never first: x = 13/3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: d(x) = 12x − 112 on [7, 12], the difference of a model rectangle (x + 7)(x − 9) and square (x − 7)²; zero where the areas are equal."
+    }
+   ]
+  },
+  "e13Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card idea, a pick): the area is (13/3 − 1)². Confusions: (13/3)² (e13_area_wrong_side), 13/3 − 1 (e13_area_square_side).",
+    "Compute (card compute, num_exact): (13/3 − 1)² = (10/3)² = 100/9.",
+    "Conclude (card conclude, a pick): 100/9 cm², checked by (25/3)(4/3). Confusions: 100/3 (e13_frac_square_den), 20/3 (e13_square_times2).",
+    "Never first: 100/9."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: k(c) = c² on [0, 4], the area of a square from its side; model side 7/3, area 49/9."
+    }
+   ]
+  },
+  "e13Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Inequation (card rewrite, a pick): (x + 4)(x − 3) > (x − 1)². Confusions: ≥ (e13_strict_large), < (e13_ineq_reversed).",
+    "Solve (card solve, fn_equiv on ]3 ; +∞[ with sets): 3x > 13 ⇔ x > 13/3 (dividing by 3 > 0 keeps the sense).",
+    "Conclude (card conclude, a pick): S = ]13/3 ; +∞[. Confusions: ]3 ; +∞[ (e13_condition_only), 13/3 included (e13_bound_equal).",
+    "Never first: S."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the same d(x) = 12x − 112, positive to the right of its zero 28/3."
+    }
+   ]
+  }
+ }
+}

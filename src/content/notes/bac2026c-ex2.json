@@ -1,0 +1,153 @@
+{
+ "about": [
+  "Bac Maths, contrôle 2026, Ex2 (docs/exercises/BAC2026C-EX2.md). Urn of 3 balls: 2 white (B), 1 black (N); two balls drawn one after the other with replacement. A = «au moins une boule blanche», B = «la première boule est noire». Then the experiment repeated n times: X = number of times A happens, Y = the rank of the first A (0 if never). Question 4 is «Bientôt». Help examples use a model urn 2 red / 5 white and a success 2/7 over 3 trials, never these numbers."
+ ],
+ "questions": {
+  "b26c2q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Contrary (card opposite, a pick): Ā = «aucune boule blanche» = {NN}, one issue only. Confusions: {BB} taken as the contrary, «exactement une» for «au moins une».",
+    "None (card none, a line): P(NN) = (1/3) × (1/3) = 1/9, the draws are independent (the ball is put back).",
+    "Result (card result, a line): P(A) = 1 − P(NN) = 8/9. Confusion: stopping at 1/9 (the 1 − forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "complement-event",
+    "au-moins-un",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "two levels B 2/3, N 1/3, the NN path marked; on a model urn (2 red, 5 white) for a new example"
+    },
+    {
+     "name": "ComplementView",
+     "when": "A and Ā together fill all the issues (after the contrary is picked)"
+    }
+   ]
+  },
+  "b26c2q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Issues (card event, a pick): B = {NB ; NN}, only the first draw decides. Confusion: B taken as {NN} only.",
+    "First (card first, a line): P(B) = 1/3, the first branch N (1 ball out of 3). Confusions: 1/9 (NN only), 1/2 (black over white).",
+    "Check (card check, a line): the two first branches add to 1, 2/3 + 1/3 = 1.",
+    "Say «la boule blanche» and «l'événement B» in full: the tree letter B (blanche) and the event B share a letter."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "fractions-operations",
+    "event-as-set"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the two-level tree of the urn, the N branch and its two paths NB, NN marked"
+    }
+   ]
+  },
+  "b26c2q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Type (card type, a pick): n identical independent trials (balls put back), success A, X counts the successes, so X suit la loi binomiale. Confusions: dependent trials, X read as a rank.",
+    "p (card p, a line): p = P(A) = 8/9, carried from question 1.",
+    "Law (card law, a line in n and k): P(X = k) = C(n,k) (8/9)^k (1/9)^(n−k), k = 0…n. Confusions: C(n,k) forgotten, the failure raised to n, success and failure swapped."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "combinations-count",
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "a three-level S / S̄ tree, the paths with two successes marked (model p = 2/7)"
+    },
+    {
+     "name": "SlotsPattern",
+     "when": "n = 4 slots, k = 2 marked: why C(n,k) counts the places of the successes"
+    }
+   ]
+  },
+  "b26c2q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Formula (card type, a pick): X ~ B(n, p) so E(X) = n p. Confusions: p alone (one trial), n p (1 − p) (that is the variance).",
+    "p (card p, a line): p = 8/9 from question 1.",
+    "Mean (card mean, a line): E(X) = n × 8/9 = 8n/9; n stays a letter."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-mean"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "a three-level S / S̄ tree on a model p: each trial adds p to the mean"
+    }
+   ]
+  },
+  "b26c2q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Meaning (card type, a pick): Y = 0 means A never happens in the n trials. Confusion: reading Y as a count of successes.",
+    "p (card p, a line): P(A) = 8/9, so one failure is 1/9.",
+    "Law (card law, a line in n): P(Y = 0) = (1/9)^n, the n independent failures multiply. Confusion: (8/9)^n (success and failure swapped)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "complement-event",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "a three-level S / S̄ tree, the all-S̄ path marked (own numbers, never 8/9 or 1/9 as an answer)"
+    }
+   ]
+  },
+  "b26c2q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Meaning (card meaning, a pick): Y = k means A fails at the k − 1 first trials and happens at the k-th. Confusions: k failures, A happening k times.",
+    "p (card p, a line): P(A) = 8/9, failure 1/9.",
+    "Rank (card rank, two lines): first (1/9)^(k−1) × 8/9, then the printed form 8 (1/9)^k (8/9 = 8 × 1/9, then group the powers). The printed form alone, before the product, is not credited. Confusions: (1/9)^k × 8/9 (k failures), the final success forgotten."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "binomial-law",
+    "powers-rules"
+   ],
+   "prerequisites": [
+    "powers-rules",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "a three-level S / S̄ tree, the path S̄ S̄ S marked (model p = 2/7)"
+    }
+   ]
+  }
+ }
+}

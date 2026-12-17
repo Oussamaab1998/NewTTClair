@@ -1,0 +1,236 @@
+{
+ "about": [
+  "4ème, probabilités (docs/exercises/4S-PROBABILITES-EX2.md). A balanced die chooses the urn: 1 or 2 → U₁ (3 red, 2 black), else U₂ (2 red, 3 black); two balls drawn at once. E = «U₁ chosen», R = «two red», M = «same colour». Part 4: the game repeated n times, balls put back. Help examples use a model die of eight faces, a model urn (5 red, 3 black), trees 2/9, 5/8, 3/8 and 2/7, 4/9, and p = 3/8; never ours."
+ ],
+ "questions": {
+  "pm2q1a": {
+   "hybridOnly": true,
+   "route": [
+    "First (card first, a line): p(E) = 2/6 = 1/3, read on the die (the value alone counts). Not A (card not_a, a line): p(Ē) = 1 − 1/3 = 2/3.",
+    "Branches (cards after_a and after_na, lines, read in each urn): p(R/E) = C(3,2)/C(5,2) = 3/10, p(R/Ē) = C(2,2)/C(5,2) = 1/10. Confusion: the urn not fixed, both urns counted together (pm2_level_mixed).",
+    "Tree (card tree, a pick): the branches of one node add up to 1, so R̄ gets 7/10 and 9/10. Confusions: the two R branches summed (sums_a_column); Ē read as R̄ (pm2_level_mixed). Question 1.b is this tree.",
+    "Never first: the whole tree."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "equiprobability",
+    "simultaneous-draw",
+    "combinations-count",
+    "probability-tree",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "probability-by-counting",
+    "fractions-simplify"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "the faces of a model die of eight faces, A = 1, 2, 3"
+    },
+    {
+     "name": "Urn",
+     "when": "a model urn of 5 red and 3 black, to see two drawn at once"
+    },
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree 2/9, 5/8, 3/8, the two branches of one node marked"
+    }
+   ]
+  },
+  "pm2q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Paths (cards a_and_f and na_and_f, lines): p(E ∩ R) = 1/3 × 3/10 = 1/10, p(Ē ∩ R) = 2/3 × 1/10 = 1/15. Confusions: adding along a path (adds_along_path); the branch given as the path (branch_for_path); the upper branch used after Ē.",
+    "Total (card f, a line): p(R) = 1/10 + 1/15 = 1/6. Confusions: one path only; the two branches added.",
+    "Never first: p(R)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "total-probability"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree 2/9, 5/8, 3/8, one path marked, then both"
+    }
+   ]
+  },
+  "pm2q2": {
+   "hybridOnly": true,
+   "route": [
+    "Which (card which, a pick): we know R, so p(E/R). Confusions: p(R/E) read from the tree (condition_for_reverse); the intersection (intersection_for_conditional).",
+    "Formula (card formula, a pick): p(E ∩ R)/p(R). Confusions: divided by p(E); the quotient upside down.",
+    "Result (card result, a line): (1/10)/(1/6) = 3/5.",
+    "Never first: 3/5."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "total-probability",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, the B branches marked: we walk it backwards"
+    }
+   ]
+  },
+  "pm2q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Branches (cards after_a and after_na, lines): M is two red or two black, so (C(3,2) + C(2,2))/C(5,2) = 2/5 in U₁, and the same 2/5 in U₂. Confusion: M read as «two red» (pm2_same_colour_is_red).",
+    "Tree (card tree, a pick): M̄ = 1 − M at each node.",
+    "Never first: the tree."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "simultaneous-draw",
+    "combinations-count",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "probability-by-counting"
+   ],
+   "components": [
+    {
+     "name": "Urn",
+     "when": "the model urn of 5 red and 3 black"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "the model pairs split into 2 red, 2 black and mixed"
+    }
+   ]
+  },
+  "pm2q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Paths (cards a_and_f and na_and_f, lines): 1/3 × 2/5 = 2/15 and 2/3 × 2/5 = 4/15. Total (card f, a line): p(M) = 2/5.",
+    "Never first: p(M)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "probability-tree",
+    "total-probability"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model tree, the two paths marked"
+    }
+   ]
+  },
+  "pm2q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Intersection (card a_and_f, a line): p(E ∩ M) = 2/15. Product (card product, a line): p(E) × p(M) = 1/3 × 2/5 = 2/15. Here p(M/E) = p(M), so both lines look the same; the product must use p(M) (independence_conditional_product).",
+    "Compare (card compare, a pick): the two numbers are equal. Confusions: the sum a + b (adds_along_path); the branch alone (branch_for_path).",
+    "Conclude (card conclude, a pick): E and M are indépendants. Confusions: «incompatibles» (pm2_incompatible_for_independent); equal read as dependent (pm2_equal_read_as_dependent).",
+    "Never first: the conclusion."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "conditional-probability",
+    "probability-tree"
+   ],
+   "prerequisites": [
+    "total-probability",
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model independent tree 2/7, 4/9, 4/9: equal B branches under both nodes"
+    },
+    {
+     "name": "EventAreaModel",
+     "when": "a model A ∩ B not empty: independent is not incompatible"
+    }
+   ]
+  },
+  "pm2q3c": {
+   "hybridOnly": true,
+   "route": [
+    "Which and formula (picks): p(E/M) = p(E ∩ M)/p(M). Result (card result, a line): (2/15)/(2/5) = 1/3.",
+    "Verdict (card p_verdict, a pick): «vrai», with the calculation. Confusions: p(M/E) (condition_for_reverse); the intersection (intersection_for_conditional). Link to 3.b: independent, so p(E/M) = p(E).",
+    "Never first: «vrai» without the calculation."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reverse-conditional",
+    "conditional-probability"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "ProbabilityTree",
+     "when": "the model independent tree 2/7, 4/9"
+    }
+   ]
+  },
+  "pm2q4a": {
+   "hybridOnly": true,
+   "route": [
+    "p (card p, a line): each épreuve gives R with p(R) = 1/6 (balls put back, die thrown again).",
+    "Opposite (card opposite, a pick): «au moins une fois» through «aucune fois». Confusions: exactly once (exactly_instead_of_at_least); every time (complement_of_all).",
+    "None (card none, a line): (5/6)ⁿ. Result (card result, a line): pₙ = 1 − (5/6)ⁿ. Confusion: n × p.",
+    "Never first: pₙ."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "independent-trials",
+    "complement-event"
+   ],
+   "prerequisites": [
+    "total-probability"
+   ],
+   "components": [
+    {
+     "name": "EventAreaModel",
+     "when": "a model «aucune / au moins une»"
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "the model (5/8)^x going down to 0; never (5/6)^x"
+    }
+   ]
+  },
+  "pm2q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Inequation (card inequation, a line): 1 − (5/6)ⁿ ≥ 9/10 ⇔ (5/6)ⁿ ≤ 1/10.",
+    "Flip (card flip, a pick): ln(5/6) < 0, so dividing by it changes the sense. Confusion: the sense kept (ineq_direction).",
+    "Solve (card solve, a line): n ln(5/6) ≤ ln(1/10), so n ≥ ln(1/10)/ln(5/6) ≈ 12,6. Smallest (card smallest, a line): n = 13. Confusion: the nearest integer when it is below the bound.",
+    "Never first: 13."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "independent-trials",
+    "inequation-ln"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the model (5/8)^x under a bound; ln below the axis before 1"
+    }
+   ]
+  }
+ }
+}

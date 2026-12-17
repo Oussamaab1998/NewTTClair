@@ -1,0 +1,222 @@
+{
+ "questions": {
+  "fr3Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = (2x + 1)/(x − 1). Condition (card c_rewrite, a pick): the denominator x − 1 ≠ 0. Confusion: the numerator 2x + 1 ≠ 0 (fr3_forbidden_numerator).",
+    "Solve (card c_solve, a chain of ⇔): x − 1 = 0 ⇔ x = 1. Conclude (card c_conclude, a pick): D = ]−∞ ; 1[ ∪ ]1 ; +∞[; confusion: a half-line (fr3_domain_half_line).",
+    "Never first: D = ℝ minus 1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model h(x) = (x + 5)/(2x + 3), cut at x = −3/2 and crossing the x-axis at −5 with no hole; never f."
+    }
+   ]
+  },
+  "fr3Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): write 2x + 1 = 2(x − 1) + 3, then split the fraction. Slip: adding the denominators (fr3_add_denominators).",
+    "Rewrite (card c_rewrite, a chain of =): f(x) = (2(x − 1) + 3)/(x − 1) = 2 + 3/(x − 1). Conclude (card c_conclude, a pick).",
+    "Never first: 2 + 3/(x − 1) is in the question; never write the split line for him."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "algebraic-fractions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = (4x + 1)/(x + 3) = 4 − 11/(x + 3), both curves on one picture; never f."
+    }
+   ]
+  },
+  "fr3Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "From f(x) = 2 + 3/(x − 1): C is the image of y = 3/x by the translation of vector (1 ; 2).",
+    "Centre (card c_centre, two bare value lines): (1) then (2), Ω(1 ; 2). Asymptotes (card c_asymptotes, two bare value lines): x = 1 then y = 2, typed (1) and (2). Slips: the axes swapped (fr3_axes_swapped), k = 3 taken as β (fr3_k_as_beta).",
+    "Conclude (card c_conclude, a pick). Never first: Ω(1 ; 2)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 4 − 11/(x + 3) with its dashed asymptotes x = −3 and y = 4 and its centre; never f."
+    }
+   ]
+  },
+  "fr3Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "a and b in D. Idea (card c_idea, a pick): use the reduced form 2 + 3/(x − 1), the 2 cancels.",
+    "Compute (card c_compute, a chain of =): f(a) − f(b) = 3/(a − 1) − 3/(b − 1) = 3(b − a)/((a − 1)(b − 1)). Slip: f(b) − f(a), the order reversed (fr3_difference_order).",
+    "Conclude (card c_conclude, a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: two points a < b on the same branch of the model k, to show what f(a) − f(b) compares; never f."
+    }
+   ]
+  },
+  "fr3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "With a < b in the same interval: b − a > 0 and (a − 1)(b − 1) > 0 (same sign).",
+    "Left of 1 (card c_sign, a line): f(a) > f(b). Right of 1 (card c_sign2, a line): f(a) > f(b). Slip: the sign of a value taken for the sign of the difference (fr3_value_sign).",
+    "Conclude (card c_conclude, a pick): decreasing on ]−∞ ; 1[ and on ]1 ; +∞[, a double bar at 1. Confusions: decreasing on the union (fr3_decreasing_on_union), the table without its double bar (fr3_table_no_bar)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "variation-table"
+   ],
+   "prerequisites": [
+    "inequalities"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: f with a point on each side of 1, f(0) = −1 < f(2) = 5, to show why the union is not decreasing."
+    }
+   ]
+  },
+  "fr3Q3": {
+   "hybridOnly": true,
+   "route": [
+    "How to compute (card c_look, a pick): replace x in f(x).",
+    "Points (card c_place1, on the grid, decimals): A(−2 ; 1) B(−1 ; 0.5) C(0 ; −1) D(2 ; 5) E(3 ; 3.5) F(4 ; 3). Slip: a point with no ordinate (fr3_point_no_ordinate).",
+    "Asymptotes (card c_place2, two lines on the grid): x = 1 and y = 2. Reading (card c_conclude, a pick). No similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: the model m(x) = 42/(x + 1), a few of its points placed; never the points of f."
+    }
+   ]
+  },
+  "fr3Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "D′: y = x − 1. The line (card c_look, a pick): two points of D′, e.g. (0 ; −1) and (1 ; 0).",
+    "D′ on the grid (card c_place1): typed (D) (the grid refuses a prime). The crossing points (card c_place2): A(0 ; −1), B(4 ; 3).",
+    "Reading (card c_conclude, a pick). No similar question."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "writing-interpretation"
+   ],
+   "prerequisites": [
+    "reference-functions"
+   ],
+   "components": [
+    {
+     "name": "GridPlacer",
+     "when": "help: the model m(x) = 42/(x + 1) with the line y = x, crossing at 6 and −7; never f."
+    }
+   ]
+  },
+  "fr3Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Condition (card c_rewrite, a pick): x ≠ 1 before multiplying. Confusion: forgetting it (fr3_forbidden_kept), or forbidding 0 (fr3_forbidden_zero).",
+    "Solve (card c_solve, a chain of ⇔): f(x) = x − 1 ⇔ 2x + 1 = (x − 1)² ⇔ x² − 4x = 0 ⇔ x(x − 4) = 0 ⇔ S = {0 ; 4}.",
+    "Conclude (card c_conclude, a pick): the points of 4.a. Never first: S = {0 ; 4}."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "reference-functions",
+    "polynomials"
+   ],
+   "prerequisites": [
+    "polynomials"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model m(x) = 42/(x + 1) and y = x, the crossing points at 6 and −7; never f."
+    }
+   ]
+  },
+  "fr3Q4c": {
+   "hybridOnly": true,
+   "route": [
+    "The paper writes f(x) − (x − 1); the board calls it g(x). Idea (card c_idea, a pick): one denominator x − 1.",
+    "Rewrite (card c_rewrite, a chain of =): g(x) = (2x + 1 − (x − 1)²)/(x − 1) = (−x² + 4x)/(x − 1) = x(4 − x)/(x − 1).",
+    "Conclude (card c_conclude, a pick)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "polynomials"
+   ],
+   "prerequisites": [
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the gap between the model curve m and the line y = x, as a curve of its own; never g."
+    }
+   ]
+  },
+  "fr3Q4c2": {
+   "hybridOnly": true,
+   "route": [
+    "The zeros (card c_values, a pick): 0, 4 and the forbidden 1.",
+    "Table (card c_table, TableBuilder line): rows x, 4 − x, x − 1, then g(x) = + 0 − ‖ + 0 −. Solve (card c_solve): g(x) > 0 ⇔ S = ]−∞ ; 0[ ∪ ]1 ; 4[.",
+    "Conclude (card c_conclude, a pick): C above D′ where g > 0, below where g < 0. Confusion: the position reversed (fr3_position_reversed). Never first: the table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "TableBuilder",
+     "when": "help: the sign table of the model (x + 3)(x − 2)/(x + 1); never the table of g."
+    }
+   ]
+  }
+ }
+}

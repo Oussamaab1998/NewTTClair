@@ -1,0 +1,181 @@
+{
+ "questions": {
+  "tf3Q1": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): x ↦ sin(ax + b) and x ↦ cos(ax + b) have period 2π/|a|; b never matters.",
+    "Compute (cards c_compute, c_compute2, c_compute3, lines): T₁ = 2π/3, T₂ = 2π/|−2| = π, T₃ = 2π/(π/2) = 4. The card leads with «T₁ =»: he writes the value (2π/3 or 2π/abs(3) = 2π/3); «T₁ = …» and |3| are not read yet. Slips: 6π (multiplied, mut.tf3_period_times_a), −π (sign kept, mut.tf3_period_sign), 4π (a read as 1/2, π forgotten, mut.tf3_period_pi_lost).",
+    "Conclude (card c_conclude, a pick): the three periods.",
+    "Never first: 2π/3, π or 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin x beside sin 7x (the same arc, seven times shorter), or cos(πx/5) whose arc ends at x = 10; never f₁, f₂, f₃."
+    }
+   ]
+  },
+  "tf3Q2a1": {
+   "hybridOnly": true,
+   "route": [
+    "Domain (card c_domain, a pick): for every real x, −x is real.",
+    "Rewrite (card c_rewrite, a line): g(−x) = 3 sin(−2x) = −3 sin 2x, since sin(−u) = −sin u. Slip: g(−x) = g(x) (the minus lost, as with cos).",
+    "Conclude (card c_conclude, a pick): g(−x) = −g(x), so g is odd.",
+    "Never first: −3 sin 2x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: an odd model h(x) = 5 sin 7x, a half-turn around O gives the same curve."
+    }
+   ]
+  },
+  "tf3Q2a2": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): sin comes back after a full turn, sin(u + 2π) = sin u; one or two points prove nothing.",
+    "Rewrite (card c_rewrite, a line): g(x + π) = 3 sin(2x + 2π) = 3 sin 2x. Slip: 3 sin(2x + π), the 2 multiplying x only (mut.tf3_period_shift_once).",
+    "Conclude (card c_conclude, a pick): g is periodic with period π (check with 2π/|a|).",
+    "Never first: 3 sin(2x + 2π)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: p(x) = 2 sin 6x, the arc repeating every π/3."
+    }
+   ]
+  },
+  "tf3Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Period (card c_asymptote, a pick): period π, so an interval of length π centred at 0, [−π/2, π/2], is enough.",
+    "Parity (card c_symmetry, a pick): g odd, Γ symmetric with respect to O (not the y-axis: that is for an even function).",
+    "Conclusion (card c_top, a pick): study g on [0, π/2], then complete by the symmetry of centre O, then by the translations of vectors kπ i.",
+    "Never first: [0, π/2]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: k(x) = sin 10x over a few periods, pointing at the arc on [0, π/10]."
+    }
+   ]
+  },
+  "tf3Q2c1": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (card c_rule, a pick): (sin u)′ = u′ cos u, u(x) = 2x.",
+    "Inner (card c_inner, a line): u′(x) = 2.",
+    "Derive (card c_derive, a line): g′(x) = 3 × 2 cos 2x = 6 cos 2x. Slips: 3 cos 2x (inner 2 forgotten, mut.tf3_chain_factor_missing), −6 cos 2x (minus from the cos rule, mut.tf3_sin_derivative_sign).",
+    "Never first: 6 cos 2x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin with its slope read as cos; the line y = 4x for the inner derivative; the model p(x) = 7 sin 4x."
+    }
+   ]
+  },
+  "tf3Q2c2": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card c_sign, a pick): for x in [0, π/2], 2x is in [0, π]: g′ > 0 on [0, π/4[, < 0 on ]π/4, π/2], zero at π/4.",
+    "Top (card c_top, a line): g(π/4) = 3 sin(π/2) = 3. Slip: 3 sin(π/4) = 3√2/2, the angle not doubled (mut.tf3_top_angle_not_doubled).",
+    "Ends (card c_ends, a pick): g(0) = 0 and g(π/2) = 3 sin π = 0.",
+    "Table (card c_table, a pick): g increases on [0, π/4], decreases on [π/4, π/2], maximum 3.",
+    "Never first: 3, or the table."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos on [0, π] drawn by sign for the sign step; the model q(x) = 5 sin 10x on [0, π/10] with its top S."
+    }
+   ]
+  },
+  "tf3Q2d": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (card c_slope, a line): g′(0) = 6 cos 0 = 6. Slip: slope 3, the coefficient of sin (mut.tf3_slope_without_chain).",
+    "Value (card c_value, a line): g(0) = 3 sin 0 = 0.",
+    "Line (card c_line, a line): y = 6(x − 0) + 0 = 6x.",
+    "Never first: y = 6x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the model k(x) = 4 sin 7x with O marked, its tangent y = 28x."
+    }
+   ]
+  },
+  "tf3Q2e": {
+   "hybridOnly": true,
+   "route": [
+    "Points (card c_top, a pick): on [0, π/2], (0 ; 0), (π/4 ; 3), (π/2 ; 0) and the tangent y = 6x at O.",
+    "Symmetry (card c_symmetry, a pick): centre O gives Γ on [−π/2, 0], minimum −3 at −π/4.",
+    "Translations (card c_asymptote, a pick): vectors −π i and π i give [−π, −π/2] and [π/2, π]; not 2π (slip tf3_translation_vector).",
+    "Then the curve 3 sin 2x on [−π, π] is shown (FunctionPlot extra x_plot); the drawing itself is on paper."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "the step's own curve 3 sin 2x on [−π, π] after the last card; in help, the model q(x) = 5 sin 10x."
+    }
+   ]
+  }
+ }
+}

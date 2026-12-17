@@ -1,0 +1,410 @@
+{
+ "questions": {
+  "tf4Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "Domain (card c_domain, a pick): f is defined on ℝ, so −x is real for every real x.",
+    "Rewrite (card c_rewrite, a line): f(−x) = sin²(−x) + cos(−x) = (−sin x)² + cos x = sin² x + cos x. Slip: −sin² x + cos x, the minus kept out of the square (mut.tf4_square_sign).",
+    "Conclude (card c_conclude, a pick): f(−x) = f(x), so f is even.",
+    "Never first: sin² x + cos x."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity",
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: an even model p(x) = sin² x − 4 cos 3x, its curve symmetric about the y-axis."
+    }
+   ]
+  },
+  "tf4Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): sin and cos come back after a full turn: sin(u + 2π) = sin u, cos(u + 2π) = cos u.",
+    "Rewrite (card c_rewrite, a line): f(x + 2π) = sin²(x + 2π) + cos(x + 2π) = sin² x + cos x. π is not a period (cos(x + π) = −cos x).",
+    "Conclude (card c_conclude, a pick): f is periodic of period 2π.",
+    "Never first: f(x + 2π) = f(x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: one full turn brings the point back."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: r(x) = sin³ x + 2 cos x repeating every 2π."
+    }
+   ]
+  },
+  "tf4Q1c": {
+   "hybridOnly": true,
+   "route": [
+    "Period (card c_asymptote, a pick): period 2π, so an interval of length 2π, [−π, π], is enough.",
+    "Parity (card c_symmetry, a pick): f even, 𝒞 symmetric about the y-axis (not about O: that is for an odd function).",
+    "Conclusion (card c_top, a pick): study f on [0, π], then the axis symmetry, then the translations of vector 2kπ i.",
+    "Never first: [0, π]."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity",
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: k(x) = cos 4x + 2, the arc on [0, π/4] completed by symmetry and translation."
+    }
+   ]
+  },
+  "tf4Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "Rule (card c_rule, a pick): (u²)′ = 2u u′ with u = sin x, and (cos x)′ = −sin x.",
+    "Inner (card c_inner, a line): (sin x)′ = cos x.",
+    "Derive (card c_derive, lines): f′(x) = 2 sin x cos x − sin x (a step on the way), then = sin x (2 cos x − 1). The target alone is a copy of the statement (no credit). Slips: 2 sin x cos x + sin x (mut.tf4_cos_derivative_sign), 2 sin x − sin x (inner derivative lost, mut.tf4_square_chain_missing).",
+    "Never first: sin x (2 cos x − 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "derivative-meaning",
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: w(x) = cos² x and its derivative, the slope vanishing where sin 2x = 0."
+    }
+   ]
+  },
+  "tf4Q2b": {
+   "hybridOnly": true,
+   "route": [
+    "Sign (card c_sign, a pick): on [0, π], sin x ≥ 0; 2 cos x − 1 > 0 on [0, π/3[ and < 0 on ]π/3, π].",
+    "Top (card c_top, a line): f(π/3) = sin²(π/3) + cos(π/3) = 3/4 + 1/2 = 5/4. Slip: 1/4 + 1/2 (sin(π/3) taken as 1/2, mut.tf4_sin_square_value).",
+    "Ends (card c_ends, a pick): f(0) = 1, f(π) = −1.",
+    "Table (card c_table, a pick): f increases on [0, π/3], decreases on [π/3, π].",
+    "Never first: 5/4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "derivative-meaning",
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: the point at π/3, sin = √3/2, cos = 1/2."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: q(x) = sin² x + √2 cos x, top at π/4."
+    }
+   ]
+  },
+  "tf4Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): replace sin² x by 1 − cos² x.",
+    "Rewrite (card c_rewrite, a line): f(x) − 1 = 1 − cos² x + cos x − 1 = cos x − cos² x = cos x (1 − cos x). Slip: cos² x + cos x (sin² x = 1 + cos² x, mut.tf4_pythagore_sign).",
+    "Conclude (card c_conclude, a pick): true for every real x.",
+    "Never first: cos x (1 − cos x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: s(x) = sin² x − 3 cos x and its factored form, one curve."
+    }
+   ]
+  },
+  "tf4Q3b1": {
+   "hybridOnly": true,
+   "route": [
+    "Reduce (card c_reduce, a pick): f(x) = 1 ⇔ cos x (1 − cos x) = 0 ⇔ cos x = 0 or cos x = 1.",
+    "Interval (card c_interval, a line): on [0, π], S = {0 ; π/2}. Watch solutions outside [0, π] (−π/2, 2π).",
+    "Conclude (card c_conclude, a pick): the two solutions.",
+    "Never first: S = {0 ; π/2}."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry"
+   ],
+   "components": [
+    {
+     "name": "TrigCircle",
+     "when": "help: the points where cos x = 0 and cos x = 1 on the upper half-circle."
+    }
+   ]
+  },
+  "tf4Q3b2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a line): sin² x + cos x − 1 = cos x (1 − cos x). Known limit: «f(x) − 1 = …» is not read yet on this step (fn_relation passes f only on non-x steps): he writes it expanded.",
+    "Compare (card c_compare, a line): on ]0, π/2[, cos x > 0 and 1 − cos x > 0, so f(x) − 1 > 0.",
+    "Conclude (card c_conclude, a pick): f(x) − 1 has the sign of cos x: positive on ]0, π/2[, negative on ]π/2, π]; 𝒞 above / below y = 1.",
+    "Never first: f(x) − 1 > 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "sign-of-product",
+    "inequalities"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: p(x) = sin x + sin 2x and the axis, the sign read from the factors."
+    }
+   ]
+  },
+  "tf4Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a pick): f(0) = 1, so (f(x) − 1)/x = (f(x) − f(0))/(x − 0), the rate of f at 0.",
+    "Limit (card c_limit, a line): lim_{x→0} (f(x) − f(0))/(x − 0) = f′(0) = 0. The printed limit with its value alone shows no work (no credit). Slip: 1, f(0) given as the limit (mut.tf4_rate_value_f0).",
+    "Interpret (card c_interpret, a pick): f′(0) = 0, a horizontal tangent at (0 ; 1).",
+    "Never first: 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: k(x) = 2 cos x + 5 sin x and its tangent at 0, slope 5."
+    }
+   ]
+  },
+  "tf4Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a pick): f(π/2) = 1, so the fraction is the rate of f at π/2.",
+    "Limit (card c_limit, a line): lim_{x→π/2} (f(x) − f(π/2))/(x − π/2) = f′(π/2) = −1.",
+    "Interpret (card c_interpret, a pick): the tangent at (π/2 ; 1) has slope −1 (a finite limit is a slope, not an asymptote).",
+    "Never first: −1."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "derivative-meaning"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the limit: 𝒞 and its tangent at π/2."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: k(x) = 4 sin x − 3 cos x, tangent at π/2 of slope 3."
+    }
+   ]
+  },
+  "tf4Q5a1": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card c_look, a pick): solutions of f(x) = m on [0, π] = points where the line y = m cuts the arc.",
+    "Read (cards c_read1 to c_read3, lines): m < −1: 0; m > 5/4: 0; m = 5/4: 1 (π/3).",
+    "Conclude (card c_conclude, a pick): the three cases.",
+    "Never first: a count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: p(x) = x² − 4x + 7 on [0, 5] with a moving horizontal line."
+    }
+   ]
+  },
+  "tf4Q5a2": {
+   "hybridOnly": true,
+   "route": [
+    "Look (card c_look, a pick): the same reading, between −1 and 5/4.",
+    "Read (cards c_read1 to c_read3, lines): −1 ≤ m < 1: 1; m = 1: 2 (0 and π/2); 1 < m < 5/4: 2.",
+    "Conclude (card c_conclude, a pick): the cases, m = −1 included in the first.",
+    "Never first: a count."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "variation-table"
+   ],
+   "prerequisites": [
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: the same model curve, the line crossing twice."
+    }
+   ]
+  },
+  "tf4Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "Points (card c_top, a pick): the arc on [0, π] from the table, the top (π/3 ; 5/4) and the horizontal tangents.",
+    "Symmetry (card c_symmetry, a pick): f even, the arc reflected about the y-axis gives [−π, π].",
+    "Translation (card c_asymptote, a pick): translations of vector 2π i give [π, 3π].",
+    "Never first: the whole curve."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "function-parity"
+   ],
+   "prerequisites": [
+    "function-parity",
+    "variation-table"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "after the last card: 𝒞 on [−π, 3π]."
+    },
+    {
+     "name": "FunctionPlot",
+     "when": "help: p(x) = 2 cos x, the arc then its copies."
+    }
+   ]
+  },
+  "tf4Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (card c_idea, a pick): multiply by (1 + cos x)/(1 + cos x) to get (1 − cos x)(1 + cos x) = sin² x; 1 + cos x ≠ 0 on ]0, π[.",
+    "Rewrite (card c_rewrite, a line): g(x) = cos x (1 − cos x)/sin x = cos x sin² x/(sin x (1 + cos x)) = cos x sin x/(1 + cos x). Slip: cos x cancelled across the fraction (mut.tf4_fraction_cancel).",
+    "Conclude (card c_conclude, a pick): true on ]0, π[.",
+    "Never first: cos x sin x/(1 + cos x)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "algebraic-fractions",
+    "trigonometry"
+   ],
+   "prerequisites": [
+    "trigonometry",
+    "algebraic-fractions"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: (1 + cos x)/sin x and sin x/(1 − cos x), one curve."
+    }
+   ]
+  },
+  "tf4Q6b1": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a pick): the 6.a form has no 0/0 at 0 (denominator → 2).",
+    "Limit (card c_limit, a line): lim_{x→0⁺} g(x) = 0 (numerator → 0, denominator → 2).",
+    "Interpret (card c_interpret, a pick): a finite limit, 0.",
+    "Never first: 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "limit-at-a-point"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: cos x/(2 + sin x) near 0, arriving at 1/2."
+    }
+   ]
+  },
+  "tf4Q6b2": {
+   "hybridOnly": true,
+   "route": [
+    "Rewrite (card c_rewrite, a pick): at π the 6.a form is 0/0; use the 3.a form cos x (1 − cos x)/sin x.",
+    "Limit (card c_limit, a line): numerator → −2, sin x → 0⁺, so lim_{x→π⁻} g(x) = −∞. Slip: +∞ (mut.tf4_limit_sign).",
+    "Interpret (card c_interpret, a pick): the line x = π is a vertical asymptote.",
+    "Never first: −∞."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-a-point",
+    "asymptote-interpretation"
+   ],
+   "prerequisites": [
+    "limit-at-a-point",
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: (cos x + 3)/sin x near 0⁺, climbing along x = 0."
+    }
+   ]
+  },
+  "tf4Q6c": {
+   "hybridOnly": true,
+   "route": [
+    "Limit (card c_limit, a line): lim_{x→0} g(x) = 0 (6.b), finite.",
+    "Extend (card c_extend, a line): G(0) = 0. Slip: G(0) = f(0) = 1 (tf4_extension_value).",
+    "Conclude (card c_conclude, a pick): G(x) = g(x) on ]0, π[, G(0) = 0; G is continuous at 0.",
+    "Never first: G(0) = 0."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "limit-at-a-point"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "help: sin 3x/x, the hole at (0 ; 3) filled by P(0) = 3."
+    }
+   ]
+  }
+ }
+}

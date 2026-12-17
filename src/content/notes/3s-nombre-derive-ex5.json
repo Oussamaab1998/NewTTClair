@@ -1,0 +1,225 @@
+{
+ "questions": {
+  "nd5Q1": {
+   "hybridOnly": true,
+   "route": [
+    "f(x) = √(x² − 2x − 8). Domain: pick «what is under the root ≥ 0» (card rewrite). Confusions: > 0 (nd5_root_strict), ≠ 0 like a denominator (nd5_root_as_den).",
+    "Solve (card solve, one ⇔ line): x² − 2x − 8 ≥ 0 ⇔ (x − 4)(x + 2) ≥ 0 ⇔ x ≤ −2 ou x ≥ 4. Confusion: the inside of the roots (nd5_sign_inside).",
+    "Conclude (a pick): D_f = ]−∞, −2] ∪ [4, +∞[, roots included."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "sign-of-product"
+   ],
+   "prerequisites": [
+    "sign-of-product"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model trinôme p(x) = x² − 6x coloured by sign (positive outside 0 and 6); never f"
+    }
+   ]
+  },
+  "nd5Q2": {
+   "hybridOnly": true,
+   "route": [
+    "Axis x = 1: pick «2 − x is in D_f, compute f(2 − x)» (card idea). Confusions: f(−x) (nd5_axis_parity), 1 + x (nd5_axis_plus).",
+    "Rewrite (one line): √((2 − x)² − 2(2 − x) − 8) = √(4 − 4x + x² − 4 + 2x − 8) = √(x² − 2x − 8). Confusion: the minus on one term only, √(x² − 6x − 8) (nd5_minus_bracket).",
+    "Conclude (a pick): f(2 − x) = f(x), so x = 1 is an axis of symmetry. Confusions: a centre (nd5_axis_center), x = 2 (nd5_axis_value)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "domain-symmetric",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √(x² − 6x), a mirror around x = 3; never f"
+    }
+   ]
+  },
+  "nd5Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at 4⁺: 0/0. Rewrite (lim line): (f(x) − f(4))/(x − 4) = (x + 2)/√(x² − 2x − 8) (√((x + 2)/(x − 4)) also accepted).",
+    "Limit: the bottom → 0⁺ and the top → 6, so +∞. Confusions: −∞ (nd5_inf_sign), 0 (nd5_rate_is_value).",
+    "Interpret (a pick): not dérivable à droite en 4, a vertical demi-tangente at (4, 0). Confusions: «f′(4) = +∞» (nd5_infinite_derivable), horizontal (nd5_horizontal)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "limit-at-a-point"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √(x² − 6x) near 6, leaving its point vertically; never f"
+    }
+   ]
+  },
+  "nd5Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "Rate at −2⁻ (the paper says «sans calcul»; the board computes it in one line, the symmetry by x = 1 is told): (f(x) − f(−2))/(x + 2) = (x − 4)/√(x² − 2x − 8).",
+    "Limit: the top → −6, the bottom → 0⁺, so −∞. Confusion: +∞ copied from 3.a (nd5_sym_same_sign).",
+    "Interpret (a pick): not dérivable à gauche en −2, a vertical demi-tangente at (−2, 0), the mirror of the one at 4."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "limit-at-a-point"
+   ],
+   "prerequisites": [
+    "limit-at-a-point"
+   ],
+   "components": [
+    {
+     "name": "FunctionPlot",
+     "when": "a model k(x) = √(x² − 6x) near 0, leaving its point vertically; never f"
+    }
+   ]
+  },
+  "nd5Q4": {
+   "hybridOnly": true,
+   "route": [
+    "f = √v with v = x² − 2x − 8 > 0 on ]4, +∞[: pick the rule (√v)′ = v′/(2√v) (card rule). Confusion: dérivable at 4 too (nd5_derivable_at_root).",
+    "Inner (one line): v′(x) = 2x − 2.",
+    "Derive (one line): 2(x − 1)/(2√(x² − 2x − 8)) = (x − 1)/√(x² − 2x − 8). Confusions: v′ forgotten (nd5_inner_forgotten), the 2 forgotten (nd5_half_forgotten). The line starting on (2x − 2)/(2√…) gets only a note today: lead him from 2(x − 1)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "quotient-rule"
+   ],
+   "prerequisites": [
+    "quotient-rule"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model k(x) = √(x² − 6x) at 8; never f"
+    }
+   ]
+  },
+  "nd5Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "Start from f′(a) of 4 (a pick, card rewrite). Confusion: f(a) for f′(a) (nd5_value_for_slope).",
+    "Solve (one ⇔ chain in a): (a − 1)/√(a² − 2a − 8) = 5/4 ⇔ 4(a − 1) = 5√(…) ⇔ 16(a − 1)² = 25(a² − 2a − 8) ⇔ 9a² − 18a − 216 = 0 ⇔ a² − 2a − 24 = 0. Squaring keeps ⇔ because both sides are positive (a > 1).",
+    "Conclude (a pick): the equivalence with «a > 1», which holds since a > 4. Confusion: squaring with no sign condition (nd5_square_always)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "inequalities",
+    "fractions-operations"
+   ],
+   "prerequisites": [
+    "fractions-operations"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model n(x) = √(x² + 15) at 7 (slope 7/8); never f"
+    }
+   ]
+  },
+  "nd5Q5b1": {
+   "hybridOnly": true,
+   "route": [
+    "Parallel to y = (5/4)x ⇔ f′(a) = 5/4 (a pick, card rewrite). Confusion: perpendicular (nd5_perpendicular).",
+    "Solve (one ⇔ chain): a² − 2a − 24 = 0 ⇔ (a − 6)(a + 4) = 0 ⇔ a = 6 on ]4, +∞[. Confusion: a = −4 kept (nd5_both_roots).",
+    "Conclude (a pick): one point M₀(6, 4). Confusion: the ordinate is the slope (nd5_point_y_is_slope)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "product-zero",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "product-zero"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model n(x) = √(x² + 15) at 7; never f"
+    }
+   ]
+  },
+  "nd5Q5b2": {
+   "hybridOnly": true,
+   "route": [
+    "Slope (one line): f′(6) = (6 − 1)/√(36 − 12 − 8) = 5/4.",
+    "Parallel (a pick): same slope as y = (5/4)x. Confusion: they must share a point (nd5_parallel_point).",
+    "Value (one line): f(6) = √16 = 4.",
+    "Line (one line): y = (5/4)(x − 6) + 4 = 5x/4 − 7/2. Confusions: 5x/4 + 23/2 (nd5_tangent_sign), 5x/4 + 4 (nd5_point_forgotten)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "distributivity"
+   ],
+   "prerequisites": [
+    "distributivity"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model n(x) = √(x² + 15) at 7 (tangent y = 7x/8 + 15/8); never f"
+    }
+   ]
+  },
+  "nd5Q6a": {
+   "hybridOnly": true,
+   "route": [
+    "Limit at 6, 0/0. Rewrite (lim line, quantité conjuguée): (√(x² − 2x − 8) − 4)/(x − 6) = (x + 4)/(√(x² − 2x − 8) + 4). Confusion: the minus kept in the conjugate (nd5_conj_sign).",
+    "Limit: 10/8 = 5/4. Confusions: 0 (nd5_fi_as_zero), 4 = f(6) (nd5_rate_is_value).",
+    "Interpret (a pick): the quotient is the rate of f at 6, so the limit is f′(6), the slope found in 5.b."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "forme-indeterminee",
+    "derivative-meaning"
+   ],
+   "prerequisites": [
+    "forme-indeterminee"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model n(x) = √(x² + 15) at 7 (the secant turns into the tangent); never f"
+    }
+   ]
+  },
+  "nd5Q6b": {
+   "hybridOnly": true,
+   "route": [
+    "Idea (a pick): f(6 + h) ≈ f(6) + f′(6)h with h = 0,02. Confusions: h = 6,02 (nd5_h_is_point), f(6) alone (nd5_approx_value_only).",
+    "Compute (one line): 4 + (5/4) × 0,02 = 4,025.",
+    "Conclude (a pick): √(6,02² − 2 × 6,02 − 8) ≈ 4,025, with ≈. Confusions: = (nd5_approx_exact), the slope (nd5_approx_slope)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "derivative-meaning",
+    "order-of-operations"
+   ],
+   "prerequisites": [
+    "order-of-operations"
+   ],
+   "components": [
+    {
+     "name": "TangentSlope",
+     "when": "TangentSlope of a model n(x) = √(x² + 15) at 7 (the tangent hugging the curve); never f"
+    }
+   ]
+  }
+ }
+}

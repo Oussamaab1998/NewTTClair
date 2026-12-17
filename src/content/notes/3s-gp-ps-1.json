@@ -1,0 +1,245 @@
+{
+ "questions": {
+  "ps1Q1a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): AB·AC = AB × AC × cos(BAC), the lengths and the angle are given. Confusion: the sine (ps1_sinus).",
+    "Compute (card compute, a line): →AB·→AC = 4 × 6 × cos(π/3) = 12. Slips: 4 × 6 = 24, the cosine left out (mut.ps_lengths_product); «AB·AC = 12» typed without arrows is named the same slip.",
+    "Conclude (card conclude, a pick): →AB·→AC = 12. Wrong cards: 24 (lengths only), 12√3 (the sine)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "read-only model: two arrows from one point with the angle between them, its own lengths, never 4, 6 or π/3"
+    }
+   ]
+  },
+  "ps1Q1b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Al-Kashi, BC² = AB² + AC² − 2→AB·→AC (reason card gl.al-kashi). Confusion: Pythagoras (ps1_pythagore).",
+    "Compute (card compute, a line): BC² = 16 + 36 − 24 = 28 (a line on the way), then BC = 2√7. Slips: BC = 28 (mut.ps_square_root), + 2→AB·→AC (mut.ps_dot_sign).",
+    "Conclude (card conclude, a pick): BC = √28 = 2√7."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a triangle with two sides and the angle between them, its own numbers"
+    }
+   ]
+  },
+  "ps1Q2a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Al-Kashi turned around at B: BA·BC = (BA² + BC² − AC²)/2, the side opposite B subtracted. Confusions: BA·BC = AB·AC (ps1_meme_produit), the wrong side subtracted (ps1_cote_oppose).",
+    "Compute (card compute, a line): →BA·→BC = (16 + 28 − 36)/2 = 4.",
+    "Compute2 (card compute2, a line): →CA·→CB = (36 + 28 − 16)/2 = 24. Slip: the half forgotten, 8 and 48 (ps1_sans_moitie).",
+    "Conclude (card conclude, a pick): BA·BC = 4 and CA·CB = 24 (both positive, which 2.b, «Bientôt», reads as acute angles)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps1Q2c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): cos β = BA·BC / (BA × BC), β = ABC, γ = ACB (the pad has β and γ keys). Confusions: the quotient upside down (ps1_cos_renverse), the angle at A reused (ps1_meme_produit).",
+    "Compute (card compute, a line): cos β = 4/(4 × 2√7) = √7/14 (1/(2√7) is on the way, not finished).",
+    "Compute2 (card compute2, a line): cos γ = 24/(6 × 2√7) = 2√7/7.",
+    "Conclude (card conclude, a pick): β ≈ 1,38 rad and γ ≈ 0,71 rad (the approximations are picked, not typed: the board has no ≈ line). Wrong cards: degrees 79 and 41 (ps1_degres), the two swapped (ps1_cos_ordre). Check: π/3 + 1,38 + 0,71 ≈ π."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps1Q3a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): H is the projection of C on (AB), so →AB·→AH = →AB·→AC (reason card gl.projete-produit-scalaire). Confusion: AH = AC (ps1_projete_longueur).",
+    "Compute (card compute, a line): →AB·→AH = →AB·→AC = 12.",
+    "Compute2 (card compute2, a line): 12 > 0, →AH and →AB the same way, 4 AH = 12, AH = 12/4 = 3.",
+    "Conclude (card conclude, a pick) of the position: H on the segment [AB] with AH = 3, HB = 1. Wrong cards: H past B (ps1_h_hors_segment), H the midpoint (ps1_projete_milieu)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a projection: a segment, a point above it and its foot, the two products equal, its own letters"
+    }
+   ]
+  },
+  "ps1Q3b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): AHC is right-angled at H, CH² = AC² − AH². Confusions: the wrong hypotenuse (ps1_pythagore_hypotenuse), ABC taken as right-angled (ps1_pythagore).",
+    "Compute (card compute, a line): CH² = 36 − 9 = 27, then CH = 3√3.",
+    "Compute2 (card compute2, a line): the area 1/2 × AB × CH = 1/2 × 4 × 3√3 = 6√3 (the line starts with 1/2×AB×CH: «Aire» is not a word the board reads). Slip: the half forgotten, 12√3 (ps1_aire_sans_moitie).",
+    "Conclude (card conclude, a pick): CH = 3√3, area 6√3."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps1Q3c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): K is the projection of A on (BC), so →BC·→BK = →BC·→BA. Confusion: projecting on the wrong line (ps1_projete_cote).",
+    "Compute (card compute, a line): →BC·→BK = →BC·→BA = 4.",
+    "Compute2 (card compute2, a line): BK = 4/(2√7) = 2√7/7.",
+    "Compute3 (card compute3, a line): ABK right-angled at K, AK² = 16 − 4/7 = 108/7, then AK = 6√21/7.",
+    "Conclude (card conclude, a pick): BK = 2√7/7, AK = 6√21/7. Check: (1/2) × BC × AK = 6√3, the area of 3.b."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a projection on a slanted side, its own letters"
+    }
+   ]
+  },
+  "ps1Q4a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): the median theorem, AB² + AC² = 2AI² + BC²/2 (reason card gl.mediane). Confusions: BC² not halved (ps1_mediane_formule), AI = BC/2 (ps1_mediane_moitie).",
+    "Compute (card compute, a line): AI² = (52 − 14)/2 = 19, then AI = √19.",
+    "Conclude (card conclude, a pick): AI = √19."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a triangle with a median, its own numbers"
+    }
+   ]
+  },
+  "ps1Q4b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): →AI = (1/2)(→AB + →AC) and →BC = →AC − →AB. Slips: →AB − →AC (mut.vec_reversed), a sum (ps1_somme_difference).",
+    "Compute (card compute, a line): →AI·→BC = 1/2(→AB + →AC)·(→AC − →AB) = 1/2(AC² − AB²) = 10.",
+    "Compute2 (card compute2, a line): K and I are the projections of A and I on (BC), so →KI·→BC = 10 > 0, KI = 10/(2√7) = 5√7/7.",
+    "Conclude (card conclude, a pick): AI·BC = 10, KI = 5√7/7. Wrong cards: 20 (the half forgotten, ps1_sans_moitie), −10 (reversed). Check: BK + KI = √7 = BI."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": []
+  },
+  "ps1Q5a": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Chasles through I in →MB and →MC, with →IC = −→IB. Slip: Chasles reversed (mut.vec_chasles_reversed).",
+    "Compute (card compute, a line): →MB·→MC = (→MI + →IB)·(→MI − →IB) = MI² − IB² = MI² − 7, judged for the free M on 6 positions. The goal MI² − 7 is in the question: a copied «→MB·→MC = MI² − 7» alone finishes nothing.",
+    "Conclude (card conclude, a pick): MB·MC = MI² − 7 for every M. Wrong cards: MI² − 28, IB taken as BC (ps1_ib_carre); MI² + 7 (ps1_identite)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a segment with its midpoint and a moving point, the two arrows from the moving point"
+    }
+   ]
+  },
+  "ps1Q5b": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): with 5.a the condition becomes MI² − 7 = 12, so MI² = 19, MI = √19. Confusions: MI = 19 (ps1_rayon_carre); MI² = 12, the − 7 dropped (ps1_oubli_constante).",
+    "Compute (card compute, a line): M = A in 5.a, AB·AC = AI² − 7 = 19 − 7 = 12 (AI = √19 from 4.a). A line from 1.a alone, AB·AC = 12, is also credited.",
+    "Set (card set, a pick, checked by sampling): Γ is the circle of centre I and radius √19. Wrong cards: the médiatrice of [BC] (ps1_cercle_droite); the circle of centre I through B, radius √7 (ps1_oubli_constante).",
+    "Conclude (card conclude, a pick): Γ = circle(I, √19), and A ∈ Γ. Confusions: A ∉ Γ; radius 19 (ps1_rayon_carre)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a circle around a midpoint, a moving point on it, its two arrows to the segment's ends"
+    }
+   ]
+  },
+  "ps1Q5c": {
+   "hybridOnly": true,
+   "route": [
+    "The figure (pinned above the board): triangle ABC with AB = 4, AC = 6, angle BAC = π/3 (A(0,0), B(4,0), C(3, 3√3)); I the midpoint of [BC], H the foot from C on (AB), K the foot from A on (BC), M a free point. Every scalar-product line is judged on it by src/engine/scalarProduct.ts (a line with M on 6 positions of M). 2.b (acute angles), 5.b (Γ, a circle) and 5.c (Δ, a line) are «Bientôt». Idea (card idea, a pick): Chasles through H, →AM = →AH + →HM, since AB·AH = 12 is known from 3.a. Slips: Chasles reversed (mut.vec_chasles_reversed); through B (AB·AB = 16, not 12).",
+    "Compute (card compute, a line): AB·AM = AB·(AH + HM) = AB·AH + AB·HM = 12 + AB·HM, judged for the free M on 6 positions.",
+    "Set (card set, a pick, checked by sampling): Δ is the perpendicular to (AB) at H, the line (CH). Wrong cards: the médiatrice of [AB], H taken as the midpoint (ps1_projete_milieu); the line (AC).",
+    "Conclude (card conclude, a pick): Δ = (CH), and C ∈ Δ since AC·AB = 12. Confusions: Δ = {H}; Δ = (AB)."
+   ],
+   "notationAfter": null,
+   "skills": [
+    "scalar-product"
+   ],
+   "prerequisites": [
+    "scalar-product"
+   ],
+   "components": [
+    {
+     "name": "GeometryCanvas",
+     "when": "a line at a right angle to a side, through the foot of a height, a moving point on it"
+    }
+   ]
+  }
+ }
+}
