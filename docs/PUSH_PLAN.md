@@ -28,7 +28,7 @@ these tables; they only call the two functions of section 4.
 | `classes` | text[] | class keys as the app writes them: `"<year>:<section or ->"`, e.g. `4s:mathematiques`, `1s:-`. **Empty = every class** |
 | `audience` | text | `all`, `no_access` (guests and accounts without a running access), `with_access`, `ending_7d` (access ends in the next 7 days), `stopped_14d` (no app open for 14 days or more), `one` |
 | `user_id` | uuid | **required when `audience = 'one'`, null otherwise**. Deleted with the account |
-| `opening_id` | uuid | optional: the opening this send announces (no foreign key yet; added when `openings` exists) |
+| `opening_id` | uuid | optional: the opening this send announces (foreign key to `public.openings`, `on delete set null`, migration `20261219003000`) |
 | `send_at` | timestamptz | default `now()`. «Tonight 19:00» = `'<date> 19:00 Africa/Tunis'` |
 | `is_test` | boolean | default false. **«M'envoyer un essai»**: goes only to the phones of `public.push_testers`, now (night or not), not counted in the daily limit, `classes` and `audience` ignored |
 | `note` | text | optional, ≤200, the owner's own label; never sent |
