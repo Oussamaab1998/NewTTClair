@@ -20,6 +20,10 @@
  * own Storage address (tools/content/bucket.ts). `--dry-run` sends nothing;
  * it reads the key only to read the bucket's manifest.
  *
+ * Then the chapter list for the decision-data reports (tools/analytics/
+ * chapters.ts, docs/EVENTS_PLAN.md E4): each class's chapters with the
+ * exercises of this manifest; a failure there is reported, the lessons stay sent.
+ *
  * It refuses a manifest that would drop lessons the bucket lists (a partial
  * `content:pack -- <id>`), unless `--allow-removal`. Old lesson files are
  * never deleted (a phone may still be reading one).
@@ -33,6 +37,11 @@ import {
   ManifestSchema,
   type Manifest,
 } from '../../src/content/lessons/pack';
+import {
+  chaptersPayload,
+  questionsOfManifest,
+  sendChapters,
+} from '../analytics/chapters';
 import { rel } from '../exercise/files';
 import { bucketManifest, keyHeaders, PROJECT_URL, readSecretKey } from './bucket';
 import { OUT, versionOf } from './pack';
@@ -140,6 +149,10 @@ async function main(argv: string[]): Promise<number> {
     for (const l of toSend) {
       console.log(`  would send ${l.path}${there.has(l.id) ? ' (new version)' : ' (new)'}`);
     }
+    const p = chaptersPayload(questionsOfManifest(local, OUT));
+    console.log(
+      `  would send the chapter list: ${p.chapters.length} chapters, ${p.exercises.length} exercises`,
+    );
     console.log('Dry run: nothing sent.');
     return 0;
   }
@@ -186,6 +199,15 @@ async function main(argv: string[]): Promise<number> {
   if (sent > 0 || dropped.length > 0 || remote === null) {
     console.log(
       "Phones may keep seeing the old list for about a minute (Supabase's cache).",
+    );
+  }
+  // The reports' chapter list (never in the way of the lessons).
+  try {
+    const n = await sendChapters(key, chaptersPayload(questionsOfManifest(local, OUT)));
+    console.log(`✓ chapter list for the reports: ${n.chapters} chapters, ${n.exercises} exercises`);
+  } catch (e) {
+    console.error(
+      `✗ chapter list for the reports not sent (${(e as Error).message}); the lessons are fine. Run it again later.`,
     );
   }
   return 0;
