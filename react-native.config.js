@@ -1,15 +1,12 @@
 /**
- * Autolinking overrides.
+ * Autolinking overrides: none today.
  *
  * React Native Firebase (push notifications, docs/PUSH_PLAN.md) is linked on
- * iOS (the Podfile builds with dynamic frameworks, as it needs) and kept OUT
- * of the Android build until its Android stage lands (the google-services
- * plugin and file). The app's JS finds no native module there and pushes stay
- * off (src/push/native.ts).
+ * both platforms. iOS builds with dynamic frameworks (the Podfile), as it
+ * needs. Firebase starts only when its file is in the app
+ * (GoogleService-Info.plist, google-services.json; docs/PUSH_SETUP_OWNER.md):
+ * without it the app runs as before and pushes stay off (src/push/native.ts).
  */
 module.exports = {
-  dependencies: {
-    '@react-native-firebase/app': { platforms: { android: null } },
-    '@react-native-firebase/messaging': { platforms: { android: null } },
-  },
+  dependencies: {},
 };

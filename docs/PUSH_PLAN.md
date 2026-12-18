@@ -162,9 +162,17 @@ dashboard reads them with the database login.
 - Bundle ids: Release is `app.mathclair` (the Firebase iOS app), Debug keeps
   `org.reactjs.native.example.NewTTClair`. A real push to a phone therefore needs a
   Release build (or a second iOS app in Firebase for the Debug id).
-- **Android native waits** for `google-services.json`: `react-native.config.js` keeps
-  both Firebase packages out of Android autolinking until then (the google-services
-  plugin, `POST_NOTIFICATIONS`, then an APK test).
+- **Android native (2026-12-18):** Firebase is autolinked; `android/build.gradle` pins
+  the google-services Gradle plugin 4.4.4 and `android/app/build.gradle` applies it only
+  when `android/app/google-services.json` exists (without it the APK builds as before,
+  push off). `POST_NOTIFICATIONS` in the manifest (asked on Android 13+ after «Oui,
+  préviens-moi»).
+- Android check (2026-12-18, fake google-services.json, never committed): the release
+  APK builds with the plugin applied, starts on the Pixel 9 Pro emulator (Android 16)
+  on the onboarding, «FirebaseApp initialization successful», no crash. Token, the
+  Android question and taps still to check on a phone with the real file.
+- Firebase files: `ios/NewTTClair/GoogleService-Info.plist` (project `mathclair-fdd93`,
+  bundle `app.mathclair`) committed; `google-services.json` still to come from the owner.
 
 ## 5. Owner-run SQL (the connector refuses DELETE and DROP)
 
