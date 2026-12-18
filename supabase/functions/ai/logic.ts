@@ -293,6 +293,34 @@ export function checkCaps(
   return { ok: true, paced, ...base };
 }
 
+/**
+ * The phone key the app sends in `x-phone-key` (src/account/phoneKey.ts:
+ * `p1-` + a salted SHA-256; an old install's own random id `d-…`), or null
+ * when missing or not that shape. Never a raw device id.
+ */
+export function phoneKeyOf(header: string | null | undefined): string | null {
+  const v = (header ?? '').trim();
+  return /^[A-Za-z0-9_-]{8,128}$/.test(v) ? v : null;
+}
+
+/**
+ * A guest's month and day: the larger of his own spending and his phone's.
+ * A reinstall makes a new anonymous user but sends the same phone key, so
+ * it gives no new guest allowance (docs/BACKEND_PLAN.md §4).
+ */
+export function guestSpendWithPhone(
+  own: { monthUsd: number; dayUsd: number },
+  phone: { monthUsd: number; dayUsd: number } | null,
+): { monthUsd: number; dayUsd: number } {
+  if (!phone) {
+    return own;
+  }
+  return {
+    monthUsd: Math.max(own.monthUsd, phone.monthUsd),
+    dayUsd: Math.max(own.dayUsd, phone.dayUsd),
+  };
+}
+
 /** Anthropic error types and codes kept for the app (never the message). */
 export function providerCodes(body: unknown): {
   type?: string;

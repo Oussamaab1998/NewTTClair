@@ -2,7 +2,7 @@
  * What this phone knows of the account (D95), kept in the KeyValueStore so
  * the app works offline: the signed-in session (or none: a guest), the
  * access and its end date, the server's open list for his class, and this
- * phone's id. Damaged data reads as a guest, never a crash. Pure, except
+ * phone's key. Damaged data reads as a guest, never a crash. Pure, except
  * load/save.
  */
 import { z } from 'zod';
@@ -11,6 +11,7 @@ import { summaryOf, type CatalogEntry } from '../app/exercises';
 import type { StudentClass } from '../app/screens/chapters/chapters';
 import { trackFor } from '../content/curriculum';
 import type { KeyValueStore } from '../storage/kv';
+import { nativePhoneKey } from './phoneKey';
 import { OPEN_ACCESS, type Access, type Session } from './types';
 
 export const ACCOUNT_KEY = 'account.v1';
@@ -55,11 +56,31 @@ export function saveAccount(store: KeyValueStore, s: AccountState): void {
   store.set(ACCOUNT_KEY, JSON.stringify(s));
 }
 
-/** This phone's id, made once (the server's «active phone» of an account). */
-export function deviceId(store: KeyValueStore): string {
+/** A key the server takes: 8 to 128 characters (check_code, claim_device…). */
+const usableKey = (v: string | null | undefined): v is string =>
+  typeof v === 'string' && v.length >= 8 && v.length <= 128;
+
+/**
+ * This phone's key (the server's «active phone» of an account, the per-phone
+ * guest AI month, the wrong-code tries).
+ * 1. An id this install already used (`device.v1`: the old random id, or a
+ *    fallback): kept, so nobody already signed in is signed out by the
+ *    change. A reinstall clears it.
+ * 2. Else the native key (src/account/phoneKey.ts): the same after a
+ *    reinstall. Not stored: read again at each start.
+ * 3. Else (no native module, or it failed): a random id, made once.
+ */
+export function deviceId(
+  store: KeyValueStore,
+  native: () => string | null = nativePhoneKey,
+): string {
   const have = store.getString(DEVICE_KEY);
-  if (have) {
+  if (usableKey(have)) {
     return have;
+  }
+  const key = native();
+  if (usableKey(key)) {
+    return key;
   }
   const id = `d-${Date.now().toString(36)}-${Math.random()
     .toString(36)

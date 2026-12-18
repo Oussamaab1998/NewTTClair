@@ -5,6 +5,8 @@
  *
  * POST { body: <Messages API request as the app builds it> }
  * Authorization: Bearer <the user's Supabase access token> (guests too)
+ * x-phone-key: <this phone's key> (optional; a guest's caps then also count
+ *   his phone, so a reinstall gives no new allowance: `ai_spend_phone`)
  *
  * 1. the caller is a signed-in Supabase user (anonymous allowed);
  * 2. the request passes `checkRequest` (models, tools, max_tokens, size);
@@ -25,7 +27,9 @@ import {
   checkRequest,
   costUsd,
   daysLeftInMonth,
+  guestSpendWithPhone,
   periodsOf,
+  phoneKeyOf,
   providerCodes,
 } from './logic.ts';
 
@@ -71,6 +75,7 @@ const usd = (v: unknown): number => {
 async function readSpend(
   userId: string,
   guest: boolean,
+  phone: string | null,
   day: string,
   month: string,
 ) {
@@ -101,6 +106,27 @@ async function readSpend(
     }
     guestsDayUsd = usd(t.data?.usd);
   }
+  if (guest && phone) {
+    const p = await admin
+      .from('ai_spend_phone')
+      .select('period, usd')
+      .eq('phone_key', phone)
+      .in('period', [day, month]);
+    if (p.error) {
+      throw new Error('spend_read');
+    }
+    let phoneMonth = 0;
+    let phoneDay = 0;
+    for (const r of p.data ?? []) {
+      if (r.period === month) phoneMonth = usd(r.usd);
+      if (r.period === day) phoneDay = usd(r.usd);
+    }
+    const both = guestSpendWithPhone(
+      { monthUsd, dayUsd },
+      { monthUsd: phoneMonth, dayUsd: phoneDay },
+    );
+    return { ...both, guestsDayUsd };
+  }
   return { monthUsd, dayUsd, guestsDayUsd };
 }
 
@@ -125,6 +151,7 @@ Deno.serve(async (req: Request) => {
     return fail(401, { source: 'server', kind: 'auth', reason: 'bad_token' });
   }
   const guest = user.is_anonymous === true;
+  const phone = phoneKeyOf(req.headers.get('x-phone-key'));
 
   // 2. What he asks.
   const raw = await req.text();
@@ -153,7 +180,7 @@ Deno.serve(async (req: Request) => {
   const { day, month } = periodsOf(now);
   let spent;
   try {
-    spent = await readSpend(user.id, guest, day, month);
+    spent = await readSpend(user.id, guest, phone, day, month);
   } catch {
     return fail(503, {
       source: 'server',
@@ -245,6 +272,7 @@ Deno.serve(async (req: Request) => {
     p_day: day,
     p_month: month,
     p_usd: Number(cost.toFixed(6)),
+    p_phone: guest ? phone : null,
   });
   if (charged.error) {
     // The answer is paid for: give it, and log that the charge failed.

@@ -25,6 +25,7 @@ import {
   type ProviderErrorInfo,
 } from '../../planner/llm/providerErrors';
 import type { MessagesTransport, SendOptions, SendResult } from './messagesApi';
+import { aiPhoneKey } from './serverAuth';
 import { readResponse } from './messagesApi';
 import { isObject, type MessagesRequest } from './wire';
 
@@ -44,6 +45,8 @@ export interface ServerSpend {
 export interface ServerTransportOptions {
   /** The student's Supabase access token (null: not signed in). */
   token: () => Promise<string | null>;
+  /** This phone's key, sent as `x-phone-key` (default: serverAuth's source). */
+  phoneKey?: () => string | null;
   /** Every spend the server reports (after a call, or with a cap refusal). */
   onSpend?: (spend: ServerSpend) => void;
   maxRetries?: number;
@@ -205,6 +208,18 @@ function readFailure(status: number, json: unknown): Attempt {
   };
 }
 
+/** `x-phone-key` when there is a usable key; never throws. */
+function phoneHeader(read: () => string | null): Record<string, string> {
+  try {
+    const k = read();
+    return typeof k === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(k)
+      ? { 'x-phone-key': k }
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 export function createServerTransport(
   o: ServerTransportOptions,
 ): MessagesTransport {
@@ -218,6 +233,7 @@ export function createServerTransport(
     o.sleep ?? ((ms: number) => new Promise(r => setTimeout(r, ms)));
   const random = o.random ?? Math.random;
   const maxRetries = o.maxRetries ?? 2;
+  const phoneKey = o.phoneKey ?? aiPhoneKey;
 
   async function attempt(
     payload: string,
@@ -240,6 +256,7 @@ export function createServerTransport(
           headers: {
             authorization: `Bearer ${token}`,
             'content-type': 'application/json',
+            ...phoneHeader(phoneKey),
           },
           body: payload,
           signal: ac.signal,

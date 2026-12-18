@@ -32,3 +32,29 @@ export async function aiAccessToken(): Promise<string | null> {
     return null;
   }
 }
+
+/**
+ * This phone's key for the server (src/account/phoneKey.ts), sent as
+ * `x-phone-key`: a guest's AI month is then also counted per phone, so a
+ * reinstall gives no new allowance (docs/BACKEND_PLAN.md §4, §6.12). A salted
+ * hash, never the raw device id. The app registers it at start-up.
+ */
+export type PhoneKeySource = () => string | null;
+
+let phoneSource: PhoneKeySource | null = null;
+
+export function setAiPhoneKeySource(fn: PhoneKeySource | null): void {
+  phoneSource = fn;
+}
+
+/** The phone key, or null (no source, or the source threw). */
+export function aiPhoneKey(): string | null {
+  try {
+    const k = phoneSource?.() ?? null;
+    return typeof k === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(k)
+      ? k
+      : null;
+  } catch {
+    return null;
+  }
+}

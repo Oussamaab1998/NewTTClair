@@ -23,8 +23,10 @@ import {
   aiAccessToken,
   hasAiAccessTokenSource,
   setAiAccessTokenSource,
+  setAiPhoneKeySource,
 } from '../ai/transport/serverAuth';
 import { createServerTransport } from '../ai/transport/serverTransport';
+import { deviceId } from '../account/state';
 import { accessToken } from '../backend';
 import { appStore } from '../storage/appStore';
 import type { KeyValueStore } from '../storage/kv';
@@ -37,6 +39,8 @@ const devLaunch: typeof DevLaunch | null = __DEV__
 
 // The guest login (src/backend) gives the session token the server checks.
 setAiAccessTokenSource(accessToken);
+// This phone's key (the same after a reinstall): a guest's AI month counts per phone.
+setAiPhoneKeySource(() => deviceId(appStore()));
 
 export type AiRoute = 'server' | 'local';
 

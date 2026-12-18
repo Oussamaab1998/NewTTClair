@@ -14,8 +14,8 @@
  *   20261217230100_accounts_own_deletes.sql). The phone never reads `codes`.
  * - Signing in replaces the guest's session; if he cancels at the
  *   "other phone" warning, the guest's session is put back (same guest id).
- * - The phone key is the app's own random id (`device.v1`) for now: a
- *   reinstall makes a new one. The native phone key comes later (§4).
+ * - The phone key is `deviceId` (state.ts): the native key that survives
+ *   a reinstall (src/account/phoneKey.ts), or an install's old random id.
  *
  * Built on a small view of supabase-js (`AccountBackend`), so Jest needs no
  * network. Never throws: a failure is `offline` (or null / false).
