@@ -2,7 +2,7 @@
 
 Asked by the owner on 2026-12-18: "we need something to tell us what user did and what good and bad in the app … add events for every action on the app, to know also who complete a chapter, who install the app but try only 3 chapters, how much the users progress … not full backup but data to take decisions".
 
-**Status:** the owner said yes to the plan with every default on 2026-12-18 (section 10). Stages are built one at a time; what is built is in section 11. It builds on `docs/DATA.md` §2 (the event model), `docs/BACKEND_PLAN.md` §8 (events) and §6.12 (the Supabase base).
+**Status:** the owner said yes to the plan with every default on 2026-12-18 (section 10). Stages E1 to E5 are built (section 11); sending is **off in release builds** until the privacy page and the minors question are settled (question 7). Left for the owner: run `supabase/migrations/20261218230100_analytics_purge.sql` once in Studio, and the next `npm run content:upload` sends the chapter list. It builds on `docs/DATA.md` §2 (the event model), `docs/BACKEND_PLAN.md` §8 (events) and §6.12 (the Supabase base).
 
 This is **not** the progress backup (owner, 2026-12-18: no backup for now). The phone keeps everything it keeps today. What goes up is a small, anonymous copy of *what happened*, made for counting.
 
@@ -259,12 +259,12 @@ A nightly job (`pg_cron`, 03:00 Tunisia time) adds yesterday's events to the sma
 
 ### 7.3 Volume and the free plan (500 MB)
 
-Estimate, to be replaced by measures in stage 2. One question tried ≈ 30 events (steps shown and settled, lines, help, screens); an active student ≈ 30 questions a month + app/screen events ≈ **1,100 events a month ≈ 330 KB** in Postgres (about 300 bytes a row with indexes).
+Measured in stage E5 (2026-12-18): **370 bytes per stored event** (table and its indexes, 5,000 made-up board events inserted and measured, then undone). On the board, a step settled at the first try writes 3 events (shown, the right line, settled); a step with one named mistake and one help level writes 6 (shown, the wrong line, `error_noted`, help, the right line, settled); a question adds 2 or 3 (start, done or leave, `part_done`). So one question tried ≈ 15 to 30 events with the screens; an active student ≈ 30 questions a month + app/screen events ≈ **1,100 events a month ≈ 400 KB** in Postgres. The small tables add about 1 KB per student per active day.
 
 | | 1,000 installs | 10,000 installs |
 |---|---|---|
 | Active in a month (guess: 40 %) | 400 | 4,000 |
-| Raw events kept (30 days) | ~130 MB | ~1.3 GB |
+| Raw events kept (30 days) | ~160 MB | ~1.6 GB |
 | Small tables after a year | ~40 MB | ~400 MB |
 | Upload traffic a month | ~0.15 GB | ~1.5 GB (sending is not counted in the free plan's egress; the answers are tiny) |
 | **Fits the free plan?** | **yes** | **no: Pro** ($25/month, 8 GB) |
@@ -428,3 +428,10 @@ One stage at a time; each with Jest for every new event and the uploader, and a 
 **For the owner to run once** in Studio > SQL Editor (the connector refuses deletes): `supabase/migrations/20261218230100_analytics_purge.sql`. It adds `analytics.purge()` (raw events and batches after 30 days, the small tables after 2 years) and its nightly job at 03:30. Until it runs, nothing is deleted (the database grows; at today's size that is weeks of margin).
 
 **Checked:** SQL `supabase/tests/analytics_reports.sql` (undoes itself): two made-up students. One finishes both questions of an exercise: exercise and chapter done, 10 minutes in front. The other, 20 days ago, writes an unrecognised wrong line, opens help level 2, sees the answer and leaves. Every report read as expected: funnel 50 % finished a chapter; drop-off "1 chapter tried, last place exA · 1 · s1"; chapter A tried 2 / done 1, median 1.3 min; hard step 0 % first try, 1 shown answer, 1 left here, 1 unrecognised. A second run gives the same rows. A phone can read no report and cannot send the chapter list. Jest `tools/analytics/chapters.test.ts` (3). Typecheck and lint clean.
+
+### E5: measured, and how to read it (2026-12-18)
+
+- **Size:** 370 bytes per stored event; about 400 KB per active student a month (§7.3 updated). The free plan holds about 1,000 installs comfortably; near 10,000 installs it needs Pro or a shorter raw window.
+- **How to read it:** Supabase Studio > Table Editor > schema `analytics` > a `report_…` view (sort and filter like a spreadsheet, export to CSV). The numbers are as of the last nightly run; for fresh numbers run `select analytics.rollup();` in the SQL Editor first.
+- **Not measured yet:** real counts from a phone. Debug builds send (release builds do not), so the first real numbers come from his own phone or the simulator: play a question, wait up to 10 minutes (or bring the app back to the front), run `select analytics.rollup();`, then open `report_students` and `report_hard_steps`. No simulator pass was made in this work (the owner asked to save memory); every piece was checked with Jest and with SQL on made-up data.
+- **Left out on purpose, for later:** `via` of a line (keys, voice, tiles), an error boundary per tab (`app_error` kind `render`), the weekly text summary (§8.3), `report_retention`, `report_help`, `report_conversion`, `report_features`, `report_downloads` (the events for them are sent; the views can be added when the owner asks).
