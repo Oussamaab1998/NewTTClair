@@ -14,6 +14,7 @@ import type { AccountService } from './src/account/service';
 import { appAccountBackend } from './src/account/supabaseBackend';
 import { supabaseAccountService } from './src/account/supabaseService';
 import { startBackend } from './src/backend';
+import { startEventsUpload } from './src/app/eventsUpload';
 import { appEventStore } from './src/app/appEventStore';
 import { appLessons } from './src/app/lessons/appLessons';
 import { AnalysisDemoScreen } from './src/app/screens/AnalysisDemoScreen';
@@ -188,6 +189,8 @@ function App() {
     }
     // The invisible guest signs in to Supabase in the background (§6.12).
     startBackend();
+    // Decision data: the stored events go up in the background (docs/EVENTS_PLAN.md).
+    startEventsUpload();
     const devLang = devOnly?.devExplainAtLaunch();
     if (devLang) {
       setExplainLanguage(devLang);

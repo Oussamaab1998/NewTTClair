@@ -154,3 +154,74 @@ describe('EventLog with a persistent sink', () => {
     expect(broken.all()).toHaveLength(1);
   });
 });
+
+describe('since (the uploader reads after its cursor)', () => {
+  const ids = (r: { entries: { event: Event }[] }) => r.entries.map(x => x.event.id);
+
+  it('reads from the oldest, in pieces, and goes on from the place it stopped', () => {
+    const s = createKvEventStore(memoryStore(), { now: NOW, chunkEvents: 3 });
+    s.append(events(7));
+    const a = s.since(null, 4);
+    expect(ids(a)).toEqual(['e0', 'e1', 'e2', 'e3']);
+    expect(a.lost).toBe(false);
+    const b = s.since(a.end, 10);
+    expect(ids(b)).toEqual(['e4', 'e5', 'e6']);
+    expect(s.since(b.end, 10).entries).toEqual([]);
+    s.append(events(2, 7));
+    expect(ids(s.since(b.end, 10))).toEqual(['e7', 'e8']);
+  });
+
+  it('each entry says where to go on from, so a batch can stop in the middle', () => {
+    const s = createKvEventStore(memoryStore(), { now: NOW, chunkEvents: 3 });
+    s.append(events(5));
+    const a = s.since(null, 10);
+    expect(ids(s.since(a.entries[1]!.after, 10))).toEqual(['e2', 'e3', 'e4']);
+    expect(ids(s.since(a.entries[2]!.after, 10))).toEqual(['e3', 'e4']);
+  });
+
+  it('an empty store gives the place where the first event will be', () => {
+    const s = createKvEventStore(memoryStore(), { now: NOW, chunkEvents: 3 });
+    const a = s.since(null, 10);
+    expect(a.entries).toEqual([]);
+    s.append(events(2));
+    expect(ids(s.since(a.end, 10))).toEqual(['e0', 'e1']);
+  });
+
+  it('events dropped by the cap before they were read are reported as lost', () => {
+    const s = createKvEventStore(memoryStore(), {
+      now: NOW,
+      chunkEvents: 2,
+      maxChunks: 2,
+    });
+    s.append(events(1));
+    const a = s.since(null, 10);
+    s.append(events(6, 1));
+    const b = s.since(a.end, 10);
+    expect(b.lost).toBe(true);
+    expect(ids(b)).toEqual(['e4', 'e5', 'e6']);
+  });
+
+  it('a chunk read to its end then dropped by the cap loses nothing', () => {
+    const s = createKvEventStore(memoryStore(), {
+      now: NOW,
+      chunkEvents: 2,
+      maxChunks: 2,
+    });
+    s.append(events(2));
+    const a = s.since(null, 10);
+    s.append(events(3, 2));
+    const b = s.since(a.end, 10);
+    expect(b.lost).toBe(false);
+    expect(ids(b)).toEqual(['e2', 'e3', 'e4']);
+  });
+
+  it('a damaged line is passed over without stopping', () => {
+    const kv = memoryStore();
+    const s = createKvEventStore(kv, { now: NOW, chunkEvents: 3 });
+    s.append(events(3));
+    kv.set('events.chunk.0', kv.getString('events.chunk.0')!.replace('"e1"', '"e1",bad'));
+    const a = s.since(null, 10);
+    expect(ids(a)).toEqual(['e0', 'e2']);
+    expect(a.end).toEqual({ chunk: 0, line: 3 });
+  });
+});

@@ -24,10 +24,31 @@ export interface EventStoreStats {
   expired: number;
 }
 
+/** A place in the store: a chunk number and the lines already read in it. */
+export interface StoreCursor {
+  chunk: number;
+  line: number;
+}
+
+export interface SinceResult {
+  /** Each event read, with the place just after it. */
+  entries: { event: Event; after: StoreCursor }[];
+  /** The place after everything read (damaged lines included). */
+  end: StoreCursor;
+  /** True when events after the cursor were already gone (cap, retention). */
+  lost: boolean;
+}
+
 export interface EventStore {
   append(events: readonly Event[]): void;
   /** Every stored event, oldest first (invalid stored data is skipped). */
   load(): Event[];
+  /**
+   * Up to `max` events after `cursor` (null: from the oldest kept), oldest
+   * first, for the uploader (docs/EVENTS_PLAN.md §6). Reads only; never
+   * changes the store.
+   */
+  since(cursor: StoreCursor | null, max: number): SinceResult;
   stats(): EventStoreStats;
   clear(): void;
 }
@@ -188,6 +209,60 @@ export function createKvEventStore(
         }
       }
       return out;
+    },
+    since(cursor, max) {
+      const chunks = index.chunks;
+      let ci = 0;
+      let line = 0;
+      let lost = false;
+      if (cursor) {
+        ci = chunks.indexOf(cursor.chunk);
+        line = cursor.line;
+        if (ci < 0) {
+          // Its chunk is gone: go on from the next kept chunk, or from the
+          // oldest one when the store was cleared and numbered again.
+          const next = chunks.findIndex(n => n > cursor.chunk);
+          ci = next < 0 ? 0 : next;
+          line = 0;
+          // Nothing is lost when the gone chunk was read to its end and the
+          // next one follows it.
+          lost =
+            chunks.length > 0 &&
+            !(
+              next >= 0 &&
+              chunks[next] === cursor.chunk + 1 &&
+              cursor.line >= chunkEvents
+            );
+        }
+      }
+      const entries: SinceResult['entries'] = [];
+      let end: StoreCursor =
+        cursor && ci < chunks.length && chunks[ci] === cursor.chunk
+          ? cursor
+          : { chunk: chunks[ci] ?? index.next, line: 0 };
+      for (; ci < chunks.length && entries.length < max; ci += 1) {
+        const n = chunks[ci]!;
+        const lines = (store.getString(chunkKey(n)) ?? '')
+          .split('\n')
+          .filter(Boolean);
+        let i = line;
+        for (; i < lines.length && entries.length < max; i += 1) {
+          try {
+            const r = EventSchema.safeParse(JSON.parse(lines[i]!));
+            if (r.success) {
+              entries.push({ event: r.data, after: { chunk: n, line: i + 1 } });
+            }
+          } catch {
+            // A damaged line is passed over, never fatal.
+          }
+        }
+        end = { chunk: n, line: i };
+        line = 0;
+        if (i < lines.length) {
+          break;
+        }
+      }
+      return { entries, end, lost };
     },
     stats() {
       let chars = 0;
