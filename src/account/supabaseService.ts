@@ -27,6 +27,7 @@ import { SECTION_IDS, YEARS, trackFor } from '../content/curriculum';
 import { normalizeCode } from './code';
 import { identifierOfLogin, loginOf, maskIdentifier } from './identifier';
 import type { AccountService } from './service';
+import { parseOpenings } from './openings';
 import { classKey } from './state';
 import {
   OPEN_ACCESS,
@@ -239,6 +240,18 @@ export function supabaseAccountService(
         return Array.isArray(list) && list.every(x => typeof x === 'string')
           ? (list as string[])
           : null;
+      } catch {
+        return null;
+      }
+    },
+
+    async openings(track) {
+      try {
+        if (!(await backend.ensureSession())) {
+          return null;
+        }
+        const r = await backend.rpc('openings_now', { p_track: track });
+        return r.error ? null : parseOpenings(r.data);
       } catch {
         return null;
       }

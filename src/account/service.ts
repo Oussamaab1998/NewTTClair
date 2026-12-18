@@ -5,6 +5,7 @@
  * the owner's project is ready. Each call may fail with `offline`.
  */
 import type { StudentClass } from '../app/screens/chapters/chapters';
+import type { Opening } from './openings';
 import type {
   Access,
   AuthResult,
@@ -17,6 +18,12 @@ import type {
 export interface AccountService {
   /** The server's open exercises for a class (null: none set, the app uses its default). */
   openExercises(cls: StudentClass): Promise<string[] | null>;
+  /**
+   * The owner's openings for his class (a track id, null without a class)
+   * and his kind, on now or soon (null: offline, the kept list stays).
+   * Optional: a server without openings never opens anything more.
+   */
+  openings?(track: string | null): Promise<Opening[] | null>;
   /** Is this code good (exists, unused, not expired)? It is not used yet. */
   checkCode(code: string, deviceId: string): Promise<CodeCheck>;
   /** A new account, signed in on this phone (the active one). */

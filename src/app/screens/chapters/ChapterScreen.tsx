@@ -23,6 +23,7 @@ import { appStore } from '../../../storage/appStore';
 import { exerciseStarted } from '../../startedExercise';
 import { examSession } from '../home/home';
 import { LockTag } from '../LockTag';
+import { OpeningTag } from '../OpeningTag';
 import { StartActions } from '../StartActions';
 import type { ChapterExercise, ChapterRow } from './chapters';
 import { ChapterDomainIcon, ClockIcon } from './icons';
@@ -220,10 +221,16 @@ function ExerciseCard({
         <Text style={styles.number}>
           {t('lesson.exerciseLabel', { n: exercise.number })}
         </Text>
-        {locked && (
+        {locked ? (
           <LockTag
             title={exerciseName(exercise.title.fr)}
             testID={`lock-${exercise.id}`}
+          />
+        ) : (
+          <OpeningTag
+            exerciseId={exercise.id}
+            title={exerciseName(exercise.title.fr)}
+            testID={`opening-${exercise.id}`}
           />
         )}
       </View>

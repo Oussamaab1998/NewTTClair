@@ -26,6 +26,7 @@ import {
   saveStudentClass,
 } from '../app/screens/chapters/studentClass';
 import { CATALOG, summaryOf, type CatalogEntry } from '../app/exercises';
+import { trackFor } from '../content/curriculum';
 import type { KeyValueStore } from '../storage/kv';
 import type { DistributiveOmit, Event, EventDraft } from '../telemetry/events';
 import { defaultClock, EventLog } from '../telemetry/log';
@@ -44,6 +45,7 @@ import {
   type AccountState,
 } from './state';
 import type { AuthResult, CodeCheck, Identifier, RedeemResult } from './types';
+import { cardOpening, openingFor, type Opening } from './openings';
 
 export interface AccountApi {
   /** The lock is on (App); off, everything is open. */
@@ -81,7 +83,21 @@ export interface AccountApi {
   resetPassword: (email: string) => Promise<boolean>;
   /** The class changed: kept with the account too. */
   classChanged: (cls: StudentClass) => void;
+  /**
+   * The opening that opens this exercise now, when only an opening does
+   * (not his full access, not the 3 open ones): its tag «Ouvert · encore 3 j».
+   */
+  openingOf: (exerciseId: string) => Opening | null;
+  /** The opening for the home's card (none with full access). */
+  card: Opening | null;
+  /** The card was shown (logged once per opening on this phone). */
+  cardSeen: (o: Opening) => void;
+  /** An exercise opens: logged when only an opening opens it. */
+  started: (exerciseId: string) => void;
 }
+
+/** The openings whose card this phone already logged as seen. */
+const SEEN_KEY = 'openings.seen.v1';
 
 const noop = async () => {};
 const OPEN_EVERYTHING: AccountApi = {
@@ -104,6 +120,10 @@ const OPEN_EVERYTHING: AccountApi = {
   deleteAccount: async () => false,
   resetPassword: async () => false,
   classChanged: () => {},
+  openingOf: () => null,
+  card: null,
+  cardSeen: () => {},
+  started: () => {},
 };
 
 const AccountContext = createContext<AccountApi>(OPEN_EVERYTHING);
@@ -111,7 +131,7 @@ const AccountContext = createContext<AccountApi>(OPEN_EVERYTHING);
 export const useAccount = (): AccountApi => useContext(AccountContext);
 
 type AccountDraft = DistributiveOmit<
-  Extract<EventDraft, { t: 'account' | 'code' }>,
+  Extract<EventDraft, { t: 'account' | 'code' | 'opening' }>,
   'questionId' | 'stepId'
 >;
 
@@ -189,6 +209,17 @@ export function AccountProvider({
         // Offline: the kept list stays.
       }
     }
+    if (service.openings) {
+      try {
+        const track = cls ? trackFor(cls.year, cls.section)?.id ?? null : null;
+        const list = await service.openings(track);
+        if (list) {
+          put({ ...stateRef.current, openings: list });
+        }
+      } catch {
+        // Offline: the kept openings stay, each until its end time.
+      }
+    }
     const asked = stateRef.current;
     if (!asked.session) {
       return;
@@ -228,6 +259,11 @@ export function AccountProvider({
     const cls = loadStudentClass(store);
     const total = catalog.filter(e => summaryOf(e).ok).length;
     const isFullNow = isFull(state.access, now());
+    // Open only by an opening: not full, not one of the open list.
+    const openingOf = (id: string): Opening | null =>
+      !gate || isFullNow || openList(state, cls, catalog).includes(id)
+        ? null
+        : openingFor(id, state.openings ?? [], now());
     return {
       gate,
       state,
@@ -240,6 +276,31 @@ export function AccountProvider({
       full: isFullNow,
       signedOutElsewhere,
       dismissSignedOutElsewhere: () => setSignedOutElsewhere(false),
+      openingOf,
+      card: gate && !isFullNow ? cardOpening(state.openings ?? [], now()) : null,
+      cardSeen: o => {
+        let seen: string[] = [];
+        try {
+          const raw = store.getString(SEEN_KEY);
+          const parsed: unknown = raw ? JSON.parse(raw) : [];
+          seen = Array.isArray(parsed)
+            ? parsed.filter((x): x is string => typeof x === 'string')
+            : [];
+        } catch {
+          seen = [];
+        }
+        if (seen.includes(o.id)) {
+          return;
+        }
+        store.set(SEEN_KEY, JSON.stringify([...seen, o.id].slice(-50)));
+        log({ t: 'opening', action: 'seen', openingId: o.id });
+      },
+      started: id => {
+        const o = openingOf(id);
+        if (o) {
+          log({ t: 'opening', action: 'start', openingId: o.id, target: id });
+        }
+      },
       checkCode: async code => {
         let r: CodeCheck;
         try {

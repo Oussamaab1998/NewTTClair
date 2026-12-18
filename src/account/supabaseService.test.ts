@@ -436,6 +436,29 @@ describe('the Supabase account service', () => {
     expect(await s.openExercises(sc)).toBeNull();
   });
 
+  it('the openings come from `openings_now` with his track; offline keeps the list', async () => {
+    const f = fakeSupabase();
+    const s = supabaseAccountService(f.backend);
+    const row = {
+      id: 'o1',
+      what: 'chapter',
+      chapterId: '4s-m.ln',
+      exercises: ['4s-m-ln-ex1'],
+      title: 'Logarithme népérien',
+      card: true,
+      startsAt: 1,
+      endsAt: 2,
+    };
+    f.rpcAnswers.openings_now = () => [row, { bad: true }];
+    expect(await s.openings?.('4s-m')).toEqual([row]);
+    expect(f.calls.at(-1)).toEqual({
+      fn: 'openings_now',
+      args: { p_track: '4s-m' },
+    });
+    f.setOnline(false);
+    expect(await s.openings?.(null)).toBeNull();
+  });
+
   it('at launch, a kept account session is known at once; a guest is not an account', () => {
     const f = fakeSupabase();
     expect(supabaseAccountService(f.backend).current()).toBeNull();

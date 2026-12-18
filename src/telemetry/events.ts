@@ -584,6 +584,16 @@ export const EventSchema = z.discriminatedUnion('t', [
     notificationId: z.uuid(),
     target: z.enum(['resume', 'home', 'chapter', 'exercise', 'code']),
   }),
+  // An opening (docs/ADMIN_DASHBOARD_PLAN.md §2b), ids only: its home card
+  // seen (once per phone), or an exercise started that only the opening
+  // opens (`target`: that exercise).
+  z.strictObject({
+    ...base,
+    t: z.literal('opening'),
+    action: z.enum(['seen', 'start']),
+    openingId: Id,
+    target: Id.optional(),
+  }),
   // A JavaScript error (the global handler; `fatal` ends the app). `sig`:
   // the error's class, a short hash of its message (never the message) and
   // its first frame, to count the same error together.

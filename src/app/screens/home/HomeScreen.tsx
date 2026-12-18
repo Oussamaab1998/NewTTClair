@@ -58,6 +58,7 @@ import {
 import { BrandMark } from '../../brand/BrandMark';
 import { Marker } from '../../brand/Marker';
 import { SheetIcon } from './icons';
+import { OpeningCard } from './OpeningCard';
 
 const SEP = ' · ';
 const FORWARD = '→';
@@ -232,6 +233,7 @@ export function HomeScreen(p: HomeScreenProps) {
             <Text style={styles.classChange}>{t('chapters.change')}</Text>
           )}
         </Pressable>
+        {account.gate && <OpeningCard cls={cls} onList={p.onList} />}
         <Hero hero={data.hero} catalog={catalog} cls={cls} {...p} />
         {account.gate && <AccessStrip onCode={p.onCode} />}
       </View>

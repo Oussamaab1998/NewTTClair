@@ -116,4 +116,76 @@ describe('the account on this phone', () => {
     expect(second.result.current.signedOutElsewhere).toBe(true);
     expect(second.result.current.full).toBe(false);
   });
+
+  it('an opening the owner made opens its exercise until its end, with a card and its events', async () => {
+    const { store, service, events } = setup();
+    const H = 3_600_000;
+    let clock = Date.UTC(2026, 11, 18, 9);
+    const asked: (string | null)[] = [];
+    const opening = {
+      id: 'o-ex4',
+      what: 'exercise' as const,
+      chapterId: null,
+      exercises: ['bac2022c-ex4'],
+      title: 'Bac 2022 · Exercice 4',
+      card: true,
+      startsAt: clock - H,
+      endsAt: clock + 48 * H,
+    };
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <AccountProvider
+        service={{
+          ...service,
+          openings: async track => {
+            asked.push(track);
+            return [opening];
+          },
+        }}
+        store={store}
+        now={() => clock}
+        eventSink={{ append: e => events.push(...e) }}
+      >
+        {children}
+      </AccountProvider>
+    );
+    const { result } = await renderHook(() => useAccount(), { wrapper });
+    await waitFor(() => expect(result.current.isOpen('bac2022c-ex4')).toBe(true));
+    // Asked with his track (Bac Sc. exp.).
+    expect(asked[0]).toBe('4s-se');
+    expect(result.current.openingOf('bac2022c-ex4')?.id).toBe('o-ex4');
+    expect(result.current.isOpen('bac2022c-ex2')).toBe(false);
+    // One of his 3 open exercises is not «open by the opening».
+    const mine = defaultOpen(
+      { year: '4s', section: 'sciences-experimentales' },
+      CATALOG,
+    )[0]!;
+    expect(result.current.openingOf(mine)).toBeNull();
+    expect(result.current.card?.id).toBe('o-ex4');
+
+    // «seen» once per opening on this phone; «start» for its exercise only.
+    await act(async () => {
+      result.current.cardSeen(opening);
+      result.current.cardSeen(opening);
+      result.current.started('bac2022c-ex4');
+      result.current.started(mine);
+    });
+    const marks = events
+      .filter(e => e.t === 'opening')
+      .map(e => (e.t === 'opening' ? [e.action, e.openingId, e.target] : []));
+    expect(marks).toEqual([
+      ['seen', 'o-ex4', undefined],
+      ['start', 'o-ex4', 'bac2022c-ex4'],
+    ]);
+    // Kept on the phone: it ends on time with no network.
+    expect(loadAccount(store).openings).toHaveLength(1);
+    clock += 49 * H;
+    await act(async () => {
+      result.current.classChanged({
+        year: '4s',
+        section: 'sciences-experimentales',
+      });
+    });
+    await waitFor(() => expect(result.current.isOpen('bac2022c-ex4')).toBe(false));
+    expect(result.current.openingOf('bac2022c-ex4')).toBeNull();
+  });
 });

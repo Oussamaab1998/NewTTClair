@@ -248,6 +248,7 @@ export function LessonScreen({
       setAccountPage({ route: 'code', exerciseId: o.exerciseId });
       return false;
     }
+    account.started(o.exerciseId);
     setOpened(o);
     return true;
   };

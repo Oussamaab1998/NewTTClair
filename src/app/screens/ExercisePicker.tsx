@@ -36,6 +36,7 @@ import { ResetDialog } from '../ResetDialog';
 import { exerciseStarted } from '../startedExercise';
 import { StartActions } from './StartActions';
 import { LockTag } from './LockTag';
+import { OpeningTag } from './OpeningTag';
 
 /** Debug builds only (launch arguments); Metro drops it in release. */
 const devOnly: typeof DevOnly | null = __DEV__
@@ -242,10 +243,16 @@ function ExerciseCard({
               {t('lesson.draftTag')}
             </Text>
           )}
-          {locked && (
+          {locked ? (
             <LockTag
               title={exerciseName(exercise.title.fr)}
               testID={`lock-${entry.id}`}
+            />
+          ) : (
+            <OpeningTag
+              exerciseId={entry.id}
+              title={exerciseName(exercise.title.fr)}
+              testID={`opening-${entry.id}`}
             />
           )}
         </View>

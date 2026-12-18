@@ -214,6 +214,28 @@ const samples: Record<EventType, Record<string, unknown>> = {
     notificationId: '7b0f5c1e-2d4a-4c8e-9f3b-1a2b3c4d5e6f',
     target: 'chapter',
   },
+  app: { t: 'app', action: 'background', ms: 120000, lastScreen: 'lesson' },
+  screen: { t: 'screen', name: 'chapter', chapter: '4s-m.ln' },
+  onboarding: { t: 'onboarding', action: 'done', track: '4s-m' },
+  setting: { t: 'setting', name: 'explain_language', choice: 'fr' },
+  app_error: { t: 'app_error', kind: 'js', where: 'lesson', sig: 'TypeError#1a2b3c@StepCard' },
+  question: { t: 'question', action: 'leave', settled: 2, revealed: 1, lastStep: 'd2' },
+  step: { t: 'step', action: 'settled', kind: 'lines', how: 'after_help', wrong: 1, helpLevel: 2 },
+  line: { t: 'line', result: 'wrong', act: 'line', unknown: true },
+  help: { t: 'help', action: 'level', level: 2 },
+  solo: { t: 'solo', action: 'check', result: 'ok' },
+  warmup: { t: 'warmup', action: 'answered', verdict: 'dont_know' },
+  teacher: { t: 'teacher', action: 'ask', from: 'menu' },
+  formula_view: { t: 'formula_view', what: 'card', ruleId: 'ln-product' },
+  formula_drill: { t: 'formula_drill', ruleId: 'ln-product', kind: 'calc', verdict: 'trap' },
+  formula_card: { t: 'formula_card', ruleId: 'ln-product', verdict: 'knows' },
+  formula_check: { t: 'formula_check', action: 'start', items: 5 },
+  opening: {
+    t: 'opening',
+    action: 'start',
+    openingId: '0c2d1e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f',
+    target: '4s-m-ln-ex1',
+  },
 };
 
 describe('EventSchema', () => {

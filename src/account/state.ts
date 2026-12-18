@@ -11,6 +11,7 @@ import { summaryOf, type CatalogEntry } from '../app/exercises';
 import type { StudentClass } from '../app/screens/chapters/chapters';
 import { trackFor } from '../content/curriculum';
 import type { KeyValueStore } from '../storage/kv';
+import { openingFor, OpeningSchema } from './openings';
 import { nativePhoneKey } from './phoneKey';
 import { OPEN_ACCESS, type Access, type Session } from './types';
 
@@ -33,6 +34,8 @@ const StateSchema = z.object({
   }),
   /** The server's open list, by class key, when it sent one. */
   open: z.record(z.string(), z.array(z.string())),
+  /** The owner's openings for his class and kind (openings.ts); kept offline. */
+  openings: z.array(OpeningSchema).optional(),
 });
 export type AccountState = z.infer<typeof StateSchema>;
 
@@ -40,6 +43,7 @@ export const guestState = (): AccountState => ({
   session: null,
   access: OPEN_ACCESS,
   open: {},
+  openings: [],
 });
 
 export function loadAccount(store: KeyValueStore): AccountState {
@@ -149,6 +153,8 @@ export function isOpenFor(
   now: number,
 ): boolean {
   return (
-    isFull(s.access, now) || openList(s, cls, catalog).includes(exerciseId)
+    isFull(s.access, now) ||
+    openList(s, cls, catalog).includes(exerciseId) ||
+    openingFor(exerciseId, s.openings ?? [], now) !== null
   );
 }
