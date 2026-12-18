@@ -7,6 +7,10 @@
  * lesson is downloaded. Debug builds keep every lesson; with
  * `-devContent remote` they download the lessons anyway (from Supabase, or
  * `-devContentUrl`), as a release build does.
+ *
+ * Supabase's bucket is readable by signed-in users only (§6.12 «Lessons for
+ * signed-in users only»): each request carries the user's token (the
+ * invisible guest's included); a refused token restores the session once.
  */
 import { createMMKV } from 'react-native-mmkv';
 
@@ -14,6 +18,8 @@ import {
   CONTENT_ALLOWED_HOSTS,
   CONTENT_BASE_URL,
 } from '../../config/content';
+import { SUPABASE_PUBLISHABLE_KEY } from '../../config/supabase';
+import { accessToken, supabaseClient } from '../../backend';
 import { setLessonSource } from '../../content/lessons/downloaded';
 import { appStore } from '../../storage/appStore';
 import { CATALOG, lessonInApp } from '../exercises';
@@ -44,14 +50,40 @@ export function appLessons(): LessonStore {
   return store;
 }
 
-/** Where packages come from: the project's Storage, or `-devContentUrl` in debug builds. */
+/**
+ * The server refused the token (expired, or the session was ended on the
+ * server): refresh the session, then a token. When the refresh is refused for
+ * good, supabase-js drops the session and `accessToken()` signs a new guest
+ * in (§6.12 «the invisible guest»). Never throws.
+ */
+async function restoredToken(): Promise<string | null> {
+  try {
+    await supabaseClient()?.auth.refreshSession();
+  } catch {
+    // Offline or refused: accessToken() says what is left.
+  }
+  return accessToken();
+}
+
+/**
+ * Where packages come from: the project's Storage with the user's token, or
+ * `-devContentUrl` in debug builds (a local server: no token).
+ */
 export function contentOptions(): RemoteOptions {
   const devUrl = devOnly?.devContentUrlAtLaunch() ?? null;
-  return {
+  const base = {
     baseUrl: (devUrl ?? CONTENT_BASE_URL).replace(/\/+$/, ''),
     allowedHosts: CONTENT_ALLOWED_HOSTS,
     allowLocalHttp: __DEV__,
   };
+  return devUrl !== null
+    ? base
+    : {
+        ...base,
+        token: accessToken,
+        refreshToken: restoredToken,
+        apiKey: SUPABASE_PUBLISHABLE_KEY,
+      };
 }
 
 /** `-devContent remote` (debug builds): lessons come only from a download. */

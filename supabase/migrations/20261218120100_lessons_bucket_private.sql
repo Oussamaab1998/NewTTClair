@@ -1,0 +1,12 @@
+-- Step 2 of 2 (docs/BACKEND_PLAN.md §6.12 «Lessons for signed-in users only»):
+-- the bucket `lessons` stops being public. Its files (manifest included) are
+-- then read only through /storage/v1/object/authenticated/lessons/… with a
+-- user's token (the rule of 20261218120000_lessons_read_signed_in.sql), or
+-- with the project's secret key (the content tools).
+--
+-- Run only once the app that sends the token is the one in use: an app that
+-- still reads /object/public/lessons/… can no longer download a lesson.
+--
+-- To undo (phones that cannot download again at once):
+--   update storage.buckets set public = true where id = 'lessons';
+update storage.buckets set public = false where id = 'lessons';

@@ -9,12 +9,14 @@
  *      repo builds today (else: npm run content:pack, then content:upload
  *      build/content to the bucket).
  *
- * It only reads the public manifest (no key, nothing sent). Exit 1 on a
- * difference, so a release never ships a paper whose lesson is missing or older.
+ * It only reads the bucket's manifest, with the project's secret key from
+ * `.env.supabase.local` (the bucket is readable by signed-in users only,
+ * §6.12 «Lessons for signed-in users only»; the key is never printed and
+ * nothing is sent). Exit 1 on a difference, so a release never ships a paper
+ * whose lesson is missing or older.
  */
-import { CONTENT_BASE_URL } from '../../src/config/content';
-import { ManifestSchema } from '../../src/content/lessons/pack';
 import { rel } from '../exercise/files';
+import { bucketManifest, readSecretKey } from './bucket';
 import { packOf } from './pack';
 import { lessonIds, stalePapers } from './papers';
 
@@ -32,24 +34,20 @@ async function main(): Promise<number> {
   }
   console.log('✓ paper files up to date');
 
-  const url = `${CONTENT_BASE_URL}/manifest.json`;
-  // Supabase's CDN keeps the manifest about a minute after an upload: ask past it.
-  const fresh = `${url}?t=${Date.now()}`;
+  const key = readSecretKey();
+  if (key === null) {
+    return 1;
+  }
   let remote: Map<string, string>;
   try {
-    const res = await fetch(fresh, { cache: 'no-store' });
-    if (!res.ok) {
-      console.error(`✗ ${url}: HTTP ${res.status}`);
+    const m = await bucketManifest(key);
+    if (m === null) {
+      console.error("✗ the bucket has no manifest.json: run npm run content:pack, then npm run content:upload");
       return 1;
     }
-    const m = ManifestSchema.safeParse(await res.json());
-    if (!m.success) {
-      console.error(`✗ ${url}: not a manifest the app reads`);
-      return 1;
-    }
-    remote = new Map(m.data.lessons.map(l => [l.id, l.version]));
+    remote = new Map(m.lessons.map(l => [l.id, l.version]));
   } catch (e) {
-    console.error(`✗ ${url}: ${(e as Error).message} (offline?)`);
+    console.error(`✗ ${(e as Error).message} (offline?)`);
     return 1;
   }
 

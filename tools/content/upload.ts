@@ -1,8 +1,9 @@
 /**
  * `npm run content:upload [-- --dry-run] [-- --allow-removal]`
  * (docs/BACKEND_PLAN.md §6.12 «Every class»): sends build/content (written by
- * `npm run content:pack`) to the public bucket `lessons` of the Supabase
- * project in src/config/content.ts. The lesson files first, `manifest.json`
+ * `npm run content:pack`) to the bucket `lessons` of the Supabase project in
+ * src/config/content.ts (readable by signed-in users only, §6.12 «Lessons for
+ * signed-in users only»). The lesson files first, `manifest.json`
  * last, so a phone never reads a manifest whose file is missing.
  *
  * Only what changed is sent: a lesson's path holds its version (a hash of its
@@ -16,7 +17,8 @@
  *   SUPABASE_SECRET_KEY=sb_secret_…
  *
  * The script never prints, logs or sends the key anywhere but the project's
- * own Storage address. `--dry-run` reads no key and sends nothing.
+ * own Storage address (tools/content/bucket.ts). `--dry-run` sends nothing;
+ * it reads the key only to read the bucket's manifest.
  *
  * It refuses a manifest that would drop lessons the bucket lists (a partial
  * `content:pack -- <id>`), unless `--allow-removal`. Old lesson files are
@@ -25,74 +27,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { CONTENT_BASE_URL } from '../../src/config/content';
+import { CONTENT_BUCKET } from '../../src/config/content';
 import {
   LessonPackSchema,
   ManifestSchema,
   type Manifest,
 } from '../../src/content/lessons/pack';
-import { rel, ROOT } from '../exercise/files';
+import { rel } from '../exercise/files';
+import { bucketManifest, keyHeaders, PROJECT_URL, readSecretKey } from './bucket';
 import { OUT, versionOf } from './pack';
 
-const KEY_FILE = path.join(ROOT, '.env.supabase.local');
-const KEY_NAMES = ['SUPABASE_SECRET_KEY', 'SUPABASE_SERVICE_ROLE_KEY'];
-const BUCKET = 'lessons';
+const BUCKET = CONTENT_BUCKET;
 /** Lesson files never change at a path (the path holds the version). */
 const LESSON_CACHE = 'max-age=31536000';
 /** The manifest changes at each upload: phones see it within a minute. */
 const MANIFEST_CACHE = 'max-age=60';
 const PARALLEL = 6;
-
-/** https://<ref>.supabase.co, from the public bucket address the app reads. */
-const PROJECT_URL = new URL(CONTENT_BASE_URL).origin;
-const PUBLIC_PREFIX = `/storage/v1/object/public/${BUCKET}`;
-if (!new URL(CONTENT_BASE_URL).pathname.startsWith(PUBLIC_PREFIX)) {
-  throw new Error(`CONTENT_BASE_URL is not the public bucket «${BUCKET}»`);
-}
-
-/** The key, read from the file; null (with the reason printed) when absent. Never printed. */
-function readKey(): string | null {
-  if (!fs.existsSync(KEY_FILE)) {
-    console.error(
-      `✗ No ${rel(KEY_FILE)}. Create it yourself (git ignores it), with one line:\n` +
-        '    SUPABASE_SECRET_KEY=<the secret key from Supabase: Settings > API Keys>\n' +
-        '  Never paste the key in a chat or a commit.',
-    );
-    return null;
-  }
-  for (const line of fs.readFileSync(KEY_FILE, 'utf8').split(/\r?\n/)) {
-    const m = /^\s*(?:export\s+)?([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(line);
-    if (m && KEY_NAMES.includes(m[1]!)) {
-      const value = m[2]!.replace(/^(['"])(.*)\1$/, '$2');
-      if (value.length > 20) {
-        return value;
-      }
-    }
-  }
-  console.error(
-    `✗ ${rel(KEY_FILE)} has no ${KEY_NAMES.join(' or ')}=… line (or it is empty).`,
-  );
-  return null;
-}
-
-/** The bucket's manifest, or an empty one when there is none yet. */
-async function remoteManifest(): Promise<Manifest | null> {
-  // Past Supabase's CDN cache (it keeps the manifest about a minute after an upload).
-  const res = await fetch(`${CONTENT_BASE_URL}/manifest.json?t=${Date.now()}`, {
-    cache: 'no-store',
-  });
-  if (res.status === 400 || res.status === 404) {
-    return null;
-  }
-  if (!res.ok) {
-    throw new Error(`the bucket's manifest: HTTP ${res.status}`);
-  }
-  const m = ManifestSchema.safeParse(await res.json());
-  if (!m.success) {
-    throw new Error("the bucket's manifest is not one the app reads");
-  }
-  return m.data;
-}
 
 /** The local manifest, after checking every file it names is there and is what it says. */
 function localManifest(): Manifest {
@@ -138,8 +88,7 @@ async function put(
   const res = await fetch(url, {
     method: 'POST',
     headers: {
-      apikey: key,
-      authorization: `Bearer ${key}`,
+      ...keyHeaders(key),
       'content-type': 'application/json',
       'cache-control': cacheControl,
       'x-upsert': 'true',
@@ -158,7 +107,13 @@ async function main(argv: string[]): Promise<number> {
   const allowRemoval = argv.includes('--allow-removal');
 
   const local = localManifest();
-  const remote = await remoteManifest();
+  // The bucket is readable by signed-in users only: even a dry run needs the
+  // key to read what the bucket lists (it sends nothing).
+  const key = readSecretKey();
+  if (key === null) {
+    return 1;
+  }
+  const remote = await bucketManifest(key);
   const there = new Map((remote?.lessons ?? []).map(l => [l.id, l.version]));
   const here = new Set(local.lessons.map(l => l.id));
 
@@ -187,11 +142,6 @@ async function main(argv: string[]): Promise<number> {
     }
     console.log('Dry run: nothing sent.');
     return 0;
-  }
-
-  const key = readKey();
-  if (key === null) {
-    return 1;
   }
 
   let next = 0;

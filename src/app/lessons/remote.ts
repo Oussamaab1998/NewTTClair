@@ -19,8 +19,24 @@ export type DownloadResult =
   | { ok: false; reason: FetchFailure; detail?: string };
 
 export interface RemoteOptions {
-  /** `https://<project>.supabase.co/storage/v1/object/public/lessons` (no trailing slash). */
+  /** `https://<project>.supabase.co/storage/v1/object/authenticated/lessons` (no trailing slash). */
   baseUrl: string;
+  /**
+   * The signed-in user's access token (the invisible guest's included), sent
+   * as `Authorization: Bearer …`: the bucket is readable by signed-in users
+   * only (§6.12 «Lessons for signed-in users only»). Null (no session: never
+   * signed in, offline): no call is made, the reason is `offline`. Absent:
+   * no token is sent (a `-devContentUrl` server).
+   */
+  token?: () => Promise<string | null>;
+  /**
+   * Restores the session after the server refused the token (expired,
+   * ended on the server) and gives the new token, or null. One more try
+   * follows with it.
+   */
+  refreshToken?: () => Promise<string | null>;
+  /** The project's publishable key, sent as `apikey` with the token (public, not a secret). */
+  apiKey?: string;
   /** Hosts allowed over https; `allowLocalHttp` adds http://localhost for debug builds. */
   allowedHosts: readonly string[];
   allowLocalHttp?: boolean;
@@ -52,18 +68,29 @@ export function checkContentUrl(
   return null;
 }
 
-async function getJson(
-  url: string,
-  o: RemoteOptions,
-): Promise<{ ok: true; json: unknown; bytes: number } | { ok: false; reason: FetchFailure; detail?: string }> {
-  if (!checkContentUrl(url, o)) {
-    return { ok: false, reason: 'no_server' };
-  }
+type Got =
+  | { ok: true; json: unknown; bytes: number }
+  | { ok: false; reason: FetchFailure; detail?: string };
+
+/**
+ * Storage answers a refused token with 400 (its body says 403), 401 or 403;
+ * worth one more try with a restored session.
+ */
+const REFUSED = [400, 401, 403];
+
+async function getOnce(url: string, o: RemoteOptions, token: string | null): Promise<Got> {
   const f = o.fetchImpl ?? fetch;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), o.timeoutMs ?? 20000);
+  const headers: Record<string, string> = {};
+  if (token !== null) {
+    headers.authorization = `Bearer ${token}`;
+    if (o.apiKey) {
+      headers.apikey = o.apiKey;
+    }
+  }
   try {
-    const res = await f(url, { signal: controller.signal, cache: 'no-store' });
+    const res = await f(url, { signal: controller.signal, cache: 'no-store', headers });
     if (!res.ok) {
       return { ok: false, reason: 'http', detail: String(res.status) };
     }
@@ -80,10 +107,47 @@ async function getJson(
   }
 }
 
+/** A token from a source that may throw or give junk: a string, or null. */
+async function tokenFrom(source: (() => Promise<string | null>) | undefined): Promise<string | null> {
+  if (!source) {
+    return null;
+  }
+  try {
+    const t = await source();
+    return typeof t === 'string' && t.length > 0 ? t : null;
+  } catch {
+    return null;
+  }
+}
+
+async function getJson(url: string, o: RemoteOptions): Promise<Got> {
+  if (!checkContentUrl(url, o)) {
+    return { ok: false, reason: 'no_server' };
+  }
+  let token: string | null = null;
+  if (o.token) {
+    token = await tokenFrom(o.token);
+    if (token === null) {
+      // No session yet (first launch offline, Supabase unreachable): the
+      // bucket would refuse the call, and the cause is the network.
+      return { ok: false, reason: 'offline', detail: 'no_session' };
+    }
+  }
+  const first = await getOnce(url, o, token);
+  const refused =
+    !first.ok && first.reason === 'http' && REFUSED.includes(Number(first.detail));
+  if (!refused || token === null || !o.refreshToken) {
+    return first;
+  }
+  const fresh = await tokenFrom(o.refreshToken);
+  return fresh === null ? first : getOnce(url, o, fresh);
+}
+
 export async function fetchManifest(
   o: RemoteOptions,
 ): Promise<{ ok: true; manifest: Manifest } | { ok: false; reason: FetchFailure; detail?: string }> {
-  const r = await getJson(`${o.baseUrl}/manifest.json`, o);
+  // A private file is cached by the CDN per user for about 15 minutes: ask past it.
+  const r = await getJson(`${o.baseUrl}/manifest.json?t=${(o.now ?? Date.now)()}`, o);
   if (!r.ok) {
     return r;
   }
