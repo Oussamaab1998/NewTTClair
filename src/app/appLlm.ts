@@ -1,11 +1,18 @@
 /**
- * The app's LLM wiring (Phase 4, AI tutor v2). On whenever .env.llm.local has
- * a key for the selected provider (product owner, 2026-10-17); without one
- * there is no client and the lesson is exactly the rules-only lesson (no
- * extra events). Every live call is under the daily money cap. Created on
- * first use; the startup model check runs once, in the background.
+ * The app's LLM wiring (Phase 4, AI tutor v2), for the planner.
+ * - Server route (release builds; debug with `-devAi server`): our Supabase
+ *   function `ai` with the student's session token, no key in the app
+ *   (src/app/aiConnection.ts, docs/BACKEND_PLAN.md §6.12). The money caps
+ *   are the server's; the phone keeps only its calls-per-day count.
+ * - Local route (debug builds): on whenever .env.llm.local has a key for the
+ *   selected provider (product owner, 2026-10-17), under the phone's daily
+ *   money cap (`llm.spend.v1`).
+ * Without either there is no client and the lesson is exactly the rules-only
+ * lesson (no extra events). Created on first use; the startup model check
+ * runs once, in the background.
  */
 import {
+  AI_SERVER_URL,
   ANTHROPIC_BASE_URL,
   LLM_CONFIG,
   localLlmConfig,
@@ -17,6 +24,8 @@ import {
 import type { LlmTransport } from '../planner/llm/client';
 import { createOpenAiTransport } from '../planner/llm/openai';
 import { createDirectClient } from '../planner/llm/plannerClient';
+import { createServerPlannerTransport } from '../planner/llm/serverPlanner';
+import { aiRoute, plannerServerTransport } from './aiConnection';
 import {
   createLlmRuntime,
   localDay,
@@ -46,12 +55,31 @@ const hostOf = (url: string) => {
   }
 };
 
-/** The selected provider's transport, model and endpoint, or null without its key. */
+/**
+ * The transport, model and endpoint: our server on its route, else the
+ * selected provider with the local key; null without either.
+ */
 function selectedTransport(debug: boolean): {
   transport: LlmTransport;
   model: string;
   endpoint: { host: string; apiVersion?: string };
+  /** Money is counted on the server: no phone money cap. */
+  server: boolean;
 } | null {
+  if (aiRoute() === 'server') {
+    const messages = plannerServerTransport();
+    return messages
+      ? {
+          transport: createServerPlannerTransport({
+            messages,
+            captureRaw: debug,
+          }),
+          model: LLM_CONFIG.plannerModel,
+          endpoint: { host: hostOf(AI_SERVER_URL) },
+          server: true,
+        }
+      : null;
+  }
   const cfg = localLlmConfig();
   if (LLM_CONFIG.provider === 'anthropic') {
     return cfg.anthropicApiKey
@@ -65,6 +93,7 @@ function selectedTransport(debug: boolean): {
             host: new URL(ANTHROPIC_BASE_URL).host,
             apiVersion: ANTHROPIC_VERSION,
           },
+          server: false,
         }
       : null;
   }
@@ -79,6 +108,7 @@ function selectedTransport(debug: boolean): {
         }),
         model: LLM_CONFIG.openaiModel,
         endpoint: { host: hostOf(cfg.baseUrl) },
+        server: false,
       }
     : null;
 }
@@ -123,10 +153,11 @@ export function appLlmRuntime(): LlmRuntime {
             ),
           })
         : direct;
-    // Every live call: the daily money cap per device (worst case reserved
-    // first). The free fake client has no price: no cap around it.
+    // Every live call on the local key: the daily money cap per device
+    // (worst case reserved first). On the server route the server holds the
+    // money caps. The free fake client has no price: no cap around it.
     const capped =
-      scenario && !fake
+      scenario && !fake && !selected?.server
         ? withCostCap(scenario, {
             capUsd: LLM_CONFIG.dailySpendCapUsd,
             maxOutputTokens: LLM_CONFIG.maxOutputTokens,

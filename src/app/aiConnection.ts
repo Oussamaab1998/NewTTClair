@@ -5,9 +5,10 @@
  *   what he spends; the phone's month budget is a view of its numbers.
  * - Debug builds: the local key (src/config/llmLocal.generated.ts), as
  *   before, unless `-devAi server` picks the function.
- * The help («Demande au prof»), the teacher, the board's moves and the
- * AI-led tutor use it. The planner (appLlm.ts) still uses the local key
- * only: release builds have none, so it stays off there, as before.
+ * The help («Demande au prof»), the teacher, the board's moves, the AI-led
+ * tutor and the planner (appLlm.ts, `plannerServerTransport`) use it.
+ * Money caps are the server's on its route; the phone keeps only limits per
+ * question, session or day count (docs/BACKEND_PLAN.md §6.12).
  */
 import { localLlmConfig } from '../config/llm';
 import {
@@ -61,6 +62,24 @@ function serverTransport(): MessagesTransport {
  * What `liveAi`, `liveTeacher` and `liveHelp` take: the local key (debug), or
  * the server transport and no key. With neither, those stay off.
  */
+let planner: MessagesTransport | null = null;
+
+/**
+ * The planner's way to the server, or null (local route, or no session
+ * source yet). No retries: the planner has 5 s and the rules answer meanwhile.
+ */
+export function plannerServerTransport(): MessagesTransport | null {
+  if (aiRoute() !== 'server' || !hasAiAccessTokenSource()) {
+    return null;
+  }
+  planner ??= createServerTransport({
+    token: aiAccessToken,
+    onSpend: s => saveServerSpend(appStore(), s),
+    maxRetries: 0,
+  });
+  return planner;
+}
+
 export function aiConnection(): {
   apiKey: string;
   transport?: MessagesTransport;

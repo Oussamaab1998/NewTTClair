@@ -473,7 +473,7 @@ The Anthropic key leaves the app (CLAUDE.md rule 3): release builds call our Edg
 - `src/ai/transport/serverTransport.ts`: the same `MessagesTransport` as the direct one, so the help («Demande au prof»), the teacher, the board's moves and the AI-led tutor did not change. It sends the student's access token (`accessToken()` from `src/backend`, through the seam `src/ai/transport/serverAuth.ts`), never a key. Retries as before (network, 408, 429, 5xx, 529; never a cap, a refused request or a timeout); an expired token gets one more try with a fresh one.
 - `src/app/aiConnection.ts`: the one place that picks the way. **Release builds: the function. Debug builds: the local key, as before; `-devAi server` picks the function.** `LessonScreen`'s «AI on» is now `aiAvailable()` (a key, or a way to get a session token), not «a key exists».
 - **The month's budget becomes a view of the server** on the function's way (`src/ai/budget/serverBudget.ts`, MMKV key `ai.server.v1`): each answer carries his spend; «back tomorrow» / «back on the 1st» read it; adding does nothing (the server counted). On the local-key way, `ai.month.v1` / `ai.day.v1` work as before.
-- **Kept on the phone, as before** (they limit a question or a session, not money): `hybrid.spend.v1`, `hybrid.questions.v1`, `teacher.spend.v1`, `ai.spend.v1`. **The planner** (`appLlm.ts`, `llm.spend.v1`, `llm.cap.v1`) still uses only the local key: release builds have none, so it stays off there, as before.
+- **Kept on the phone, as before** (they limit a question or a session, not money): `hybrid.spend.v1`, `hybrid.questions.v1`, `teacher.spend.v1`, `ai.spend.v1`. **The planner** (`appLlm.ts`, `llm.spend.v1`, `llm.cap.v1`) still uses only the local key: release builds have none, so it stays off there, as before. *(2026-12-18: moved to the function too, see below.)*
 
 **Checked:**
 - Jest: `src/ai/transport/serverTransport.test.ts` (16: the request has the token and no key, no call without a session, cap → `spend_limit`, refused request, retries, Anthropic errors, a fresh token, gateway errors, the spend view, the seam) and `serverLogic.test.ts` (22: **the function and the app agree** on models, prices, caps, Tunisia periods and every tool name the app sends; the request checks). If an app change breaks these, update `logic.ts` and deploy the function again. Full typecheck clean.
@@ -486,6 +486,33 @@ The Anthropic key leaves the app (CLAUDE.md rule 3): release builds call our Edg
 - **Rotate the Anthropic key** once no build that carries the old one is in use, and keep `.env.llm.local` for debug only (section 5).
 - The phone key, the `access` table (accounts vs guests by code, not by «anonymous or not»), the one-phone rule, the guest AI switch in `config`.
 - A test user made by this check stays in Supabase (`4a7b3ce5-…`, its rows set to the caps); the simulator's guest is `7774e11c-…`. Deleting them needs the owner's yes.
+
+**2026-12-18: every AI caller goes through the function in release builds.**
+- **Who calls the model, and how** (grep of `src/`, the key module left out):
+
+  | Caller | Code | Debug build | Release build |
+  |---|---|---|---|
+  | «Demande au prof» (help) | `src/ai/help/help.ts`, `LiveHybridLessonScreen` | local key (`-devAi server`: function) | function |
+  | The board's one-move AI | `src/hybrid/live.ts`, `LiveHybridLessonScreen` | same | function |
+  | The «Formules» teacher | `src/ai/teacher/teacher.ts`, `MainTabs` | same | function |
+  | The AI-led tutor | `useTutorSession` (`-devTutorMode ai`) | same | function (release builds use the board, so it is not shown) |
+  | **The planner** (the scripted lesson, questions with no board) | `src/app/appLlm.ts` | same | **function (new)** |
+
+  All five go through `src/app/aiConnection.ts`. Nothing else calls a model: the OpenAI adapter is used only by the replay tools and by `LLM_CONFIG.provider = 'openai'`, which no build selects. Release bundles still get the blank key module (`tools/metro/keyResolver.js`).
+- **The planner on the function:** `src/planner/llm/serverPlanner.ts` sends the same request as the direct transport (`anthropicBody`) through the server transport, **with no retry** (the planner has 5 s and the rules answer meanwhile). The startup model check makes no call there (the server's allow-list pins the models; a test checks the planner's requests pass it). **The server needed no change:** Haiku, 600 / 900 tokens, no tools, `output_config` format + effort are already allowed.
+- **Money caps are the server's only.** On the function's way the planner no longer has the phone's $0.50 a day (`llm.spend.v1`). What stays on the phone limits a question, a session, a feature's share or a number of calls, never money: `llm.cap.v1` (200 planner calls a day), `hybrid.questions.v1`, `hybrid.spend.v1`, `ai.spend.v1`, `teacher.spend.v1` (the teacher uses the month's budget view instead when it has one, as in the app). Reinstalling resets them, which costs nothing past the server's caps.
+- **Checked:**
+  - Jest: `src/planner/llm/serverPlanner.test.ts` (13: the request goes to our function with the token and no key, the answer read, a cap is `spend_limit` with no retry, no session means no call, refused / cut / bad answers, **the server's allow-list takes the planner's real plan and tutor requests**) and `src/app/appLlm.test.ts` (3: server route = function with no phone money cap; no session source or no key = rules only).
+  - **Live, as new guests, with the app's own code run from a script** (bundled with the blank key module):
+    - **the planner:** a real plan answer for the ex2 fixture, $0.0018 cold, then $0.0004 a call. **Time: 6.8 s cold (a cache write), 3.2 to 4.3 s warm**, against the planner's 5 s limit. The function adds about 0.5 to 1 s (sign-in check, spend reads);
+    - **the «Formules» teacher:** a checked answer, $0.016, and the spend view updated from the server;
+    - **a token older than an hour:** the app's guest code (`createGuest`, `makeSupabaseClient`) with its kept session aged past its hour gave a new token for the same guest (in `auth.refresh_tokens`: the first refresh token revoked, a new one made from it 0.25 s later). The function refused the dead token (401), the transport asked for a fresh one and the call went through (2 attempts);
+    - **the guests' $20 a day:** a test row `guests` / today = $20 in `ai_spend_total` → a guest's call got **402 `cap: guests`** with no model call. The test row was put back to $0 within a minute (it stays as an empty row: deleting it needs the owner's yes).
+  - **A Release build on the iOS simulator** (MathClair-batch, the Release `.app` that the lessons-lock session built at 09:12 from this tree; its bundle has the function's address, the planner's server transport and **no key-shaped string**; the debug app was left untouched): on `3s-se-denombrement-ex2` the board opened, which happens only when the AI is available. In «Le prof», «C'est quoi un arrangement ?» **asked on question 1.a got «Le prof ne peut pas répondre»** after 2 calls (both 200 through the function: the teacher's own checks refused both answers, probably because 1.a is solved with an arrangement); **asked as a general question, a full answer came back** (A₅², 5!, the difference from a combination). Before the call, the app refreshed its kept session (`grant_type=refresh_token` in the gateway log). The server counted **4 calls, $0.0378** for this guest (`da549287-…`). Release builds have no `$` badge (it is the debug overlay), so the server's rows are the record.
+- **Not checked:** Android (not required this time); a real device; the planner's 5 s limit on a slow phone network (the cold call already passes it: the rules answer stays, the call is still charged).
+- **Spent on these checks:** about **$0.057** (planner $0.0026, teacher script $0.0162, token check $0.000004, Release build $0.0378).
+- **Test users made:** `01bb7095-…`, `47e69a2f-…` (anonymous; deleting them needs the owner's yes).
+- **Not checked in the app:** the AI-led tutor (`-devTutorMode ai`): release builds never show it (they use the board), and it uses the same transport as the help and the teacher. The planner in the app itself: release builds use it only on questions with no board; its code was checked live from a script instead.
 
 #### Accounts and codes on the real server (built 2026-12-17)
 

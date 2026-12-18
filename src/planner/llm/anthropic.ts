@@ -121,7 +121,7 @@ function textOf(body: Json): string | undefined {
 }
 
 /** What we send and how the answer is checked: the wire format when the format has one. */
-function shapeOf<T>(format: StructuredFormat<T>) {
+export function shapeOf<T>(format: StructuredFormat<T>) {
   return format.wire
     ? {
         schema: anthropicSchemaFor(format.wire.schema),
