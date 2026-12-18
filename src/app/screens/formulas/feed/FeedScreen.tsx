@@ -58,6 +58,7 @@ import { tracksFor, visibleRules } from '../../../../formulas/visible';
 import type { KeyValueStore } from '../../../../storage/kv';
 import { theme } from '../../../../theme';
 import { TeacherScreen, type AskRequest, type TeacherAi } from '../../hybrid/teacher';
+import { noteFormulasTeacher } from '../../../toolEvents';
 import { TapFeedback } from '../drillBodies';
 import type { FormulaEventDraft } from '../FormulasFlow';
 import { RuleExample, RuleTraps } from '../RuleCard';
@@ -571,6 +572,7 @@ export function FeedScreen({
           question={null}
           ai={teacher}
           initial={ask}
+          onEvent={noteFormulasTeacher}
         />
       )}
     </View>

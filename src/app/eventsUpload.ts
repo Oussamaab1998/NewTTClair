@@ -161,11 +161,15 @@ function runSoon(delayMs: number, gapMs: number): void {
 }
 
 /** Once at launch (App.tsx), after startBackend(). Does nothing without a client (Jest). */
+/** Started (a client exists): only then do the screens' requests send. */
+let started = false;
+
 export function startEventsUpload(): void {
   try {
     if (!supabaseClient()) {
       return;
     }
+    started = true;
     runSoon(FIRST_RUN_MS, 0);
     AppState.addEventListener('change', state => {
       if (state === 'active') {
@@ -180,7 +184,7 @@ export function startEventsUpload(): void {
 
 /** A calm moment (he left a question): send soon, at most every 2 minutes. */
 export function requestEventsUpload(): void {
-  if (uploaders || supabaseClient()) {
+  if (started) {
     runSoon(3_000, REQUEST_GAP_MS);
   }
 }

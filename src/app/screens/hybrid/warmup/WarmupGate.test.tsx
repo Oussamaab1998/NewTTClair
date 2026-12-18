@@ -109,6 +109,29 @@ describe('the warm-up gate', () => {
     expect(screen.queryByTestId('warmup-screen')).toBeNull();
   });
 
+  it('its decision data: each answer\'s verdict, never what he wrote, then the end (EVENTS_PLAN §5.2)', async () => {
+    const store = answered();
+    const events: Event[] = [];
+    await render(gate(store, events));
+    await fireEvent.press(screen.getByTestId('warmup-begin'));
+    await fireEvent.press(screen.getByTestId('warmup-dont-know'));
+    await fireEvent.press(screen.getByTestId('warmup-skip'));
+    await fireEvent.press(screen.getByTestId('warmup-start'));
+    const answers = loadProfile(store)!.warmups!['bac2022c-ex2']!.answers;
+    const warm = events.filter(e => e.t === 'warmup');
+    expect(warm.map(e => [e.stepId, e.action, e.verdict, e.asked])).toEqual([
+      ...answers.map(a => [a.id, 'answered', a.verdict, undefined]),
+      ['end', 'done', undefined, answers.filter(a => a.verdict !== 'skipped').length],
+    ]);
+    expect(warm[0]).toMatchObject({
+      exerciseId: 'bac2022c-ex2',
+      questionId: 'warmup',
+      stepId: 'w_pairs',
+      verdict: 'dont_know',
+    });
+    expect(new Set(warm.map(e => e.sessionId)).size).toBe(1);
+  });
+
   it('skip on the explanation goes straight to the lesson, nothing asked', async () => {
     const store = answered();
     await render(gate(store));

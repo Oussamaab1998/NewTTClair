@@ -49,8 +49,10 @@ test('a named error is noted with its event, then fixed by his right line, then 
       fixed: null,
     }),
   ]);
-  expect(events.map(e => e.t)).toEqual(['error_noted']);
-  expect(events[0]).toMatchObject({
+  // The board's other events (docs/EVENTS_PLAN.md §5.2) are boardEvents.test.ts's.
+  const noted = () => events.filter(e => e.t === 'error_noted');
+  expect(noted().map(e => e.t)).toEqual(['error_noted']);
+  expect(noted()[0]).toMatchObject({
     exerciseId: EX,
     questionId: 't1',
     stepId: 'mt1.c_path',
@@ -63,7 +65,7 @@ test('a named error is noted with its event, then fixed by his right line, then 
   });
   expect(seen()![0]!.fixed).toBe('2/3*1/4=1/6');
   // A right line is no error: no event for it.
-  expect(events).toHaveLength(1);
+  expect(noted()).toHaveLength(1);
 
   clearExerciseProgress(store, EX, ['t1', 't2', 't3', 't4']);
   expect(loadErrors(store).entries).toEqual({});

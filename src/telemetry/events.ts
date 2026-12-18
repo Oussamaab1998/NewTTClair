@@ -8,6 +8,12 @@ import { z } from 'zod';
 import { JsonObjectSchema } from '../components/contract';
 import { ClarifyChoiceSchema } from '../content/schema';
 import { DecisionSchema, TriggerSchema } from '../planner/schema';
+import {
+  FormulaCardFields,
+  FormulaCheckFields,
+  FormulaDrillFields,
+  FormulaViewFields,
+} from '../formulas/events';
 
 const Id = z.string().min(1);
 const ShortText = z.string().max(500);
@@ -572,6 +578,120 @@ export const EventSchema = z.discriminatedUnion('t', [
     where: ScreenNameSchema.optional(),
     sig: z.string().min(1).max(120),
   }),
+  // The lesson board (docs/EVENTS_PLAN.md §5.2; src/app/screens/hybrid/
+  // boardEvents.ts), in the board's session `board-…`. `durationMs`: active
+  // time (the time in the background is left out).
+  // A question opened (`start`, or `resume` of a kept state), finished
+  // (`done`), or left before its end (`leave`, with the step he was on).
+  // stepId `q` (the question itself).
+  z.strictObject({
+    ...base,
+    t: z.literal('question'),
+    action: z.enum(['start', 'resume', 'done', 'leave']),
+    /** Steps settled and answers shown so far in this question. */
+    settled: z.number().int().min(0).optional(),
+    revealed: z.number().int().min(0).optional(),
+    lastStep: Id.max(80).optional(),
+  }),
+  // A step: shown (it becomes the one he is on), settled (the engine
+  // credited it: how, wrong answers before, highest help level opened), or
+  // revealed (the end of the help ladder showed its answer).
+  z.strictObject({
+    ...base,
+    t: z.literal('step'),
+    action: z.enum(['shown', 'settled', 'revealed']),
+    kind: z
+      .enum(['plan', 'read', 'lines', 'cards', 'recipe', 'similar', 'repair', 'proof'])
+      .optional(),
+    how: z
+      .enum([
+        'first_try',
+        'after_wrong',
+        'after_help',
+        'after_ai',
+        'after_reveal',
+        'solo',
+      ])
+      .optional(),
+    wrong: z.number().int().min(0).optional(),
+    helpLevel: z.number().int().min(0).max(3).optional(),
+  }),
+  // An answer judged by the engine: a line, a card, an order, a proof act…
+  // `partial`: right but the step is not finished. `misconceptionId` when the
+  // engine named the mistake; `unknown` when wrong and not recognised (never
+  // his line: question 5 of the plan).
+  z.strictObject({
+    ...base,
+    t: z.literal('line'),
+    result: z.enum(['right', 'partial', 'wrong', 'invalid']),
+    act: z.enum([
+      'line',
+      'formula',
+      'choice',
+      'order',
+      'list',
+      'tap_word',
+      'proof',
+      'component',
+    ]),
+    misconceptionId: Id.max(80).optional(),
+    unknown: z.literal(true).optional(),
+    /** On the solo sheet («J'écris seul»). */
+    solo: z.literal(true).optional(),
+  }),
+  // A help level opened («ما نعرفش» on a step's ladder, or an old hint).
+  z.strictObject({
+    ...base,
+    t: z.literal('help'),
+    action: z.literal('level'),
+    level: z.number().int().min(1).max(3),
+  }),
+  // «J'écris seul»: the sheet opened, back to the steps, a proof checked.
+  z.strictObject({
+    ...base,
+    t: z.literal('solo'),
+    action: z.enum(['open', 'close', 'check']),
+    result: z.enum(['ok', 'weak']).optional(),
+  }),
+  // The exercise's warm-up: each answer (stepId: its question id), then its
+  // end (stepId `end`) with how many were asked.
+  z.strictObject({
+    ...base,
+    t: z.literal('warmup'),
+    action: z.enum(['answered', 'done']),
+    verdict: z.enum(['right', 'wrong', 'dont_know', 'skipped']).optional(),
+    asked: z.number().int().min(0).optional(),
+  }),
+  // The teacher drawer (src/app/screens/hybrid/teacher): what he did there,
+  // never what he typed or what it answered.
+  z.strictObject({
+    ...base,
+    t: z.literal('teacher'),
+    action: z.enum([
+      'ask',
+      'answer',
+      'no_answer',
+      'understood',
+      'context',
+      'key',
+      'close',
+    ]),
+    from: z.enum(['typed', 'menu', 'simpler']).optional(),
+    kind: Id.max(40).optional(),
+    general: z.boolean().optional(),
+    source: z.enum(['glossary', 'ai', 'canned']).optional(),
+    reason: z.enum(['spent', 'failed']).optional(),
+    costUsd: z.number().nonnegative().optional(),
+    /** On `key`: the math key's id. */
+    mathKey: Id.max(40).optional(),
+  }),
+  // «Formules» (src/formulas/events.ts): its own session `formulas-…`,
+  // exerciseId `formulas`, questionId the theme, stepId the rule id, else
+  // the screen (`list`, `feed`, `check`).
+  z.strictObject({ ...base, ...FormulaViewFields.shape }),
+  z.strictObject({ ...base, ...FormulaDrillFields.shape }),
+  z.strictObject({ ...base, ...FormulaCardFields.shape }),
+  z.strictObject({ ...base, ...FormulaCheckFields.shape }),
 ]);
 export type Event = z.infer<typeof EventSchema>;
 export type EventType = Event['t'];

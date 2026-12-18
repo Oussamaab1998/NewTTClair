@@ -19,6 +19,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAccount } from '../../../account/AccountProvider';
 import { aiBudget, aiConnection } from '../../aiConnection';
 import { noteTab } from '../../appEventsLive';
+import { noteFormulaEvent } from '../../toolEvents';
 import type { SectionId, Year } from '../../../content/curriculum';
 import { appStore } from '../../../storage/appStore';
 import { BacFlow } from '../bac/BacFlow';
@@ -180,6 +181,7 @@ export function MainTabs({
               section={cls.section}
               teacher={liveTeacherAi}
               onAtRoot={onFormulas}
+              onEvent={noteFormulaEvent}
             />
           </View>
         )}

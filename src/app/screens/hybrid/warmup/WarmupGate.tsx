@@ -21,8 +21,10 @@ import type { KeyValueStore } from '../../../../storage/kv';
 import { appStore } from '../../../../storage/appStore';
 import { warmupKindAsked } from '../../../../ai/profile/kinds';
 import type { Event } from '../../../../telemetry/events';
+import { defaultClock, EventLog } from '../../../../telemetry/log';
+import { appEventStore } from '../../../appEventStore';
 import { saveWarmupKind } from '../../../explain/explainPref';
-import type { WarmupAct } from '../../../../warmup/warmup';
+import type { WarmupAct, WarmupAnswer } from '../../../../warmup/warmup';
 import { noteActiveDay } from '../../home/activeDays';
 import { WarmupKindScreen } from './WarmupKindScreen';
 import { WarmupScreen } from './WarmupScreen';
@@ -37,8 +39,45 @@ export interface WarmupGateProps {
   /** Debug builds: `-devWarmup off` skips it; `-devWarmupActs` plays acts. */
   skip?: boolean;
   acts?: readonly WarmupAct[];
-  /** Tests: where `explain_pref` goes (default: the app's event store). */
+  /** Tests: where `explain_pref` and `warmup` go (default: the app's event store). */
   eventSink?: { append(events: readonly Event[]): void };
+}
+
+/** Decision data (docs/EVENTS_PLAN.md §5.2): each answer's verdict (never what he wrote), then the end. */
+function noteWarmup(
+  exerciseId: string,
+  answers: readonly WarmupAnswer[],
+  sink: { append(events: readonly Event[]): void } | undefined,
+): void {
+  try {
+    new EventLog(
+      {
+        sessionId: `warmup-${exerciseId}-${Date.now().toString(36)}`,
+        studentId: 'local-anon',
+        exerciseId,
+        contentVersion: 'warmup',
+      },
+      defaultClock,
+      sink ?? appEventStore(),
+    ).append([
+      ...answers.map(a => ({
+        t: 'warmup' as const,
+        questionId: 'warmup',
+        stepId: a.id,
+        action: 'answered' as const,
+        verdict: a.verdict,
+      })),
+      {
+        t: 'warmup' as const,
+        questionId: 'warmup',
+        stepId: 'end',
+        action: 'done' as const,
+        asked: answers.filter(a => a.verdict !== 'skipped').length,
+      },
+    ]);
+  } catch {
+    // The warm-up never stops for its notes.
+  }
 }
 
 export function WarmupGate(p: WarmupGateProps) {
@@ -77,6 +116,7 @@ export function WarmupGate(p: WarmupGateProps) {
         const now = Date.now();
         const profile = loadProfile(store) ?? emptyProfile(now);
         saveProfile(store, applyWarmup(profile, p.exerciseId, answers, now));
+        noteWarmup(p.exerciseId, answers, p.eventSink);
         noteActiveDay(store, now);
         setSeen(true);
       }}

@@ -116,7 +116,10 @@ import {
 import type { ReplyPart } from '../../../method/replies';
 import type { StudentContent } from '../../../lesson/session/types';
 import { appDoneRecord } from '../../appDoneRecord';
+import { activeNow } from '../../activeClock';
 import { appEventStore } from '../../appEventStore';
+import { requestEventsUpload } from '../../eventsUpload';
+import { actEvents, type StepSoFar } from './boardEvents';
 import {
   errorEvents,
   proofEvents,
@@ -437,6 +440,8 @@ export function useHybridSession(o: {
     };
   }, []);
 
+  /** The question's `done` events (set below, with the board's log). */
+  const questionEnd = useRef<(answered: number) => void>(() => {});
   /** The record and the resume state after an act; the end of the question once. */
   const persist = useCallback(
     (prev: ConductorState, next: ConductorState) => {
@@ -453,6 +458,7 @@ export function useHybridSession(o: {
       }
       // Finished with his own lines: the question counts as done in the picker.
       const answered = (next.session.credited.main ?? []).length;
+      questionEnd.current(answered);
       if (answered > 0) {
         doneRecord.note(
           aiPartDone({
@@ -520,12 +526,13 @@ export function useHybridSession(o: {
     ) => {
       const found = errorsOfAct(ctx, before, a, r);
       const proofDrafts = proofEvents(ctx, before, a, r);
+      const named = found.errors[0]?.id ?? null;
       if (
         found.errors.length === 0 &&
         found.fixes.length === 0 &&
         proofDrafts.length === 0
       ) {
-        return;
+        return named;
       }
       const where = { exerciseId: ctx.exerciseId, questionId: ctx.questionId };
       try {
@@ -549,9 +556,126 @@ export function useHybridSession(o: {
       } catch {
         // The board never stops for its notes.
       }
+      return named;
     },
     [ctx, store, boardLog],
   );
+
+  // Decision data (docs/EVENTS_PLAN.md §5.2): the question's and its steps'
+  // events, with their active time (activeClock).
+  const qClock = useRef({ start: activeNow(), settled: 0, revealed: 0 });
+  const stepClock = useRef<{ start: number } & Omit<StepSoFar, 'ms'>>({
+    start: activeNow(),
+    ai: false,
+    revealed: false,
+  });
+  const noteQuestionEnd = useCallback(
+    (answered: number) => {
+      const q = qClock.current;
+      note({
+        t: 'question',
+        questionId: ctx.questionId,
+        stepId: 'q',
+        action: 'done',
+        settled: q.settled,
+        revealed: q.revealed,
+        durationMs: activeNow() - q.start,
+      });
+      // The progress record's `part_done`, in the log too (the server counts done questions).
+      note({
+        t: 'part_done',
+        questionId: ctx.questionId,
+        stepId: 'board',
+        counted: answered,
+        answered,
+        revealed: q.revealed,
+      });
+    },
+    [ctx, note],
+  );
+  questionEnd.current = noteQuestionEnd;
+  const noteAct = useCallback(
+    (
+      before: ConductorState,
+      a: StudentAct,
+      r: { state: ConductorState; out: ActOut },
+      misconceptionId: string | null,
+    ) => {
+      try {
+        const sc = stepClock.current;
+        const e = actEvents({
+          questionId: ctx.questionId,
+          a,
+          out: r.out,
+          before,
+          after: r.state,
+          frameBefore: view(ctx, before),
+          frameAfter: view(ctx, r.state),
+          touringBefore: isTouring(ctx, before),
+          touringAfter: isTouring(ctx, r.state),
+          misconceptionId,
+          step: { ms: activeNow() - sc.start, ai: sc.ai, revealed: sc.revealed },
+        });
+        qClock.current.settled += e.settled;
+        if (e.revealed) {
+          qClock.current.revealed += 1;
+          sc.revealed = true;
+        }
+        if (e.shown) {
+          stepClock.current = { start: activeNow(), ai: false, revealed: false };
+        }
+        if (e.drafts.length > 0) {
+          boardLog().append(e.drafts);
+        }
+      } catch {
+        // The board never stops for its notes.
+      }
+    },
+    [ctx, boardLog],
+  );
+  // Opened (fresh or resumed) and left: once per board.
+  useEffect(() => {
+    const s0 = stateRef.current;
+    note({
+      t: 'question',
+      questionId: ctx.questionId,
+      stepId: 'q',
+      action: start ? 'resume' : 'start',
+    });
+    const f0 = view(ctx, s0);
+    if (f0 && !s0.done && !isTouring(ctx, s0) && s0.solo?.on !== true) {
+      note({
+        t: 'step',
+        questionId: ctx.questionId,
+        stepId: f0.frameId,
+        action: 'shown',
+        kind: f0.type,
+      });
+    }
+    // The question's counts live in this object for the whole board.
+    const q = qClock.current;
+    return () => {
+      const s = stateRef.current;
+      if (!s.done) {
+        note({
+          t: 'question',
+          questionId: ctx.questionId,
+          stepId: 'q',
+          action: 'leave',
+          settled: q.settled,
+          revealed: q.revealed,
+          lastStep: s.solo?.on
+            ? 'solo'
+            : isTouring(ctx, s)
+              ? 'trip'
+              : (view(ctx, s)?.frameId ?? 'q'),
+          durationMs: activeNow() - q.start,
+        });
+      }
+      requestEventsUpload();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per board
+  }, []);
 
   /**
    * Puts an exchange on the card (or in the chat). A step he finished
@@ -640,7 +764,7 @@ export function useHybridSession(o: {
       notePicture(frameId);
       const t0 = Date.now();
       const r = act(ctx, before, a);
-      noteErrors(before, a, r);
+      noteAct(before, a, r, noteErrors(before, a, r));
       const id = nextId();
       const toChat = a.kind === 'free';
       // The solo sheet keeps every line he writes there, with its mark.
@@ -743,6 +867,9 @@ export function useHybridSession(o: {
       if (!alive.current) {
         return;
       }
+      if (move) {
+        stepClock.current.ai = true;
+      }
       // An AI move never moves the route (a move on a small case keeps the
       // case); with none, the prepared reply's hint counts.
       const next = move
@@ -764,7 +891,7 @@ export function useHybridSession(o: {
       busy.current = false;
       setWaiting(false);
     },
-    [ctx, mover, templates, show, persist, noteErrors, notePicture],
+    [ctx, mover, templates, show, persist, noteErrors, noteAct, notePicture],
   );
 
   const chooseReadback = useCallback(

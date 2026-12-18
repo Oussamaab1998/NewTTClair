@@ -79,6 +79,7 @@ import {
   type TeacherAi,
 } from './teacher';
 import { useHybridSession } from './useHybridSession';
+import { teacherDraft } from '../../toolEvents';
 
 /** A figure the registry refuses shows its neutral fallback; the board goes on. */
 const noFigureError = () => {};
@@ -843,6 +844,15 @@ export function HybridLessonScreen(p: HybridLessonScreenProps) {
         question={{ ctx: s.ctx, state: s.state }}
         ai={p.teacher ?? noTeacher}
         initial={teacherAsk}
+        onEvent={e =>
+          s.note(
+            teacherDraft(
+              e,
+              s.ctx.questionId,
+              s.solo ? 'solo' : (s.frame?.frameId ?? 'q'),
+            ),
+          )
+        }
       />
       {errorsAt && (
         <View style={[StyleSheet.absoluteFill, styles.layer]}>

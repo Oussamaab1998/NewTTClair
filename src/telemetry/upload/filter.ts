@@ -56,6 +56,18 @@ export const UPLOAD_TYPES: ReadonlySet<string> = new Set([
   'onboarding',
   'setting',
   'app_error',
+  // E3 (supabase/migrations/20261218220000_analytics_board_events.sql)
+  'question',
+  'step',
+  'line',
+  'help',
+  'solo',
+  'warmup',
+  'teacher',
+  'formula_view',
+  'formula_drill',
+  'formula_card',
+  'formula_check',
 ]);
 
 /** Fields that can hold what a student typed, said or is called. */

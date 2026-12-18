@@ -30,7 +30,7 @@ describe('what may leave the phone', () => {
       sql
         .split('insert into analytics.event_types')
         .slice(1)
-        .flatMap(block => [...block.split(';')[0]!.matchAll(/\('([a-z_]+)',/g)].map(m => m[1])),
+        .flatMap(block => [...block.split(/;\s*$/m)[0]!.matchAll(/\('([a-z_]+)',/g)].map(m => m[1])),
     );
     expect(new Set(server)).toEqual(new Set(UPLOAD_TYPES));
   });
