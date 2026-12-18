@@ -34,7 +34,9 @@ import { liveTeacher, type TeacherAi } from '../hybrid/teacher';
 import { LessonScreen } from '../LessonScreen';
 import { MistakesFlow } from '../mistakes/MistakesFlow';
 import type { PushTap } from '../../../push/data';
-import { onPushTap, startPush } from '../../../push/live';
+import { appPush, finishedExercises, onPushTap, startPush } from '../../../push/live';
+import type { Push } from '../../../push/push';
+import { PushAskSheet, usePushOffer } from '../push/PushAskSheet';
 import { TabIcon } from './icons';
 import { TabsNav } from './tabsNav';
 import type * as DevOnly from '../../dev';
@@ -63,6 +65,8 @@ export function MainTabs({
   initialTab = 'home',
   home,
   teacher,
+  push = appPush,
+  finished = finishedExercises,
 }: {
   store?: KeyValueStore;
   initialTab?: MainTab;
@@ -70,6 +74,10 @@ export function MainTabs({
   home?: (onAtHome: (atHome: boolean) => void) => React.ReactNode;
   /** The feed's «TTeClair» (tests pass their own; else the app's live teacher). */
   teacher?: TeacherAi;
+  /** Push notifications (tests pass their own; else the app's). */
+  push?: () => Push;
+  /** His exercises finished to the end (tests pass their own count). */
+  finished?: () => number;
 }) {
   const kv = useMemo(() => store ?? appStore(), [store]);
   const account = useAccount();
@@ -148,6 +156,8 @@ export function MainTabs({
   const onFormulas = useMemo(() => report('formulas'), [report]);
   const onBac = useMemo(() => report('bac'), [report]);
   const toHome = useCallback(() => setTab('home'), []);
+  // The push sheet (mockup A): over the home itself, after a finished exercise.
+  const pushAsk = usePushOffer(tab === 'home' && atRoot.home, push, finished);
   const goTab = useCallback(
     (t: MainTab) => {
       if (t === 'bac' && !hasBac) {
@@ -207,6 +217,7 @@ export function MainTabs({
           </View>
         )}
         {atRoot[tab] && <TabBar tabs={tabs} tab={tab} onTab={goTab} />}
+        <PushAskSheet {...pushAsk} />
       </View>
     </TabsNav.Provider>
   );

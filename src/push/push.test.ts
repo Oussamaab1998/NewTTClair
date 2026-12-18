@@ -140,6 +140,32 @@ describe('the sheet and the system question', () => {
   });
 });
 
+describe('offerNow', () => {
+  it('first time after one finished exercise, then not until 7 days and another one', async () => {
+    const s = setup();
+    let reads = 0;
+    const finished = (n: number) => () => {
+      reads += 1;
+      return n;
+    };
+    expect(await s.push.offerNow(finished(0))).toBeNull();
+    expect(await s.push.offerNow(finished(1))).toEqual({ first: true });
+    expect(await s.push.offerNow(finished(2))).toBeNull();
+    s.tick(OFFER_AGAIN_AFTER_MS);
+    expect(await s.push.offerNow(finished(2))).toEqual({ first: false });
+    s.tick(OFFER_AGAIN_AFTER_MS);
+    expect(await s.push.offerNow(finished(9))).toBeNull();
+    expect(reads).toBe(5);
+    expect(s.events.filter(e => 'action' in e && e.action === 'offer')).toHaveLength(2);
+  });
+  it('never reads the count once the system has answered', async () => {
+    const s = setup({ perm: 'denied' });
+    const finished = jest.fn(() => 3);
+    expect(await s.push.offerNow(finished)).toBeNull();
+    expect(finished).not.toHaveBeenCalled();
+  });
+});
+
 describe('register', () => {
   it('sends nothing before any permission', async () => {
     const s = setup();

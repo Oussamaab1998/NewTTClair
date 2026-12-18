@@ -120,8 +120,10 @@ dashboard reads them with the database login.
   service). The revision planner's local reminders (`docs/REVISION_PLAN.md`) will add
   `react-native-notify-kit` beside it (it is built to sit next to Firebase messaging).
 - **Permission asked after his first finished exercise**, never at first launch, with
-  one explanation card first (mockup for the owner). Android 13+: the system question
-  `POST_NOTIFICATIONS`.
+  one explanation sheet first: mockup A, chosen by the owner on 2026-12-18
+  (`src/app/screens/push/PushAskSheet.tsx`, words in the `push` i18n namespace). It
+  rises over the home itself; only «Oui, préviens-moi» opens the system question
+  (Android 13+: `POST_NOTIFICATIONS`). «Plus tard», a tap outside or back closes it.
 - On each app open (at most once an hour) and when the token changes:
   `push_register(token, platform, class_key, allowed)` (signed-in users, guests too).
 - A tap: `push_opened(notification_id)` + event `notif_open { notificationId }`, then

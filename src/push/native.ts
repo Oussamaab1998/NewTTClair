@@ -35,8 +35,8 @@ export interface NativePush {
 
 /**
  * The few functions of `@react-native-firebase/messaging` (modular API, v27)
- * used here, typed by hand: its own declarations are heavy enough to run the
- * type check out of memory, and the module is only `require`d at run time.
+ * used here, typed by hand: the module is only `require`d at run time (and only
+ * where the native module is built in), so the type check never reads it.
  */
 interface MessagingInstance {
   readonly __brand?: 'messaging';

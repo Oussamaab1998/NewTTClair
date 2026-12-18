@@ -110,6 +110,12 @@ export interface Push {
   wantsOffer(finished: number): Promise<boolean>;
   /** The sheet was shown. */
   offered(finished: number): void;
+  /**
+   * Show the sheet now? Yes: it is counted as shown (`offered`) and `first`
+   * says whether it is the first time. `finished` is read only when the phone
+   * can get pushes and the system has not decided yet.
+   */
+  offerNow(finished: () => number): Promise<{ first: boolean } | null>;
   /** «Plus tard». */
   later(): void;
   /** «Oui, préviens-moi»: the system question, then the token. */
@@ -200,6 +206,17 @@ export function createPush(deps: PushDeps): Push {
     write(kv, OPENED_KEY, left.slice(-20));
   };
 
+  const offered = (finished: number) => {
+    const s = askState(kv);
+    write(kv, ASK_KEY, {
+      ...s,
+      offers: s.offers + 1,
+      lastOfferAt: deps.now(),
+      finishedAtOffer: finished,
+    });
+    deps.note({ t: 'notif_permission', action: 'offer' });
+  };
+
   return {
     register,
     async wantsOffer(finished) {
@@ -208,15 +225,18 @@ export function createPush(deps: PushDeps): Push {
       }
       return shouldOffer(askState(kv), finished, await permission(), deps.now());
     },
-    offered(finished) {
+    offered,
+    async offerNow(finished) {
+      if (!native || (await permission()) !== 'undetermined') {
+        return null;
+      }
+      const n = finished();
       const s = askState(kv);
-      write(kv, ASK_KEY, {
-        ...s,
-        offers: s.offers + 1,
-        lastOfferAt: deps.now(),
-        finishedAtOffer: finished,
-      });
-      deps.note({ t: 'notif_permission', action: 'offer' });
+      if (!shouldOffer(s, n, 'undetermined', deps.now())) {
+        return null;
+      }
+      offered(n);
+      return { first: s.offers === 0 };
     },
     later() {
       deps.note({ t: 'notif_permission', action: 'later' });
