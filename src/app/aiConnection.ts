@@ -62,10 +62,6 @@ function serverTransport(): MessagesTransport {
   return shared;
 }
 
-/**
- * What `liveAi`, `liveTeacher` and `liveHelp` take: the local key (debug), or
- * the server transport and no key. With neither, those stay off.
- */
 let planner: MessagesTransport | null = null;
 
 /**
@@ -84,6 +80,10 @@ export function plannerServerTransport(): MessagesTransport | null {
   return planner;
 }
 
+/**
+ * What `liveAi`, `liveTeacher` and `liveHelp` take: the local key (debug), or
+ * the server transport and no key. With neither, those stay off.
+ */
 export function aiConnection(): {
   apiKey: string;
   transport?: MessagesTransport;
