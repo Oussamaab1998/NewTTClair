@@ -126,8 +126,23 @@ dashboard reads them with the database login.
   `push_register(token, platform, class_key, allowed)` (signed-in users, guests too).
 - A tap: `push_opened(notification_id)` + event `notif_open { notificationId }`, then
   the app opens the target.
-- Events (ids only): `notif_permission { action: 'asked' | 'answered', granted? }`,
-  `notif_open { notificationId, target }`.
+- Events (ids only): `notif_permission { action: 'offer' | 'later' | 'asked' |
+  'answered', granted? }`, `notif_open { notificationId, target }` (in
+  `analytics.event_types` since migration `20261219000000`).
+- Where a tap lands (`LessonScreen` `pushRequest`): `chapter` opens that chapter on its
+  exercises; `exercise` opens it where he stopped; `code` opens Profil «J'ai un code»
+  (only where accounts are on); `resume` and `home` open the home, whose first card is
+  «Continuer». An unknown chapter or exercise opens the home. A tap that arrives before
+  the onboarding is finished is dropped.
+- Code: `src/push/` (`data.ts` reads the payload, `native.ts` wraps Firebase and is
+  null when the native module is not built in, `push.ts` the rules, `live.ts` the wiring
+  started from `MainTabs`). «Plus tard» brings the card back once, after another
+  finished exercise and 7 days.
+- Native setup (Podfile with dynamic frameworks, `FirebaseApp.configure()`, the push
+  entitlement, Android `POST_NOTIFICATIONS` and the google-services plugin) waits for the
+  owner's Firebase files (`docs/PUSH_SETUP_OWNER.md`). Until then
+  `react-native.config.js` keeps both Firebase packages out of autolinking, so builds
+  are unchanged and the app simply has no push.
 
 ## 5. Owner-run SQL (the connector refuses DELETE and DROP)
 

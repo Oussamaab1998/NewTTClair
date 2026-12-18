@@ -568,6 +568,22 @@ export const EventSchema = z.discriminatedUnion('t', [
     name: z.enum(['explain_language', 'night']),
     choice: z.enum(['ar', 'fr', 'on', 'off']),
   }),
+  // Push notifications (docs/PUSH_PLAN.md §4): the permission sheet shown
+  // after his first finished exercise (`offer`), «Plus tard» (`later`), the
+  // system question (`asked`) and its answer (`answered`, `granted`).
+  z.strictObject({
+    ...base,
+    t: z.literal('notif_permission'),
+    action: z.enum(['offer', 'later', 'asked', 'answered']),
+    granted: z.boolean().optional(),
+  }),
+  // A push tapped: which send (its id, nothing else) and what it opens.
+  z.strictObject({
+    ...base,
+    t: z.literal('notif_open'),
+    notificationId: z.uuid(),
+    target: z.enum(['resume', 'home', 'chapter', 'exercise', 'code']),
+  }),
   // A JavaScript error (the global handler; `fatal` ends the app). `sig`:
   // the error's class, a short hash of its message (never the message) and
   // its first frame, to count the same error together.

@@ -208,6 +208,12 @@ const samples: Record<EventType, Record<string, unknown>> = {
     mathUnverified: 0,
     mathDropped: 0,
   },
+  notif_permission: { t: 'notif_permission', action: 'answered', granted: true },
+  notif_open: {
+    t: 'notif_open',
+    notificationId: '7b0f5c1e-2d4a-4c8e-9f3b-1a2b3c4d5e6f',
+    target: 'chapter',
+  },
 };
 
 describe('EventSchema', () => {

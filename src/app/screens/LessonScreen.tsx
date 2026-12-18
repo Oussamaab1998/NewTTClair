@@ -34,6 +34,8 @@ import {
 } from '../exercises';
 import { useAccount } from '../../account/AccountProvider';
 import { AccountFlow, type AccountRoute } from './account/AccountFlow';
+import { chapterById } from '../../content/curriculum';
+import type { PushTap } from '../../push/data';
 import { ChaptersFlow } from './chapters/ChaptersFlow';
 import { ClassPicker } from './chapters/ClassPicker';
 import { loadStudentClass, saveStudentClass } from './chapters/studentClass';
@@ -197,6 +199,11 @@ interface LessonScreenProps {
    */
   openRequest?: { exerciseId: string; key: number } | null;
   onRequestClosed?: () => void;
+  /**
+   * A tapped push notification (docs/PUSH_PLAN.md §4): its target opens on
+   * the home stack; `key` changes for each tap.
+   */
+  pushRequest?: { tap: PushTap; key: number } | null;
 }
 
 /** An account screen shown as the page (D95), and the locked exercise that opened it. */
@@ -358,6 +365,41 @@ export function LessonScreen({
   useEffect(() => {
     onAtHome?.(atHome);
   }, [atHome, onAtHome]);
+  // A tapped push: its target, from wherever he is (his lesson's progress is
+  // kept as when he leaves it). An unknown chapter or exercise opens the home.
+  const pushKey = props.pushRequest?.key;
+  useEffect(() => {
+    const tap = props.pushRequest?.tap;
+    if (!tap || !props.home || !onboarded) {
+      return;
+    }
+    setOpened(null);
+    setPaperFor(null);
+    setAccountPage(null);
+    setErrorsPage(false);
+    setClassPage(false);
+    setPickingClass(false);
+    setList(null);
+    setChapter(null);
+    fromRequest.current = false;
+    const id = tap.targetId;
+    if (tap.target === 'chapter' && id && chapterById(id)) {
+      setList({ kind: 'chapter', chapterId: id });
+      setChapter(id);
+    } else if (tap.target === 'exercise' && id) {
+      const found = CATALOG.find(e => e.id === id);
+      const paper = found ? paperOfEntry(found) : null;
+      if (paper) {
+        const done = doneParts(eventStore.load(), doneRecord);
+        open({ exerciseId: id, partId: resumeTarget(paper, done).partId });
+      }
+    } else if (tap.target === 'code' && account.gate) {
+      setAccountPage({ route: 'code' });
+    }
+    // 'resume' and 'home': the home, whose first card is «Continuer».
+    // One opening per tap.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pushKey]);
   // Decision data: the screen this stack shows (docs/EVENTS_PLAN.md §5.1),
   // in the same order as the returns below.
   const shownScreen: ScreenName =

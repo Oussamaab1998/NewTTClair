@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications — la question après le 1er exercice fini</title>
+<style>
+  :root{--paper:#f2f5fb;--grid:#dde5f3;--border:#c5d2ea;--ink:#1b2a57;--muted:#55627f;--pen:#2f5bea;--wash:#e6edfd;--hl:#ffe680;--white:#fff;--green:#1f7a4d;--greenSoft:#e3f3ea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e9edf5;color:var(--ink)}
+  header{padding:24px 28px 4px}
+  h1{font-size:22px;margin:0 0 6px}
+  header p{margin:0 0 4px;color:var(--muted);font-size:14px;max-width:980px;line-height:1.45}
+  .row{display:flex;flex-wrap:wrap;gap:26px;padding:16px 28px 10px}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .label{font-weight:700;font-size:13.5px}
+  .note{font-size:12px;color:var(--muted);max-width:310px;line-height:1.4}
+  .phone{width:310px;height:640px;border-radius:38px;background:#111;padding:10px;box-shadow:0 10px 30px rgba(27,42,87,.18)}
+  .screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;position:relative;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+  .status{height:32px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600}
+  .body{flex:1;padding:6px 14px;display:flex;flex-direction:column;gap:10px}
+  .hello{font-size:21px;font-weight:800}
+  .hello .mk{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 2px}
+  .hero{background:var(--ink);color:#fff;border-radius:18px;padding:14px}
+  .hero small{opacity:.8;font-size:11.5px}
+  .hero b{display:block;font-size:16px;margin:4px 0 10px}
+  .hero .go{background:#fff;color:var(--ink);border-radius:12px;text-align:center;padding:9px;font-weight:800;font-size:14px}
+  .tile{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:10px;font-size:13px}
+  .tabs{height:54px;flex:none;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--muted)}
+  .tabs .on{color:var(--pen);font-weight:700}
+  .tabs div{text-align:center;width:22%}
+  .tabs i{display:block;font-style:normal;font-size:16px;line-height:20px}
+  .dim{position:absolute;inset:0;background:rgba(27,42,87,.38)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-radius:24px 24px 0 0;padding:10px 18px 22px;display:flex;flex-direction:column;gap:10px}
+  .grab{width:40px;height:5px;border-radius:3px;background:var(--border);margin:0 auto 4px}
+  .bell{width:52px;height:52px;border-radius:16px;background:var(--wash);display:flex;align-items:center;justify-content:center;font-size:26px}
+  .done{display:inline-flex;align-items:center;gap:6px;background:var(--greenSoft);color:var(--green);font-weight:700;font-size:12px;border-radius:20px;padding:4px 10px;align-self:flex-start}
+  .t{font-size:19px;font-weight:800;line-height:1.2}
+  .p{font-size:13.5px;line-height:1.45;color:var(--ink)}
+  .li{display:flex;gap:8px;font-size:13px;line-height:1.35;align-items:flex-start}
+  .li i{font-style:normal;flex:none;width:20px;text-align:center}
+  .btn{background:var(--pen);color:#fff;border-radius:14px;text-align:center;padding:13px;font-weight:700;font-size:15px}
+  .ghost{color:var(--pen);text-align:center;font-weight:600;font-size:14px;padding:6px}
+  .card{background:var(--white);border:2px solid var(--pen);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .card .row2{display:flex;gap:8px}
+  .card .row2 .btn{flex:1;padding:10px;font-size:13.5px}
+  .card .row2 .ghost{flex:1;border:1px solid var(--border);border-radius:14px;padding:10px;font-size:13.5px}
+  .sys{position:absolute;left:28px;right:28px;top:200px;background:rgba(246,246,248,.97);border-radius:16px;text-align:center;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .sys .st{padding:16px 14px 4px;font-weight:700;font-size:14.5px;line-height:1.3}
+  .sys .ss{padding:0 14px 14px;font-size:12px;color:#333}
+  .sys .sb{display:flex;border-top:1px solid #ccc}
+  .sys .sb div{flex:1;padding:11px;color:#0a64d8;font-size:14px}
+  .sys .sb div+div{border-left:1px solid #ccc;font-weight:700}
+  table{border-collapse:collapse;margin:8px 28px 30px;font-size:13px;max-width:980px;background:#fff}
+  td,th{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--wash)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Notifications : la question, après son 1er exercice fini</h1>
+  <p>Quand il revient à l'Accueil après avoir fini son <b>premier exercice entier</b>, une feuille monte du bas <b>une seule fois</b>. Elle dit à quoi servent les notifications <b>avant</b> la question du téléphone (un « non » au téléphone est difficile à rattraper). Rien au premier lancement.</p>
+  <p>Mon choix par défaut : <b>A (feuille en bas)</b>. B est l'autre possibilité (une carte dans l'Accueil, moins visible).</p>
+</header>
+
+<div class="row">
+  <div class="col">
+    <div class="label">A · La feuille (par défaut)</div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>16:42</span><span>●●● 🔋</span></div>
+      <div class="body">
+        <div class="hello">Bonjour <span class="mk">!</span></div>
+        <div class="hero"><small>Exercice suivant</small><b>Limites — exercice 2</b><div class="go">Commencer</div></div>
+        <div class="tile">Analyse · 1 / 6 exercices</div>
+      </div>
+      <div class="tabs"><div class="on"><i>⌂</i>Accueil</div><div><i>✎</i>Bac</div><div><i>ƒ</i>Formules</div><div><i>!</i>Erreurs</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="done">✓ Premier exercice fini</div>
+        <div class="bell">🔔</div>
+        <div class="t">Je te préviens quand il y a du nouveau ?</div>
+        <div class="li"><i>➕</i><span>Un nouvel exercice ou un chapitre ouvert pour ta classe.</span></div>
+        <div class="li"><i>↩︎</i><span>Un rappel pour reprendre là où tu t'es arrêté.</span></div>
+        <div class="li"><i>🌙</i><span>Une par jour au plus. Jamais la nuit (22 h – 7 h).</span></div>
+        <div class="btn">Oui, préviens-moi</div>
+        <div class="ghost">Plus tard</div>
+      </div>
+    </div></div>
+    <div class="note">« Oui » ouvre tout de suite la question du téléphone (image 3). « Plus tard » ferme ; la feuille revient une seule fois, après un autre exercice fini et au moins 7 jours.</div>
+  </div>
+
+  <div class="col">
+    <div class="label">B · La carte dans l'Accueil (autre possibilité)</div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>16:42</span><span>●●● 🔋</span></div>
+      <div class="body">
+        <div class="hello">Bonjour <span class="mk">!</span></div>
+        <div class="card">
+          <div class="done">✓ Premier exercice fini</div>
+          <div class="t" style="font-size:16px">Je te préviens quand il y a du nouveau ?</div>
+          <div class="p" style="font-size:12.5px">Nouvel exercice de ta classe, ou reprendre où tu t'es arrêté. Une par jour au plus, jamais la nuit.</div>
+          <div class="row2"><div class="btn">Oui</div><div class="ghost">Plus tard</div></div>
+        </div>
+        <div class="hero"><small>Exercice suivant</small><b>Limites — exercice 2</b><div class="go">Commencer</div></div>
+      </div>
+      <div class="tabs"><div class="on"><i>⌂</i>Accueil</div><div><i>✎</i>Bac</div><div><i>ƒ</i>Formules</div><div><i>!</i>Erreurs</div></div>
+    </div></div>
+    <div class="note">Plus discrète, mais elle pousse « Continuer » plus bas tant qu'il n'a pas répondu.</div>
+  </div>
+
+  <div class="col">
+    <div class="label">3 · Après « Oui » : la question du téléphone</div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>16:42</span><span>●●● 🔋</span></div>
+      <div class="body">
+        <div class="hello">Bonjour <span class="mk">!</span></div>
+        <div class="hero"><small>Exercice suivant</small><b>Limites — exercice 2</b><div class="go">Commencer</div></div>
+      </div>
+      <div class="tabs"><div class="on"><i>⌂</i>Accueil</div><div><i>✎</i>Bac</div><div><i>ƒ</i>Formules</div><div><i>!</i>Erreurs</div></div>
+      <div class="dim" style="background:rgba(0,0,0,.25)"></div>
+      <div class="sys">
+        <div class="st">« MathClair » souhaite vous envoyer des notifications</div>
+        <div class="ss">(texte d'Apple ou de Google, on ne peut pas le changer)</div>
+        <div class="sb"><div>Refuser</div><div>Autoriser</div></div>
+      </div>
+    </div></div>
+    <div class="note">Ce que le téléphone affiche (iPhone ici ; Android 13+ a la sienne). Ensuite la feuille est partie et il est sur l'Accueil.</div>
+  </div>
+</div>
+
+<table>
+  <tr><th>Quand il touche une notification</th><th>Où l'app l'ouvre</th></tr>
+  <tr><td>« Là où il s'est arrêté »</td><td>L'Accueil, avec sa grande carte « Continuer » en haut (un toucher de plus). <i>Ouvrir directement l'exercice viendra quand l'Accueil sera enregistré par l'autre session.</i></td></tr>
+  <tr><td>Accueil</td><td>L'Accueil.</td></tr>
+  <tr><td>Un chapitre</td><td>Le chapitre, sur ses exercices (l'Accueil s'il n'existe pas).</td></tr>
+  <tr><td>Un exercice</td><td>L'exercice, à sa première question pas faite (fermé : l'écran « J'ai un code », comme un exercice fermé aujourd'hui).</td></tr>
+  <tr><td>« J'ai un code »</td><td>L'écran du code (l'Accueil dans les versions sans comptes).</td></tr>
+</table>
+</body>
+</html>

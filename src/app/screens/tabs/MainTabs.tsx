@@ -33,6 +33,8 @@ import { FormulasFlow } from '../formulas/FormulasFlow';
 import { liveTeacher, type TeacherAi } from '../hybrid/teacher';
 import { LessonScreen } from '../LessonScreen';
 import { MistakesFlow } from '../mistakes/MistakesFlow';
+import type { PushTap } from '../../../push/data';
+import { onPushTap, startPush } from '../../../push/live';
 import { TabIcon } from './icons';
 import { TabsNav } from './tabsNav';
 import type * as DevOnly from '../../dev';
@@ -124,6 +126,19 @@ export function MainTabs({
     setOpenRequest(null);
     setTab('bac');
   }, []);
+  // A tapped push notification opens its target on «Accueil» (docs/PUSH_PLAN.md §4).
+  const [pushRequest, setPushRequest] = useState<{
+    tap: PushTap;
+    key: number;
+  } | null>(null);
+  useEffect(() => {
+    startPush();
+    return onPushTap(tap => {
+      setOpenRequest(null);
+      setPushRequest({ tap, key: Date.now() });
+      setTab('home');
+    });
+  }, []);
   const report = useCallback(
     (t: MainTab) => (at: boolean) =>
       setAtRoot(r => (r[t] === at ? r : { ...r, [t]: at })),
@@ -160,6 +175,7 @@ export function MainTabs({
               onAtHome={onHome}
               openRequest={openRequest}
               onRequestClosed={backToBac}
+              pushRequest={pushRequest}
             />
           )}
         </View>
