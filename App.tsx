@@ -15,6 +15,7 @@ import { appAccountBackend } from './src/account/supabaseBackend';
 import { supabaseAccountService } from './src/account/supabaseService';
 import { startBackend } from './src/backend';
 import { startEventsUpload } from './src/app/eventsUpload';
+import { startAppEvents } from './src/app/appEventsLive';
 import { appEventStore } from './src/app/appEventStore';
 import { appLessons } from './src/app/lessons/appLessons';
 import { AnalysisDemoScreen } from './src/app/screens/AnalysisDemoScreen';
@@ -195,6 +196,8 @@ function App() {
     if (devLang) {
       setExplainLanguage(devLang);
     }
+    // Decision data: open, front / background, screens, errors (docs/EVENTS_PLAN.md §5.1).
+    startAppEvents();
     return true;
   });
   return (

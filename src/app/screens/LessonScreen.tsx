@@ -81,6 +81,9 @@ import type { ReportTarget } from '../../lesson/feed/reportTarget';
 import type { LocalQueue } from '../../telemetry/reports';
 import { appQueue } from '../appQueue';
 import { appEventStore } from '../appEventStore';
+import { noteAppEvent, noteHomeScreen } from '../appEventsLive';
+import { trackFor } from '../../content/curriculum';
+import type { ScreenName } from '../../telemetry/events';
 import { appDoneRecord } from '../appDoneRecord';
 import { doneParts, resetExercise } from '../../state/doneParts';
 import { clearExerciseProgress } from '../../hybrid/records';
@@ -355,6 +358,60 @@ export function LessonScreen({
   useEffect(() => {
     onAtHome?.(atHome);
   }, [atHome, onAtHome]);
+  // Decision data: the screen this stack shows (docs/EVENTS_PLAN.md §5.1),
+  // in the same order as the returns below.
+  const shownScreen: ScreenName =
+    errorsPage && !opened
+      ? 'mistakes'
+      : classPage && !opened
+        ? 'class'
+        : accountPage && !opened
+          ? 'account'
+          : opened && needsDownload(opened.exerciseId)
+            ? 'download'
+            : (!opened || !result?.ok) && paperEntry
+              ? 'paper'
+              : opened && result?.ok
+                ? 'lesson'
+                : props.home && !onboarded
+                  ? 'onboarding'
+                  : props.home && list === null && pickingClass
+                    ? 'class'
+                    : props.home && list === null
+                      ? 'home'
+                      : props.home && list?.kind === 'chapter'
+                        ? 'chapter'
+                        : props.home && list?.kind === 'domain'
+                          ? 'chapters'
+                          : 'exercises';
+  const shownExercise =
+    shownScreen === 'paper'
+      ? (paperEntry?.id ?? null)
+      : shownScreen === 'lesson' || shownScreen === 'download'
+        ? (opened?.exerciseId ?? null)
+        : null;
+  const shownPart =
+    shownScreen === 'account'
+      ? (accountPage?.route ?? null)
+      : shownScreen === 'lesson'
+        ? (opened?.partId ?? null)
+        : null;
+  const shownChapter =
+    shownScreen === 'chapter' && list?.kind === 'chapter'
+      ? (chapter ?? list.chapterId)
+      : shownScreen === 'chapters'
+        ? chapter
+        : null;
+  const countsScreens = !!props.home;
+  useEffect(() => {
+    if (countsScreens) {
+      noteHomeScreen(shownScreen, {
+        exerciseId: shownExercise,
+        part: shownPart,
+        chapter: shownChapter,
+      });
+    }
+  }, [countsScreens, shownScreen, shownExercise, shownPart, shownChapter]);
   if (errorsPage && !opened) {
     return <MistakesFlow onClose={() => setErrorsPage(false)} />;
   }
@@ -366,6 +423,11 @@ export function LessonScreen({
         onPick={cls => {
           saveStudentClass(kv, cls);
           account.classChanged(cls);
+          noteAppEvent({
+            t: 'onboarding',
+            action: 'changed',
+            track: trackFor(cls.year, cls.section)?.id,
+          });
           setClassPage(false);
         }}
         onBack={() => setClassPage(false)}
@@ -441,6 +503,11 @@ export function LessonScreen({
             saveStudentClass(kv, cls);
             account.classChanged(cls);
             markOnboarded(kv, Date.now());
+            noteAppEvent({
+              t: 'onboarding',
+              action: 'done',
+              track: trackFor(cls.year, cls.section)?.id,
+            });
             setOnboarded(true);
           }}
           onSignIn={() => setAccountPage({ route: 'signin' })}
@@ -455,6 +522,11 @@ export function LessonScreen({
           onPick={next => {
             saveStudentClass(kv, next);
             account.classChanged(next);
+            noteAppEvent({
+              t: 'onboarding',
+              action: 'changed',
+              track: trackFor(next.year, next.section)?.id,
+            });
             setPickingClass(false);
           }}
           onBack={() => setPickingClass(false)}

@@ -88,6 +88,11 @@ function subscribe(l: () => void): () => void {
   };
 }
 
+/** Told after each change of language (the decision data's `setting` event). Returns the unsubscribe. */
+export function onExplainLanguageChange(l: () => void): () => void {
+  return subscribe(l);
+}
+
 /** The language, live: a view re-renders when he switches. */
 export function useExplainLanguage(): ExplainLanguage {
   return useSyncExternalStore(subscribe, explainLanguage, explainLanguage);

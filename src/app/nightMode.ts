@@ -7,9 +7,13 @@
 import NativeAppRestart from '../native/NativeAppRestart';
 import type { KeyValueStore } from '../storage/kv';
 import { NIGHT_KEY } from '../theme/night';
+import { noteAppEvent, noteClosing } from './appEventsLive';
 
 export function saveNightChoice(store: KeyValueStore, on: boolean): void {
   store.set(NIGHT_KEY, on ? 'on' : 'off');
+  // Decision data; the restart that follows is not an unclean exit.
+  noteAppEvent({ t: 'setting', name: 'night', choice: on ? 'on' : 'off' });
+  noteClosing();
 }
 
 /** True: the app is restarting now; false: the choice applies at the next launch. */

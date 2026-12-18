@@ -382,3 +382,20 @@ One stage at a time; each with Jest for every new event and the uploader, and a 
 - **Live, through the real API** (curl as a new anonymous guest, no simulator): 2 events → `accepted: 2`; the same again → `accepted: 0`; no token → 401; reading `analytics` → 406; in the table, the `ask` event kept `via` and lost its text.
 - **Not checked:** a real phone sending (no simulator pass, to save memory as the owner asked; the pieces are the ones checked above, and the 30 s timer runs only with a client). 
 - **Left on Supabase by the live check:** the test guest `e139f1b4-…` with 2 events and 2 batches in `analytics` (exercise `events-e1-test`). The connector asks for a confirmation before a DELETE, which could not be shown, so they stay; the 30-day cleanup of stage E4 removes the events and batches.
+
+### E2: the app's life and its screens (2026-12-18)
+
+**New event types** (`src/telemetry/events.ts`; on the server `supabase/migrations/20261218210000_analytics_app_events.sql`, applied):
+- `app`: `first_open` (once per install), `open`, `foreground`, `background` (with `ms`, the time in front, and `lastScreen`), `unclean_exit` (at start, when the last run ended while in front: killed or crashed).
+- `screen`: the screen shown (onboarding, home, class, chapter, chapters, exercises, paper, download, lesson, mistakes, account, formulas, bac), with the exercise, the account page or the chapter when there is one. The same screen twice in a row counts once.
+- `onboarding`: `done` (the class chosen the first time) or `changed` (a new class later), with the track id.
+- `setting`: explanations `ar` / `fr`, night `on` / `off`.
+- `app_error`: `js` or `fatal`, with `sig` = the error's class, a short hash of its message (**never the message**) and its first file:line (in release builds, the bundle's line:column), and the screen it happened on.
+
+**On the phone:**
+- `src/app/appEvents.ts` builds them (session `app-<time>`, `questionId` `app`, `stepId` the action or screen, `exerciseId` the exercise shown, else `app`) and checks each against `EventSchema` before storing.
+- `src/app/appEventsLive.ts` wires it: started in `App.tsx`; AppState for front / background; the global error handler is wrapped (the old one still runs); the explanations switch reports itself; `nightMode.saveNightChoice` records its choice and marks the run as closed (its restart is not an unclean exit). `MainTabs` reports the tab; `LessonScreen` reports the home stack's screen and the onboarding.
+- **Their own store**: MMKV `tteclair-app-events` (`appLifeEventStore()`), not the lesson log. The home's "activity", the done parts and the planner read the lesson log; app and screen events there would have changed what the home shows. The uploader now runs one after the other on both stores, each with its own cursor (`events.upload.v1` in each instance).
+
+**Checked:** Jest `appEvents.test.ts` (8: first open once, an unclean exit counted with its last screen, background with its time in front, the same screen once and the home tab's screen again, an error's signature without its message and a fatal one counted once, release-build signatures, class and settings events as ids that pass the upload filter, a wrong event or a broken store never throws), `upload/filter.test.ts` (reads both migrations), `events.test.ts`, `eventsUpload.test.ts`, `MainTabs.test.tsx`, `LessonScreen.test.tsx`, `LessonScreen.tabs.test.tsx`, `LessonScreen.account.test.tsx`, `App.test.tsx`, source hygiene, module names. Typecheck clean on the changed files and `App.tsx`; lint clean. SQL (undone after): one of each new type sent by a test guest → 6 accepted; an extra `message` on `app_error` was dropped.
+**Not checked:** on a phone (no simulator, as asked).

@@ -22,8 +22,16 @@ const base = {
 
 describe('what may leave the phone', () => {
   it('sends the same types as the server takes (analytics.event_types)', () => {
-    const block = MIGRATION.split('insert into analytics.event_types')[1]!.split(';')[0]!;
-    const server = [...block.matchAll(/\('([a-z_]+)',/g)].map(m => m[1]);
+    const files = fs
+      .readdirSync('supabase/migrations')
+      .filter(f => f.includes('_analytics_'))
+      .map(f => fs.readFileSync(`supabase/migrations/${f}`, 'utf8'));
+    const server = files.flatMap(sql =>
+      sql
+        .split('insert into analytics.event_types')
+        .slice(1)
+        .flatMap(block => [...block.split(';')[0]!.matchAll(/\('([a-z_]+)',/g)].map(m => m[1])),
+    );
     expect(new Set(server)).toEqual(new Set(UPLOAD_TYPES));
   });
 

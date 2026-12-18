@@ -22,7 +22,7 @@ import { trackFor } from '../content/curriculum';
 import { nativePhoneKey } from '../account/phoneKey';
 import { deviceId } from '../account/state';
 import { appStore } from '../storage/appStore';
-import { appEventStore } from './appEventStore';
+import { appEventStore, appLifeEventStore } from './appEventStore';
 import { loadStudentClass } from './screens/chapters/studentClass';
 import { rpcSender, type RpcClient } from '../telemetry/upload/send';
 import {
@@ -36,7 +36,7 @@ const FOREGROUND_RUN_MS = 20_000;
 const MIN_GAP_MS = 10 * 60_000;
 const REQUEST_GAP_MS = 2 * 60_000;
 
-let uploader: Uploader | null = null;
+let uploaders: Uploader[] | null = null;
 let lastRunAt = 0;
 let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -89,18 +89,41 @@ function header(): Omit<UploadHeader, 'dropped' | 'expired'> {
   return h;
 }
 
-function theUploader(): Uploader {
-  uploader ??= createUploader({
-    store: appEventStore(),
-    state: appStore('tteclair-events'),
-    send: rpcSender(() => supabaseClient() as unknown as RpcClient | null),
-    header,
-    enabled: () =>
-      currentUserId() !== null && eventsUploadOn(remoteConfig(), __DEV__),
-    now: () => Date.now(),
-    log,
-  });
-  return uploader;
+/** One uploader per store, each with its own cursor in its own MMKV instance. */
+function theUploaders(): Uploader[] {
+  if (!uploaders) {
+    const send = rpcSender(
+      () => supabaseClient() as unknown as RpcClient | null,
+    );
+    const enabled = () =>
+      currentUserId() !== null && eventsUploadOn(remoteConfig(), __DEV__);
+    uploaders = [
+      { store: appEventStore(), id: 'tteclair-events' },
+      { store: appLifeEventStore(), id: 'tteclair-app-events' },
+    ].map(({ store, id }) =>
+      createUploader({
+        store,
+        state: appStore(id),
+        send,
+        header,
+        enabled,
+        now: () => Date.now(),
+        log: m => log(`${id}: ${m}`),
+      }),
+    );
+  }
+  return uploaders;
+}
+
+/** The stores one after the other; never throws. */
+async function runAll(): Promise<void> {
+  for (const u of theUploaders()) {
+    try {
+      log(await u.run());
+    } catch {
+      // Never in the way.
+    }
+  }
 }
 
 /** After the screen's work of the moment (React Native's idle callback, else a short wait). */
@@ -129,10 +152,7 @@ function runSoon(delayMs: number, gapMs: number): void {
       }
       whenIdle(() => {
         lastRunAt = Date.now();
-        theUploader()
-          .run()
-          .then(r => log(r))
-          .catch(() => {});
+        runAll().catch(() => {});
       });
     }, delayMs);
   } catch {
@@ -160,7 +180,7 @@ export function startEventsUpload(): void {
 
 /** A calm moment (he left a question): send soon, at most every 2 minutes. */
 export function requestEventsUpload(): void {
-  if (uploader || supabaseClient()) {
+  if (uploaders || supabaseClient()) {
     runSoon(3_000, REQUEST_GAP_MS);
   }
 }

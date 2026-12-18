@@ -18,6 +18,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAccount } from '../../../account/AccountProvider';
 import { aiBudget, aiConnection } from '../../aiConnection';
+import { noteTab } from '../../appEventsLive';
 import type { SectionId, Year } from '../../../content/curriculum';
 import { appStore } from '../../../storage/appStore';
 import { BacFlow } from '../bac/BacFlow';
@@ -97,6 +98,10 @@ export function MainTabs({
   const [chosen, setTab] = useState<MainTab>(initialTab);
   // A class that is not a bac class has no «Bac»: «Accueil» instead.
   const tab: MainTab = chosen === 'bac' && !hasBac ? 'home' : chosen;
+  // Decision data: the tab shown (docs/EVENTS_PLAN.md §5.1).
+  useEffect(() => {
+    noteTab(tab === 'errors' ? 'mistakes' : tab);
+  }, [tab]);
   // «Accueil» reports itself (the onboarding comes first); the others start on their list.
   const [atRoot, setAtRoot] = useState<Record<MainTab, boolean>>({
     home: false,

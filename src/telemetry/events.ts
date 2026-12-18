@@ -33,6 +33,24 @@ const base = {
 };
 const attempt = z.number().int().min(1);
 
+/** The screens counted by the decision data (docs/EVENTS_PLAN.md §5.1). */
+export const ScreenNameSchema = z.enum([
+  'onboarding',
+  'home',
+  'class',
+  'chapter',
+  'chapters',
+  'exercises',
+  'paper',
+  'download',
+  'lesson',
+  'mistakes',
+  'account',
+  'formulas',
+  'bac',
+]);
+export type ScreenName = z.infer<typeof ScreenNameSchema>;
+
 export const EventSchema = z.discriminatedUnion('t', [
   z.strictObject({
     ...base,
@@ -501,6 +519,58 @@ export const EventSchema = z.discriminatedUnion('t', [
     t: z.literal('dock'),
     action: z.enum(['fold', 'unfold']),
     via: z.enum(['help', 'scroll', 'tap']),
+  }),
+  // Decision data (docs/EVENTS_PLAN.md §5.1), from src/app/appEvents.ts, in
+  // the app run's own session `app-…`, questionId `app`, stepId the action
+  // or the screen; exerciseId the exercise a screen shows, else `app`.
+  // The app's life: `first_open` once per install; `unclean_exit` at start
+  // when the last run ended while in front (killed or crashed).
+  z.strictObject({
+    ...base,
+    t: z.literal('app'),
+    action: z.enum([
+      'first_open',
+      'open',
+      'foreground',
+      'background',
+      'unclean_exit',
+    ]),
+    /** On `background`: time in front since the last open / foreground. */
+    ms: z.number().nonnegative().optional(),
+    lastScreen: ScreenNameSchema.optional(),
+  }),
+  // A screen shown (the home stack and the tabs).
+  z.strictObject({
+    ...base,
+    t: z.literal('screen'),
+    name: ScreenNameSchema,
+    /** A sub-page id (the account flow's route). */
+    part: Id.max(40).optional(),
+    chapter: Id.max(80).optional(),
+  }),
+  // His class chosen at the onboarding (`done`) or changed later (`changed`).
+  z.strictObject({
+    ...base,
+    t: z.literal('onboarding'),
+    action: z.enum(['done', 'changed']),
+    track: Id.max(40).optional(),
+  }),
+  // A setting changed: explanations derja / French (D114), night mode.
+  z.strictObject({
+    ...base,
+    t: z.literal('setting'),
+    name: z.enum(['explain_language', 'night']),
+    choice: z.enum(['ar', 'fr', 'on', 'off']),
+  }),
+  // A JavaScript error (the global handler; `fatal` ends the app). `sig`:
+  // the error's class, a short hash of its message (never the message) and
+  // its first frame, to count the same error together.
+  z.strictObject({
+    ...base,
+    t: z.literal('app_error'),
+    kind: z.enum(['fatal', 'js']),
+    where: ScreenNameSchema.optional(),
+    sig: z.string().min(1).max(120),
   }),
 ]);
 export type Event = z.infer<typeof EventSchema>;

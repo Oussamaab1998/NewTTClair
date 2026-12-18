@@ -14,9 +14,8 @@
 import type { Event } from '../events';
 
 /**
- * The types sent. Same list as `analytics.event_types` in
- * supabase/migrations/20261218200000_analytics_events.sql (filter.test.ts
- * checks it). Not sent: the planner's and the AI's own trace (`plan`,
+ * The types sent. Same list as `analytics.event_types`, filled by the
+ * supabase/migrations/*_analytics_*.sql files (filter.test.ts checks it). Not sent: the planner's and the AI's own trace (`plan`,
  * `next_move`, `llm_call`, `llm_model_check`, `probe`, `clarify`,
  * `teacher_note`, `report`, `example_round`, `gate_passed`, …).
  */
@@ -51,6 +50,12 @@ export const UPLOAD_TYPES: ReadonlySet<string> = new Set([
   'account',
   'code',
   'lesson_download',
+  // E2 (supabase/migrations/20261218210000_analytics_app_events.sql)
+  'app',
+  'screen',
+  'onboarding',
+  'setting',
+  'app_error',
 ]);
 
 /** Fields that can hold what a student typed, said or is called. */
