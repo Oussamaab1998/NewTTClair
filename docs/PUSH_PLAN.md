@@ -140,11 +140,31 @@ dashboard reads them with the database login.
   null when the native module is not built in, `push.ts` the rules, `live.ts` the wiring
   started from `MainTabs`). «Plus tard» brings the card back once, after another
   finished exercise and 7 days.
-- Native setup (Podfile with dynamic frameworks, `FirebaseApp.configure()`, the push
-  entitlement, Android `POST_NOTIFICATIONS` and the google-services plugin) waits for the
-  owner's Firebase files (`docs/PUSH_SETUP_OWNER.md`). Until then
-  `react-native.config.js` keeps both Firebase packages out of autolinking, so builds
-  are unchanged and the app simply has no push.
+- **iOS native (2026-12-18, built and tested on the simulator):** the Podfile builds
+  every pod as a dynamic framework (React Native Firebase 27 brings Firebase through
+  Swift Package Manager and needs it; `USE_FRAMEWORKS` still overrides).
+  `AppDelegate.swift` calls `FirebaseApp.configure()` only when
+  `GoogleService-Info.plist` is in the app, so a build without the owner's file starts
+  as before with push off. A build phase «[Push] Copy GoogleService-Info.plist when
+  present» copies the file from `ios/NewTTClair/` if it is there. Also: the push
+  entitlement (`NewTTClair.entitlements`, `aps-environment` development; Xcode switches
+  it for store builds), `UIBackgroundModes` remote-notification, `firebase.json`
+  (banner + list + sound while the app is open). SPM versions pinned in
+  `ios/NewTTClair.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+- Simulator check (fake Firebase file, never committed): no file → app starts normally;
+  with the file → Firebase starts; the sheet shows over the home; «Oui, préviens-moi»
+  opens the iOS question; a `xcrun simctl push` with `target: chapter` opens that chapter
+  with the app open, in the background, and closed. A simulator gets no real FCM token
+  (Apple gives none there), so token saving and a real send need a phone.
+- Simulator taps by hand: the payload needs `gcm.message_id` (Firebase ignores a tap
+  without it) next to `nid`, `target`, `tid`. Debug launch arg `-devPushAsk on` counts
+  one finished exercise so the sheet shows right after the onboarding.
+- Bundle ids: Release is `app.mathclair` (the Firebase iOS app), Debug keeps
+  `org.reactjs.native.example.NewTTClair`. A real push to a phone therefore needs a
+  Release build (or a second iOS app in Firebase for the Debug id).
+- **Android native waits** for `google-services.json`: `react-native.config.js` keeps
+  both Firebase packages out of Android autolinking until then (the google-services
+  plugin, `POST_NOTIFICATIONS`, then an APK test).
 
 ## 5. Owner-run SQL (the connector refuses DELETE and DROP)
 

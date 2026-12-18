@@ -36,7 +36,8 @@ export function PushAskSheet({
   const { t } = useTranslation('push');
   const rows = [
     { mark: '+', text: t('ask.new') },
-    { mark: '↩', text: t('ask.resume') },
+    // U+FE0E: the text arrow, not the emoji.
+    { mark: '↩\uFE0E', text: t('ask.resume') },
     { mark: '☾', text: t('ask.night') },
   ];
   return (
@@ -47,8 +48,19 @@ export function PushAskSheet({
       onRequestClose={onLater}
       testID="push-ask"
     >
-      <Pressable style={styles.scrim} onPress={onLater} testID="push-ask-scrim">
-        <Pressable style={styles.sheet} onPress={swallow} accessible={false}>
+      <Pressable
+        style={styles.scrim}
+        onPress={onLater}
+        accessible={false}
+        importantForAccessibility="no"
+        testID="push-ask-scrim"
+      >
+        <Pressable
+          style={styles.sheet}
+          onPress={swallow}
+          accessible={false}
+          accessibilityViewIsModal
+        >
           <View style={styles.handle} />
           <View style={styles.done}>
             <Text style={styles.doneText}>

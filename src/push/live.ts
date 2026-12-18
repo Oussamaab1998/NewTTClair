@@ -3,7 +3,7 @@
  * Supabase functions, the settings store, the decision events. Started once
  * by MainTabs (`startPush`); the tabs listen for taps (`onPushTap`).
  */
-import { AppState } from 'react-native';
+import { AppState, Settings } from 'react-native';
 
 import { classKey as classKeyOf } from '../account/state';
 import { noteAppEvent } from '../app/appEventsLive';
@@ -69,8 +69,27 @@ export function onPushTap(fn: (tap: PushTap) => void): () => void {
   };
 }
 
+/**
+ * Debug builds only: `-devPushAsk on` counts one finished exercise, so the
+ * push sheet shows on the simulator without playing a whole exercise.
+ */
+function devFinished(): number {
+  if (!__DEV__) {
+    return 0;
+  }
+  try {
+    return Settings.get('devPushAsk') === 'on' ? 1 : 0;
+  } catch {
+    return 0; // no native Settings module (Jest)
+  }
+}
+
 /** His exercises finished to the end (every question done). */
 export function finishedExercises(): number {
+  const dev = devFinished();
+  if (dev > 0) {
+    return dev;
+  }
   try {
     const done = doneParts(appEventStore().load(), appDoneRecord());
     let n = 0;
